@@ -41,7 +41,7 @@ The AWS identity you use needs permission to create and delete the stack's EC2, 
 | `AdminPassword` | Your initial admin password. Enter 8–128 printable ASCII characters without spaces, or leave it blank to generate a password in AWS Secrets Manager. |
 | `DomainName` | Optional hostname such as `templates.example.com`. Enter the hostname only. Leave it blank to use the stack's public IP. |
 | `FileStorage` | The default `s3` stores uploads in a private S3 bucket and delivers them through CloudFront. Choose `ebs` to keep uploads on the instance disk. S3 requires an image version with S3 storage support. |
-| `ImageTag` | Container image version. Keep the default `0.3.0` for this release. |
+| `ImageTag` | Container image version. Keep the default `0.5.0` for this release. |
 | `AmazonLinuxAmi` | Amazon Linux image. Keep the default for this deployment. |
 
 ### Open your store
@@ -55,7 +55,7 @@ The public IP option uses HTTP on port 3000. Use trial data and a password you d
 
 ### Storage and AWS charges
 
-The stack creates a `t3.small` EC2 instance, a 20 GiB encrypted `gp3` EBS disk, an Elastic IP, network and IAM resources, and a Secrets Manager secret. The SQLite database lives on EBS in both modes. With the default `s3` mode, the stack creates a private S3 bucket for uploads and a CloudFront distribution for downloads. S3 storage and requests and CloudFront data transfer are billed by usage. With `ebs`, the instance disk also holds uploaded files. The stack pulls the public image `ghcr.io/cawcut/vn-template-store:0.3.0`.
+The stack creates a `t3.small` EC2 instance, a 20 GiB encrypted `gp3` EBS disk, an Elastic IP, network and IAM resources, and a Secrets Manager secret. The SQLite database lives on EBS in both modes. With the default `s3` mode, the stack creates a private S3 bucket for uploads and a CloudFront distribution for downloads. S3 storage and requests and CloudFront data transfer are billed by usage. With `ebs`, the instance disk also holds uploaded files. The stack pulls the public image `ghcr.io/cawcut/vn-template-store:0.5.0`.
 
 Choose the storage mode when you create the stack. Keep the existing mode when updating a stack. To change modes, export your store data and plan a migration before creating a new stack. Changing the parameter does not move existing files.
 
@@ -125,7 +125,7 @@ The store is a single container, `ghcr.io/cawcut/vn-template-store`, for `amd64`
    curl http://localhost:3000/healthz
    ```
 
-   It answers with the running version, for example `{"ok":true,"version":"0.3.0","commit":"…","storage":"local"}`.
+   It answers with the running version, for example `{"ok":true,"version":"0.5.0","commit":"…","storage":"local"}`.
 
 6. Open `PUBLIC_URL` for the storefront and `PUBLIC_URL/admin` for the admin console. See [Use your store](#use-your-store).
 
@@ -182,10 +182,10 @@ To change your password or sign out, open the account menu at the bottom of the 
 
 If Verify fails, open `PUBLIC_URL/healthz` in the phone's browser. If it does not load, the phone cannot reach that address (firewall, wrong IP, or not on the same network). If it loads, the Store key is wrong.
 
-[deploy]: https://us-west-2.console.aws.amazon.com/cloudformation/home?region=us-west-2#/stacks/create/review?templateURL=https%3A%2F%2Fvn-template-store-deploy.s3.us-west-2.amazonaws.com%2Freleases%2Fmanaged%2Fe71e0e7e690177c88a77d016044a1887ee5c04eb96cfa12ec6f502b931b8e6bc%2Ftemplate.yaml&stackName=vn-template-store-trial
+[deploy]: https://us-west-2.console.aws.amazon.com/cloudformation/home?region=us-west-2#/stacks/create/review?templateURL=https%3A%2F%2Fvn-template-store-deploy.s3.us-west-2.amazonaws.com%2Freleases%2Fmanaged%2Fc649cc670cdd14c44734839a260c4e0d68bb4e2c4affc17871392aa8ca4f77bf%2Ftemplate.yaml&stackName=vn-template-store-trial
 [launch-badge]: https://s3.amazonaws.com/cloudformation-examples/cloudformation-launch-stack.png
 [stacks]: https://us-west-2.console.aws.amazon.com/cloudformation/home?region=us-west-2#/stacks
 [delete-guide]: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cfn-console-delete-stack.html
-[template]: https://vn-template-store-deploy.s3.us-west-2.amazonaws.com/releases/managed/e71e0e7e690177c88a77d016044a1887ee5c04eb96cfa12ec6f502b931b8e6bc/template.yaml
+[template]: https://vn-template-store-deploy.s3.us-west-2.amazonaws.com/releases/managed/c649cc670cdd14c44734839a260c4e0d68bb4e2c4affc17871392aa8ca4f77bf/template.yaml
 
-<!-- aws-template-release-run: 13 -->
+<!-- aws-template-release-run: 19 -->

@@ -41,7 +41,7 @@ The AWS identity you use needs permission to create and delete the stack's EC2, 
 | `AdminPassword` | Your initial admin password. Enter 8–128 printable ASCII characters without spaces, or leave it blank to generate a password in AWS Secrets Manager. |
 | `DomainName` | Optional hostname such as `templates.example.com`. Enter the hostname only. Leave it blank to use the stack's public IP. |
 | `FileStorage` | The default `s3` stores uploads in a private S3 bucket and delivers them through CloudFront. Choose `ebs` to keep uploads on the instance disk. S3 requires an image version with S3 storage support. |
-| `ImageTag` | Container image version. Keep the default `0.6.7` for this release. |
+| `ImageTag` | Container image version. Keep the default `0.6.8` for this release. |
 | `AmazonLinuxAmi` | Amazon Linux image. Keep the default for this deployment. |
 
 ### Open your store
@@ -55,7 +55,7 @@ The public IP option uses HTTP on port 3000. Use trial data and a password you d
 
 ### Storage and AWS charges
 
-The stack creates a `t3.small` EC2 instance, a 20 GiB encrypted `gp3` EBS disk, an Elastic IP, network and IAM resources, and a Secrets Manager secret. The SQLite database lives on EBS in both modes. With the default `s3` mode, the stack creates a private S3 bucket for uploads and a CloudFront distribution for downloads. S3 storage and requests and CloudFront data transfer are billed by usage. With `ebs`, the instance disk also holds uploaded files. The stack pulls the public image `ghcr.io/cawcut/vn-template-store:0.6.7`.
+The stack creates a `t3.small` EC2 instance, a 20 GiB encrypted `gp3` EBS disk, an Elastic IP, network and IAM resources, and a Secrets Manager secret. The SQLite database lives on EBS in both modes. With the default `s3` mode, the stack creates a private S3 bucket for uploads and a CloudFront distribution for downloads. S3 storage and requests and CloudFront data transfer are billed by usage. With `ebs`, the instance disk also holds uploaded files. The stack pulls the public image `ghcr.io/cawcut/vn-template-store:0.6.8`.
 
 Choose the storage mode when you create the stack. Keep the existing mode when updating a stack. To change modes, export your store data and plan a migration before creating a new stack. Changing the parameter does not move existing files.
 
@@ -70,6 +70,8 @@ For stacks that still open the AWS Console, sign in to the AWS account that owns
 After the upgrade succeeds, check **HealthUrl**. The runbook uses the published image digest, keeps the current storage mode, and restores the previous data and container if the upgrade fails. The store is briefly unavailable during backup and cutover. Backups are kept on the instance and use disk space.
 
 Existing stacks need a one-time CloudFormation update to install the deployment role, the store's permissions boundary and the updated runbook. Review the change set to keep the existing instance, disk and file bucket. Use the stack's **UpgradeUrl** once to install the first image that supports stack updates. Stacks with a custom CloudFormation service role require administrator review for stack changes.
+
+Upgrades on stacks using the 0.6.8 template and later record the running version in a stack-specific Systems Manager parameter. A replacement EC2 instance uses that version, or **ImageTag** if no version has been recorded. Back up the instance data separately so it can be restored after replacement.
 
 ### Remove the deployment
 
@@ -131,13 +133,13 @@ The store is a single container, `ghcr.io/cawcut/vn-template-store`, for `amd64`
    docker compose up -d
    ```
 
-5. Check that it runs:
+5. Check that it runs (use the host port from `compose.yml`):
 
    ```bash
    curl http://localhost:3000/healthz
    ```
 
-   It answers with the running version, for example `{"ok":true,"version":"0.6.7","commit":"…","storage":"local"}`.
+   It answers with the running version, for example `{"ok":true,"version":"0.6.8","commit":"…","storage":"local"}`.
 
 6. Open `PUBLIC_URL` for the storefront and `PUBLIC_URL/admin` for the admin console. See [Use your store](#use-your-store).
 
@@ -154,7 +156,11 @@ The store is a single container, `ghcr.io/cawcut/vn-template-store`, for `amd64`
 | `TRUST_PROXY` | `false` | Set to `true` when a reverse proxy or tunnel sits in front of the store |
 | `MAX_UPLOAD_MB` | `500` | Largest file the store accepts, in MB |
 
-To use another host port, change the left side of `"3000:3000"` in `compose.yml`. To keep the data elsewhere, change `./data` to an absolute path on a local disk; network shares (SMB, NFS) are not safe for the database.
+`"3000:3000"` publishes the port on every network interface of the machine: phones on your network can reach the store, and so can the internet when the machine has a public IP (then follow [HTTPS](#https)). To only try the store on this computer, use `"127.0.0.1:3000:3000"` with `PUBLIC_URL=http://localhost:3000`. Phones cannot reach it that way, so publishing from VN and scanning QR codes only work after you switch to an address phones can reach.
+
+To use another host port, such as 8080, change the left side of the mapping to `"8080:3000"`. When phones reach the store directly, also change the port in `PUBLIC_URL` (`http://192.168.1.10:8080`), because file links and QR codes are built from it, and check it with `curl http://localhost:8080/healthz`. Behind a reverse proxy, `PUBLIC_URL` is the proxy's public address and stays the same.
+
+To keep the data elsewhere, change `./data` to an absolute path on a local disk; network shares (SMB, NFS) are not safe for the database.
 
 ### HTTPS
 
@@ -189,15 +195,24 @@ To change your password or sign out, open the account menu at the bottom of the 
 ### Publish from the VN app
 
 1. In the admin console, open **Settings → VN App Connection** and choose **Generate and replace key**. Copy the new key: it is shown only once. Generating another key later disconnects apps that use the old one.
-2. In VN, open **Publish Template** and choose **Upload to: My template store**. Enter the **Host Address** shown in Settings and the Store key, then tap **Verify**. VN shows your store's name when both are right.
+2. In VN, open **Publish Template** and set **Upload to** to **My template store**. Under **Enter your store details**, fill in:
+   - **Host address**: the **Host Address** shown in Settings, exactly as shown: `http://` or `https://`, the IP or domain, and the port, with nothing after it.
+   - **Store key**: the key you copied.
+   - **Store name (optional)**: any label you like. It only names the store on your phone and is not uploaded.
+
+   Tap **Verify**. VN shows your store's name when the address and key are right.
 3. Publish as usual. The template appears on your storefront straight away, with no review step.
 
-If Verify fails, open `PUBLIC_URL/healthz` in the phone's browser. If it does not load, the phone cannot reach that address (firewall, wrong IP, or not on the same network). If it loads, the Store key is wrong.
+If Verify fails, read the message VN shows, then check:
 
-[deploy]: https://us-west-2.console.aws.amazon.com/cloudformation/home?region=us-west-2#/stacks/create/review?templateURL=https%3A%2F%2Fvn-template-store-deploy.s3.us-west-2.amazonaws.com%2Freleases%2Fmanaged%2Ffe07f6de402d9701fecb84e2214ed5d2336f905f9ceb2e79d3a441e58f88300c%2Ftemplate.yaml&stackName=vn-template-store-trial
+- **Host address** matches Settings exactly. A missing port, `https://` instead of `http://`, or anything after the address makes Verify fail.
+- **The phone can reach the store.** Open the Host address in the phone's browser: your storefront should load. If it does not, the phone cannot reach the store (a firewall, a wrong IP, or the phone is not on the same network).
+- **Store key**: Settings shows **Not configured** until you generate a key, and replacing the key stops the old one. Generate a new key and paste all of it.
+
+[deploy]: https://us-west-2.console.aws.amazon.com/cloudformation/home?region=us-west-2#/stacks/create/review?templateURL=https%3A%2F%2Fvn-template-store-deploy.s3.us-west-2.amazonaws.com%2Freleases%2Fmanaged%2F3fc7243314d295e2eac810fd4038d0a071284f119ba502a30abfa6527a60d6e0%2Ftemplate.yaml&stackName=vn-template-store-trial
 [launch-badge]: https://s3.amazonaws.com/cloudformation-examples/cloudformation-launch-stack.png
 [stacks]: https://us-west-2.console.aws.amazon.com/cloudformation/home?region=us-west-2#/stacks
 [delete-guide]: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cfn-console-delete-stack.html
-[template]: https://vn-template-store-deploy.s3.us-west-2.amazonaws.com/releases/managed/fe07f6de402d9701fecb84e2214ed5d2336f905f9ceb2e79d3a441e58f88300c/template.yaml
+[template]: https://vn-template-store-deploy.s3.us-west-2.amazonaws.com/releases/managed/3fc7243314d295e2eac810fd4038d0a071284f119ba502a30abfa6527a60d6e0/template.yaml
 
-<!-- aws-template-release-run: 29 -->
+<!-- aws-template-release-run: 30 -->

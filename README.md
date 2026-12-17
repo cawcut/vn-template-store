@@ -42,7 +42,7 @@ The AWS identity you use needs permission to create and delete the stack's EC2, 
 | `DomainName` | Optional hostname such as `templates.example.com`. Enter the hostname only. Leave it blank to use the stack's public IP. |
 | `SiteLanguage` | Choose the storefront language for unprefixed URLs such as `/templates`. On a new store, `preserve` (the default) starts in English. The admin console is always in English. |
 | `FileStorage` | The default `s3` stores uploads in a private S3 bucket and delivers them through CloudFront. Choose `ebs` to keep uploads on the instance disk. S3 requires an image version with S3 storage support. |
-| `ImageTag` | Container image version. Keep the default `0.7.2` for this release. |
+| `ImageTag` | Container image version. Keep the default `0.7.3` for this release. |
 | `AmazonLinuxAmi` | Amazon Linux image. Keep the default for this deployment. |
 
 ### Open your store
@@ -56,7 +56,7 @@ The public IP option uses HTTP on port 3000. Use trial data and a password you d
 
 ### Storage and AWS charges
 
-The stack creates a `t3.small` EC2 instance, a 20 GiB encrypted `gp3` EBS disk, an Elastic IP, network and IAM resources, and a Secrets Manager secret. The SQLite database lives on EBS in both modes. With the default `s3` mode, the stack creates a private S3 bucket for uploads and a CloudFront distribution for downloads. S3 storage and requests and CloudFront data transfer are billed by usage. With `ebs`, the instance disk also holds uploaded files. The stack pulls the public image `ghcr.io/cawcut/vn-template-store:0.7.2`.
+The stack creates a `t3.small` EC2 instance, a 20 GiB encrypted `gp3` EBS disk, an Elastic IP, network and IAM resources, and a Secrets Manager secret. The SQLite database lives on EBS in both modes. With the default `s3` mode, the stack creates a private S3 bucket for uploads and a CloudFront distribution for downloads. S3 storage and requests and CloudFront data transfer are billed by usage. With `ebs`, the instance disk also holds uploaded files. The stack pulls the public image `ghcr.io/cawcut/vn-template-store:0.7.3`.
 
 Choose the storage mode when you create the stack. Keep the existing mode when updating a stack. To change modes, export your store data and plan a migration before creating a new stack. Changing the parameter does not move existing files.
 
@@ -110,6 +110,8 @@ The store is a single container, `ghcr.io/cawcut/vn-template-store`, for `amd64`
        image: ghcr.io/cawcut/vn-template-store:latest
        restart: unless-stopped
        env_file: .env
+       environment:
+         DEPLOYMENT_TYPE: docker_compose
        ports:
          - "3000:3000"
        volumes:
@@ -142,7 +144,7 @@ The store is a single container, `ghcr.io/cawcut/vn-template-store`, for `amd64`
    curl http://localhost:3000/healthz
    ```
 
-   It answers with the running version, for example `{"ok":true,"version":"0.7.2","commit":"…","storage":"local"}`.
+   It answers with the running version, for example `{"ok":true,"version":"0.7.3","commit":"…","storage":"local"}`.
 
 6. Open `PUBLIC_URL` for the storefront and `PUBLIC_URL/admin` for the admin console. See [Use your store](#use-your-store).
 
@@ -155,6 +157,7 @@ The store is a single container, `ghcr.io/cawcut/vn-template-store`, for `amd64`
 | `PUBLIC_URL` | `http://localhost:3000` | The address phones and visitors use. File links and QR codes are built from it, so it must be reachable from a phone. Give the machine a fixed IP: shared QR codes contain this address |
 | `AUTH_SECRET` | none, required | Signs admin sessions. The store refuses to start without it. Changing it signs the admin out |
 | `STORE_NAME` | empty | First start only: the store's name |
+| `DEPLOYMENT_TYPE` | `unknown` | Use `docker_compose` for Compose or `docker` for a standalone container. The Admin update check uses this to identify the installation method. |
 | `SITE_LANGUAGE` | `en` | First start only: default storefront language. Use `en`, `pt-BR`, `es-ES`, `fr-FR`, `ko`, `hi`, `ja`, `zh-CN`, or `zh-TW`. |
 | `ADMIN_EMAIL`, `ADMIN_PASSWORD` | empty | First start only: the admin account. The password must be changed at the first sign-in |
 | `TRUST_PROXY` | `false` | Set to `true` when a reverse proxy or tunnel sits in front of the store |
@@ -213,10 +216,10 @@ If Verify fails, read the message VN shows, then check:
 - **The phone can reach the store.** Open the Host address in the phone's browser: your storefront should load. If it does not, the phone cannot reach the store (a firewall, a wrong IP, or the phone is not on the same network).
 - **Store key**: Settings shows **Not configured** until you generate a key, and replacing the key stops the old one. Generate a new key and paste all of it.
 
-[deploy]: https://us-west-2.console.aws.amazon.com/cloudformation/home?region=us-west-2#/stacks/create/review?templateURL=https%3A%2F%2Fvn-template-store-deploy.s3.us-west-2.amazonaws.com%2Freleases%2Fmanaged%2F3fb791bc0ea5cef216b66f421a3520bc20e1e865b1f08bba80a081fc7d3b561a%2Ftemplate.yaml&stackName=vn-template-store-trial
+[deploy]: https://us-west-2.console.aws.amazon.com/cloudformation/home?region=us-west-2#/stacks/create/review?templateURL=https%3A%2F%2Fvn-template-store-deploy.s3.us-west-2.amazonaws.com%2Freleases%2Fmanaged%2F1a66e840757e4992e08a858f0906a5b6ca6c4146b91cc1e9d5c39bf8e976c76b%2Ftemplate.yaml&stackName=vn-template-store-trial
 [launch-badge]: https://s3.amazonaws.com/cloudformation-examples/cloudformation-launch-stack.png
 [stacks]: https://us-west-2.console.aws.amazon.com/cloudformation/home?region=us-west-2#/stacks
 [delete-guide]: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cfn-console-delete-stack.html
-[template]: https://vn-template-store-deploy.s3.us-west-2.amazonaws.com/releases/managed/3fb791bc0ea5cef216b66f421a3520bc20e1e865b1f08bba80a081fc7d3b561a/template.yaml
+[template]: https://vn-template-store-deploy.s3.us-west-2.amazonaws.com/releases/managed/1a66e840757e4992e08a858f0906a5b6ca6c4146b91cc1e9d5c39bf8e976c76b/template.yaml
 
-<!-- aws-template-release-run: 37 -->
+<!-- aws-template-release-run: 38 -->

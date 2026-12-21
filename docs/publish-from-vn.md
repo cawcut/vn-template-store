@@ -1,8 +1,12 @@
-# Publish Templates from the VN App
+# Publish Templates
 
-Open the store’s admin console at **AdminUrl** on AWS or at `PUBLIC_URL/admin` with Docker. The phone must be able to reach the store address. Use HTTPS for an internet-facing store.
+Publish directly from the VN app, or [upload a template file from Admin](admin.md#upload-and-publish-a-template).
 
-1. In the admin console, open **Settings → VN App Connection** and choose **Generate and replace key**. Copy the new key: it is shown only once. Generating another key later disconnects apps that use the old one.
+## Publish from the VN app
+
+Your phone must be able to reach the store address. Use HTTPS for an internet-facing store.
+
+1. Get the [Host Address and Store key from Admin](admin.md#connect-the-vn-app).
 
 2. In VN, open **Publish Template**, set **Upload to** to **My template store**, and tap **Set Up**. In **Enter Your Store Details**, fill in the following fields.
    - **Host address**: the **Host Address** shown in Settings, exactly as shown: `http://` or `https://`, the IP or domain, and the port, with nothing after it.
@@ -19,7 +23,11 @@ If Verify fails, read the message VN shows, then check:
 
 - **Host address** matches Settings exactly. A missing port, `https://` instead of `http://`, or anything after the address makes Verify fail.
 - **The phone can reach the store.** Open the Host address in the phone's browser: your storefront should load. If it does not, the phone cannot reach the store (a firewall, a wrong IP, or the phone is not on the same network).
-- **Store key**: Settings shows **Not configured** until you generate a key, and replacing the key stops the old one. Generate a new key and paste all of it.
+- **Store key** must match the current key for the store. See [Connect the VN app](admin.md#connect-the-vn-app) to generate or replace it.
+
+## Upload and publish from Admin
+
+[Follow the Admin upload guide](admin.md#upload-and-publish-a-template).
 
 ## Open a template in VN
 

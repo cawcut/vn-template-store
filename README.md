@@ -12,6 +12,7 @@
   <a href="https://vlognow.me/">VN Website</a> ·
   <a href="#quick-start">Quick start</a> ·
   <a href="#publish-templates-from-the-vn-app">Publish from VN</a> ·
+  <a href="docs/admin.md">Admin guide</a> ·
   <a href="#deploy">Deploy</a> ·
   <a href="#faq">FAQ</a> ·
   <a href="#contributing">Contributing</a>
@@ -35,13 +36,13 @@ Three steps take you from an empty store to your first published template.
 
 **1. Start a store.** [Deploy on AWS][deploy] or [run with Docker Compose][docker-guide]. Open the admin console and sign in.
 
-**2. Connect VN.** Open **Settings → VN App Connection**. Copy the **Host Address** and generate a **Store key**. Your phone must be able to reach the store address.
+**2. Connect VN.** Get your [Host Address and Store key from Admin](docs/admin.md#connect-the-vn-app). Your phone must be able to reach the store address.
 
-**3. Publish your first template.** In VN, open **Publish Template**, choose **My template store**, and tap **Set Up**. Enter the address and key, tap **Verify**, then publish and open the storefront to see your template.
+**3. Publish your first template.** In VN, open **Publish Template**, choose **My template store**, and tap **Set Up**. Enter the address and key, tap **Verify**, then publish and open the storefront to see your template. If you already have a template file, you can [upload it from Admin](#publish-templates-from-admin).
 
 ## Publish Templates from the VN App
 
-In the admin console, open **Settings → VN App Connection**. Copy the **Host Address** and generate a **Store key**.
+Get your [Host Address and Store key from Admin](docs/admin.md#connect-the-vn-app).
 
 ![VN App Connection in the admin console, showing the Host Address and Store Key settings.](docs/assets/vn-app-connection.png)
 
@@ -59,6 +60,10 @@ The published template appears in your store. Visitors can open its preview and 
 ![A template details panel showing a video preview, template information, and the QR code panel for VN.](docs/assets/template-details-preview.png)
 
 [View the full publishing guide][publish-guide] for troubleshooting.
+
+## Publish Templates from Admin
+
+Already have a template file? See the [Admin guide](docs/admin.md#upload-and-publish-a-template) to upload it, publish it, and manage its visibility.
 
 ## Deploy
 

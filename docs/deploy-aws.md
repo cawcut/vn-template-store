@@ -25,7 +25,7 @@ The AWS identity you use needs permission to create and delete the stack's EC2, 
 If you set a custom hostname, create the DNS A record shown in **Outputs → DomainDnsRecord** with your DNS provider. The record points the hostname to **PublicIp**. Caddy requests an HTTPS certificate once public DNS points to the instance. The stack can finish creating before the hostname is ready.
 
 1. Open **StoreUrl** for the storefront. **HealthUrl** should return `"ok": true`. If you selected S3, it should also report `"storage": "s3"`.
-2. Open **AdminUrl** and sign in with **AdminEmail** and the initial password you entered. If you left the password blank, use **AdminSecretArn** to find it in Secrets Manager, then choose **Retrieve secret value**. The first sign-in requires you to change the password.
+2. Open **AdminUrl** and follow the [Admin sign-in guide](admin.md#sign-in).
 
 The public IP option uses HTTP on port 3000. Use trial data and a password you do not use elsewhere. To publish from the VN app, see [Publish from the VN app](publish-from-vn.md).
 
@@ -39,7 +39,7 @@ Choose the storage mode when you create the stack. Keep the existing mode when u
 
 The store keeps the storefront language saved in its database. If you update an existing CloudFormation stack and see the new `SiteLanguage` parameter, leave it at `preserve`. The parameter only sets the language when the store database is first initialized.
 
-Go to **Admin → Settings → Software Updates**. When a new version is available, open **View release notes**, then choose **Upgrade on AWS** and confirm **Start Upgrade**. The upgrade runs in AWS Systems Manager. Keep this page open or return to it in the same browser to check the result after the store restarts.
+Start the upgrade from [Software Updates in Admin](admin.md#check-for-updates). The upgrade runs in AWS Systems Manager. Keep the page open or return to it in the same browser to check the result after the store restarts.
 
 Stacks provisioned with the CloudFormation deployment role check the release template before changing the store. They automatically apply updates to the store's release IAM policy within its permissions boundary. Review other infrastructure changes in CloudFormation before upgrading. If the stack update succeeds and the container upgrade fails, the runbook restores the previous container and store data. The IAM update remains applied so the release can be retried.
 

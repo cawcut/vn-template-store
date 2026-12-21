@@ -60,7 +60,7 @@ The store is a single container, `ghcr.io/cawcut/vn-template-store`, for `amd64`
 
    The response includes `"ok": true`, the running version, and `"storage": "local"`.
 
-6. Open `PUBLIC_URL` for the storefront and `PUBLIC_URL/admin` for the admin console. See [Publish from the VN app](publish-from-vn.md).
+6. Open `PUBLIC_URL` for the storefront, then follow the [Admin sign-in guide](admin.md#sign-in) to manage it.
 
 ## Upgrade the store
 

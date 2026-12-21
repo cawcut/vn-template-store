@@ -32,13 +32,13 @@ VN Template Store is a self-hosted storefront for templates you publish from the
 
 ## Quick start
 
-Three steps take you from an empty store to your first published template.
+1. **Start a store.** [Deploy on AWS][deploy] or [run with Docker Compose][docker-guide].
+2. **[Sign in to Admin](docs/admin.md#sign-in).** Change the initial password when prompted.
+3. **Publish your first template.** Choose either path:
+   - [Upload a template file from Admin](#publish-templates-from-admin). Add a template file and a cover image, then click **Add**.
+   - [Publish from the VN app](#publish-templates-from-the-vn-app). Connect VN with your store's Host Address and Store key, then publish from your phone.
 
-**1. Start a store.** [Deploy on AWS][deploy] or [run with Docker Compose][docker-guide]. Open the admin console and sign in.
-
-**2. Connect VN.** Get your [Host Address and Store key from Admin](docs/admin.md#connect-the-vn-app). Your phone must be able to reach the store address.
-
-**3. Publish your first template.** In VN, open **Publish Template**, choose **My template store**, and tap **Set Up**. Enter the address and key, tap **Verify**, then publish and open the storefront to see your template. If you already have a template file, you can [upload it from Admin](#publish-templates-from-admin).
+Open your storefront to see the published template.
 
 ## Publish Templates from the VN App
 

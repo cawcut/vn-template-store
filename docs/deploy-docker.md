@@ -32,17 +32,17 @@ The store is a single container, `ghcr.io/cawcut/vn-template-store`, for `amd64`
          - ./data:/app/data
    ```
 
-3. Create `.env` with your settings:
+3. Create `.env` next to `compose.yml` and replace the example values before starting the store.
+   - Set `PUBLIC_URL` to the address visitors will use. For a local setup, replace `192.168.1.10` with the Docker host's LAN IP and use the host port from `compose.yml`. For an internet-facing store, use its public HTTPS URL. Leave off the trailing slash.
+   - Set `ADMIN_EMAIL` to your email address and `ADMIN_PASSWORD` to a unique initial password. You'll change it at first sign-in.
+   - Run `openssl rand -base64 32` and paste the output into `AUTH_SECRET`.
 
    ```bash
-   # How phones and visitors reach the store: scheme + host (+ port), no trailing slash.
    PUBLIC_URL=http://192.168.1.10:3000
    # The store name shown on the website and in VN. Used on the first start only.
    STORE_NAME=My Templates
-   # Your admin account, created on the first start. You must change the password at the first sign-in.
    ADMIN_EMAIL=you@example.com
    ADMIN_PASSWORD=a-temporary-password
-   # Required: signs admin sessions. Generate one with: openssl rand -base64 32
    AUTH_SECRET=paste-the-generated-secret-here
    ```
 
@@ -52,7 +52,7 @@ The store is a single container, `ghcr.io/cawcut/vn-template-store`, for `amd64`
    docker compose up -d
    ```
 
-5. Check that it runs (use the host port from `compose.yml`):
+5. On the Docker host, check that it runs (use the host port from `compose.yml`):
 
    ```bash
    curl http://localhost:3000/healthz
@@ -60,7 +60,7 @@ The store is a single container, `ghcr.io/cawcut/vn-template-store`, for `amd64`
 
    The response includes `"ok": true`, the running version, and `"storage": "local"`.
 
-6. Open `PUBLIC_URL` for the storefront, then follow the [Admin sign-in guide](admin.md#sign-in) to manage it.
+6. Open the address you set as `PUBLIC_URL` for the storefront. To sign in, append `/admin` to that same address and follow the [Admin sign-in guide](admin.md#sign-in).
 
 ## Upgrade the store
 

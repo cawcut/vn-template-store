@@ -4,11 +4,11 @@ Run the store on a single EC2 instance in your AWS account.
 
 ## Create the stack
 
+The AWS identity you use needs permission to create and delete the stack's EC2, VPC, IAM, Secrets Manager, and Systems Manager (SSM) resources. The stack uses SSM Parameter Store for the Amazon Linux AMI lookup and installed version, and creates SSM documents for upgrades. If you select S3, it also needs permissions for S3 and CloudFront. The resources are billed to your AWS account.
+
 1. Click [**Deploy on AWS**][deploy] to open CloudFormation Quick Create in Oregon (`us-west-2`). Sign in to the AWS account where you want to deploy.
 2. Keep the default stack name or choose a unique name for this deployment. Review the parameters below.
 3. Review the resources, acknowledge IAM resource creation, and click **Create stack**. Wait for `CREATE_COMPLETE`, then open the stack's **Outputs** tab.
-
-The AWS identity you use needs permission to create and delete the stack's EC2, VPC, IAM, and Secrets Manager resources. If you select S3, it also needs permissions for S3 and CloudFront. The resources are billed to your AWS account.
 
 | Parameter | What to enter |
 | --- | --- |

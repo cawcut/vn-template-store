@@ -8,14 +8,16 @@ Your phone must be able to reach the store address. Use HTTPS for an internet-fa
 
 1. Get the [Host Address and Store key from Admin](admin.md#connect-the-vn-app).
 
-2. In VN, open **Publish Template**, set **Upload to** to **My template store**, and tap **Set Up**. In **Enter Your Store Details**, fill in the following fields.
+2. In VN, open the **Home** tab, tap **…** next to the project you want to publish, and choose **Create Template**. Select the clips and text others can replace, tap **Next**, and wait for the export to finish. [VN template creation guide](https://www.vlognow.me/help/templates/create-template/#create-a-vn-template)
+
+3. On **Publish Template**, set **Upload to** to **My template store** and tap **Set Up**. In **Enter Your Store Details**, fill in the following fields.
    - **Host address**: the **Host Address** shown in Settings, exactly as shown: `http://` or `https://`, the IP or domain, and the port, with nothing after it.
    - **Store key**: the key you copied.
    - **Store name (optional)**: any label you like. It only names the store on your phone and is not uploaded.
 
    Tap **Verify**. VN shows your store's name when the address and key are right.
 
-3. Publish as usual. The template appears on your storefront straight away, with no review step.
+4. Back on **Publish Template**, enter a title and tap **Publish**. Open your storefront to confirm that the template appears. It goes live without a review step.
 
 ## Troubleshoot Verify
 

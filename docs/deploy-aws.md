@@ -14,7 +14,7 @@ The AWS identity you use needs permission to create and delete the stack's EC2, 
 | --- | --- |
 | `AdminEmail` | The email address you will use to sign in to the store's admin console. Defaults to `admin@example.com`. |
 | `AdminPassword` | Your initial admin password. Enter 8–128 printable ASCII characters without spaces, or leave it blank to generate a password in AWS Secrets Manager. |
-| `DomainName` | Optional hostname such as `templates.example.com`. Enter the hostname only. Leave it blank to use the stack's public IP. |
+| `DomainName` | Optional lowercase DNS hostname such as `templates.example.com`. Enter the hostname only. Leave it blank to use the stack's public IP. |
 | `SiteLanguage` | Choose the storefront language for unprefixed URLs such as `/`. On a new store, `preserve` (the default) starts in English. The admin console is always in English. |
 | `FileStorage` | The default `s3` stores uploads in a private S3 bucket and delivers them through CloudFront. Choose `ebs` to keep uploads on the instance disk. S3 requires an image version with S3 storage support. |
 | `ImageTag` | Container image version. Keep the version selected by the deployment link. |
@@ -39,11 +39,13 @@ Choose the storage mode when you create the stack. Keep the existing mode when u
 
 The store keeps the storefront language saved in its database. If you update an existing CloudFormation stack and see the new `SiteLanguage` parameter, leave it at `preserve`. The parameter only sets the language when the store database is first initialized.
 
-Start the upgrade from [Software Updates in Admin](admin.md#check-for-updates). The upgrade runs in AWS Systems Manager. Keep the page open or return to it in the same browser to check the result after the store restarts.
+Open [Software Updates in Admin](admin.md#check-for-updates). When both **Upgrade on AWS** and **Start Upgrade** are available, the upgrade runs in AWS Systems Manager and you can follow it in Admin. Keep the page open or return to it in the same browser to check the result after the store restarts.
 
 Stacks provisioned with the CloudFormation deployment role check the release template before changing the store. They automatically apply updates to the store's release IAM policy within its permissions boundary. Review other infrastructure changes in CloudFormation before upgrading. If the stack update succeeds and the container upgrade fails, the runbook restores the previous container and store data. The IAM update remains applied so the release can be retried.
 
 For stacks that still open the AWS Console, sign in to the AWS account that owns the stack, confirm **TargetVersion**, then choose **Execute**. If the field is blank, enter the version shown in Settings. The stack's **UpgradeUrl** also opens the runbook directly.
+
+If Admin shows an update without **Upgrade on AWS**, check the running version in **HealthUrl** against the release's `minimum_version` in the [release manifest](https://vn-template-store-deploy.s3.us-west-2.amazonaws.com/releases/release.json). The runbook requires a supported starting version. If your version meets that requirement, check whether your stack needs the template update below.
 
 After the upgrade succeeds, check **HealthUrl**. The runbook uses the published image digest, keeps the current storage mode, and restores the previous data and container if the upgrade fails. The store is briefly unavailable during backup and cutover. Backups are kept on the instance and use disk space.
 
@@ -53,7 +55,7 @@ Open the existing stack in CloudFormation and check its **Resources** tab. An ol
 
 1. Create an update change set on the existing stack using the [current CloudFormation template](../README.md#deploy). Keep the existing `FileStorage`, `ImageTag` and domain values. A release can still require administrator review for infrastructure changes after the one-time update.
 2. Review **Action** and **Replacement** for `StoreInstance`, its root EBS disk, the network interface and Elastic IP, and, in S3 mode, `FileBucket` and its CloudFront distribution. The root EBS disk is attached to `StoreInstance`, so it may have no separate row. Check the instance's property changes, especially `UserData`, `LaunchTemplate`, and `BlockDeviceMappings`. Treat `Conditional` replacement as a reason to inspect the details before executing. [AWS change set review guide](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets-view.html)
-3. Back up the database and uploads before executing a change set that can replace the instance or storage. Schedule downtime if the EC2 instance will restart. After `UPDATE_COMPLETE`, open **HealthUrl** and verify the current version before retrying **Upgrade on AWS**. For an image that still uses the AWS Console flow, run the upgrade through **UpgradeUrl**.
+3. [Back up the store](#back-up-the-store) before executing a change set that can replace the instance or storage. Schedule downtime if the EC2 instance will restart. After `UPDATE_COMPLETE`, open **HealthUrl** and verify the current version before retrying **Upgrade on AWS**. For an image that still uses the AWS Console flow, run the upgrade through **UpgradeUrl**.
 
 Stacks with a custom CloudFormation service role require administrator review for stack changes.
 
@@ -61,7 +63,17 @@ Upgrades on stacks using the 0.6.8 template and later record the running version
 
 ## Remove the deployment
 
-Export any store data you want to keep. In [CloudFormation Stacks in Oregon][stacks], select your stack, choose **Delete**, and wait for `DELETE_COMPLETE`. Standard stack deletion releases the Elastic IP and removes the instance, its disk and store data, the network, IAM resources, the CloudFront distribution, and the initial-password secret. The S3 file bucket (**Outputs → FileBucketName**) is kept so uploaded templates are not lost by accident, and it keeps incurring storage charges: when you no longer need it, empty and delete it in the S3 console. Remove any DNS record you created with your DNS provider.
+### Back up the store
+
+The SQLite database is at `/opt/vn-template-store/data/store.db` on the instance's root EBS volume in both storage modes. In EBS mode, that volume also holds the uploads.
+
+1. In the stack's **Resources** tab, open **StoreInstance** in EC2. Stop the instance and wait for **Stopped** so the store has finished writing to disk.
+2. In the instance's **Storage** tab, open its root volume. Choose **Actions → Create snapshot**, then wait for that snapshot to reach **Completed** before deleting the stack. You can create a volume from the snapshot later to recover the data. Restart the instance if you need the store online before performing maintenance. [AWS EBS snapshot guide](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-creating-snapshot.html)
+3. In S3 mode, record **Outputs → FileBucketName** before deleting the stack. Keep that bucket or copy the objects elsewhere before removing it.
+
+### Delete the stack
+
+In [CloudFormation Stacks in Oregon][stacks], select your stack, choose **Delete**, and wait for `DELETE_COMPLETE`. Standard stack deletion releases the Elastic IP and removes the instance, its disk and store data, the network, IAM resources, the CloudFront distribution, and the initial-password secret. The S3 file bucket is retained and continues to incur storage charges. When you no longer need it, empty and delete it in the S3 console. Remove any DNS record you created with your DNS provider.
 
 If deletion returns `DELETE_FAILED`, check **Events** for the resource that blocked deletion, resolve the issue, then retry. Force deletion can leave resources that still incur charges. [AWS stack deletion guide][delete-guide]
 

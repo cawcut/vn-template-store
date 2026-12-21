@@ -34,7 +34,7 @@ The store is a single container, `ghcr.io/cawcut/vn-template-store`, for `amd64`
 
 3. Create `.env` next to `compose.yml` and replace the example values before starting the store.
    - Set `PUBLIC_URL` to the address visitors will use. For a local setup, replace `192.168.1.10` with the Docker host's LAN IP and use the host port from `compose.yml`. For an internet-facing store, use its public HTTPS URL. Leave off the trailing slash.
-   - Set `ADMIN_EMAIL` to your email address and `ADMIN_PASSWORD` to a unique initial password. You'll change it at first sign-in.
+   - Set `ADMIN_EMAIL` to your email address and `ADMIN_PASSWORD` to a unique initial password. Keep the single quotes around the password so Compose treats characters such as `$` literally. You'll change the password at first sign-in.
    - Run `openssl rand -base64 32` and paste the output into `AUTH_SECRET`.
 
    ```bash
@@ -42,7 +42,7 @@ The store is a single container, `ghcr.io/cawcut/vn-template-store`, for `amd64`
    # The store name shown on the website and in VN. Used on the first start only.
    STORE_NAME=My Templates
    ADMIN_EMAIL=you@example.com
-   ADMIN_PASSWORD=a-temporary-password
+   ADMIN_PASSWORD='a-temporary-password'
    AUTH_SECRET=paste-the-generated-secret-here
    ```
 
@@ -116,7 +116,7 @@ Run these steps from the directory containing `compose.yml`. The store is briefl
 
 ## Settings
 
-`.env` is read on every start; after editing it, run `docker compose up -d` to apply it. `STORE_NAME`, `ADMIN_EMAIL` and `ADMIN_PASSWORD` are only used on the very first start; after that, change them on the admin page.
+After editing `.env`, run `docker compose up -d` to apply the changes. `STORE_NAME`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD` set the initial store name and admin credentials. On an existing store, use **Settings → General** to change its name and **Account Settings** to change your password. The sign-in email is read-only in Admin.
 
 | Variable | Default | Meaning |
 | --- | --- | --- |
@@ -125,7 +125,7 @@ Run these steps from the directory containing `compose.yml`. The store is briefl
 | `STORE_NAME` | empty | First start only: the store's name |
 | `DEPLOYMENT_TYPE` | `unknown` | Use `docker_compose` for Compose or `docker` for a standalone container. The Admin update check uses this to identify the installation method. |
 | `SITE_LANGUAGE` | `en` | First start only: default storefront language. Use `en`, `pt-BR`, `es-ES`, `fr-FR`, `ko`, `hi`, `ja`, `zh-CN`, or `zh-TW`. |
-| `ADMIN_EMAIL`, `ADMIN_PASSWORD` | empty | First start only: the admin account. The password must be changed at the first sign-in |
+| `ADMIN_EMAIL`, `ADMIN_PASSWORD` | empty | Used to create the admin account. Change the initial password at first sign-in. |
 | `TRUST_PROXY` | `false` | Set to `true` when a reverse proxy or tunnel sits in front of the store |
 | `MAX_UPLOAD_MB` | `500` | Largest file the store accepts, in MB |
 

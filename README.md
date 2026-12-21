@@ -19,7 +19,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/cawcut/vn-template-store/pkgs/container/vn-template-store"><img alt="Release 0.7.10" src="https://img.shields.io/badge/release-0.7.10-blue.svg?style=flat"></a>
+  <a href="https://github.com/users/cawcut/packages/container/package/vn-template-store"><img alt="Release 0.7.10" src="https://img.shields.io/badge/release-0.7.10-blue.svg?style=flat"></a>
   <a href="docs/deploy-docker.md"><img alt="Docker for amd64 and arm64" src="https://img.shields.io/badge/docker-amd64%20%7C%20arm64-2496ED.svg?style=flat"></a>
   <a href="#deploy"><img alt="AWS CloudFormation" src="https://img.shields.io/badge/AWS-CloudFormation-FF9900.svg?style=flat"></a>
 </p>
@@ -28,14 +28,14 @@
 
 ## What is VN Template Store
 
-VN Template Store is a self-hosted storefront for templates you publish from the VN mobile app. Use the admin console to organize templates into categories and collections. Visitors can preview a template and scan its QR code or tap **Use Template in VN** to start editing.
+VN Template Store is a self-hosted storefront for templates you publish from the VN mobile app. Use the admin console to organize templates into categories and collections. Visitors can preview a template and scan its QR code or tap **Open in VN** to start editing.
 
 ## Quick start
 
 1. **Start a store.** [Deploy on AWS][deploy] or [run with Docker Compose][docker-guide].
 2. **[Sign in to Admin](docs/admin.md#sign-in).** Change the initial password when prompted.
 3. **Publish your first template.** Choose either path:
-   - [Upload a template file from Admin](#publish-templates-from-admin). Add a template file and a cover image, then click **Add**.
+   - [Upload a template file from Admin](#publish-templates-from-admin). Select a `.vnt` video template or a `.flow` photo template, add a cover image, confirm the title, then click **Add**.
    - [Publish from the VN app](#publish-templates-from-the-vn-app). Connect VN with your store's Host Address and Store key, then publish from your phone.
 
 Open your storefront to see the published template.
@@ -97,7 +97,7 @@ Already have a template file? See the [Admin guide](docs/admin.md#upload-and-pub
 [aws-guide]: docs/deploy-aws.md
 [docker-guide]: docs/deploy-docker.md
 [publish-guide]: docs/publish-from-vn.md
-[image]: https://github.com/cawcut/vn-template-store/pkgs/container/vn-template-store
+[image]: https://github.com/users/cawcut/packages/container/package/vn-template-store
 [template]: https://vn-template-store-deploy.s3.us-west-2.amazonaws.com/releases/managed/e7242ba4db560da8b6cfa55da4e24754b4b75a4281763186e23b504502d34a76/template.yaml
 [issues]: https://github.com/cawcut/vn-template-store/issues
 

@@ -11,7 +11,7 @@ Your phone must be able to reach the store address. Use HTTPS for an internet-fa
 2. In VN, open the **Home** tab, tap **…** next to the project you want to publish, and choose **Create Template**. Select the clips and text others can replace, tap **Next**, and wait for the export to finish. [VN template creation guide](https://www.vlognow.me/help/templates/create-template/#create-a-vn-template)
 
 3. On **Publish Template**, set **Upload to** to **My template store** and tap **Set Up**. In **Enter Your Store Details**, fill in the following fields.
-   - **Host address**: the **Host Address** shown in Settings, exactly as shown: `http://` or `https://`, the IP or domain, and the port, with nothing after it.
+   - **Host address**: copy the full **Host Address** shown in Settings, including `http://` or `https://` and any port shown. For example, keep `:3000` in the AWS storefront URL if it uses a public IP. An address such as `https://templates.example.com` already uses the standard HTTPS port.
    - **Store key**: the key you copied.
    - **Store name (optional)**: any label you like. It only names the store on your phone and is not uploaded.
 
@@ -23,7 +23,7 @@ Your phone must be able to reach the store address. Use HTTPS for an internet-fa
 
 If Verify fails, read the message VN shows, then check:
 
-- **Host address** matches Settings exactly. A missing port, `https://` instead of `http://`, or anything after the address makes Verify fail.
+- **Host address** matches Settings. Check the scheme, hostname or IP, and any port shown. Paste just the address.
 - **The phone can reach the store.** Open the Host address in the phone's browser: your storefront should load. If it does not, the phone cannot reach the store (a firewall, a wrong IP, or the phone is not on the same network).
 - **Store key** must match the current key for the store. See [Connect the VN app](admin.md#connect-the-vn-app) to generate or replace it.
 
@@ -33,4 +33,4 @@ If Verify fails, read the message VN shows, then check:
 
 ## Open a template in VN
 
-Open the published template on the storefront. On a phone, tap **Use Template in VN**. On a computer, scan the template’s QR code with the VN app.
+Open the published template on the storefront. On a phone, tap **Open in VN**. On a computer, scan the template’s QR code with the VN app.

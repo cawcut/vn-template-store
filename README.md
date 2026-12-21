@@ -5,7 +5,7 @@
 <p align="center">Give your templates a storefront where anyone can browse, preview, and open them in VN.</p>
 
 <p align="center">
-  <img src="docs/assets/readme-hero.webp" alt="Publish a template from VN, browse it in your template store, and scan its QR code to edit it in VN." width="100%">
+  <img src="docs/assets/publish-from-vn-story.webp" alt="Connect the VN app to your store, verify the connection, and publish a template to the storefront." width="100%">
 </p>
 
 <p align="center">

@@ -1,21 +1,11 @@
-<h1 align="center">VN Template Store</h1>
+<h1 align="center">Template Store</h1>
 
-<h3 align="center">Publish templates from VN to a store you host.</h3>
+<p align="center">Host a storefront for your VN templates.</p>
 
-<p align="center">Give your templates a storefront where anyone can browse, preview, and open them in VN.</p>
-
-<p align="center">
-  <img src="docs/assets/publish-from-vn-story.webp" alt="Connect the VN app to your store, verify the connection, and publish a template to the storefront." width="100%">
-</p>
+<p align="center">Deploy on AWS with CloudFormation or run the store with Docker Compose on your own machine or cloud server.</p>
 
 <p align="center">
-  <a href="https://vlognow.me/">VN Website</a> ·
-  <a href="#quick-start">Quick start</a> ·
-  <a href="#publish-templates-from-the-vn-app">Publish from VN</a> ·
-  <a href="docs/admin.md">Admin guide</a> ·
-  <a href="#deploy">Deploy</a> ·
-  <a href="#faq">FAQ</a> ·
-  <a href="#contributing">Contributing</a>
+  <img src="docs/assets/publish-from-vn-story.webp" alt="Connect your store, publish a template in the VN app, and see it on the storefront." width="100%">
 </p>
 
 <p align="center">
@@ -26,46 +16,25 @@
 
 ---
 
-## What is VN Template Store
+<a name="what-is-vn-template-store"></a>
 
-VN Template Store is a self-hosted website for sharing VN templates. You can upload templates from the VN app or the web admin console, then organize them into categories and collections in the admin console. Visitors can preview templates on the web. On desktop, they can scan the QR code with the VN app on their phone. On mobile, they can tap **Open in VN** to use the template in the app.
+## About Template Store
 
-## Quick start
+Template Store is a self-hosted website for sharing VN templates. Store owners can create and manage template categories and collections in the admin console.
 
-1. **Start a store.** [Deploy on AWS][aws-guide] or [run with Docker Compose][docker-guide].
-2. **[Sign in to Admin](docs/admin.md#sign-in).** Change the initial password when prompted.
-3. **Publish your first template.** Choose either path:
-   - [Upload a template file from Admin](#publish-templates-from-admin). Select a `.vnt` video template or a `.flow` photo template, add a cover image, confirm the title, then click **Add**.
-   - [Publish from the VN app](#publish-templates-from-the-vn-app). Connect VN with your store's Host Address and Store key, then publish from your phone.
+Visitors can browse and preview templates. On a phone, tap **Open in VN**. On a computer, use the VN app on your phone to scan the QR code shown on the template page.
 
-Open your storefront to see the published template.
+![Storefront homepage showing collections, category filters, and the template grid.](docs/assets/storefront-preview.png)
 
-## Publish Templates from the VN App
+<a name="quick-start"></a>
 
-Get your [Host Address and Store key from Admin](docs/admin.md#connect-the-vn-app).
+## How to Use
 
-![VN App Connection in the admin console, showing the Host Address and Store Key settings.](docs/assets/vn-app-connection.png)
+<a name="deploy"></a>
 
-In VN, open **Publish Template**, choose **My template store**, and tap **Set Up**. Enter the address and key, tap **Verify**, then publish.
+### 1. Deploy a Store
 
-<p align="center">
-  <img src="docs/assets/vn-publish-setup.png" alt="Publish Template with My template store selected and the Set Up button visible." width="42%">
-  <img src="docs/assets/vn-store-details.png" alt="Enter Your Store Details with the Host address, Store key, and Verify button." width="42%">
-</p>
-
-The published template appears in your store. Visitors can open its preview and scan the QR code with VN.
-
-![Sample Template Store showing featured collections, category filters, and the template grid.](docs/assets/storefront-preview.png)
-
-![A template details panel showing a video preview, template information, and the QR code panel for VN.](docs/assets/template-details-preview.png)
-
-[View the full publishing guide][publish-guide] for troubleshooting.
-
-## Publish Templates from Admin
-
-Already have a template file? See the [Admin guide](docs/admin.md#upload-and-publish-a-template) to upload it, publish it, and manage its visibility.
-
-## Deploy
+Choose from two deployment options. Use **AWS CloudFormation** to deploy in your AWS account or **Docker Compose** to run the store on a machine you manage.
 
 [![Deploy on AWS][launch-badge]][deploy]
 
@@ -76,9 +45,55 @@ Already have a template file? See the [Admin guide](docs/admin.md#upload-and-pub
 
 [Public Docker image][image] · [CloudFormation template][template]
 
-### Run with Docker
+#### Run with Docker
 
 [Follow the Docker Compose guide][docker-guide] to install or upgrade your store.
+
+### 2. Sign in to Admin
+
+[Sign in to the admin console](docs/admin.md#sign-in) with the credentials from your deployment.
+
+- **AWS** — Open **AdminUrl** from the stack’s **Outputs**. Sign in with **AdminEmail** and **AdminPassword**. If you left **AdminPassword** blank, use **AdminSecretArn** from **Outputs** to retrieve the generated password in AWS Secrets Manager.
+- **Docker Compose** — Append `/admin` to your `PUBLIC_URL` and open that address in your browser. Sign in with the `ADMIN_EMAIL` and `ADMIN_PASSWORD` you set in `.env`.
+
+Change the initial password when prompted.
+
+<a name="upload-templates"></a>
+
+### 3. Upload Templates
+
+Publish from the VN app or upload a template file from Admin. After publishing, open your storefront to confirm that the template appears.
+
+#### Publish Templates from the VN App
+
+In the VN app, find your project on **Home** and tap **… → Create Template**. Choose what others can replace, tap **Next**, and wait for the export to finish. VN then opens **Publish Template**.
+
+**Connect your store (first time only)**
+
+1. **In the admin console**
+   - Open **Settings → VN App Connection**.
+   - Copy the **Host Address**.
+   - To generate a **Store Key**, choose **Generate and replace key**, then click **Replace**. Copy the key when it appears. It’s shown only once.
+   - If someone else will publish templates, share the **Host Address** and **Store Key** privately with that person.
+2. **In the VN app**
+   - Open **Publish Template**, set **Upload to** to **My template store**, then tap **Set Up**.
+   - Paste the **Host address** and **Store key**. Optionally, enter a **Store name**.
+   - Tap **Verify** and confirm that your store name appears on **Publish Template**.
+
+**Publish a template**
+
+On **Publish Template**, select **My template store** under **Upload to**, enter a title, then tap **Publish**.
+
+<p align="center">
+  <a href="docs/assets/publish-from-vn.mp4"><img src="docs/assets/publish-from-vn-demo.webp" alt="VN publishing demo showing confirmation, upload progress, and the published template." width="360"></a>
+</p>
+
+#### Publish Templates from Admin
+
+1. Open **Templates → Add Template** in Admin and choose a **Template Type**.
+   - **Video** — Export a `.vnt` template from the VN app and upload it under **VNT File**. You can also upload a **Preview Video**.
+   - **Photo** — Download a `.flow` template from the Flow app and upload it under **Flow File**.
+2. Add the required **Cover Image**, confirm the title, and wait for the uploads to finish. Click **Add** to publish.
 
 ## FAQ
 
@@ -96,7 +111,6 @@ Already have a template file? See the [Admin guide](docs/admin.md#upload-and-pub
 [launch-badge]: https://s3.amazonaws.com/cloudformation-examples/cloudformation-launch-stack.png
 [aws-guide]: docs/deploy-aws.md
 [docker-guide]: docs/deploy-docker.md
-[publish-guide]: docs/publish-from-vn.md
 [image]: https://github.com/users/cawcut/packages/container/package/vn-template-store
 [template]: https://vn-template-store-deploy.s3.us-west-2.amazonaws.com/releases/managed/e7242ba4db560da8b6cfa55da4e24754b4b75a4281763186e23b504502d34a76/template.yaml
 [issues]: https://github.com/cawcut/vn-template-store/issues

@@ -87,22 +87,25 @@ Run these steps from the directory containing `compose.yml`. The store is briefl
    docker compose stop store && cp -a ./data "./data-backup-$(date +%Y%m%d-%H%M%S)"
    ```
 
-4. After the backup succeeds, start the store with the new image. Once startup completes, check that `/healthz` reports `"ok": true` and the expected version. If you only expose the store through HTTPS, request `/healthz` at your public HTTPS address.
+4. After the backup succeeds, start the store with the new image. Once startup completes, confirm that `/healthz` returns HTTP `200`, `"ok": true`, and the expected version. If you only expose the store through HTTPS, request `/healthz` at your public HTTPS address.
 
    ```bash
    docker compose up -d store
-   curl -fsS http://localhost:3000/healthz
+   curl -fsS -w '\nHTTP %{http_code}\n' http://localhost:3000/healthz
    ```
 
    If the store does not become healthy, check `docker compose logs --tail=100 store` before deciding whether to roll back.
 
+5. Open the storefront homepage at `PUBLIC_URL` in a browser, then open an existing template's detail page. Confirm that the homepage and the template content load.
+
 ### Roll back a failed upgrade
 
-1. Stop the store. Keep the failed deployment's data in a separate directory, then restore the pre-upgrade backup to the original mount path. In the example, replace `./data-backup-YYYYMMDD-HHMMSS` with the actual backup directory and adjust `./data` if you use a different mount. Changes made after the backup stay in the retained directory.
+1. Stop the store before moving data and restoring the pre-upgrade backup. The command chain stops at the first failure. Continue to the next step only after it succeeds. Replace `./data-backup-YYYYMMDD-HHMMSS` with the actual backup directory and adjust `./data` if you use a different mount. Changes made after the backup stay in the retained directory.
 
    ```bash
-   docker compose stop store
-   mv ./data "./data-failed-$(date +%Y%m%d-%H%M%S)" && cp -a ./data-backup-YYYYMMDD-HHMMSS ./data
+   docker compose stop store &&
+     mv ./data "./data-failed-$(date +%Y%m%d-%H%M%S)" &&
+     cp -a ./data-backup-YYYYMMDD-HHMMSS ./data
    ```
 
 2. Restore the matching object-storage backup if external files changed during the failed upgrade. In `compose.yml`, set `store.image` to the exact local `vn-template-store-rollback:…` tag recorded above. Keep the existing data mount, then start the store without pulling another image.

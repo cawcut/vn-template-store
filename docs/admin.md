@@ -17,7 +17,7 @@ Change the initial password when prompted at first sign-in. To change it later, 
 
 ## Upload and publish a template
 
-Have a template file ready. To export one from VN, open the template preview, tap **Share → Share VNFlow File**, then tap **Share** again and choose where to save the file. [VN template sharing guide](https://www.vlognow.me/help/templates/share-template/#share-a-template-as-a-vn-template-file)
+Have a template file ready. To export one from VN, open the template preview, tap **Share → Share VNFlow File**, then tap **Share** again and choose where to save the file. [VN template sharing guide](https://www.vlognow.me/help/templates/share-template/#share-vn-template-file)
 
 1. Open **Templates → Add Template**.
 2. Under **Files**, select your template. **Template Type** starts at **Video** for a `.vnt` file. Selecting a `.flow` file switches it to **Photo** and changes the upload field to **Flow File**.

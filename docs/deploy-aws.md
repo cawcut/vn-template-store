@@ -47,13 +47,16 @@ For stacks that still open the AWS Console, sign in to the AWS account that owns
 
 If Admin shows an update without **Upgrade on AWS**, check the running version in **HealthUrl** against the release's `minimum_version` in the [release manifest](https://vn-template-store-deploy.s3.us-west-2.amazonaws.com/releases/release.json). The runbook requires a supported starting version. If your version meets that requirement, check whether your stack needs the template update below.
 
-After the upgrade succeeds, check **HealthUrl**. The runbook uses the published image digest, keeps the current storage mode, and restores the previous data and container if the upgrade fails. The store is briefly unavailable during backup and cutover. Backups are kept on the instance and use disk space.
+The runbook uses the published image digest, keeps the current storage mode, and restores the previous data and container if the upgrade fails. The store is briefly unavailable during backup and cutover. Backups are kept on the instance and use disk space.
+
+1. After the upgrade succeeds, request **HealthUrl** from the stack outputs. Confirm that `/healthz` returns HTTP `200`, `"ok": true`, and the target version.
+2. Open **StoreUrl** from the stack outputs in a browser, then open an existing template's detail page. Confirm that the storefront homepage and the template content load.
 
 ### Check whether an existing stack needs a template update
 
 Open the existing stack in CloudFormation and check its **Resources** tab. An older stack needs the one-time template update if it lacks any of the resources used by the current upgrade flow, including `StoreDeploymentRole`, `StorePermissionsBoundary`, `StoreInAppUpgradePolicy`, or `StoreUpgradeAutomation`. If it lacks `StoreInstalledVersion`, it also lacks the version record used when EC2 is replaced. The version shown in Software Updates describes the running image. Use the CloudFormation resources to check the deployed template.
 
-1. Create an update change set on the existing stack using the [current CloudFormation template](../README.md#deploy). Keep the existing `FileStorage`, `ImageTag` and domain values. A release can still require administrator review for infrastructure changes after the one-time update.
+1. Create an update change set on the existing stack using the [current CloudFormation template][template]. Keep the existing `FileStorage`, `ImageTag` and domain values. A release can still require administrator review for infrastructure changes after the one-time update.
 2. Review **Action** and **Replacement** for `StoreInstance`, its root EBS disk, the network interface and Elastic IP, and, in S3 mode, `FileBucket` and its CloudFront distribution. The root EBS disk is attached to `StoreInstance`, so it may have no separate row. Check the instance's property changes, especially `UserData`, `LaunchTemplate`, and `BlockDeviceMappings`. Treat `Conditional` replacement as a reason to inspect the details before executing. [AWS change set review guide](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets-view.html)
 3. [Back up the store](#back-up-the-store) before executing a change set that can replace the instance or storage. Schedule downtime if the EC2 instance will restart. After `UPDATE_COMPLETE`, open **HealthUrl** and verify the current version before retrying **Upgrade on AWS**. For an image that still uses the AWS Console flow, run the upgrade through **UpgradeUrl**.
 
@@ -77,8 +80,9 @@ In [CloudFormation Stacks in Oregon][stacks], select your stack, choose **Delete
 
 If deletion returns `DELETE_FAILED`, check **Events** for the resource that blocked deletion, resolve the issue, then retry. Force deletion can leave resources that still incur charges. [AWS stack deletion guide][delete-guide]
 
-[Find the CloudFormation template](../README.md#deploy)
+[Download the CloudFormation template][template]
 
 [stacks]: https://us-west-2.console.aws.amazon.com/cloudformation/home?region=us-west-2#/stacks
 [delete-guide]: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cfn-console-delete-stack.html
 [deploy]: https://us-west-2.console.aws.amazon.com/cloudformation/home?region=us-west-2#/stacks/create/review?templateURL=https%3A%2F%2Fvn-template-store-deploy.s3.us-west-2.amazonaws.com%2Freleases%2Fmanaged%2Fe7242ba4db560da8b6cfa55da4e24754b4b75a4281763186e23b504502d34a76%2Ftemplate.yaml&stackName=vn-template-store-trial
+[template]: https://vn-template-store-deploy.s3.us-west-2.amazonaws.com/releases/managed/e7242ba4db560da8b6cfa55da4e24754b4b75a4281763186e23b504502d34a76/template.yaml

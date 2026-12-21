@@ -47,7 +47,15 @@ For stacks that still open the AWS Console, sign in to the AWS account that owns
 
 After the upgrade succeeds, check **HealthUrl**. The runbook uses the published image digest, keeps the current storage mode, and restores the previous data and container if the upgrade fails. The store is briefly unavailable during backup and cutover. Backups are kept on the instance and use disk space.
 
-Existing stacks need a one-time CloudFormation update to install the deployment role, the store's permissions boundary and the updated runbook. Review the change set to keep the existing instance, disk and file bucket. Use the stack's **UpgradeUrl** once to install the first image that supports stack updates. Stacks with a custom CloudFormation service role require administrator review for stack changes.
+### Check whether an existing stack needs a template update
+
+Open the existing stack in CloudFormation and check its **Resources** tab. An older stack needs the one-time template update if it lacks any of the resources used by the current upgrade flow, including `StoreDeploymentRole`, `StorePermissionsBoundary`, `StoreInAppUpgradePolicy`, or `StoreUpgradeAutomation`. If it lacks `StoreInstalledVersion`, it also lacks the version record used when EC2 is replaced. The version shown in Software Updates describes the running image. Use the CloudFormation resources to check the deployed template.
+
+1. Create an update change set on the existing stack using the [current CloudFormation template](../README.md#deploy). Keep the existing `FileStorage`, `ImageTag` and domain values. A release can still require administrator review for infrastructure changes after the one-time update.
+2. Review **Action** and **Replacement** for `StoreInstance`, its root EBS disk, the network interface and Elastic IP, and, in S3 mode, `FileBucket` and its CloudFront distribution. The root EBS disk is attached to `StoreInstance`, so it may have no separate row. Check the instance's property changes, especially `UserData`, `LaunchTemplate`, and `BlockDeviceMappings`. Treat `Conditional` replacement as a reason to inspect the details before executing. [AWS change set review guide](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets-view.html)
+3. Back up the database and uploads before executing a change set that can replace the instance or storage. Schedule downtime if the EC2 instance will restart. After `UPDATE_COMPLETE`, open **HealthUrl** and verify the current version before retrying **Upgrade on AWS**. For an image that still uses the AWS Console flow, run the upgrade through **UpgradeUrl**.
+
+Stacks with a custom CloudFormation service role require administrator review for stack changes.
 
 Upgrades on stacks using the 0.6.8 template and later record the running version in a stack-specific Systems Manager parameter. A replacement EC2 instance uses that version, or **ImageTag** if no version has been recorded. Back up the instance data separately so it can be restored after replacement.
 

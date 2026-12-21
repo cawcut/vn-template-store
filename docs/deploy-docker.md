@@ -66,26 +66,53 @@ The store is a single container, `ghcr.io/cawcut/vn-template-store`, for `amd64`
 
 Run these steps from the directory containing `compose.yml`. The store is briefly unavailable while you back up the data and restart it.
 
-1. Review the release notes under **Admin → Settings → Software Updates**. If you pin an image version in `compose.yml`, update the tag to the version you want. If you use `latest`, keep that tag. Pull the image while the existing store is still running.
+1. Review the release notes under **Admin → Settings → Software Updates**. Record the current version from `/healthz` and tag the running image locally so a later pull of `latest` cannot overwrite your rollback reference. Keep the `rollback_image` value with your backup.
+
+   ```bash
+   store_container=$(docker compose ps -q store)
+   old_image=$(docker inspect --format '{{.Image}}' "$store_container")
+   rollback_image="vn-template-store-rollback:$(date +%Y%m%d-%H%M%S)"
+   docker image tag "$old_image" "$rollback_image" && printf '%s\n' "$rollback_image"
+   ```
+
+2. If you pin a version in `compose.yml`, update it to the target tag. If you use `latest`, keep that tag. Pull the image while the existing store is still running.
 
    ```bash
    docker compose pull store
    ```
 
-2. Stop the store and back up its data directory. Replace `./data` with the host path mounted at `/app/data` if you changed it. If your uploads are in object storage, back them up separately.
+3. Stop the store and back up its data directory. Replace `./data` with the host path mounted at `/app/data` if you changed it. If your uploads are in object storage, back them up separately.
 
    ```bash
    docker compose stop store && cp -a ./data "./data-backup-$(date +%Y%m%d-%H%M%S)"
    ```
 
-3. After the backup succeeds, start the store with the new image and check that the response reports `"ok": true` and the expected version. Use the host port you configured in `compose.yml`.
+4. After the backup succeeds, start the store with the new image. Once startup completes, check that `/healthz` reports `"ok": true` and the expected version. If you only expose the store through HTTPS, request `/healthz` at your public HTTPS address.
 
    ```bash
    docker compose up -d store
    curl -fsS http://localhost:3000/healthz
    ```
 
-   If the health check fails after the store starts, check `docker compose logs --tail=100 store`.
+   If the store does not become healthy, check `docker compose logs --tail=100 store` before deciding whether to roll back.
+
+### Roll back a failed upgrade
+
+1. Stop the store. Keep the failed deployment's data in a separate directory, then restore the pre-upgrade backup to the original mount path. In the example, replace `./data-backup-YYYYMMDD-HHMMSS` with the actual backup directory and adjust `./data` if you use a different mount. Changes made after the backup stay in the retained directory.
+
+   ```bash
+   docker compose stop store
+   mv ./data "./data-failed-$(date +%Y%m%d-%H%M%S)" && cp -a ./data-backup-YYYYMMDD-HHMMSS ./data
+   ```
+
+2. Restore the matching object-storage backup if external files changed during the failed upgrade. In `compose.yml`, set `store.image` to the exact local `vn-template-store-rollback:…` tag recorded above. Keep the existing data mount, then start the store without pulling another image.
+
+   ```bash
+   docker compose up -d --pull never store
+   curl -fsS http://localhost:3000/healthz
+   ```
+
+3. Confirm the previous version is healthy. If applicable, use your HTTPS address for the check. Open the storefront to verify that the restored templates are available.
 
 ## Settings
 
@@ -110,9 +137,39 @@ To keep the data elsewhere, change `./data` to an absolute path on a local disk;
 
 ## HTTPS
 
-Use HTTPS whenever the store is reachable from the internet: over plain HTTP the Store key and admin sign-in cross the network unencrypted. Put a reverse proxy (Caddy, nginx, Traefik) or a [Cloudflare Tunnel](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/) in front of the store, then:
+Use HTTPS whenever the store is reachable from the internet. Set `PUBLIC_URL` to the public `https://` address and `TRUST_PROXY=true`. Configure your proxy or [Cloudflare Tunnel](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/) according to where it runs.
 
-- set `PUBLIC_URL` to the public `https://` address and `TRUST_PROXY=true`;
-- change the port to `"127.0.0.1:3000:3000"` so the store is only reachable through the proxy.
+### Proxy on the host
+
+Keep the store's host port bound to loopback with `"127.0.0.1:3000:3000"`. Set the proxy's upstream to `http://127.0.0.1:3000`, or use the host port you configured.
+
+### Proxy in Docker
+
+Put the proxy and `store` on the same [Docker network](https://docs.docker.com/compose/how-tos/networking/). Compose already gives services in the same project a shared network. Set the proxy's upstream to `http://store:3000` and remove the `ports` mapping from `store` so requests go through the proxy. Inside a proxy container, `localhost` points to that container itself.
+
+For example, add the following Caddy service and named volumes to your existing `compose.yml`. Point your domain at the host, allow inbound TCP `80` and `443`, and save the Caddyfile alongside the Compose file.
+
+```yaml
+services:
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+volumes:
+  caddy_data:
+  caddy_config:
+```
+
+```caddyfile
+templates.example.com {
+    reverse_proxy store:3000
+}
+```
 
 VN uploads files in 5 MB parts, so the proxy must accept request bodies a little over 5 MB. nginx refuses anything over 1 MB by default; set `client_max_body_size 16m;`.

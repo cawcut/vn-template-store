@@ -62,6 +62,31 @@ The store is a single container, `ghcr.io/cawcut/vn-template-store`, for `amd64`
 
 6. Open `PUBLIC_URL` for the storefront and `PUBLIC_URL/admin` for the admin console. See [Publish from the VN app](publish-from-vn.md).
 
+## Upgrade the store
+
+Run these steps from the directory containing `compose.yml`. The store is briefly unavailable while you back up the data and restart it.
+
+1. Review the release notes under **Admin → Settings → Software Updates**. If you pin an image version in `compose.yml`, update the tag to the version you want. If you use `latest`, keep that tag. Pull the image while the existing store is still running.
+
+   ```bash
+   docker compose pull store
+   ```
+
+2. Stop the store and back up its data directory. Replace `./data` with the host path mounted at `/app/data` if you changed it. If your uploads are in object storage, back them up separately.
+
+   ```bash
+   docker compose stop store && cp -a ./data "./data-backup-$(date +%Y%m%d-%H%M%S)"
+   ```
+
+3. After the backup succeeds, start the store with the new image and check that the response reports `"ok": true` and the expected version. Use the host port you configured in `compose.yml`.
+
+   ```bash
+   docker compose up -d store
+   curl -fsS http://localhost:3000/healthz
+   ```
+
+   If the health check fails after the store starts, check `docker compose logs --tail=100 store`.
+
 ## Settings
 
 `.env` is read on every start; after editing it, run `docker compose up -d` to apply it. `STORE_NAME`, `ADMIN_EMAIL` and `ADMIN_PASSWORD` are only used on the very first start; after that, change them on the admin page.

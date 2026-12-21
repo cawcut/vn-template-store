@@ -37,17 +37,28 @@ Three steps take you from an empty store to your first published template.
 
 **2. Connect VN.** Open **Settings → VN App Connection**. Copy the **Host Address** and generate a **Store key**. Your phone must be able to reach the store address.
 
-**3. Publish your first template.** In VN, open **Publish Template**, choose **My template store**, and enter the address and key. Tap **Verify**, publish, then open the storefront to see your template.
+**3. Publish your first template.** In VN, open **Publish Template**, choose **My template store**, and tap **Set Up**. Enter the address and key, tap **Verify**, then publish and open the storefront to see your template.
 
 ## Publish Templates from the VN App
 
-After connecting your store, you can publish templates directly from your phone. [Follow the mobile publishing guide][publish-guide] for the exact fields and help with Verify.
+In the admin console, open **Settings → VN App Connection**. Copy the **Host Address** and generate a **Store key**.
+
+![VN App Connection in the admin console, showing the Host Address and Store Key settings.](docs/assets/vn-app-connection.png)
+
+In VN, open **Publish Template**, choose **My template store**, and tap **Set Up**. Enter the address and key, tap **Verify**, then publish.
+
+<p align="center">
+  <img src="docs/assets/vn-publish-setup.png" alt="Publish Template with My template store selected and the Set Up button visible." width="42%">
+  <img src="docs/assets/vn-store-details.png" alt="Enter Your Store Details with the Host address, Store key, and Verify button." width="42%">
+</p>
+
+The published template appears in your store. Visitors can open its preview and scan the QR code with VN.
 
 ![Sample Template Store showing featured collections, category filters, and the template grid.](docs/assets/storefront-preview.png)
 
-Visitors can open a template to watch its preview and scan its QR code with VN.
-
 ![A template details panel showing a video preview, template information, and the QR code panel for VN.](docs/assets/template-details-preview.png)
+
+[View the full publishing guide][publish-guide] for troubleshooting.
 
 ## Deploy
 
@@ -59,6 +70,10 @@ Visitors can open a template to watch its preview and scan its QR code with VN.
 | **Docker Compose** | On a Docker host, such as a cloud VM, VPS, NAS, or local server | [Docker setup and HTTPS][docker-guide] |
 
 [Public Docker image][image] · [CloudFormation template][template]
+
+### Run with Docker
+
+[Follow the Docker Compose guide][docker-guide] to install or upgrade your store.
 
 ## FAQ
 

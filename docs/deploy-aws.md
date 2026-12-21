@@ -2,9 +2,9 @@
 
 Run the store on a single EC2 instance in your AWS account.
 
-### Create the stack
+## Create the stack
 
-1. Click [**Deploy on AWS**](../README.md#deploy) and sign in to the AWS account where you want to deploy. The button opens CloudFormation Quick Create in Oregon (`us-west-2`).
+1. Click [**Deploy on AWS**][deploy] to open CloudFormation Quick Create in Oregon (`us-west-2`). Sign in to the AWS account where you want to deploy.
 2. Keep the default stack name or choose a unique name for this deployment. Review the parameters below.
 3. Review the resources, acknowledge IAM resource creation, and click **Create stack**. Wait for `CREATE_COMPLETE`, then open the stack's **Outputs** tab.
 
@@ -61,3 +61,4 @@ If deletion returns `DELETE_FAILED`, check **Events** for the resource that bloc
 
 [stacks]: https://us-west-2.console.aws.amazon.com/cloudformation/home?region=us-west-2#/stacks
 [delete-guide]: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cfn-console-delete-stack.html
+[deploy]: https://us-west-2.console.aws.amazon.com/cloudformation/home?region=us-west-2#/stacks/create/review?templateURL=https%3A%2F%2Fvn-template-store-deploy.s3.us-west-2.amazonaws.com%2Freleases%2Fmanaged%2F83ce8ba7a7db862d2f85f49ca3097c94892fd4c464fe2a75a66b28f4b60f884d%2Ftemplate.yaml&stackName=vn-template-store-trial

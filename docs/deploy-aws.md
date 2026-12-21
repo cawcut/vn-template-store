@@ -15,7 +15,7 @@ The AWS identity you use needs permission to create and delete the stack's EC2, 
 | `AdminEmail` | The email address you will use to sign in to the store's admin console. Defaults to `admin@example.com`. |
 | `AdminPassword` | Your initial admin password. Enter 8–128 printable ASCII characters without spaces, or leave it blank to generate a password in AWS Secrets Manager. |
 | `DomainName` | Optional hostname such as `templates.example.com`. Enter the hostname only. Leave it blank to use the stack's public IP. |
-| `SiteLanguage` | Choose the storefront language for unprefixed URLs such as `/templates`. On a new store, `preserve` (the default) starts in English. The admin console is always in English. |
+| `SiteLanguage` | Choose the storefront language for unprefixed URLs such as `/`. On a new store, `preserve` (the default) starts in English. The admin console is always in English. |
 | `FileStorage` | The default `s3` stores uploads in a private S3 bucket and delivers them through CloudFront. Choose `ebs` to keep uploads on the instance disk. S3 requires an image version with S3 storage support. |
 | `ImageTag` | Container image version. Keep the version selected by the deployment link. |
 | `AmazonLinuxAmi` | Amazon Linux image. Keep the default for this deployment. |
@@ -61,4 +61,4 @@ If deletion returns `DELETE_FAILED`, check **Events** for the resource that bloc
 
 [stacks]: https://us-west-2.console.aws.amazon.com/cloudformation/home?region=us-west-2#/stacks
 [delete-guide]: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cfn-console-delete-stack.html
-[deploy]: https://us-west-2.console.aws.amazon.com/cloudformation/home?region=us-west-2#/stacks/create/review?templateURL=https%3A%2F%2Fvn-template-store-deploy.s3.us-west-2.amazonaws.com%2Freleases%2Fmanaged%2F83ce8ba7a7db862d2f85f49ca3097c94892fd4c464fe2a75a66b28f4b60f884d%2Ftemplate.yaml&stackName=vn-template-store-trial
+[deploy]: https://us-west-2.console.aws.amazon.com/cloudformation/home?region=us-west-2#/stacks/create/review?templateURL=https%3A%2F%2Fvn-template-store-deploy.s3.us-west-2.amazonaws.com%2Freleases%2Fmanaged%2Fe7242ba4db560da8b6cfa55da4e24754b4b75a4281763186e23b504502d34a76%2Ftemplate.yaml&stackName=vn-template-store-trial

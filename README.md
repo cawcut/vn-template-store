@@ -28,11 +28,11 @@
 
 ## What is VN Template Store
 
-VN Template Store is a self-hosted storefront for templates you publish from the VN mobile app. Use the admin console to organize templates into categories and collections. Visitors can preview a template and scan its QR code or tap **Open in VN** to start editing.
+VN Template Store is a self-hosted website for sharing VN templates. You can upload templates from the VN app or the web admin console, then organize them into categories and collections in the admin console. Visitors can preview templates on the web. On desktop, they can scan the QR code with the VN app on their phone. On mobile, they can tap **Open in VN** to use the template in the app.
 
 ## Quick start
 
-1. **Start a store.** [Deploy on AWS][deploy] or [run with Docker Compose][docker-guide].
+1. **Start a store.** [Deploy on AWS][aws-guide] or [run with Docker Compose][docker-guide].
 2. **[Sign in to Admin](docs/admin.md#sign-in).** Change the initial password when prompted.
 3. **Publish your first template.** Choose either path:
    - [Upload a template file from Admin](#publish-templates-from-admin). Select a `.vnt` video template or a `.flow` photo template, add a cover image, confirm the title, then click **Add**.

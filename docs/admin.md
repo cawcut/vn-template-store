@@ -4,10 +4,10 @@ Use the admin console to manage your storefront, publish templates from files, a
 
 ## Sign in
 
-- On AWS, open **AdminUrl** from the stack outputs and sign in with **AdminEmail** and the initial password. If you left the initial password blank, open **AdminSecretArn** in AWS Secrets Manager and choose **Retrieve secret value**.
-- With Docker, open `PUBLIC_URL/admin` and sign in with the email and initial password set during deployment. Use the same host address configured as `PUBLIC_URL`.
+- **AWS** — In your CloudFormation stack’s **Outputs** tab, open **AdminUrl** and sign in with **AdminEmail** and the password you entered when creating the stack. If you left **AdminPassword** blank, copy **AdminSecretArn** from **Outputs**. In AWS Secrets Manager, open the secret with that ARN in the same AWS Region and choose **Retrieve secret value** to get your initial password.
+- **Docker** — Append `/admin` to the `PUBLIC_URL` you configured and open that address in your browser. Sign in with the email and initial password you set during deployment.
 
-Change the initial password when prompted at first sign-in. To change it later, open the account menu at the bottom of the sidebar.
+Change the initial password when prompted on your first sign-in. Use your new password for future sign-ins. To change it again, open the account menu at the bottom of the sidebar and select **Account Settings**.
 
 ## Connect the VN app
 
@@ -20,8 +20,10 @@ Change the initial password when prompted at first sign-in. To change it later, 
 Have a template file ready. To export one from VN, open the template preview, tap **Share → Share VNFlow File**, then tap **Share** again and choose where to save the file. [VN template sharing guide](https://www.vlognow.me/help/templates/share-template/#share-vn-template-file)
 
 1. Open **Templates → Add Template**.
-2. Under **Files**, select your template. **Template Type** starts at **Video** for a `.vnt` file. Selecting a `.flow` file switches it to **Photo** and changes the upload field to **Flow File**.
-3. Add a **Cover Image** and confirm or edit the **Title**. Selecting a file fills an empty title with the file name. Description, tags, and category are optional. **Preview Video** is available for video templates.
+2. Choose a **Template Type** under **Properties**, then upload the corresponding file under **Files**.
+   - **Video** uses a `.vnt` file in **VNT File**. You can also upload a **Preview Video** for visitors to watch on the storefront.
+   - **Photo** uses a `.flow` file in **FLOW File**.
+3. Add a **Cover Image**, which is required for both types, and confirm or edit the **Title**. Selecting a file fills an empty title with the file name. Description, tags, and category are optional.
 4. Wait for the uploads to finish and click **Add**. The template is published by default. Open the storefront and check that it appears.
 
 Use the **Publish** switch in the **Templates** list to hide or republish a template. Use the template row’s **Edit** action to change its details.
@@ -30,7 +32,16 @@ Use the **Publish** switch in the **Templates** list to hide or republish a temp
 
 - **Categories** control the filters available to storefront visitors. Set a category’s order and visibility from the category list.
 - **Collections** group related templates. Turn on **Published** to make a collection visible. The homepage lists published collections with at least one published template and places **Hot** collections first.
-- **Settings → General** manages store details such as the name, logo, and description. Use **Settings → API & MCP** to manage tokens for integrations.
+- **Settings → General** manages store details such as the name, logo, and description.
+
+## Connect a script or assistant
+
+Open **Settings → API & MCP**. Under **API Tokens**, choose **Create New**, enter a name, then click **Create**. Copy the full token when it appears. The console shows it only once.
+
+- **REST API** clients use the **API Base URL** and send `Authorization: Bearer <token>` with each request. Choose **View OpenAPI Document** for the available endpoints and request formats.
+- **MCP** clients use the **MCP Server URL**, **Streamable HTTP** transport, and the same bearer token. The token confirmation dialog provides setup examples for Claude Code and Cursor.
+
+Choose **Revoke** next to a token to disconnect integrations that use it.
 
 ## Check for updates
 

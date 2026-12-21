@@ -41,16 +41,18 @@ The store keeps the storefront language saved in its database. If you update an 
 
 Open [Software Updates in Admin](admin.md#check-for-updates). When both **Upgrade on AWS** and **Start Upgrade** are available, the upgrade runs in AWS Systems Manager and you can follow it in Admin. Keep the page open or return to it in the same browser to check the result after the store restarts.
 
-Stacks provisioned with the CloudFormation deployment role check the release template before changing the store. They automatically apply updates to the store's release IAM policy within its permissions boundary. Review other infrastructure changes in CloudFormation before upgrading. If the stack update succeeds and the container upgrade fails, the runbook restores the previous container and store data. The IAM update remains applied so the release can be retried.
+On stacks provisioned with the CloudFormation deployment role, the runbook checks the release template only when the [release manifest][release-manifest] includes `stack_template_sha256`. It can automatically apply changes to the `StoreReleasePermissions` policy document within its permissions boundary. Other infrastructure changes require administrator review in CloudFormation before upgrading. When the field is absent, as in release `0.7.10`, the runbook skips the stack update and proceeds with the container upgrade.
 
 For stacks that still open the AWS Console, sign in to the AWS account that owns the stack, confirm **TargetVersion**, then choose **Execute**. If the field is blank, enter the version shown in Settings. The stack's **UpgradeUrl** also opens the runbook directly.
 
-If Admin shows an update without **Upgrade on AWS**, check the running version in **HealthUrl** against the release's `minimum_version` in the [release manifest](https://vn-template-store-deploy.s3.us-west-2.amazonaws.com/releases/release.json). The runbook requires a supported starting version. If your version meets that requirement, check whether your stack needs the template update below.
+If Admin shows an update without **Upgrade on AWS**, check the running version in **HealthUrl** against the release's `minimum_version` in the [release manifest][release-manifest]. The runbook requires a supported starting version. If your version meets that requirement, check whether your stack needs the template update below.
 
-The runbook uses the published image digest, keeps the current storage mode, and restores the previous data and container if the upgrade fails. The store is briefly unavailable during backup and cutover. Backups are kept on the instance and use disk space.
+The runbook uses the published image digest and keeps the current storage mode. The store is briefly unavailable during backup and cutover. Backups are kept on the instance and use disk space.
 
 1. After the upgrade succeeds, request **HealthUrl** from the stack outputs. Confirm that `/healthz` returns HTTP `200`, `"ok": true`, and the target version.
 2. Open **StoreUrl** from the stack outputs in a browser, then open an existing template's detail page. Confirm that the storefront homepage and the template content load.
+
+If the container upgrade fails, the runbook attempts to restore the previous container and store data. An IAM policy update that already succeeded remains applied. After the rollback attempt, confirm that **HealthUrl** returns HTTP `200`, `"ok": true`, and the previous version. Then open **StoreUrl** and an existing template's detail page to verify that the store has recovered.
 
 ### Check whether an existing stack needs a template update
 
@@ -86,3 +88,4 @@ If deletion returns `DELETE_FAILED`, check **Events** for the resource that bloc
 [delete-guide]: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cfn-console-delete-stack.html
 [deploy]: https://us-west-2.console.aws.amazon.com/cloudformation/home?region=us-west-2#/stacks/create/review?templateURL=https%3A%2F%2Fvn-template-store-deploy.s3.us-west-2.amazonaws.com%2Freleases%2Fmanaged%2Fe7242ba4db560da8b6cfa55da4e24754b4b75a4281763186e23b504502d34a76%2Ftemplate.yaml&stackName=vn-template-store-trial
 [template]: https://vn-template-store-deploy.s3.us-west-2.amazonaws.com/releases/managed/e7242ba4db560da8b6cfa55da4e24754b4b75a4281763186e23b504502d34a76/template.yaml
+[release-manifest]: https://vn-template-store-deploy.s3.us-west-2.amazonaws.com/releases/release.json

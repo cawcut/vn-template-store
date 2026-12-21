@@ -1,36 +1,39 @@
-# Publish Templates
+# Publish Templates from VN
 
-Publish directly from the VN app, or [upload a template file from Admin](admin.md#upload-and-publish-a-template).
+Publish a template directly from the VN mobile app to your store. If you already have a template file, you can [upload it from Admin](admin.md#upload-and-publish-a-template).
 
 ## Publish from the VN app
 
-Your phone must be able to reach the store address. Use HTTPS for an internet-facing store.
+### Create a template
 
-1. Get the [Host Address and Store key from Admin](admin.md#connect-the-vn-app).
+1. In VN, open **Home**, tap **…** next to your project, and choose **Create Template**.
+2. Select the clips and text that other people can replace, then tap **Next**. Wait for the export to finish. [VN template creation guide](https://www.vlognow.me/help/templates/create-template/#create-a-vn-template)
 
-2. In VN, open the **Home** tab, tap **…** next to the project you want to publish, and choose **Create Template**. Select the clips and text others can replace, tap **Next**, and wait for the export to finish. [VN template creation guide](https://www.vlognow.me/help/templates/create-template/#create-a-vn-template)
+### Connect your store
 
-3. On **Publish Template**, set **Upload to** to **My template store** and tap **Set Up**. In **Enter Your Store Details**, fill in the following fields.
-   - **Host address**: copy the full **Host Address** shown in Settings, including `http://` or `https://` and any port shown. For example, keep `:3000` in the AWS storefront URL if it uses a public IP. An address such as `https://templates.example.com` already uses the standard HTTPS port.
-   - **Store key**: the key you copied.
-   - **Store name (optional)**: any label you like. It only names the store on your phone and is not uploaded.
+You only need to set up the connection once. If VN is already connected to your store, skip to [Publish the template](#publish-the-template).
 
-   Tap **Verify**. VN shows your store's name when the address and key are right.
+1. In your store’s admin console, get the [Host Address and Store Key](admin.md#connect-the-vn-app).
+2. Open the **Host Address** in your phone’s browser and confirm that the storefront loads. For a local store, connect your phone to a network that can reach it. Use HTTPS for a store that’s accessible over the internet.
+3. In VN, on **Publish Template**, set **Upload to** to **My template store**, then tap **Set Up**.
+4. In **Enter Your Store Details**, paste the **Host address** exactly as shown in Admin, including `http://` or `https://` and any port shown. Paste your **Store key**. You can leave **Store name** blank or enter a label for the store on your phone.
+5. Tap **Verify**. When the connection succeeds, your store name appears on **Publish Template**.
 
-4. Back on **Publish Template**, enter a title and tap **Publish**. Open your storefront to confirm that the template appears. It goes live without a review step.
+<p>
+  <img src="assets/vn-publish-setup.png" alt="Publish Template with My template store selected and the Set Up button visible" width="42%">
+  <img src="assets/vn-store-details.png" alt="Enter Your Store Details with the Host address, Store key, and Verify button" width="42%">
+</p>
+
+### Publish the template
+
+1. On **Publish Template**, make sure **Upload to** is set to **My template store** and the intended store is shown.
+2. Enter a title and tap **Publish**. Open your storefront to confirm that the template appears.
 
 ## Troubleshoot Verify
 
-If Verify fails, read the message VN shows, then check:
-
-- **Host address** matches Settings. Check the scheme, hostname or IP, and any port shown. Paste just the address.
-- **The phone can reach the store.** Open the Host address in the phone's browser: your storefront should load. If it does not, the phone cannot reach the store (a firewall, a wrong IP, or the phone is not on the same network).
-- **Store key** must match the current key for the store. See [Connect the VN app](admin.md#connect-the-vn-app) to generate or replace it.
-
-## Upload and publish from Admin
-
-[Follow the Admin upload guide](admin.md#upload-and-publish-a-template).
+1. Open the **Host address** in your phone’s browser. If the storefront doesn’t load, check the address, port, and network connection first.
+2. If the storefront loads but **Verify** fails, compare the address in VN with the one shown in Admin, including the scheme and any port. Then confirm that you pasted the current **Store Key**. If the key was replaced, use the new one. [Connect the VN app in Admin](admin.md#connect-the-vn-app)
 
 ## Open a template in VN
 
-Open the published template on the storefront. On a phone, tap **Open in VN**. On a computer, scan the template’s QR code with the VN app.
+Open the template page on your storefront. If you’re browsing on your phone, tap **Open in VN**. If you’re browsing on a computer, use the VN app on your phone to scan the QR code on the page.

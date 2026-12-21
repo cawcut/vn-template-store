@@ -87,7 +87,7 @@ Run these steps from the directory containing `compose.yml`. The store is briefl
    docker compose stop store && cp -a ./data "./data-backup-$(date +%Y%m%d-%H%M%S)"
    ```
 
-4. After the backup succeeds, start the store with the new image. Once startup completes, confirm that `/healthz` returns HTTP `200`, `"ok": true`, and the expected version. If you only expose the store through HTTPS, request `/healthz` at your public HTTPS address.
+4. After the backup succeeds, start the store with the new image. Once the container has started, request `/healthz` using the address and port configured for your deployment. Replace the example address with the host and port you use to reach the store, or your public HTTPS address if the store is only accessible through a proxy. Confirm that the response returns HTTP `200`, `"ok": true`, and the target version.
 
    ```bash
    docker compose up -d store
@@ -96,7 +96,7 @@ Run these steps from the directory containing `compose.yml`. The store is briefl
 
    If the store does not become healthy, check `docker compose logs --tail=100 store` before deciding whether to roll back.
 
-5. Open the storefront homepage at `PUBLIC_URL` in a browser, then open an existing template's detail page. Confirm that the homepage and the template content load.
+5. Open the storefront at `PUBLIC_URL` in a browser and check an existing template's detail page. If either page briefly returns HTTP `503`, wait a short time and retry. If the pages still fail to load, check `docker compose logs --tail=100 store` before deciding whether to roll back.
 
 ### Roll back a failed upgrade
 

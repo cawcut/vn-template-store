@@ -9,6 +9,23 @@ minor version (0.2 → 0.3) may change the database: back up before moving to
 it, because going back needs that backup. A patch version (0.2.0 → 0.2.1)
 normally avoids database changes. Check the upgrade notes for exceptions.
 
+## [0.7.11]
+
+### Added
+
+- Published the Template Store source code and development guide so you can build and run the store from source.
+
+### Changed
+
+- Opening a template now takes visitors to a dedicated detail page. The mobile layout keeps the **Open in VN** action within reach, and category pages keep their breadcrumbs on smaller screens.
+- Improved storefront empty states and localized not-found pages. Photo templates no longer display a video duration.
+- Updated dependencies and refreshed storefront typography.
+
+### Upgrade notes
+
+- This release adds no database migration or automatic CloudFormation stack update.
+- AWS deployments that support in-app upgrades can upgrade from **Admin → Settings → Software Updates**. Docker Compose deployments can follow the upgrade steps in the [Docker guide](docs/deploy-docker.md#upgrade-the-store).
+
 ## [0.7.10]
 
 ### Changed

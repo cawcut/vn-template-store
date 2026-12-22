@@ -86,8 +86,8 @@
   line-height: 1.6;
   white-space: nowrap;
   transition:
-    background var(--speed),
-    transform var(--speed);
+    background var(--duration-interaction),
+    transform var(--duration-interaction);
 }
 .showcase-categories [role='tab'][data-hovered] {
   background: var(--desktop-color-neutral-03);

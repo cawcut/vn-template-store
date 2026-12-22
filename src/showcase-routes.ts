@@ -7,6 +7,7 @@ export function isShowcasePath(path: string): boolean {
   const route = stripLocalePrefix(path);
   return (
     route === "/" ||
+    route === "/about" ||
     /^\/search\/?$/.test(route) ||
     /^\/(?:category|collection|detail|tag|page|templates|template|hot-key|collections)(?:\/|$)/.test(
       route,

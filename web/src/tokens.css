@@ -562,6 +562,7 @@
 }
 
 :root {
+  --duration-interaction: 180ms;
   --duration-grid-reflow: 140ms;
 }
 
@@ -792,4 +793,8 @@
   --color-showcase-not-found-inline-title: #212427;
   --color-showcase-not-found-inline-description: #50565e;
   --sizing-showcase-not-found-modal: 420px;
+}
+
+:root {
+  --radius-showcase-about-step: 20px;
 }

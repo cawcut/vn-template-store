@@ -20,7 +20,9 @@ export function ShowcaseHeader({ model }: { model: ShowcaseHeaderModel }) {
         >
           <Link
             href={model.templatesHref}
-            aria-current={!model.collections ? 'page' : undefined}
+            aria-current={
+              !model.about && !model.collections ? 'page' : undefined
+            }
           >
             {tr('showcase.text.templates')}
           </Link>

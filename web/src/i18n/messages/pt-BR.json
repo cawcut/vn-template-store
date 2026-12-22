@@ -320,7 +320,20 @@
       "title": "Loja temporariamente indisponível",
       "description": "A loja está sendo atualizada. Atualize a página em instantes."
     },
-    "collectionAbout": "Sobre {name}"
+    "collectionAbout": "Sobre {name}",
+    "about": {
+      "title": "Sobre esta loja",
+      "intro": "Descubra modelos de vídeo para o VN e encontre inspiração para sua próxima criação. Veja uma prévia do estilo que você gosta, abra no VN e personalize com suas fotos e vídeos.",
+      "how": "Como usar os modelos",
+      "discoverTitle": "Encontre seu estilo",
+      "discover": "Explore a loja, veja as prévias e leia as descrições para escolher um modelo que combine com suas fotos e vídeos.",
+      "openTitle": "Abra no VN",
+      "open": "No celular, toque no botão de uso na página do modelo ou escaneie o código QR com o VN.",
+      "createTitle": "Crie do seu jeito",
+      "create": "Adicione suas fotos ou vídeos conforme as instruções, faça ajustes no VN e exporte sua criação.",
+      "notesTitle": "Antes de começar",
+      "notes": "Instale o VN para usar estes modelos. Os requisitos de mídia e as condições de uso podem variar. Confira os detalhes do modelo e as instruções do criador. Verifique se as licenças de músicas, fontes e outros recursos permitem o uso pretendido."
+    }
   },
   "admin": {
     "publication": {

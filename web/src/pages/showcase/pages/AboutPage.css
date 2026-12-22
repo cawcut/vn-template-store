@@ -1,0 +1,92 @@
+.store-about-content {
+  max-width: 800px;
+  color: var(--font-color-primary);
+}
+.store-about-content h1 {
+  margin: 0 0 var(--space-24);
+  font-size: 32px;
+  line-height: 1.25;
+}
+.store-about-content section {
+  margin-top: var(--space-32);
+}
+.store-about-content h2 {
+  margin: 0 0 var(--space-16);
+  font-size: 24px;
+  line-height: 1.4;
+}
+.store-about-content h3 {
+  margin: 0 0 var(--space-8);
+  font-size: var(--font-size-large);
+  line-height: 1.5;
+}
+.store-about-content p {
+  margin: 0;
+  color: var(--font-color-secondary);
+  font-size: var(--font-size-body);
+  line-height: 1.75;
+}
+.store-about-steps {
+  --step-size: 40px;
+  --step-gap: 24px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.store-about-steps > li {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--step-size) minmax(0, 1fr);
+  gap: var(--space-16);
+  padding-bottom: var(--step-gap);
+}
+.store-about-steps > li:last-child {
+  padding-bottom: 0;
+}
+.store-about-steps > li:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: calc(var(--step-size) / 2 - 1px);
+  top: var(--step-size);
+  bottom: 0;
+  width: 2px;
+  background: var(--desktop-color-neutral-03);
+}
+.store-about-step-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--step-size);
+  height: var(--step-size);
+  border-radius: 50%;
+  background: var(--color-showcase-download-bg);
+  color: var(--color-locale-surface);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1;
+}
+.store-about-step-card {
+  padding: var(--space-24);
+  border: 1px solid var(--desktop-color-neutral-03);
+  border-radius: var(--radius-showcase-about-step);
+  background: var(--desktop-color-neutral-01);
+  overflow-wrap: anywhere;
+}
+@media (max-width: 600px) {
+  .store-about-steps {
+    --step-size: 32px;
+    --step-gap: 16px;
+  }
+  .store-about-steps > li {
+    gap: var(--space-12);
+  }
+  .store-about-step-card {
+    padding: var(--space-16);
+  }
+  .store-about-content h1 {
+    font-size: 28px;
+  }
+  .store-about-content h2 {
+    font-size: 20px;
+  }
+}

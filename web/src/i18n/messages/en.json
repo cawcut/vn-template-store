@@ -320,7 +320,20 @@
       "title": "Store Temporarily Unavailable",
       "description": "The store is being updated. Please refresh the page in a moment."
     },
-    "collectionAbout": "About {name}"
+    "collectionAbout": "About {name}",
+    "about": {
+      "title": "About This Store",
+      "intro": "Discover video templates for VN and find inspiration for your next creation. Preview a style you love, open it in VN, and make it your own with your photos and videos.",
+      "how": "How to use templates",
+      "discoverTitle": "Find your style",
+      "discover": "Browse the store, preview templates, and read their descriptions to find a match for your footage.",
+      "openTitle": "Open in VN",
+      "open": "On your phone, tap the use button on the template page, or scan its QR code using VN.",
+      "createTitle": "Make it your own",
+      "create": "Add your photos or videos as prompted, adjust your video in VN, and export your creation.",
+      "notesTitle": "Before you begin",
+      "notes": "Install VN to use these templates. Footage requirements and usage conditions may vary, so check the template details and creator instructions. Make sure the permissions for any music, fonts, or other assets cover your intended use."
+    }
   },
   "admin": {
     "publication": {

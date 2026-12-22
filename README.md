@@ -30,14 +30,12 @@ Visitors can browse and preview templates. On a phone, tap **Open in VN**. On a 
 
 ### 1. Deploy a Store
 
-Choose from two deployment options. Use **AWS CloudFormation** to deploy in your AWS account or **Docker Compose** to run the store on a machine you manage.
+Choose where to host your store, then follow the deployment guide.
 
-<a name="run-with-docker"></a>
-
-| Option | Where it runs | Setup and resources |
-| --- | --- | --- |
-| **AWS CloudFormation** | In your own AWS account | [AWS deployment guide][aws-guide]<br>[Open in CloudFormation][deploy] |
-| **Docker Compose** | On a Docker host, such as a cloud VM, VPS, NAS, or local server | [Docker setup and HTTPS][docker-guide]<br>[Public Docker image][image] |
+- **AWS CloudFormation** — Use this option if you want to host the store in your own AWS account.<br>
+  [AWS deployment guide][aws-guide] · [Open in CloudFormation][deploy]
+- <a name="run-with-docker"></a>**Docker Compose** — Use this option if you already manage a Docker host, such as a cloud VM, NAS, or local server.<br>
+  [Docker deployment guide][docker-guide] · [Public Docker image][image]
 
 ### 2. Sign in to Admin
 
@@ -50,11 +48,13 @@ Change the initial password when prompted.
 
 <a name="upload-templates"></a>
 
-### 3. Upload Templates
+### 3. Publish Templates
 
-Publish from the VN app or upload a template file from Admin. After publishing, open your storefront to confirm that the template appears.
+Choose how to publish your template. After publishing, open your storefront to confirm that it appears.
 
 #### Publish Templates from the VN App
+
+**Create a template**
 
 In the VN app, find your project on **Home** and tap **… → Create Template**. Choose what others can replace, tap **Next**, and wait for the export to finish. VN then opens **Publish Template**.
 
@@ -67,7 +67,7 @@ In the VN app, find your project on **Home** and tap **… → Create Template**
    - Copy the **Host Address**.
    - Generate a **Store Key** and copy it when it appears. It’s shown only once. If you replace a key, update any VN apps that still use the old one.
    - If someone else will publish templates, share the **Host Address** and **Store Key** privately with that person.
-2. **In the VN app**
+2. <a name="enter-store-details-in-vn"></a>**In the VN app**
    - Open **Publish Template**, set **Upload to** to **My template store**, then tap **Set Up**.
    - Paste the **Host address** and **Store key**. Optionally, enter a **Store name**.
    - Tap **Verify** and confirm that your store name appears on **Publish Template**.
@@ -77,17 +77,18 @@ In the VN app, find your project on **Home** and tap **… → Create Template**
 On **Publish Template**, select **My template store** under **Upload to**, enter a title, then tap **Publish**.
 
 <p align="center">
-  <img src="docs/assets/vn-publish-template.png" alt="Publish Template screen in the VN app showing a connected template store and the Publish button." width="360">
+  <img src="docs/assets/vn-publish-template.png" alt="VN Publish Template screen with My template store selected and the Publish button visible." width="360">
 </p>
 
 <a name="publish-templates-from-admin"></a>
 
 #### Publish Templates from the Admin Console
 
-1. Open **Templates → Add Template** in Admin and choose a **Template Type**.
-   - **Video** — [Export a `.vnt` template from the VN app](https://www.vlognow.me/help/templates/share-template/#share-vn-template-file) and upload it under **VNT File**. You can also upload a **Preview Video**.
+1. In the admin console, open **Templates → Add Template** and choose a **Template Type**.
+2. Under **Files**, upload the file for the selected type.
+   - **Video** — Upload a `.vnt` file under **VNT File**. You can also upload a **Preview Video**. [How to save a template file from the VN app](https://www.vlognow.me/help/templates/share-template/#share-vn-template-file)
    - **Photo** — Download a `.flow` template from the Flow app and upload it under **Flow File**.
-2. Add the required **Cover Image**, confirm the title, and wait for the uploads to finish. Click **Add** to publish.
+3. Add a **Cover Image** and confirm the **Title**. When the uploads finish, click **Add** to publish.
 
 ## FAQ
 

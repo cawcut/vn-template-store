@@ -1,0 +1,846 @@
+{
+  "common": {
+    "languageMenu": {
+      "label": "言語",
+      "korean": "韓国語（한국어）"
+    },
+    "actions": {
+      "search": "検索",
+      "clearSearchSentenceCase": "検索をクリア",
+      "clearSearchTitleCase": "検索をクリア",
+      "tryAgain": "もう一度試す",
+      "clearFilters": "絞り込みを解除",
+      "clearSearch": "検索をクリア",
+      "viewAll": "すべて見る",
+      "done": "完了",
+      "cancel": "キャンセル",
+      "retry": "再試行",
+      "discardChanges": "変更を破棄",
+      "keepEditing": "編集を続ける",
+      "saveChanges": "変更を保存",
+      "replace": "置き換える",
+      "delete": "削除",
+      "remove": "取り除く",
+      "add": "追加",
+      "edit": "編集",
+      "save": "保存",
+      "deselectAll": "すべて選択解除",
+      "selectAll": "すべて選択",
+      "moreActions": "その他の操作",
+      "clearSelection": "選択をクリア",
+      "clearFiltersAndSearch": "絞り込みと検索を解除",
+      "clearTags": "タグをクリア",
+      "close": "閉じる"
+    },
+    "error": {
+      "networkError": "ネットワークエラー",
+      "couldnTLoad": "読み込めませんでした",
+      "pageNotFound": "404 - ページが見つかりません",
+      "pageNotFoundDescription": "申し訳ありません。お探しのページは存在しないか、移動された可能性があります。",
+      "couldNotLoadPage": "ページを読み込めませんでした",
+      "imageRequestFailedStatus": "画像のリクエストに失敗しました: {status}",
+      "requestFailed": "リクエストに失敗しました",
+      "networkErrorPleaseTryAgainLater": "ネットワークエラーです。しばらくしてからもう一度お試しください。",
+      "client": {
+        "gET": "GET"
+      },
+      "request": {
+        "requestFailedStatusPleaseTryAgain": "もう一度お試しください。（{status}）"
+      },
+      "pleaseCheckYourConnection": "接続を確認してください。",
+      "checkYourConnectionOrTryAgainInAMoment": "接続を確認するか、しばらくしてからもう一度お試しください。",
+      "somethingWentWrongPleaseTryAgain": "問題が発生しました。もう一度お試しください。",
+      "templateResponse": {
+        "invalidTemplateResponse": "テンプレートの応答が無効です"
+      }
+    },
+    "empty": {
+      "notResults": "結果なし",
+      "noTemplatesAvailableYet": "利用可能なテンプレートはまだありません",
+      "noMatchingTemplates": "一致するテンプレートがありません",
+      "noMatchingCollections": "一致するコレクションがありません",
+      "noEmojiFoundTryAnotherKeyword": "絵文字が見つかりませんでした。別のキーワードをお試しください。",
+      "weCouldnTFindAMatch": "一致する項目が見つかりません",
+      "noResultsFound": "結果が見つかりませんでした。",
+      "noResults": "結果なし",
+      "newTemplatesWillAppearHereOnceTheyRePublished": "公開し直したテンプレートがここに表示されます。",
+      "thisCollectionDoesnTHaveAnyTemplatesYet": "このコレクションにはまだテンプレートがありません。",
+      "youCanFindMoreTemplatesInTheVNTemplateStore": "VNテンプレートストアで、さらに多くのテンプレートを探せます。",
+      "tryADifferentCategoryOrSearchKeyword": "別のカテゴリーまたは検索キーワードをお試しください。",
+      "tryADifferentSearchKeyword": "別の検索キーワードをお試しください。",
+      "noMatchDescription": "キーワードを変更するか、入力ミスがないか確認するか、<br></br><reset>{action}</reset>ですべての{items}を表示してください。"
+    },
+    "feedback": {
+      "loading": "読み込み中…",
+      "moreTemplates": "テンプレートをもっと見る",
+      "theStoreWasUpdatedRefreshThisPage": "ストアが更新されました。このページを更新してください。",
+      "bulkActions": "一括操作",
+      "pleaseTryAgain": "もう一度お試しください。",
+      "typeToSearchEnterToCreate": "# で検索、Enter キーで作成",
+      "loadingVariant2001303836": "読み込み中",
+      "added": "追加済み",
+      "rootElementNotFound": "ルート要素が見つかりません",
+      "actions": "操作",
+      "selectedItemActions": "選択した項目への操作",
+      "removeLabel": "{label}を削除",
+      "iconOptional": "アイコン（任意）",
+      "aboutChildren": "{children}について",
+      "filterByToLowerCase": "{toLowerCase}で絞り込む",
+      "searchToLowerCase": "{toLowerCase}を検索",
+      "removeTag": "タグ「{tag}」を削除",
+      "selectAnOption": "オプションを選択",
+      "options": "オプション"
+    },
+    "validation": {
+      "eachTagCanContainUpToMaxLengthMaxLengthPluralOneCharacter": "タグはそれぞれ {maxLength} 文字まで入力できます。",
+      "enterAValidNumber": "有効な数値を入力してください。",
+      "required": "{label}を入力してください。",
+      "maxLength": "{label}は {count} 文字以内で入力してください。",
+      "typeMismatch": "入力内容を{label}を確認してください。",
+      "nonNegative": "{label}は0以上で入力してください。",
+      "maximum": "入力内容を{label}を確認してください。",
+      "invalidValue": "入力内容を{label}を確認してください。",
+      "youCanAddUpToMaxTagsMaxTagsPluralOneTagOther": "タグは最大 {maxTags} 個まで追加できます。"
+    },
+    "fields": {
+      "status": "ステータス",
+      "published": "公開済み",
+      "tags": "タグ",
+      "name": "名前",
+      "description": "説明",
+      "logo": "ロゴ",
+      "emailAddress": "メールアドレス",
+      "password": "パスワード",
+      "title": "タイトル",
+      "icon": "アイコン",
+      "featured": "注目",
+      "category": "カテゴリー",
+      "created": "作成日",
+      "unpublished": "未公開"
+    },
+    "nouns": {
+      "template": "{count, plural, one {テンプレート} other {テンプレート}}",
+      "templateTitle": "{count, plural, one {テンプレート} other {テンプレート}}",
+      "collection": "{count, plural, one {コレクション} other {コレクション}}",
+      "collectionTitle": "{count, plural, one {コレクション} other {コレクション}}",
+      "use": "{count, plural, one {回使用} other {回使用}}",
+      "useTitle": "{count, plural, one {回使用} other {回使用}}",
+      "clip": "{count, plural, one {クリップ} other {クリップ}}",
+      "clipTitle": "{count, plural, one {クリップ} other {クリップ}}",
+      "category": "{count, plural, one {カテゴリー} other {カテゴリー}}",
+      "categoryTitle": "{count, plural, one {カテゴリー} other {カテゴリー}}",
+      "tag": "{count, plural, one {タグ} other {タグ}}",
+      "tagTitle": "{count, plural, one {タグ} other {タグ}}",
+      "character": "{count, plural, one {文字} other {文字}}",
+      "characterTitle": "{count, plural, one {文字} other {文字}}",
+      "item": "{count, plural, one {件} other {件}}",
+      "itemTitle": "{count, plural, one {件} other {件}}",
+      "file": "{count, plural, one {ファイル} other {ファイル}}",
+      "fileTitle": "{count, plural, one {ファイル} other {ファイル}}",
+      "token": "{count, plural, one {トークン} other {トークン}}",
+      "tokenTitle": "{count, plural, one {トークン} other {トークン}}",
+      "image": "{count, plural, one {画像} other {画像}}",
+      "imageTitle": "{count, plural, one {画像} other {画像}}",
+      "video": "{count, plural, one {動画} other {動画}}",
+      "videoTitle": "{count, plural, one {動画} other {動画}}"
+    },
+    "counts": {
+      "showingTemplates": "全 {total} 件のテンプレートのうち {visible} 件を表示",
+      "collectionRange": "全 {total} 件のコレクションのうち {start}〜{end} 件",
+      "selected": "{count} 件を選択中"
+    },
+    "pagination": {
+      "page": "{page} ページ目",
+      "range": "全 {total} 件の{resource}のうち {start}〜{end} 件",
+      "emptyRange": "0 {resource}",
+      "pagination": "ページネーション",
+      "previousPage": "前のページ",
+      "nextPage": "次のページ",
+      "rowsPerPage": "1ページあたりの行数"
+    },
+    "files": {
+      "labels": {
+        "vNTFile": "VNT ファイル",
+        "coverImage": "カバー画像",
+        "previewVideo": "プレビュー動画"
+      },
+      "metadata": {
+        "expectedAJSONObject": "JSON オブジェクトが必要です。",
+        "theTemplateFieldMustBeAnObject": "template フィールドはオブジェクトである必要があります。",
+        "fieldMustBeANonNegativeWholeNumber": "{field} は 0 以上の整数である必要があります。",
+        "noDurationOrClipsFoundInThisFile": "このファイルには長さやクリップの情報がありません。"
+      },
+      "imageHelp": "ここに画像をドロップして選択または置き換えます。{hasLimit, select, yes {上限は {limit} です。} other {}}送信時にアップロードされます。",
+      "itsTemplatesWillBecomeUncategorized": " このカテゴリのテンプレートは未分類になります。",
+      "dragAndDropSubjectOr": "{subject} をドラッグ＆ドロップするか、",
+      "browse": "閲覧",
+      "uploadLabel": "詳細を{label}を確認してください。",
+      "aFile": "ファイル",
+      "browseFiles": "ファイルを参照"
+    },
+    "navigation": {
+      "breadcrumb": "パンくずリスト",
+      "showHiddenPages": "非表示のページを表示",
+      "hiddenPages": "非表示のページ"
+    },
+    "emoji": {
+      "searchEmoji": "絵文字を検索",
+      "clearIcon": "アイコンをクリア",
+      "chooseEmoji": "絵文字を選択",
+      "searchByNameOrKeywordThenSelectAnEmoji": "名前またはキーワードで検索し、絵文字を選択してください。",
+      "emojiIcons": "絵文字アイコン"
+    },
+    "notifications": {
+      "notifications": "通知",
+      "dismissNotification": "通知を閉じる"
+    },
+    "media": {
+      "previewAlt": "{alt}のプレビュー",
+      "closeImagePreview": "画像プレビューを閉じる"
+    },
+    "confirm": {
+      "closeConfirmation": "確認ダイアログを閉じる",
+      "templatesWillNotBeDeleted": "テンプレートは削除されません。",
+      "deleteKind": "{kind} を削除",
+      "delete": "{slice1} を削除",
+      "areYouSureYouWantToDeleteThisThisActionCannotBe": "この{kind}を削除しますか？この操作は取り消せません。{templatesWillNotBeDeleted}"
+    }
+  },
+  "showcase": {
+    "scrollbars": {
+      "pageScroll": "ページスクロール",
+      "previewScroll": "プレビュースクロール"
+    },
+    "footer": {
+      "downloadVN": "VNをダウンロード",
+      "terms": "利用規約",
+      "privacy": "プライバシーポリシー",
+      "operatedBy": "運営：{operator}",
+      "support": "お問い合わせ"
+    },
+    "categories": {
+      "templateCategories": "テンプレートカテゴリー",
+      "previousCategories": "前のカテゴリー",
+      "moreCategories": "その他のカテゴリー",
+      "all": "すべて"
+    },
+    "tags": {
+      "popularTags": "人気タグ",
+      "loadingTags": "タグを読み込み中",
+      "unableToLoadTags": "タグを読み込めませんでした"
+    },
+    "placeholders": {
+      "searchCollections": "コレクションを検索",
+      "searchByNameOrTypeForTags": "名前または#タグで検索",
+      "collection": "コレクション"
+    },
+    "collectionHeadings": {
+      "moreCollections": "その他のコレクション",
+      "allCollections": "すべてのコレクション"
+    },
+    "pagination": {
+      "pagination": "ページネーション",
+      "previousPage": "前のページ",
+      "nextPage": "次のページ"
+    },
+    "app": {
+      "openInVN": "VNで開く",
+      "openInBrowser": "VNを起動するには、このページをSafariまたはシステムブラウザーで開いてください。QRコードを保存してVNにインポートすることもできます。",
+      "downloadVN": "VNをダウンロード",
+      "qrImage": "QRコード画像",
+      "saveToPhotosHelp": "画像を長押しし、「写真に保存」を選択してください。オプションがない場合はスクリーンショットを撮ってください。",
+      "downloadHelp": "VN アプリをお持ちでないですか？"
+    },
+    "text": {
+      "hOT": "人気",
+      "templates": "テンプレート",
+      "collections": "コレクション",
+      "loadingCollections": "コレクションを読み込み中",
+      "trendingCollections": "人気のコレクション",
+      "browse": "閲覧",
+      "storeInformation": "ストア情報",
+      "contact": "お問い合わせ",
+      "duration": "長さ",
+      "browseTemplates": "テンプレートを閲覧",
+      "loadingTemplates": "テンプレートを読み込み中",
+      "loadingTemplatesVariant167713169": "テンプレートを読み込み中…",
+      "loadMore": "もっと見る",
+      "makeAVideoWithVNTemplates": "VNテンプレートで動画を作成",
+      "previewATemplateScanItsQRCodeInTheVNApp": "テンプレートをプレビューし、VN アプリで QR コードを読み取って、自分の写真や動画を追加できます。",
+      "closeTemplateDetails": "テンプレートの詳細を閉じる",
+      "loadingPreview": "プレビューを読み込み中…",
+      "templateInformation": "テンプレート情報",
+      "loadingTemplateDetails": "テンプレートの詳細を読み込み中",
+      "useTemplateInVN": "VNでテンプレートを使用",
+      "useVNAppToScan": "VNアプリでスキャン",
+      "openTheVNApp": "VNアプリを開く",
+      "scanTheQRCode": "QRコードをスキャン",
+      "addYourOwnPhotosAndVideos": "自分の写真や動画を追加できます。",
+      "saveQRCode": "QRコードを保存",
+      "thisTemplateIsUnpublishedPublishItBeforeSharingWithTheVN": "このテンプレートは未公開です。VN アプリで共有する前に公開してください。"
+    },
+    "search": {
+      "in": "{name}内を検索"
+    },
+    "collections": {
+      "previous": "{count, plural, one {前のコレクション} other {前のコレクション}}",
+      "next": "{count, plural, one {次のコレクション} other {次のコレクション}}"
+    },
+    "preview": {
+      "findMore": "もっとインスピレーションを見つける",
+      "unavailable": "Preview Unavailable",
+      "loadFailed": "Preview Couldn’t Load",
+      "loadTimeout": "Preview Couldn’t Load",
+      "loadFailureDescription": "Please check your connection and try again.",
+      "duration": "再生時間：{value}"
+    },
+    "templateDetailPage": {
+      "vNTemplateStore": "VNテンプレートストア",
+      "notFound": "テンプレートが見つかりません",
+      "notFoundDescription": "このテンプレートは削除されたか、存在しません。",
+      "templateDetails": "テンプレートの詳細",
+      "other": "{clips} {clips, plural, one {クリップ} other {クリップ}}"
+    },
+    "showcaseLayout": {
+      "vNTemplateStore": "VNテンプレートストア"
+    },
+    "collectionHeader": {
+      "collection": "コレクション"
+    },
+    "templateBrowser": {
+      "clearTag": "タグ「{tag}」をクリア"
+    },
+    "templateCard": {
+      "other": "{applyNum} {applyNum, plural, one {回の使用} other {回の使用}}"
+    },
+    "collectionCards": {
+      "otherMessagec42499a4": "{count}件"
+    },
+    "availability": {
+      "title": "ストアは一時的に利用できません",
+      "description": "ストアを更新しています。しばらくしてからページを再読み込みしてください。"
+    },
+    "collectionAbout": "{name}について"
+  },
+  "admin": {
+    "publication": {
+      "states": {}
+    },
+    "seo": {
+      "contentPreviewHelp": "名前、説明、画像からプレビューを自動生成します。内容を保存して公開すると、公開ページに反映されます。",
+      "contentPreviewUnavailable": "ストア情報を読み込めませんでした。内容は引き続き保存できます。"
+    },
+    "settings": {
+      "softwareUpdates": "ソフトウェアアップデート",
+      "currentVersion": "現在のバージョン",
+      "updateCheckUnavailable": "現在アップデートを確認できません。",
+      "updateAvailable": "バージョン {version} が利用可能です。",
+      "upToDate": "最新バージョンを実行しています。",
+      "checkingForUpdates": "アップデートを確認しています…",
+      "viewReleaseNotes": "リリースノートを表示",
+      "upgradeOnAWS": "AWSでアップグレード",
+      "confirmAwsUpgrade": "{version} にアップグレードしますか？",
+      "confirmAwsUpgradeBody": "ストアのデータをバックアップします。更新中はストアが一時的に利用できなくなります。",
+      "startAwsUpgrade": "アップグレードを開始",
+      "awsUpgradeStatus": "アップグレードの状態",
+      "awsUpgradeQueued": "待機中",
+      "awsUpgradeRunning": "ストアを更新中…",
+      "awsUpgradeStack": "AWS スタックを確認中…",
+      "awsUpgradeReconnecting": "再接続中…",
+      "awsUpgradeSucceeded": "更新が完了しました",
+      "awsUpgradeFailed": "更新に失敗しました",
+      "releaseNotesTitle": "リリースノート（{version}）",
+      "closeReleaseNotes": "閉じる",
+      "eGClaudeCodeLaptop": "例：Claude Code - ノートPC",
+      "storeNameIsRequired": "ストア名を入力してください。",
+      "neverUsed": "未使用",
+      "revokeToken": "トークンを失効させる",
+      "revoke": "取り消す",
+      "aPIAccess": "API アクセス",
+      "createNew": "Create New",
+      "copy": "Copy",
+      "copied": "Copied",
+      "copyUrl": "Copy {label}",
+      "mcpServerHelpTitle": "Connect an MCP client",
+      "mcpServerHelp": "Add this URL to your MCP client. Select Streamable HTTP and enter your API token as the bearer token.",
+      "viewMcpSetupGuide": "View MCP Setup Guide",
+      "restApiDescription": "For scripts and integrations.",
+      "viewOpenApiDocument": "View OpenAPI Document",
+      "useAnAPITokenToManageThisStoreFromAIAssistants": "AIアシスタント（MCP）や独自のスクリプト（REST API）からこのストアを管理するためのAPIトークンを使用します。",
+      "aPIBaseURL": "APIベースURL",
+      "sendTheTokenAsAuthorizationBearerToken": "次の形式でトークンを送信します: Authorization: Bearer '<token>'",
+      "mCPServerURL": "MCPサーバーURL",
+      "openAPIDocument": "OpenAPIドキュメント",
+      "aPIDocs": "API ドキュメント",
+      "tokens": "トークン",
+      "noAPITokensYetMCPAndAPIAccessAreOff": "APIトークンはまだありません。MCPとAPIのアクセスはオフです。",
+      "aPITokens": "API トークン",
+      "created": "· 作成",
+      "lastUsed": "· 最終使用",
+      "revoking": "失効処理中…",
+      "createToken": "トークンを作成",
+      "tokenCreated": "トークンを作成しました",
+      "copyThisTokenNowYouWonTBeAbleToSee": "トークンを今すぐコピーしてください。再表示はできません。",
+      "token": "トークン",
+      "copyToken": "トークンをコピー",
+      "rESTAPI": "REST API",
+      "sendTheTokenInTheAuthorizationHeader": "Authorization ヘッダーでトークンを送信します:",
+      "command": "コマンド",
+      "copyCommand": "コマンドをコピー",
+      "mCP": "MCP",
+      "addTheStoreToClaudeCode": "ストアを Claude Code に追加するには:",
+      "orAddItToCursorSCursorMcpJson": "または、Cursor の .cursor/mcp.json に追加します:",
+      "configuration": "構成",
+      "copyConfiguration": "構成をコピー",
+      "createTokenVariant239932917": "トークンを作成",
+      "tokenNameIsRequired": "トークン名を入力してください。",
+      "tokenName": "トークン名",
+      "retrySettings": "設定を再試行",
+      "storeInformation": "ストア情報",
+      "changeIcon": "アイコンを変更",
+      "resetLogo": "リセット",
+      "jPGOrPNGUpTo10MB512X512Px": "JPGまたはPNG、最大10 MB。512 x 512 px推奨。",
+      "chooseANonEmptyJPGOrPNGWithinTheUploadLimit": "アップロード上限（最大10 MB）内で、空でないJPGまたはPNGを選択してください。",
+      "contactLink": "連絡先リンク",
+      "termsOfServiceURL": "利用規約URL",
+      "privacyPolicyURL": "プライバシーポリシーURL",
+      "copyrightText": "著作権表示",
+      "enterCopyrightTextInsteadOfAURL": "URLの代わりに著作権テキストを入力してください。",
+      "identityContact": "ストア情報と連絡先",
+      "store": "ストア",
+      "useAnHTTPSOrMailtoLinkLeaveBlankToHide": "HTTP(S)またはmailtoリンクを使用します。非表示にするには空欄にしてください。",
+      "useAnHTTPSLinkLeaveBlankToHide": "HTTP(S)リンクを使用します。非表示にするには空欄にしてください。",
+      "legalCopyright": "法的情報と著作権",
+      "optionalCopyrightTextDisplayedInTheStoreFooter": "ストアのフッターに表示する著作権表記です（任意）。",
+      "optionalHTTPSURLLeaveBlankToHide": "任意のHTTP(S) URLです。非表示にするには空欄にしてください。",
+      "discardChanges": "変更を破棄しますか？",
+      "unsavedChanges": "未保存の変更",
+      "yourUnsavedChangesWillBeLost": "保存していない変更は失われます。",
+      "settingsSections": "設定項目",
+      "integrations": "連携",
+      "pleaseTryAgain": "もう一度お試しください。",
+      "vNAppConnection": "VN アプリとの接続",
+      "hostAddress": "ホストアドレス",
+      "useThisAddressToConnectTheVNAppToYourStore": "このアドレスを使って VN アプリをストアに接続します。",
+      "storeKey": "ストアキー",
+      "replacingTheKeyDisconnectsAppsUsingTheCurrentKey": "キーを変更すると、現在のキーを使用しているアプリとの接続が切断されます。",
+      "configured": "設定済み",
+      "notConfigured": "未設定",
+      "replaceStoreKey": "ストアキーを変更",
+      "replaceTheStoreKeyTheCurrentKeyWillStopWorkingImmediately": "ストアキーを変更しますか？現在のキーはすぐに使えなくなります。",
+      "generateAndReplaceKey": "キーを生成して置き換える",
+      "newStoreKey": "新しいストアキー",
+      "copyThisKeyNowItIsShownOnlyOnceUpdateThe": "このキーを今すぐコピーしてください。表示されるのは一度だけです。VN アプリを新しいキーで更新してください。",
+      "copyKey": "キーをコピー",
+      "general": "一般",
+      "aPIMCP": "API & MCP",
+      "theServerDidNotReturnAPublicImageAddressRetryThe": "サーバーから画像の公開 URL が返されませんでした。もう一度アップロードしてください。",
+      "couldNotUploadImage": "画像をアップロードできませんでした。",
+      "optionalChooseAnImageToUploadReplaceOrRemoveLeaveBlank": "任意項目です。画像を追加、変更、または削除できます。空欄にするとページの画像を使用します。",
+      "couldNotLoadUploadSettings": "アップロード設定を読み込めませんでした。",
+      "searchPreview": "検索結果のプレビュー",
+      "footerDetails": "Add the details you want to show in your store's footer.",
+      "information": {
+        "operator": "Store Operator",
+        "terms": "Terms of Service URL",
+        "privacy": "Privacy Policy URL",
+        "contact": "Support Contact"
+      },
+      "supportPlaceholder": "Email address or support page URL",
+      "invalidSupport": "Enter a valid email address or a URL starting with http:// or https://.",
+      "informationPlaceholders": {
+        "operator": "Company, team, or individual name",
+        "terms": "e.g. https://example.com/terms",
+        "privacy": "e.g. https://example.com/privacy"
+      },
+      "invalidUrl": "Enter a valid URL starting with http:// or https://."
+    },
+    "adminApplication": {
+      "pageNotFound": "ページが見つかりません。"
+    },
+    "authComponents": {
+      "vNTemplateStore": "VNテンプレートストア"
+    },
+    "authProvider": {
+      "adminAuthIsUnavailable": "管理者認証を利用できません"
+    },
+    "initialPasswordPage": {
+      "theNewPasswordsDoNotMatch": "新しいパスワードが一致しません。",
+      "changeYourInitialPassword": "初期パスワードを変更",
+      "chooseANewPasswordWithAtLeast8Characters": "8 文字以上の新しいパスワードを入力してください。",
+      "currentPassword": "現在のパスワード",
+      "newPassword": "新しいパスワード",
+      "confirmNewPassword": "新しいパスワードを確認",
+      "changePassword": "パスワードを変更"
+    },
+    "loginPage": {
+      "usernameOrEmail": "ユーザー名またはメールアドレス",
+      "hidePassword": "パスワードを隠す",
+      "showPassword": "パスワードを表示",
+      "rememberMe": "ログイン状態を保持",
+      "signingIn": "ログイン中…",
+      "signIn": "ログイン"
+    },
+    "adminModal": {
+      "closeDialog": "ダイアログを閉じる"
+    },
+    "adminSidePanel": {
+      "closePanel": "パネルを閉じる"
+    },
+    "uploadedFileCard": {
+      "change": "変更",
+      "changeActionLabel": "{actionLabel}を変更",
+      "removeActionLabel": "{actionLabel}を取り除く",
+      "labelUploadProgress": "{label}のアップロード進捗"
+    },
+    "adminAccountMenu": {
+      "couldNotSignOut": "ログアウトできませんでした。",
+      "administrator": "管理者",
+      "account": "アカウント",
+      "accountSettings": "アカウント設定",
+      "signOut": "ログアウト",
+      "accountMenuForEmailName": "{emailName} のアカウントメニュー"
+    },
+    "adminLayout": {
+      "categories": "カテゴリー",
+      "templates": "テンプレート",
+      "collections": "コレクション",
+      "settings": "設定",
+      "administrationSidebar": "管理サイドバー",
+      "vNTemplateStore": "VNテンプレートストア",
+      "collapseNavigation": "ナビゲーションを折りたたむ",
+      "expandNavigation": "ナビゲーションを展開する",
+      "adminNavigation": "管理メニュー",
+      "closeNavigation": "ナビゲーションを閉じる"
+    },
+    "accountPage": {
+      "theNewPasswordsDoNotMatch": "新しいパスワードが一致しません。",
+      "account": "アカウント",
+      "profile": "プロフィール",
+      "emailAddress": "メールアドレス",
+      "security": "セキュリティ",
+      "currentPassword": "現在のパスワード",
+      "newPassword": "新しいパスワード",
+      "useAtLeast8Characters": "8 文字以上で入力してください。",
+      "confirmPassword": "パスワードを確認",
+      "updatePassword": "パスワードを更新"
+    },
+    "bannerPanel": {
+      "titleImageAndTargetAreRequired": "タイトル、画像、リンク先を指定してください。",
+      "editBanner": "バナー編集",
+      "addBanner": "バナーを追加",
+      "applyChanges": "変更を適用",
+      "properties": "プロパティ",
+      "buttonText": "ボタンのラベル",
+      "files": "ファイル",
+      "bannerImage": "バナー画像"
+    },
+    "bannerTargetPicker": {
+      "unavailableTargetId": "利用できないリンク先（#{id}）",
+      "targetType": "リンク先の種類",
+      "collection": "コレクション",
+      "template": "テンプレート",
+      "target": "リンク先",
+      "onlyPublishedTargetsAvailableToVisitorsWillAppearInThePublic": "公開バナーに指定できるのは、訪問者が閲覧できる公開済みの項目だけです。",
+      "selectATarget": "リンク先を選択",
+      "theSavedTargetIsUnavailableChooseAnotherTargetBeforeSaving": "保存済みのリンク先は利用できません。別のリンク先を選んで保存してください。"
+    },
+    "categoriesPage": {
+      "templates": "テンプレート",
+      "visibility": "公開設定",
+      "categories": "カテゴリー",
+      "searchCategories": "カテゴリーを検索",
+      "addCategory": "カテゴリーを追加",
+      "loadingCategories": "カテゴリーを読み込み中…",
+      "order": "並び順",
+      "select": "選択",
+      "actions": "操作",
+      "couldNotLoadCategories": "カテゴリーを読み込めませんでした。",
+      "noCategories": "カテゴリーがありません",
+      "tryAdjustingTheFiltersOrUsingADifferentSearchTerm": "絞り込み条件や検索語を変えてお試しください。",
+      "addACategoryToYourVnTemplatesStore": "VNテンプレートストアにカテゴリーを追加します。",
+      "categoriesTable": "カテゴリー一覧",
+      "selectAllCategories": "すべてのカテゴリーを選択",
+      "deleteCategory": "カテゴリーを削除",
+      "deleteNameItsCountPluralOneTemplateOtherTemplatesWillBecome": "「{name}」を削除しますか？{count, plural, other {# 件のテンプレート}}が未分類になります。この操作は取り消せません。",
+      "reorderName": "{name}の順序を変更",
+      "selectName": "{name}を選択",
+      "showName": "{name}を表示",
+      "actionsForName": "{name}の操作"
+    },
+    "categoryBulkActions": {
+      "move": "Move",
+      "moveToTop": "Move to Top",
+      "moveToBottom": "Move to Bottom",
+      "moveToPosition": "Move to Position",
+      "moveDialogTitle": "Move Categories",
+      "moveBeforeDescription": "Select a category to move the selected categories before it.",
+      "targetCategory": "Target Category",
+      "noMatchingCategories": "No matching categories.",
+      "countCategoriesCouldNotBeUpdatedRetryTheSelectedCategories": "{count} 件のカテゴリーを更新できませんでした。対象のカテゴリーの更新をやり直してください。",
+      "deleteCategories": "カテゴリーを削除",
+      "deleteCountSelectedCategoriesTheirTemplatesWillBecomeUncategorizedThisAction": "選択した {count} 件のカテゴリーを削除しますか？含まれるテンプレートは未分類になります。この操作は取り消せません。",
+      "selectedCategoryActions": "選択したカテゴリーの操作",
+      "showVisibility": "公開する",
+      "hiddenVisibility": "非公開にする",
+      "changesProcessedButCategoriesCouldNotBeRefreshedPleaseRetryLoadingThe": "変更は処理されましたが、カテゴリー一覧を更新できませんでした。もう一度読み込んでください。"
+    },
+    "categoryPanel": {
+      "editCategory": "カテゴリーを編集",
+      "addCategory": "カテゴリーを追加",
+      "properties": "プロパティ",
+      "categoryNameIsRequired": "カテゴリー名を入力してください。",
+      "categoryName": "カテゴリー名",
+      "visibility": "公開設定",
+      "templatesSelectedFromAnotherCategoryMoveHereWhenYouSaveChanges": "保存すると、別のカテゴリーから選択したテンプレートがこのカテゴリーに移動します。",
+      "templates": "テンプレート"
+    },
+    "templatePickerPopover": {
+      "selectedTemplates": "選択したテンプレート",
+      "selectTemplates": "テンプレートを選択",
+      "select": "選択",
+      "searchTemplates": "テンプレートを検索",
+      "templates": "テンプレート",
+      "noTemplatesYet": "まだテンプレートはありません。",
+      "untitledTemplate": "タイトルのないテンプレート"
+    },
+    "collectionPanel": {
+      "nameAndKeywordAreRequiredTheKeywordCannotContainAComma": "名前とキーワードを入力してください。キーワードにコンマは使用できません。",
+      "editCollection": "コレクションを編集",
+      "addCollection": "コレクションを追加",
+      "properties": "プロパティ",
+      "templatesBelongToThisCollectionWhenOneOfTheirTagsMatches": "タグのいずれかがこのキーワードに一致するテンプレートが、このコレクションに含まれます。",
+      "files": "ファイル",
+      "coverImage": "カバー画像",
+      "coverImageDescription": "コレクションカードとコレクションページの上部に表示されます。",
+      "longDescription": "Long Description"
+    },
+    "collectionTemplatesPage": {
+      "collectionNotFound": "コレクションが見つかりません",
+      "couldNotLoadCollection": "コレクションを読み込めませんでした。",
+      "loadingCollectionTemplates": "コレクションのテンプレートを読み込み中…",
+      "template": "テンプレート",
+      "publish": "公開",
+      "actions": "操作"
+    },
+    "useCollectionTemplates": {
+      "collectionNotFound": "コレクションが見つかりません。",
+      "theOrderWasSavedButTheListCouldNotBeRefreshed": "並び順は保存されましたが、一覧を更新できませんでした。もう一度お試しください。"
+    },
+    "bulkContentActions": {
+      "markAsHot": "Mark as Hot",
+      "removeHot": "Remove Hot",
+      "publish": "公開",
+      "unpublish": "非公開にする",
+      "feature": "おすすめに追加",
+      "unfeature": "おすすめから外す"
+    },
+    "contentImageField": {
+      "chooseANonEmptyImageWithinTheUploadLimit": "上限以内で、内容のある画像ファイルを選択してください。",
+      "anImage": "画像",
+      "chooseImage": "画像を選択",
+      "chooseOneImageFor": "{label}用の画像を 1 枚選択してください。",
+      "useImage": "画像を使用",
+      "cancelSelection": "キャンセル",
+      "supportsImagesOneImageOnlyLoadingUploadSettings": "読み込み中…{loadingUploadSettings}"
+    },
+    "contentTable": {
+      "templates": "テンプレート",
+      "target": "リンク先",
+      "collections": "コレクション",
+      "banners": "バナー",
+      "order": "並び順",
+      "selectAllFilteredItems": "絞り込んだ項目をすべて選択",
+      "banner": "バナー",
+      "actions": "操作",
+      "noBannerImage": "バナー画像がありません",
+      "reorderItemNameItem": "{itemNameItem}の順序を変更",
+      "selectItemNameItem": "{itemNameItem}を選択",
+      "itemNameItemBanner": "{itemNameItem}のバナー",
+      "templateCountTemplatesInItemNameItem": "「{itemNameItem}」にテンプレート {templateCount} 件",
+      "publishItemNameItem": "{itemNameItem}を公開",
+      "featureItemNameItem": "{itemNameItem}をおすすめに追加",
+      "actionsForItemNameItem": "{itemNameItem}の操作"
+    },
+    "keywordField": {
+      "typeToSearchTags": "# を入力してタグを検索",
+      "theKeywordCannotContainAComma": "キーワードにコンマは使用できません。",
+      "keyword": "キーワード"
+    },
+    "managedContentPage": {
+      "collections": "コレクション",
+      "banners": "バナー",
+      "collection": "コレクション",
+      "banner": "バナー",
+      "deleteLengthSingularTitle": "{lengthSingularTitle}を削除",
+      "deleteCountSelectedToLowerCaseMessage": "選択した {count} 件の{toLowerCase}を削除しますか？{message}",
+      "all": "すべて",
+      "notFeatured": "おすすめに未追加",
+      "templates": "テンプレート",
+      "target": "リンク先",
+      "tryAdjustingTheFiltersOrUsingADifferentSearchTerm": "絞り込み条件や検索語を変えてお試しください。",
+      "addACollectionToGroupTemplatesByKeyword": "キーワードでテンプレートをまとめるには、コレクションを追加してください。",
+      "addSingular": "{singular}を追加",
+      "noTitle": "{title}がありません",
+      "loadingToLowerCase": "{toLowerCase}を読み込み中",
+      "order": "並び順",
+      "select": "選択",
+      "published": "公開済み",
+      "add": "{singular}を追加"
+    },
+    "useContentList": {
+      "couldNotReloadTheListAnySavedChangesRemainSavedPlease": "一覧を読み込めませんでした。保存済みの変更は保持されています。もう一度お試しください。",
+      "anotherOperationIsStillInProgress": "別の操作が進行中です。"
+    },
+    "apiAccessSection": {
+      "whatCopied": "{what}をコピーしました。",
+      "revokeNameAppsAndAssistantsUsingThisTokenWillStopWorking": "「{name}」を失効させますか？このトークンを使用しているアプリやアシスタントは、すぐにアクセスできなくなります。",
+      "nameWasRevoked": "「{name}」を失効させました。",
+      "revokeName": "{name}を失効させる",
+      "youCanHaveUpToTokensRevokeOneToCreateAnother": "トークンは最大 {tOKENLIMIT} 個まで作成できます。新しく作成するには、既存のトークンを 1 個失効させてください。"
+    },
+    "categorySelect": {
+      "selectACategory": "カテゴリーを選択",
+      "noCategory": "未分類"
+    },
+    "sampleMetadataImport": {
+      "chooseAJSONMetadataFileSmallerThan1MB": "1 MB 未満の JSON メタデータファイルを選択してください。",
+      "invalidJSONFile": "無効なJSONファイルです。",
+      "couldNotReadMetadata": "メタデータを読み込めませんでした。",
+      "manualEditsTakePriorityOverSampleJsonPreviewDurationIsUsed": "手動で編集した値は sample.json より優先されます。長さが指定されていない場合はプレビュー動画の長さを使います。",
+      "metadata": "メタデータ",
+      "importMetadata": "メタデータをインポート",
+      "chooseOneJSONMetadataFile": "JSON メタデータファイルを 1 つ選択してください。",
+      "change": "変更",
+      "aJSONFile": "JSONファイル",
+      "supportsJSONOneFileOnlyMax1MB": "JSON に対応。1 ファイルのみ、最大 1 MB。",
+      "importSampleJson": "sample.json をインポート",
+      "importedNameManualEditsArePreserved": "{name}をインポートしました。手動で編集した内容は保持されています。"
+    },
+    "templateBulkActions": {
+      "selectedTemplateActions": "選択したテンプレートの操作",
+      "publish": "公開",
+      "unpublish": "非公開にする"
+    },
+    "templateBulkEditDialog": {
+      "clearCategory": "Clear Category",
+      "tooManyTags": "Each template can have up to 30 tags. Remove tags before applying changes.",
+      "someTemplatesWouldExceed30TagsRemoveTagsOrUseReplace": "一部のテンプレートでタグが 30 個を超えます。タグを削除するか、［すべてのタグを置き換える］を選択してください。",
+      "changeTags": "タグ",
+      "changeCategory": "カテゴリーを変更",
+      "applyChanges": "変更を適用",
+      "action": "操作",
+      "addTags": "タグ",
+      "removeTags": "タグを削除",
+      "replaceAllTags": "すべてのタグを置き換える",
+      "updateSelectedOther": "選択した {count} 件のテンプレートを更新します。",
+      "partialFailure": "{count} 件のテンプレートを更新できませんでした。［適用］をもう一度押すと、失敗したテンプレートだけ再試行します。"
+    },
+    "templateFilePicker": {
+      "vNTFile": "VNTファイル",
+      "flowFile": "FLOW ファイル",
+      "aFlowFile": "FLOW ファイル",
+      "coverImage": "カバー画像",
+      "previewVideo": "プレビュー動画",
+      "vNT": "VNT",
+      "aVNTFile": "VNTファイル",
+      "anImage": "画像",
+      "aVideo": "動画",
+      "supportsVNTKindCoverImagesVideosOneFileOnlyLoadingUploadSettings": "{vNTKindCoverImagesVideos}のみ対応しています。ファイルは1つだけです。{loadingUploadSettings}",
+      "browseFileLabelsKind": "{fileLabelsKind}を参照"
+    },
+    "templateMetadataFields": {
+      "durationS": "長さ（秒）",
+      "duration": "長さ",
+      "enterTheNumberOfReplaceableClipsInTheTemplate": "テンプレート内で差し替え可能なクリップの数を入力してください。",
+      "clips": "クリップ",
+      "clipsMustBeAWholeNumberOf0OrGreater": "クリップ数は 0 以上の整数で入力してください。"
+    },
+    "templatesPage": {
+      "template": "テンプレート",
+      "publish": "公開",
+      "deleteCountPluralOneTemplateOtherTemplates": "{count, plural, other {テンプレートを削除}}",
+      "deleteCountSelectedCountPluralOneTemplateOtherTemplatesThisAction": "選択した {count} 件のテンプレートを削除しますか？この操作は取り消せません。",
+      "changesProcessedButTheListCouldNotBeRefreshedStringCause": "変更は処理されましたが、一覧を更新できませんでした: {stringCause}",
+      "orderSavedButTheListCouldNotBeRefreshedStringCause": "並び順は保存されましたが、一覧を更新できませんでした: {stringCause}",
+      "collections": "コレクション",
+      "searchTemplates": "テンプレートを検索",
+      "all": "すべて",
+      "noCategory": "未分類",
+      "addTemplate": "テンプレートを追加",
+      "templates": "テンプレート",
+      "loadingTemplates": "テンプレートを読み込み中",
+      "order": "並び順",
+      "select": "選択",
+      "actions": "操作",
+      "couldNotLoadTemplates": "テンプレートを読み込めませんでした。",
+      "noTemplates": "テンプレートがありません",
+      "addYourFirstTemplateToGetStarted": "まずテンプレートを 1 件追加してください。",
+      "tryAdjustingTheFiltersOrUsingADifferentSearchTerm": "絞り込み条件や検索語を変えてお試しください。",
+      "templatesTable": "テンプレート一覧",
+      "selectAllTemplatesOnThisPage": "このページのすべてのテンプレートを選択",
+      "preview": "プレビュー",
+      "deleteTemplate": "テンプレートを削除",
+      "deleteTitleThisActionCannotBeUndone": "「{title}」を削除しますか？この操作は取り消せません。",
+      "editTemplate": "テンプレートを編集",
+      "properties": "プロパティ",
+      "templateNameIsRequired": "テンプレート名を入力してください。",
+      "templateName": "テンプレート名",
+      "files": "ファイル",
+      "couldNotLoadUploadSettings": "アップロード設定を読み込めませんでした。",
+      "changesSavedButTheListCouldNotBeRefreshedStringCause": "変更は保存されましたが、一覧を更新できませんでした: {stringCause}",
+      "reorderTitle": "{title}の順序を変更",
+      "selectTitle": "{title}を選択",
+      "publishTitle": "{title}を公開",
+      "actionsForTitle": "{title}の操作",
+      "templatesMatchTheTagUnsortedNewTemplatesAppearBeforeManuallySortedTemplates": "タグ「{keyword}」に一致するテンプレートを表示します。まだ並べ替えていない新しいテンプレートは、手動で並べ替えたテンプレートより前に表示されます。",
+      "bulkUpdateFailure": "{count} 件のテンプレートを更新できませんでした。対象のテンプレートの更新をやり直してください。"
+    },
+    "uploadTemplateDialog": {
+      "addTemplate": "テンプレートを追加",
+      "properties": "プロパティ",
+      "templateNameIsRequired": "テンプレート名を入力してください。",
+      "templateName": "テンプレート名",
+      "templateType": "テンプレートの種類",
+      "video": "動画",
+      "photo": "写真",
+      "filesUploadWhenSelectedAddCreatesTheTemplateAfterUploadsFinish": "ファイルを選ぶとアップロードが始まります。完了後に［追加］を押すとテンプレートを作成できます。",
+      "files": "ファイル",
+      "couldNotLoadUploadSettings": "アップロード設定を読み込めませんでした。"
+    },
+    "useTemplateUploads": {
+      "uploadFailedPleaseTryAgain": "失敗しました"
+    },
+    "usePreviewDuration": {
+      "durationDetectedFromThePreviewVideoYouCanAdjustItIfNeeded": "プレビュー動画から長さを取得しました。必要に応じて調整できます。",
+      "couldNotReadPreviewDurationEnterItManually": "プレビュー動画の長さを取得できませんでした。手動で入力してください。"
+    },
+    "logoPicker": {},
+    "imageCrop": {
+      "crop": "切り抜く",
+      "cropLabel": "{label}を切り抜く",
+      "title": "画像を切り抜く",
+      "help": "画像をドラッグして切り抜く位置を調整します。スクロールで拡大・縮小し、ガイドで位置を合わせられます。",
+      "aspectRatio": "縦横比",
+      "original": "元の比率",
+      "apply": "適用",
+      "loadFailed": "切り抜き用にこの画像を読み込めませんでした。もう一度アップロードしてください。",
+      "exportFailed": "画像を切り抜けませんでした。選択範囲を小さくするか、別の画像をアップロードしてください。",
+      "bannerRatio": "カバー 2:1",
+      "dragToMove": "ドラッグして移動",
+      "scrollToZoom": "スクロールしてズーム"
+    },
+    "collections": {
+      "moveCollections": "Move Collections",
+      "searchCollections": "Search collections",
+      "targetCollection": "Target Collection",
+      "mixedMoveHint": "Select only Hot or only non-Hot collections to move them.",
+      "noMoveTargetHint": "Leave at least one collection in the same group unselected to move them.",
+      "hot": "Hot",
+      "notHot": "Non-Hot",
+      "collection": "Collection",
+      "hotName": "Mark {itemNameItem} as Hot",
+      "invalidHotOrder": "Hot collections must stay above non-Hot collections."
+    }
+  }
+}

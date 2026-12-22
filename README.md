@@ -8,7 +8,7 @@ Publish templates directly from the VN app or upload template files in the admin
 
 Visitors can browse and preview templates. On a phone, tap **Open in VN**. On a computer, use the VN app on your phone to scan the QR code shown on the template page.
 
-[![Storefront demo showing the homepage and a template preview.](docs/assets/storefront-demo.webp)](docs/assets/storefront-demo.mp4)
+![Sample template store with a template preview and its QR code panel.](docs/assets/storefront-template-preview.png)
 
 <p align="center">
   <a href="#deploy">Deploy a Store</a> ·
@@ -36,7 +36,7 @@ Choose from two deployment options. Use **AWS CloudFormation** to deploy in your
 
 | Option | Where it runs | Setup and resources |
 | --- | --- | --- |
-| **AWS CloudFormation** | In your own AWS account | [![Deploy on AWS][launch-badge]][deploy]<br>[AWS setup and maintenance][aws-guide]<br>[CloudFormation template][template] |
+| **AWS CloudFormation** | In your own AWS account | [AWS deployment guide][aws-guide]<br>[Open in CloudFormation][deploy] |
 | **Docker Compose** | On a Docker host, such as a cloud VM, VPS, NAS, or local server | [Docker setup and HTTPS][docker-guide]<br>[Public Docker image][image] |
 
 ### 2. Sign in to Admin
@@ -77,7 +77,7 @@ In the VN app, find your project on **Home** and tap **… → Create Template**
 On **Publish Template**, select **My template store** under **Upload to**, enter a title, then tap **Publish**.
 
 <p align="center">
-  <a href="docs/assets/publish-from-vn.mp4"><img src="docs/assets/publish-from-vn-demo.webp" alt="VN publishing demo showing confirmation, upload progress, and the published template." width="360"></a>
+  <img src="docs/assets/vn-publish-template.png" alt="Publish Template screen in the VN app showing a connected template store and the Publish button." width="360">
 </p>
 
 <a name="publish-templates-from-admin"></a>
@@ -112,9 +112,13 @@ Open the **Host Address** in your phone’s browser. If the storefront doesn’t
 
 </details>
 
+## Development
+
+See the [development guide](DEVELOPMENT.md) to build and test the store from source.
+
 ## License
 
-The documentation in this repository is licensed under the [Apache License 2.0](LICENSE). The Template Store application source code is currently private. VN trademarks and third-party media are subject to their respective terms.
+The source code and documentation are licensed under the [Apache License 2.0](LICENSE). VN trademarks and third-party media are subject to their respective terms.
 
 [deploy]: https://us-west-2.console.aws.amazon.com/cloudformation/home?region=us-west-2#/stacks/create/review?templateURL=https%3A%2F%2Fvn-template-store-deploy.s3.us-west-2.amazonaws.com%2Freleases%2Fmanaged%2Fe7242ba4db560da8b6cfa55da4e24754b4b75a4281763186e23b504502d34a76%2Ftemplate.yaml&stackName=vn-template-store-trial
 [launch-badge]: https://s3.amazonaws.com/cloudformation-examples/cloudformation-launch-stack.png

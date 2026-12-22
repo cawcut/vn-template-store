@@ -1,0 +1,22 @@
+.category-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  line-height: 1;
+  vertical-align: middle;
+}
+.category-icon > svg {
+  display: block;
+}
+
+.category-icon[data-default] {
+  width: var(--space-20);
+  height: var(--space-20);
+  border-radius: var(--radius-small);
+  background: var(--color-neutral-03);
+}
+.category-icon[data-default] > svg {
+  width: var(--space-12);
+  height: var(--space-12);
+}

@@ -1,0 +1,846 @@
+{
+  "common": {
+    "languageMenu": {
+      "label": "भाषा",
+      "korean": "कोरियाई (한국어)"
+    },
+    "actions": {
+      "search": "खोजें",
+      "clearSearchSentenceCase": "खोज साफ़ करें",
+      "clearSearchTitleCase": "खोज साफ़ करें",
+      "tryAgain": "पुनः प्रयास करें",
+      "clearFilters": "फ़िल्टर हटाएँ",
+      "clearSearch": "खोज साफ़ करें",
+      "viewAll": "सभी देखें",
+      "done": "हो गया",
+      "cancel": "रद्द करें",
+      "retry": "फिर कोशिश करें",
+      "discardChanges": "बदलाव छोड़ें",
+      "keepEditing": "संपादन जारी रखें",
+      "saveChanges": "बदलाव सहेजें",
+      "replace": "बदलें",
+      "delete": "हटाएँ",
+      "remove": "हटाएँ",
+      "add": "जोड़ें",
+      "edit": "संपादित करें",
+      "save": "सहेजें",
+      "deselectAll": "सभी चयन हटाएँ",
+      "selectAll": "सभी चुनें",
+      "moreActions": "और कार्रवाइयाँ",
+      "clearSelection": "चयन साफ़ करें",
+      "clearFiltersAndSearch": "फ़िल्टर और खोज हटाएँ",
+      "clearTags": "टैग साफ़ करें",
+      "close": "बंद करें"
+    },
+    "error": {
+      "networkError": "नेटवर्क एरर",
+      "couldnTLoad": "लोड नहीं हो सका",
+      "pageNotFound": "404 - पेज नहीं मिला",
+      "pageNotFoundDescription": "क्षमा करें, लगता है जिस पेज को आप खोज रहे हैं वह अब मौजूद नहीं है या उसे स्थानांतरित कर दिया गया है।",
+      "couldNotLoadPage": "पेज लोड नहीं हो सका",
+      "imageRequestFailedStatus": "इमेज अनुरोध विफल: {status}",
+      "requestFailed": "अनुरोध विफल रहा",
+      "networkErrorPleaseTryAgainLater": "नेटवर्क त्रुटि। कृपया बाद में फिर से कोशिश करें।",
+      "client": {
+        "gET": "GET"
+      },
+      "request": {
+        "requestFailedStatusPleaseTryAgain": "अनुरोध विफल रहा ({status})। कृपया फिर कोशिश करें।"
+      },
+      "pleaseCheckYourConnection": "कृपया अपना कनेक्शन जाँचें।",
+      "checkYourConnectionOrTryAgainInAMoment": "कनेक्शन जाँचें या थोड़ी देर बाद फिर कोशिश करें।",
+      "somethingWentWrongPleaseTryAgain": "कुछ गलत हुआ। कृपया फिर कोशिश करें।",
+      "templateResponse": {
+        "invalidTemplateResponse": "टेम्प्लेट का जवाब अमान्य है"
+      }
+    },
+    "empty": {
+      "notResults": "कोई नतीजा नहीं मिला",
+      "noTemplatesAvailableYet": "अभी कोई टेम्पलेट उपलब्ध नहीं है",
+      "noMatchingTemplates": "कोई टेम्पलेट नहीं मिला",
+      "noMatchingCollections": "कोई संग्रह नहीं मिला",
+      "noEmojiFoundTryAnotherKeyword": "कोई इमोजी नहीं मिला। कोई दूसरा कीवर्ड आज़माएँ।",
+      "weCouldnTFindAMatch": "कोई मेल नहीं मिला",
+      "noResultsFound": "कोई नतीजा नहीं मिला।",
+      "noResults": "कोई टेम्पलेट नहीं मिला।",
+      "newTemplatesWillAppearHereOnceTheyRePublished": "नए टेम्पलेट प्रकाशित होने के बाद यहाँ दिखाई देंगे।",
+      "thisCollectionDoesnTHaveAnyTemplatesYet": "इस संग्रह में अभी कोई टेम्पलेट नहीं है।",
+      "youCanFindMoreTemplatesInTheVNTemplateStore": "VN टेम्प्लेट स्टोर में और टेम्प्लेट पाएँ।",
+      "tryADifferentCategoryOrSearchKeyword": "कोई दूसरी श्रेणी या खोज कीवर्ड आज़माएँ।",
+      "tryADifferentSearchKeyword": "कोई दूसरा खोज कीवर्ड आज़माएँ।",
+      "noMatchDescription": "अलग खोजशब्द आज़माएँ, वर्तनी जाँचें, या<br></br><reset>{action}</reset> करके सभी {items} देखें।"
+    },
+    "feedback": {
+      "loading": "लोड हो रहा है",
+      "moreTemplates": "और टेम्पलेट",
+      "theStoreWasUpdatedRefreshThisPage": "स्टोर अपडेट हो गया है। यह पेज रीफ़्रेश करें।",
+      "bulkActions": "बल्क कार्रवाइयाँ",
+      "pleaseTryAgain": "कृपया फिर कोशिश करें।",
+      "typeToSearchEnterToCreate": "खोजने के लिए # लिखें, बनाने के लिए Enter दबाएँ",
+      "loadingVariant2001303836": "लोड हो रहा है",
+      "added": "जोड़ा गया",
+      "rootElementNotFound": "रूट एलिमेंट नहीं मिला",
+      "actions": "कार्रवाइयाँ",
+      "selectedItemActions": "चुने गए आइटम की कार्रवाइयाँ",
+      "removeLabel": "{label} हटाएँ",
+      "iconOptional": "आइकन (वैकल्पिक)",
+      "aboutChildren": "{children} के बारे में",
+      "filterByToLowerCase": "{toLowerCase} के अनुसार फ़िल्टर करें",
+      "searchToLowerCase": "{toLowerCase} खोजें",
+      "removeTag": "{tag} हटाएँ",
+      "selectAnOption": "कोई विकल्प चुनें",
+      "options": "विकल्प"
+    },
+    "validation": {
+      "eachTagCanContainUpToMaxLengthMaxLengthPluralOneCharacter": "हर टैग में अधिकतम {maxLength} वर्ण हो सकते हैं।",
+      "enterAValidNumber": "एक मान्य संख्या दर्ज करें।",
+      "required": "{label} भरना ज़रूरी है।",
+      "maxLength": "{label} में अधिकतम {count} वर्ण हो सकते हैं।",
+      "typeMismatch": "एक मान्य {label} दर्ज करें।",
+      "nonNegative": "{label} 0 या उससे अधिक होना चाहिए।",
+      "maximum": "{label} अनुमत अधिकतम सीमा से अधिक है।",
+      "invalidValue": "{label} का मान अमान्य है।",
+      "youCanAddUpToMaxTagsMaxTagsPluralOneTagOther": "आप अधिकतम {maxTags} टैग जोड़ सकते हैं।"
+    },
+    "fields": {
+      "status": "स्थिति",
+      "published": "प्रकाशित",
+      "tags": "टैग",
+      "name": "नाम",
+      "description": "CawCut MCP से AI इमेज और वीडियो क्लिप्स तुरंत बनाएं, फिर उन्हें सीधे अपनी VN टाइमलाइन में डालें।",
+      "logo": "लोगो",
+      "emailAddress": "ईमेल पता",
+      "password": "पासवर्ड",
+      "title": "नई फुटेज चाहिए? उसे जनरेट करें।",
+      "icon": "आइकन",
+      "featured": "फ़ीचर करेंd",
+      "category": "श्रेणी",
+      "created": "बनाया गया",
+      "unpublished": "अप्रकाशित"
+    },
+    "nouns": {
+      "template": "{count, plural, one {टेम्प्लेट} other {टेम्प्लेट}}",
+      "templateTitle": "{count, plural, one {टेम्प्लेट} other {टेम्प्लेट}}",
+      "collection": "{count, plural, one {संग्रह} other {संग्रह}}",
+      "collectionTitle": "{count, plural, one {संग्रह} other {संग्रह}}",
+      "use": "{count, plural, one {इस्तेमाल} other {इस्तेमाल}}",
+      "useTitle": "{count, plural, one {इस्तेमाल} other {इस्तेमाल}}",
+      "clip": "{count, plural, one {क्लिप} other {क्लिप}}",
+      "clipTitle": "{count, plural, one {क्लिप} other {क्लिप}}",
+      "category": "{count, plural, one {श्रेणी} other {श्रेणियाँ}}",
+      "categoryTitle": "{count, plural, one {श्रेणी} other {श्रेणियाँ}}",
+      "tag": "{count, plural, one {टैग} other {टैग}}",
+      "tagTitle": "{count, plural, one {टैग} other {टैग}}",
+      "character": "{count, plural, one {वर्ण} other {वर्ण}}",
+      "characterTitle": "{count, plural, one {वर्ण} other {वर्ण}}",
+      "item": "{count, plural, one {आइटम} other {आइटम}}",
+      "itemTitle": "{count, plural, one {आइटम} other {आइटम}}",
+      "file": "{count, plural, one {फ़ाइल} other {फ़ाइलें}}",
+      "fileTitle": "{count, plural, one {फ़ाइल} other {फ़ाइलें}}",
+      "token": "{count, plural, one {टोकन} other {टोकन}}",
+      "tokenTitle": "{count, plural, one {टोकन} other {टोकन}}",
+      "image": "{count, plural, one {चित्र} other {चित्र}}",
+      "imageTitle": "{count, plural, one {चित्र} other {चित्र}}",
+      "video": "{count, plural, one {वीडियो} other {वीडियो}}",
+      "videoTitle": "{count, plural, one {वीडियो} other {वीडियो}}"
+    },
+    "counts": {
+      "showingTemplates": "कुल {total} में से {visible} टेम्प्लेट दिख रहे हैं",
+      "collectionRange": "कुल {total} संग्रहों में से {start}–{end}",
+      "selected": "{count} चुने गए"
+    },
+    "pagination": {
+      "page": "पेज {page}",
+      "range": "कुल {total} {resource} में से {start}–{end}",
+      "emptyRange": "0 {resource}",
+      "pagination": "पेज नेविगेशन",
+      "previousPage": "पिछला पेज",
+      "nextPage": "अगला पेज",
+      "rowsPerPage": "प्रति पेज पेज"
+    },
+    "files": {
+      "labels": {
+        "vNTFile": "VNT फ़ाइल",
+        "coverImage": "कवर इमेज",
+        "previewVideo": "प्रीव्यू वीडियो"
+      },
+      "metadata": {
+        "expectedAJSONObject": "एक JSON ऑब्जेक्ट होना चाहिए।",
+        "theTemplateFieldMustBeAnObject": "template फ़ील्ड एक ऑब्जेक्ट होना चाहिए।",
+        "fieldMustBeANonNegativeWholeNumber": "{field} एक गैर-ऋणात्मक पूर्णांक होना चाहिए।",
+        "noDurationOrClipsFoundInThisFile": "इस फ़ाइल में अवधि या क्लिप की जानकारी नहीं मिली।"
+      },
+      "imageHelp": "चुनने या बदलने के लिए यहाँ तस्वीर छोड़ें। {hasLimit, select, yes {अधिकतम {limit}। } other {}}सबमिट करने पर अपलोड होगी।",
+      "itsTemplatesWillBecomeUncategorized": " इसके टेम्पलेट बिना श्रेणी के हो जाएँगे।",
+      "dragAndDropSubjectOr": "{subject} को खींचकर छोड़ें, या",
+      "browse": "ब्राउज़ करें",
+      "uploadLabel": "{label} अपलोड करें",
+      "aFile": "एक फ़ाइल",
+      "browseFiles": "फ़ाइलें ब्राउज़ करें"
+    },
+    "navigation": {
+      "breadcrumb": "नेविगेशन पथ",
+      "showHiddenPages": "छिपे हुए पेज दिखाएँ",
+      "hiddenPages": "छिपे हुए पेज"
+    },
+    "emoji": {
+      "searchEmoji": "इमोजी खोजें",
+      "clearIcon": "साफ़ करें आइकन",
+      "chooseEmoji": "इमोजी चुनें",
+      "searchByNameOrKeywordThenSelectAnEmoji": "नाम या कीवर्ड से खोजें, फिर इमोजी चुनें।",
+      "emojiIcons": "इमोजी आइकन"
+    },
+    "notifications": {
+      "notifications": "सूचनाएँ",
+      "dismissNotification": "सूचना हटाएँ"
+    },
+    "media": {
+      "previewAlt": "{alt} का पूर्वावलोकन",
+      "closeImagePreview": "बंद करें इमेज प्रीव्यू"
+    },
+    "confirm": {
+      "closeConfirmation": "पुष्टि संवाद बंद करें",
+      "templatesWillNotBeDeleted": " टेम्पलेट नहीं हटाए जाएँगे।",
+      "deleteKind": "{kind} हटाएँ",
+      "delete": "{slice1} हटाएँ",
+      "areYouSureYouWantToDeleteThisThisActionCannotBe": "क्या आप वाकई इस {kind} को हटाना चाहते हैं? यह कार्रवाई वापस नहीं ली जा सकती।{templatesWillNotBeDeleted}"
+    }
+  },
+  "showcase": {
+    "scrollbars": {
+      "pageScroll": "पेज स्क्रॉल",
+      "previewScroll": "प्रीव्यू स्क्रॉल"
+    },
+    "footer": {
+      "downloadVN": "VN डाउनलोड करें",
+      "terms": "सेवा की शर्तें",
+      "privacy": "गोपनीयता नीति",
+      "operatedBy": "{operator} द्वारा संचालित",
+      "support": "हमसे संपर्क करें"
+    },
+    "categories": {
+      "templateCategories": "टेम्पलेट श्रेणियाँ",
+      "previousCategories": "पिछली श्रेणियाँ",
+      "moreCategories": "और श्रेणियाँ",
+      "all": "सभी"
+    },
+    "tags": {
+      "popularTags": "लोकप्रिय टैग",
+      "loadingTags": "लोड हो रहा है टैग",
+      "unableToLoadTags": "टैग लोड नहीं हो सके"
+    },
+    "placeholders": {
+      "searchCollections": "खोजें संग्रह",
+      "searchByNameOrTypeForTags": "नाम या #टैग से खोजें",
+      "collection": "संग्रह"
+    },
+    "collectionHeadings": {
+      "moreCollections": "और संग्रह",
+      "allCollections": "सभी संग्रह"
+    },
+    "pagination": {
+      "pagination": "पेज नेविगेशन",
+      "previousPage": "पिछला पेज",
+      "nextPage": "अगला पेज"
+    },
+    "app": {
+      "openInVN": "खोलें in VN",
+      "openInBrowser": "VN खोलने के लिए यह पेज Safari या अपने सिस्टम ब्राउज़र में खोलें। आप QR कोड सहेजकर उसे VN में इंपोर्ट भी कर सकते हैं।",
+      "downloadVN": "VN डाउनलोड करें",
+      "qrImage": "QR कोड की तस्वीर",
+      "saveToPhotosHelp": "तस्वीर को दबाकर रखें, फिर फ़ोटो में सहेजें चुनें। यदि यह विकल्प उपलब्ध नहीं है, तो स्क्रीनशॉट लें।",
+      "downloadHelp": "VN ऐप नहीं है?"
+    },
+    "text": {
+      "hOT": "लोकप्रिय",
+      "templates": "टेम्प्लेट",
+      "collections": "संग्रह",
+      "loadingCollections": "लोड हो रहा है संग्रह",
+      "trendingCollections": "लोकप्रिय संग्रह",
+      "browse": "ब्राउज़ करें",
+      "storeInformation": "स्टोर की जानकारी",
+      "contact": "संपर्क",
+      "duration": "अवधि",
+      "browseTemplates": "टेम्पलेट ब्राउज़ करें",
+      "loadingTemplates": "लोड हो रहा है टेम्पलेट",
+      "loadingTemplatesVariant167713169": "टेम्पलेट लोड हो रहे हैं…",
+      "loadMore": "और लोड करें",
+      "makeAVideoWithVNTemplates": "VN टेम्पलेट से वीडियो बनाएँ",
+      "previewATemplateScanItsQRCodeInTheVNApp": "टेम्प्लेट की झलक देखें, VN ऐप में उसका QR कोड स्कैन करें और अपनी फ़ोटो व वीडियो जोड़ें।",
+      "closeTemplateDetails": "बंद करें टेम्पलेट विवरण",
+      "loadingPreview": "प्रीव्यू लोड हो रहा है…",
+      "templateInformation": "टेम्पलेट की जानकारी",
+      "loadingTemplateDetails": "लोड हो रहा है टेम्पलेट विवरण",
+      "useTemplateInVN": "VN में टेम्पलेट इस्तेमाल करें",
+      "useVNAppToScan": "स्कैन करने के लिए VN ऐप इस्तेमाल करें",
+      "openTheVNApp": "VN ऐप खोलें",
+      "scanTheQRCode": "QR कोड स्कैन करें",
+      "addYourOwnPhotosAndVideos": "अपनी फ़ोटो और वीडियो जोड़ें।",
+      "saveQRCode": "QR कोड सहेजें",
+      "thisTemplateIsUnpublishedPublishItBeforeSharingWithTheVN": "यह टेम्पलेट अप्रकाशित है। VN ऐप में साझा करने से पहले इसे प्रकाशित करें।"
+    },
+    "search": {
+      "in": "{name} में खोजें"
+    },
+    "collections": {
+      "previous": "{count, plural, one {पिछला संग्रह} other {पिछले संग्रह}}",
+      "next": "{count, plural, one {अगला संग्रह} other {अगले संग्रह}}"
+    },
+    "preview": {
+      "findMore": "और प्रेरणा पाएँ",
+      "unavailable": "Preview Unavailable",
+      "loadFailed": "Preview Couldn’t Load",
+      "loadTimeout": "Preview Couldn’t Load",
+      "loadFailureDescription": "Please check your connection and try again.",
+      "duration": "अवधि {value}"
+    },
+    "templateDetailPage": {
+      "vNTemplateStore": "VN टेम्प्लेट स्टोर",
+      "notFound": "टेम्पलेट नहीं मिला",
+      "notFoundDescription": "यह टेम्पलेट हटा दिया गया है या मौजूद नहीं है।",
+      "templateDetails": "टेम्पलेट विवरण",
+      "other": "{clips} {clips, plural, one {क्लिप} other {क्लिप}}"
+    },
+    "showcaseLayout": {
+      "vNTemplateStore": "VN टेम्प्लेट स्टोर"
+    },
+    "collectionHeader": {
+      "collection": "संग्रह"
+    },
+    "templateBrowser": {
+      "clearTag": "टैग हटाएँ: {tag}"
+    },
+    "templateCard": {
+      "other": "{applyNum} {applyNum, plural, one {उपयोग} other {उपयोग}}"
+    },
+    "collectionCards": {
+      "otherMessagec42499a4": "{count} {count, plural, one {टेम्पलेट} other {टेम्पलेट}}"
+    },
+    "availability": {
+      "title": "स्टोर अस्थायी रूप से अनुपलब्ध है",
+      "description": "स्टोर अपडेट हो रहा है। कृपया कुछ देर बाद पेज रीफ़्रेश करें।"
+    },
+    "collectionAbout": "{name} के बारे में"
+  },
+  "admin": {
+    "publication": {
+      "states": {}
+    },
+    "seo": {
+      "contentPreviewHelp": "नाम, विवरण और चित्र से झलक अपने आप बनती है। सार्वजनिक पेज में बदलाव दिखाने के लिए सामग्री सहेजकर प्रकाशित करें।",
+      "contentPreviewUnavailable": "स्टोर की जानकारी लोड नहीं हो सकी। आप सामग्री अब भी सहेज सकते हैं।"
+    },
+    "settings": {
+      "softwareUpdates": "सॉफ़्टवेयर अपडेट",
+      "currentVersion": "वर्तमान संस्करण",
+      "updateCheckUnavailable": "अभी अपडेट जांचने में असमर्थ।",
+      "updateAvailable": "संस्करण {version} उपलब्ध है।",
+      "upToDate": "आप नवीनतम संस्करण चला रहे हैं।",
+      "checkingForUpdates": "अपडेट जांचे जा रहे हैं…",
+      "viewReleaseNotes": "रिलीज़ नोट देखें",
+      "upgradeOnAWS": "AWS पर अपग्रेड करें",
+      "confirmAwsUpgrade": "{version} में अपग्रेड करें?",
+      "confirmAwsUpgradeBody": "स्टोर अपने डेटा का बैकअप लेगा और अपडेट के दौरान कुछ समय के लिए ऑफ़लाइन रहेगा।",
+      "startAwsUpgrade": "अपग्रेड शुरू करें",
+      "awsUpgradeStatus": "अपग्रेड की स्थिति",
+      "awsUpgradeQueued": "कतार में",
+      "awsUpgradeRunning": "स्टोर अपडेट हो रहा है…",
+      "awsUpgradeStack": "AWS स्टैक की जाँच हो रही है…",
+      "awsUpgradeReconnecting": "फिर से कनेक्ट हो रहा है…",
+      "awsUpgradeSucceeded": "अपडेट पूरा हुआ",
+      "awsUpgradeFailed": "अपडेट विफल रहा",
+      "releaseNotesTitle": "{version} के लिए रिलीज़ नोट",
+      "closeReleaseNotes": "बंद करें",
+      "eGClaudeCodeLaptop": "उदा. Claude Code - लैपटॉप",
+      "storeNameIsRequired": "स्टोर का नाम दर्ज करें।",
+      "neverUsed": "कभी इस्तेमाल नहीं हुआ",
+      "revokeToken": "टोकन रद्द करें",
+      "revoke": "रद्द करें",
+      "aPIAccess": "API ऐक्सेस",
+      "createNew": "Create New",
+      "copy": "Copy",
+      "copied": "Copied",
+      "copyUrl": "Copy {label}",
+      "mcpServerHelpTitle": "Connect an MCP client",
+      "mcpServerHelp": "Add this URL to your MCP client. Select Streamable HTTP and enter your API token as the bearer token.",
+      "viewMcpSetupGuide": "View MCP Setup Guide",
+      "restApiDescription": "For scripts and integrations.",
+      "viewOpenApiDocument": "View OpenAPI Document",
+      "useAnAPITokenToManageThisStoreFromAIAssistants": "AI असिस्टेंट (MCP) या अपने स्क्रिप्ट से इस स्टोर को प्रबंधित करने के लिए API टोकन का उपयोग करें (REST API).",
+      "aPIBaseURL": "API बेस URL",
+      "sendTheTokenAsAuthorizationBearerToken": "टोकन इस फ़ॉर्मैट में भेजें: Authorization: Bearer '<token>'",
+      "mCPServerURL": "MCP सर्वर URL",
+      "openAPIDocument": "OpenAPI दस्तावेज़",
+      "aPIDocs": "API दस्तावेज़",
+      "tokens": "टोकनs",
+      "noAPITokensYetMCPAndAPIAccessAreOff": "अभी तक कोई API टोकन नहीं है। MCP और API एक्सेस बंद है।",
+      "aPITokens": "API टोकन",
+      "created": "· बनाया गया",
+      "lastUsed": "· पिछला इस्तेमाल",
+      "revoking": "रद्द किया जा रहा है…",
+      "createToken": "टोकन बनाएँ",
+      "tokenCreated": "टोकन बन गया",
+      "copyThisTokenNowYouWonTBeAbleToSee": "यह टोकन अभी कॉपी करें। इसे दोबारा नहीं देखा जा सकता।",
+      "token": "टोकन",
+      "copyToken": "टोकन कॉपी करें",
+      "rESTAPI": "REST API",
+      "sendTheTokenInTheAuthorizationHeader": "Authorization हेडर में टोकन भेजें:",
+      "command": "कमांड",
+      "copyCommand": "कमांड कॉपी करें",
+      "mCP": "MCP",
+      "addTheStoreToClaudeCode": "Claude Code में स्टोर जोड़ें:",
+      "orAddItToCursorSCursorMcpJson": "या इसे Cursor की .cursor/mcp.json फ़ाइल में जोड़ें:",
+      "configuration": "कॉन्फ़िगरेशन",
+      "copyConfiguration": "कॉन्फ़िगरेशन कॉपी करें",
+      "createTokenVariant239932917": "टोकन बनाएँ",
+      "tokenNameIsRequired": "टोकन का नाम दर्ज करें।",
+      "tokenName": "टोकन का नाम",
+      "retrySettings": "फिर कोशिश करें सेटिंग",
+      "storeInformation": "स्टोर की जानकारी",
+      "changeIcon": "आइकन बदलें",
+      "resetLogo": "रीसेट करें",
+      "jPGOrPNGUpTo10MB512X512Px": "JPG या PNG, अधिकतम 10 MB। 512 x 512 px अनुशंसित।",
+      "chooseANonEmptyJPGOrPNGWithinTheUploadLimit": "अपलोड सीमा (अधिकतम 10 MB) के भीतर एक गैर-रिक्त JPG या PNG चुनें।",
+      "contactLink": "संपर्क लिंक",
+      "termsOfServiceURL": "सेवा की शर्तों का URL",
+      "privacyPolicyURL": "गोपनीयता नीति का URL",
+      "copyrightText": "कॉपीराइट सूचना",
+      "enterCopyrightTextInsteadOfAURL": "URL के बजाय कॉपीराइट टेक्स्ट दर्ज करें.",
+      "identityContact": "स्टोर की जानकारी और संपर्क",
+      "store": "स्टोर",
+      "useAnHTTPSOrMailtoLinkLeaveBlankToHide": "HTTP(S) या mailto लिंक का उपयोग करें। छिपाने के लिए इसे खाली छोड़ दें.",
+      "useAnHTTPSLinkLeaveBlankToHide": "HTTP(S) लिंक का उपयोग करें। छिपाने के लिए इसे खाली छोड़ दें.",
+      "legalCopyright": "कानूनी जानकारी और कॉपीराइट",
+      "optionalCopyrightTextDisplayedInTheStoreFooter": "वैकल्पिक कॉपीराइट सूचना, जो स्टोर के फ़ुटर में दिखेगी।",
+      "optionalHTTPSURLLeaveBlankToHide": "वैकल्पिक HTTP(S) URL। छिपाने के लिए इसे खाली छोड़ दें.",
+      "discardChanges": "बदलाव छोड़ दें?",
+      "unsavedChanges": "सहेजे नहीं गए बदलाव",
+      "yourUnsavedChangesWillBeLost": "सहेजे नहीं गए बदलाव खो जाएँगे।",
+      "settingsSections": "सेटिंग के अनुभाग",
+      "integrations": "इंटीग्रेशन",
+      "pleaseTryAgain": "कृपया फिर कोशिश करें।",
+      "vNAppConnection": "VN ऐप कनेक्शन",
+      "hostAddress": "होस्ट पता",
+      "useThisAddressToConnectTheVNAppToYourStore": "VN ऐप को अपने स्टोर से जोड़ने के लिए इस पते का इस्तेमाल करें।",
+      "storeKey": "स्टोर कुंजी",
+      "replacingTheKeyDisconnectsAppsUsingTheCurrentKey": "कुंजी बदलने से मौजूदा कुंजी इस्तेमाल करने वाले ऐप का कनेक्शन टूट जाएगा।",
+      "configured": "कॉन्फ़िगर किया गया",
+      "notConfigured": "कॉन्फ़िगर नहीं किया गया",
+      "replaceStoreKey": "स्टोर कुंजी बदलें",
+      "replaceTheStoreKeyTheCurrentKeyWillStopWorkingImmediately": "स्टोर कुंजी बदलें? मौजूदा कुंजी तुरंत काम करना बंद कर देगी।",
+      "generateAndReplaceKey": "नई कुंजी बनाकर मौजूदा कुंजी बदलें",
+      "newStoreKey": "नई स्टोर कुंजी",
+      "copyThisKeyNowItIsShownOnlyOnceUpdateThe": "यह कुंजी अभी कॉपी करें। इसे केवल एक बार दिखाया जाता है। VN ऐप में नई कुंजी अपडेट करें।",
+      "copyKey": "कुंजी कॉपी करें",
+      "general": "सामान्य",
+      "aPIMCP": "API & MCP",
+      "theServerDidNotReturnAPublicImageAddressRetryThe": "सर्वर से चित्र का सार्वजनिक पता नहीं मिला। फिर से अपलोड करें।",
+      "couldNotUploadImage": "चित्र अपलोड नहीं हो सका।",
+      "optionalChooseAnImageToUploadReplaceOrRemoveLeaveBlank": "वैकल्पिक। चित्र अपलोड करें, बदलें या हटाएँ। खाली छोड़ने पर पेज का चित्र इस्तेमाल होगा।",
+      "couldNotLoadUploadSettings": "अपलोड की सेटिंग लोड नहीं हो सकीं।",
+      "searchPreview": "खोज नतीजे की झलक",
+      "footerDetails": "Add the details you want to show in your store's footer.",
+      "information": {
+        "operator": "Store Operator",
+        "terms": "Terms of Service URL",
+        "privacy": "Privacy Policy URL",
+        "contact": "Support Contact"
+      },
+      "supportPlaceholder": "Email address or support page URL",
+      "invalidSupport": "Enter a valid email address or a URL starting with http:// or https://.",
+      "informationPlaceholders": {
+        "operator": "Company, team, or individual name",
+        "terms": "e.g. https://example.com/terms",
+        "privacy": "e.g. https://example.com/privacy"
+      },
+      "invalidUrl": "Enter a valid URL starting with http:// or https://."
+    },
+    "adminApplication": {
+      "pageNotFound": "पेज नहीं मिला।"
+    },
+    "authComponents": {
+      "vNTemplateStore": "VN टेम्प्लेट स्टोर"
+    },
+    "authProvider": {
+      "adminAuthIsUnavailable": "व्यवस्थापक का प्रमाणीकरण उपलब्ध नहीं है"
+    },
+    "initialPasswordPage": {
+      "theNewPasswordsDoNotMatch": "नए पासवर्ड मेल नहीं खाते।",
+      "changeYourInitialPassword": "शुरुआती पासवर्ड बदलें",
+      "chooseANewPasswordWithAtLeast8Characters": "कम से कम 8 वर्णों वाला नया पासवर्ड चुनें।",
+      "currentPassword": "मौजूदा पासवर्ड",
+      "newPassword": "नया पासवर्ड",
+      "confirmNewPassword": "नए पासवर्ड की पुष्टि करें",
+      "changePassword": "पासवर्ड बदलें"
+    },
+    "loginPage": {
+      "usernameOrEmail": "उपयोगकर्ता नाम या ईमेल",
+      "hidePassword": "पासवर्ड छिपाएँ",
+      "showPassword": "पासवर्ड दिखाएँ",
+      "rememberMe": "मुझे याद रखें",
+      "signingIn": "साइन इन हो रहा है…",
+      "signIn": "साइन इन करें"
+    },
+    "adminModal": {
+      "closeDialog": "डायलॉग बंद करें"
+    },
+    "adminSidePanel": {
+      "closePanel": "पैनल बंद करें"
+    },
+    "uploadedFileCard": {
+      "change": "बदलें",
+      "changeActionLabel": "{actionLabel} बदलें",
+      "removeActionLabel": "{actionLabel} हटाएँ",
+      "labelUploadProgress": "{label} अपलोड की प्रगति"
+    },
+    "adminAccountMenu": {
+      "couldNotSignOut": "साइन आउट नहीं हो सका।",
+      "administrator": "व्यवस्थापक",
+      "account": "खाता",
+      "accountSettings": "खाते की सेटिंग",
+      "signOut": "साइन आउट करें",
+      "accountMenuForEmailName": "{emailName} का खाता मेन्यू"
+    },
+    "adminLayout": {
+      "categories": "श्रेणियाँ",
+      "templates": "टेम्प्लेट",
+      "collections": "संग्रह",
+      "settings": "सेटिंग",
+      "administrationSidebar": "व्यवस्थापन साइडबार",
+      "vNTemplateStore": "VN टेम्प्लेट स्टोर",
+      "collapseNavigation": "नेविगेशन समेटें",
+      "expandNavigation": "नेविगेशन फैलाएँ",
+      "adminNavigation": "व्यवस्थापन नेविगेशन",
+      "closeNavigation": "नेविगेशन बंद करें"
+    },
+    "accountPage": {
+      "theNewPasswordsDoNotMatch": "नए पासवर्ड मेल नहीं खाते।",
+      "account": "खाता",
+      "profile": "प्रोफ़ाइल",
+      "emailAddress": "ईमेल पता",
+      "security": "सुरक्षा",
+      "currentPassword": "मौजूदा पासवर्ड",
+      "newPassword": "नया पासवर्ड",
+      "useAtLeast8Characters": "कम से कम 8 वर्णों का इस्तेमाल करें।",
+      "confirmPassword": "पासवर्ड की पुष्टि करें",
+      "updatePassword": "पासवर्ड अपडेट करें"
+    },
+    "bannerPanel": {
+      "titleImageAndTargetAreRequired": "शीर्षक, चित्र और लिंक का लक्ष्य देना ज़रूरी है।",
+      "editBanner": "बैनर संपादित करें",
+      "addBanner": "बैनर जोड़ें",
+      "applyChanges": "बदलाव लागू करें",
+      "properties": "गुण",
+      "buttonText": "बटन का लेबल",
+      "files": "फ़ाइलें",
+      "bannerImage": "बैनर का चित्र"
+    },
+    "bannerTargetPicker": {
+      "unavailableTargetId": "लक्ष्य उपलब्ध नहीं है (#{id})",
+      "targetType": "लक्ष्य का प्रकार",
+      "collection": "संग्रह",
+      "template": "टेम्पलेट",
+      "target": "लक्ष्य",
+      "onlyPublishedTargetsAvailableToVisitorsWillAppearInThePublic": "सार्वजनिक बैनर में केवल वे प्रकाशित लिंक दिखेंगे जिन्हें आगंतुक खोल सकते हैं।",
+      "selectATarget": "लक्ष्य चुनें",
+      "theSavedTargetIsUnavailableChooseAnotherTargetBeforeSaving": "सहेजा गया लक्ष्य उपलब्ध नहीं है। सहेजने से पहले कोई दूसरा लक्ष्य चुनें।"
+    },
+    "categoriesPage": {
+      "templates": "टेम्प्लेट",
+      "visibility": "दृश्यता",
+      "categories": "श्रेणियाँ",
+      "searchCategories": "श्रेणियाँ खोजें",
+      "addCategory": "श्रेणी जोड़ें",
+      "loadingCategories": "लोड हो रहा है श्रेणियाँ",
+      "order": "क्रम",
+      "select": "चुनें",
+      "actions": "कार्रवाइयाँ",
+      "couldNotLoadCategories": "श्रेणियाँ लोड नहीं हो सकीं।",
+      "noCategories": "कोई श्रेणी नहीं",
+      "tryAdjustingTheFiltersOrUsingADifferentSearchTerm": "फ़िल्टर बदलें या कोई दूसरा खोज शब्द आज़माएँ।",
+      "addACategoryToYourVnTemplatesStore": "अपने VN टेम्पलेट स्टोर में एक श्रेणी जोड़ें।",
+      "categoriesTable": "श्रेणियों की सूची",
+      "selectAllCategories": "सभी श्रेणियाँ चुनें",
+      "deleteCategory": "श्रेणी हटाएँ",
+      "deleteNameItsCountPluralOneTemplateOtherTemplatesWillBecome": "“{name}” हटाएँ? इसके {count, plural, other {# टेम्प्लेट}} बिना श्रेणी के हो जाएँगे। इस कार्रवाई को वापस नहीं लिया जा सकता।",
+      "reorderName": "{name} का क्रम बदलें",
+      "selectName": "{name} चुनें",
+      "showName": "{name} दिखाएँ",
+      "actionsForName": "{name} की कार्रवाइयाँ"
+    },
+    "categoryBulkActions": {
+      "move": "Move",
+      "moveToTop": "Move to Top",
+      "moveToBottom": "Move to Bottom",
+      "moveToPosition": "Move to Position",
+      "moveDialogTitle": "Move Categories",
+      "moveBeforeDescription": "Select a category to move the selected categories before it.",
+      "targetCategory": "Target Category",
+      "noMatchingCategories": "No matching categories.",
+      "countCategoriesCouldNotBeUpdatedRetryTheSelectedCategories": "{count} श्रेणियाँ अपडेट नहीं हो सकीं। इन्हें फिर से अपडेट करें।",
+      "deleteCategories": "श्रेणियाँ हटाएँ",
+      "deleteCountSelectedCategoriesTheirTemplatesWillBecomeUncategorizedThisAction": "चुनी गई {count} श्रेणियाँ हटाएँ? उनके टेम्प्लेट बिना श्रेणी के हो जाएँगे। इस कार्रवाई को वापस नहीं लिया जा सकता।",
+      "selectedCategoryActions": "चुनी गई श्रेणियों की कार्रवाइयाँ",
+      "showVisibility": "दिखाएँ",
+      "hiddenVisibility": "छिपाएँ",
+      "changesProcessedButCategoriesCouldNotBeRefreshedPleaseRetryLoadingThe": "बदलाव लागू हो गए, लेकिन श्रेणियों की सूची रीफ़्रेश नहीं हो सकी। फिर से लोड करें।"
+    },
+    "categoryPanel": {
+      "editCategory": "श्रेणी संपादित करें",
+      "addCategory": "श्रेणी जोड़ें",
+      "properties": "गुण",
+      "categoryNameIsRequired": "श्रेणी का नाम दर्ज करें।",
+      "categoryName": "श्रेणी का नाम",
+      "visibility": "दृश्यता",
+      "templatesSelectedFromAnotherCategoryMoveHereWhenYouSaveChanges": "सहेजने पर दूसरी श्रेणी से चुने गए टेम्प्लेट यहाँ आ जाएँगे।",
+      "templates": "टेम्प्लेट"
+    },
+    "templatePickerPopover": {
+      "selectedTemplates": "चुनेंed टेम्पलेट",
+      "selectTemplates": "चुनें टेम्पलेट",
+      "select": "चुनें",
+      "searchTemplates": "खोजें टेम्पलेट",
+      "templates": "टेम्प्लेट",
+      "noTemplatesYet": "कोई टेम्पलेट yet.",
+      "untitledTemplate": "शीर्षकहीन टेम्पलेट"
+    },
+    "collectionPanel": {
+      "nameAndKeywordAreRequiredTheKeywordCannotContainAComma": "नाम और कीवर्ड दर्ज करें। कीवर्ड में अल्पविराम नहीं हो सकता।",
+      "editCollection": "संग्रह संपादित करें",
+      "addCollection": "संग्रह जोड़ें",
+      "properties": "गुण",
+      "templatesBelongToThisCollectionWhenOneOfTheirTagsMatches": "जिन टेम्प्लेट का कोई टैग इस कीवर्ड से मेल खाता है, वे इस संग्रह में शामिल होते हैं।",
+      "files": "फ़ाइलें",
+      "coverImage": "कवर इमेज",
+      "coverImageDescription": "कलेक्शन कार्ड और कलेक्शन पेज के शीर्ष पर दिखाई जाती है।",
+      "longDescription": "Long Description"
+    },
+    "collectionTemplatesPage": {
+      "collectionNotFound": "संग्रह नहीं मिला",
+      "couldNotLoadCollection": "संग्रह लोड नहीं हो सका।",
+      "loadingCollectionTemplates": "लोड हो रहा है संग्रह टेम्पलेट",
+      "template": "टेम्पलेट",
+      "publish": "प्रकाशित करें",
+      "actions": "कार्रवाइयाँ"
+    },
+    "useCollectionTemplates": {
+      "collectionNotFound": "संग्रह नहीं मिला।",
+      "theOrderWasSavedButTheListCouldNotBeRefreshed": "क्रम सहेजा गया, लेकिन सूची रीफ़्रेश नहीं हो सकी। फिर से कोशिश करें।"
+    },
+    "bulkContentActions": {
+      "markAsHot": "Mark as Hot",
+      "removeHot": "Remove Hot",
+      "publish": "प्रकाशित करें",
+      "unpublish": "प्रकाशन रद्द करें",
+      "feature": "फ़ीचर करें",
+      "unfeature": "फ़ीचर से हटाएँ"
+    },
+    "contentImageField": {
+      "chooseANonEmptyImageWithinTheUploadLimit": "अपलोड सीमा के भीतर, कोई गैर-खाली चित्र फ़ाइल चुनें।",
+      "anImage": "चित्र",
+      "chooseImage": "चित्र चुनें",
+      "chooseOneImageFor": "{label} के लिए एक चित्र चुनें।",
+      "useImage": "चित्र का इस्तेमाल करें",
+      "cancelSelection": "चयन रद्द करें",
+      "supportsImagesOneImageOnlyLoadingUploadSettings": "इमेज समर्थित हैं। केवल एक इमेज।{loadingUploadSettings}"
+    },
+    "contentTable": {
+      "templates": "टेम्प्लेट",
+      "target": "लक्ष्य",
+      "collections": "संग्रह",
+      "banners": "बैनर",
+      "order": "क्रम",
+      "selectAllFilteredItems": "फ़िल्टर से मेल खाने वाले सभी आइटम चुनें",
+      "banner": "बैनर",
+      "actions": "कार्रवाइयाँ",
+      "noBannerImage": "बैनर का चित्र नहीं है",
+      "reorderItemNameItem": "{itemNameItem} का क्रम बदलें",
+      "selectItemNameItem": "{itemNameItem} चुनें",
+      "itemNameItemBanner": "{itemNameItem} का बैनर",
+      "templateCountTemplatesInItemNameItem": "“{itemNameItem}” में {templateCount} टेम्प्लेट",
+      "publishItemNameItem": "{itemNameItem} प्रकाशित करें",
+      "featureItemNameItem": "{itemNameItem} को फ़ीचर करें",
+      "actionsForItemNameItem": "{itemNameItem} की कार्रवाइयाँ"
+    },
+    "keywordField": {
+      "typeToSearchTags": "टैग खोजने के लिए # लिखें",
+      "theKeywordCannotContainAComma": "कीवर्ड में अल्पविराम नहीं हो सकता।",
+      "keyword": "कीवर्ड"
+    },
+    "managedContentPage": {
+      "collections": "संग्रह",
+      "banners": "बैनर",
+      "collection": "संग्रह",
+      "banner": "बैनर",
+      "deleteLengthSingularTitle": "{lengthSingularTitle} हटाएँ",
+      "deleteCountSelectedToLowerCaseMessage": "चुने गए {count} {toLowerCase} हटाएँ?{message}",
+      "all": "सभी",
+      "notFeatured": "फ़ीचर नहीं किया गया",
+      "templates": "टेम्प्लेट",
+      "target": "लक्ष्य",
+      "tryAdjustingTheFiltersOrUsingADifferentSearchTerm": "फ़िल्टर बदलें या कोई दूसरा खोज शब्द आज़माएँ।",
+      "addACollectionToGroupTemplatesByKeyword": "कीवर्ड के आधार पर टेम्प्लेट समूह में रखने के लिए संग्रह जोड़ें।",
+      "addSingular": "{singular} जोड़ें",
+      "noTitle": "कोई {title} नहीं",
+      "loadingToLowerCase": "{toLowerCase} लोड हो रहे हैं",
+      "order": "क्रम",
+      "select": "चुनें",
+      "published": "प्रकाशित",
+      "add": "{singular} जोड़ें"
+    },
+    "useContentList": {
+      "couldNotReloadTheListAnySavedChangesRemainSavedPlease": "सूची फिर से लोड नहीं हो सकी। सहेजे गए बदलाव सुरक्षित हैं। फिर से कोशिश करें।",
+      "anotherOperationIsStillInProgress": "एक और कार्रवाई अभी चल रही है।"
+    },
+    "apiAccessSection": {
+      "whatCopied": "{what} कॉपी हो गया।",
+      "revokeNameAppsAndAssistantsUsingThisTokenWillStopWorking": "“{name}” रद्द करें? इस टोकन का इस्तेमाल करने वाले ऐप और सहायक तुरंत ऐक्सेस खो देंगे।",
+      "nameWasRevoked": "“{name}” रद्द कर दिया गया।",
+      "revokeName": "{name} रद्द करें",
+      "youCanHaveUpToTokensRevokeOneToCreateAnother": "आप अधिकतम {tOKENLIMIT} टोकन बना सकते हैं। नया टोकन बनाने के लिए पहले एक टोकन रद्द करें।"
+    },
+    "categorySelect": {
+      "selectACategory": "श्रेणी चुनें",
+      "noCategory": "बिना श्रेणी"
+    },
+    "sampleMetadataImport": {
+      "chooseAJSONMetadataFileSmallerThan1MB": "1 MB से छोटी JSON मेटाडेटा फ़ाइल चुनें।",
+      "invalidJSONFile": "अमान्य JSON फ़ाइल।",
+      "couldNotReadMetadata": "मेटाडेटा पढ़ा नहीं जा सका।",
+      "manualEditsTakePriorityOverSampleJsonPreviewDurationIsUsed": "हाथ से किए गए बदलावों को sample.json की जानकारी से प्राथमिकता मिलती है। अवधि खाली होने पर ही झलक की अवधि इस्तेमाल होगी।",
+      "metadata": "मेटाडेटा",
+      "importMetadata": "मेटाडेटा आयात करें",
+      "chooseOneJSONMetadataFile": "एक JSON मेटाडेटा फ़ाइल चुनें।",
+      "change": "बदलें",
+      "aJSONFile": "एक JSON फ़ाइल",
+      "supportsJSONOneFileOnlyMax1MB": "JSON का समर्थन है। केवल एक फ़ाइल, अधिकतम 1 MB।",
+      "importSampleJson": "sample.json आयात करें",
+      "importedNameManualEditsArePreserved": "{name} आयात किया गया। हाथ से किए गए बदलाव सुरक्षित हैं।"
+    },
+    "templateBulkActions": {
+      "selectedTemplateActions": "चुने गए टेम्प्लेट की कार्रवाइयाँ",
+      "publish": "प्रकाशित करें",
+      "unpublish": "प्रकाशन रद्द करें"
+    },
+    "templateBulkEditDialog": {
+      "clearCategory": "Clear Category",
+      "tooManyTags": "Each template can have up to 30 tags. Remove tags before applying changes.",
+      "someTemplatesWouldExceed30TagsRemoveTagsOrUseReplace": "कुछ टेम्प्लेट में 30 से ज़्यादा टैग हो जाएँगे। टैग हटाएँ या “सभी टैग बदलें” चुनें।",
+      "changeTags": "टैग बदलें",
+      "changeCategory": "श्रेणी बदलें",
+      "applyChanges": "बदलाव लागू करें",
+      "action": "कार्रवाई",
+      "addTags": "टैग जोड़ें",
+      "removeTags": "टैग हटाएँ",
+      "replaceAllTags": "सभी टैग बदलें",
+      "updateSelectedOther": "चुने गए {count} टेम्प्लेट अपडेट करें।",
+      "partialFailure": "{count} टेम्प्लेट अपडेट नहीं हो सके। केवल इन्हीं को फिर से अपडेट करने के लिए दोबारा लागू करें।"
+    },
+    "templateFilePicker": {
+      "vNTFile": "VNT फ़ाइल",
+      "flowFile": "FLOW फ़ाइल",
+      "aFlowFile": "एक FLOW फ़ाइल",
+      "coverImage": "कवर का चित्र",
+      "previewVideo": "झलक वाला वीडियो",
+      "vNT": "VNT",
+      "aVNTFile": "एक VNT फ़ाइल",
+      "anImage": "चित्र",
+      "aVideo": "एक वीडियो",
+      "supportsVNTKindCoverImagesVideosOneFileOnlyLoadingUploadSettings": "समर्थित: {vNTKindCoverImagesVideos}। केवल एक फ़ाइल।{loadingUploadSettings}",
+      "browseFileLabelsKind": "{fileLabelsKind} ब्राउज़ करें"
+    },
+    "templateMetadataFields": {
+      "durationS": "अवधि (सेकंड)",
+      "duration": "अवधि",
+      "enterTheNumberOfReplaceableClipsInTheTemplate": "टेम्प्लेट में बदली जा सकने वाली क्लिप की संख्या दर्ज करें।",
+      "clips": "क्लिप",
+      "clipsMustBeAWholeNumberOf0OrGreater": "क्लिप की संख्या 0 या उससे बड़ी पूर्ण संख्या होनी चाहिए।"
+    },
+    "templatesPage": {
+      "template": "टेम्पलेट",
+      "publish": "प्रकाशित करें",
+      "deleteCountPluralOneTemplateOtherTemplates": "{count, plural, other {टेम्प्लेट हटाएँ}}",
+      "deleteCountSelectedCountPluralOneTemplateOtherTemplatesThisAction": "चुने गए {count} टेम्प्लेट हटाएँ? इस कार्रवाई को वापस नहीं लिया जा सकता।",
+      "changesProcessedButTheListCouldNotBeRefreshedStringCause": "बदलाव लागू हो गए, लेकिन सूची रीफ़्रेश नहीं हो सकी: {stringCause}",
+      "orderSavedButTheListCouldNotBeRefreshedStringCause": "क्रम सहेजा गया, लेकिन सूची रीफ़्रेश नहीं हो सकी: {stringCause}",
+      "collections": "संग्रह",
+      "searchTemplates": "टेम्प्लेट खोजें",
+      "all": "सभी",
+      "noCategory": "बिना श्रेणी",
+      "addTemplate": "टेम्प्लेट जोड़ें",
+      "templates": "टेम्प्लेट",
+      "loadingTemplates": "लोड हो रहा है टेम्पलेट",
+      "order": "क्रम",
+      "select": "चुनें",
+      "actions": "कार्रवाइयाँ",
+      "couldNotLoadTemplates": "टेम्प्लेट लोड नहीं हो सके।",
+      "noTemplates": "कोई टेम्पलेट नहीं",
+      "addYourFirstTemplateToGetStarted": "शुरू करने के लिए अपना पहला टेम्प्लेट जोड़ें।",
+      "tryAdjustingTheFiltersOrUsingADifferentSearchTerm": "फ़िल्टर बदलें या कोई दूसरा खोज शब्द आज़माएँ।",
+      "templatesTable": "टेम्प्लेट की सूची",
+      "selectAllTemplatesOnThisPage": "इस पृष्ठ पर सभी टेम्पलेट चुनें",
+      "preview": "प्रीव्यू",
+      "deleteTemplate": "टेम्प्लेट हटाएँ",
+      "deleteTitleThisActionCannotBeUndone": "“{title}” हटाएँ? इस कार्रवाई को वापस नहीं लिया जा सकता।",
+      "editTemplate": "टेम्प्लेट संपादित करें",
+      "properties": "गुण",
+      "templateNameIsRequired": "टेम्प्लेट का नाम दर्ज करें।",
+      "templateName": "टेम्प्लेट का नाम",
+      "files": "फ़ाइलें",
+      "couldNotLoadUploadSettings": "अपलोड की सेटिंग लोड नहीं हो सकीं।",
+      "changesSavedButTheListCouldNotBeRefreshedStringCause": "बदलाव सहेज दिए गए, लेकिन सूची रीफ़्रेश नहीं हो सकी: {stringCause}",
+      "reorderTitle": "{title} का क्रम बदलें",
+      "selectTitle": "{title} चुनें",
+      "publishTitle": "{title} प्रकाशित करें",
+      "actionsForTitle": "{title} की कार्रवाइयाँ",
+      "templatesMatchTheTagUnsortedNewTemplatesAppearBeforeManuallySortedTemplates": "“{keyword}” टैग वाले टेम्प्लेट दिखते हैं। जिन नए टेम्प्लेट का क्रम तय नहीं किया गया है, वे हाथ से क्रम में रखे गए टेम्प्लेट से पहले दिखाई देते हैं।",
+      "bulkUpdateFailure": "{count} टेम्प्लेट अपडेट नहीं हो सके। इन्हें फिर से अपडेट करें।"
+    },
+    "uploadTemplateDialog": {
+      "addTemplate": "टेम्प्लेट जोड़ें",
+      "properties": "गुण",
+      "templateNameIsRequired": "टेम्प्लेट का नाम दर्ज करें।",
+      "templateName": "टेम्प्लेट का नाम",
+      "templateType": "टेम्प्लेट का प्रकार",
+      "video": "वीडियो",
+      "photo": "फ़ोटो",
+      "filesUploadWhenSelectedAddCreatesTheTemplateAfterUploadsFinish": "फ़ाइल चुनते ही अपलोड शुरू हो जाता है। अपलोड पूरा होने पर “जोड़ें” से टेम्प्लेट बनाएँ।",
+      "files": "फ़ाइलें",
+      "couldNotLoadUploadSettings": "अपलोड की सेटिंग लोड नहीं हो सकीं।"
+    },
+    "useTemplateUploads": {
+      "uploadFailedPleaseTryAgain": "अपलोड विफल. कृपया कोशिश करें फिर."
+    },
+    "usePreviewDuration": {
+      "durationDetectedFromThePreviewVideoYouCanAdjustItIfNeeded": "झलक वाले वीडियो से अवधि मिली। ज़रूरत हो तो इसे बदलें।",
+      "couldNotReadPreviewDurationEnterItManually": "झलक वाले वीडियो की अवधि नहीं मिली। इसे हाथ से दर्ज करें।"
+    },
+    "logoPicker": {},
+    "imageCrop": {
+      "crop": "काटें",
+      "cropLabel": "{label} काटें",
+      "title": "चित्र काटें",
+      "help": "काटने का क्षेत्र तय करने के लिए चित्र खींचें। ज़ूम करने के लिए स्क्रॉल करें और संरेखण के लिए गाइड का इस्तेमाल करें।",
+      "aspectRatio": "पक्ष अनुपात",
+      "original": "मूल अनुपात",
+      "apply": "लागू करें",
+      "loadFailed": "इस चित्र को क्रॉप करने के लिए लोड नहीं किया जा सका। इसे फिर से अपलोड करें।",
+      "exportFailed": "चित्र को क्रॉप नहीं किया जा सका। छोटा चयन आज़माएँ या दूसरा चित्र अपलोड करें।",
+      "bannerRatio": "कवर 2:1",
+      "dragToMove": "स्थानांतरित करने के लिए खींचें",
+      "scrollToZoom": "ज़ूम करने के लिए स्क्रॉल करें"
+    },
+    "collections": {
+      "moveCollections": "Move Collections",
+      "searchCollections": "Search collections",
+      "targetCollection": "Target Collection",
+      "mixedMoveHint": "Select only Hot or only non-Hot collections to move them.",
+      "noMoveTargetHint": "Leave at least one collection in the same group unselected to move them.",
+      "hot": "Hot",
+      "notHot": "Non-Hot",
+      "collection": "Collection",
+      "hotName": "Mark {itemNameItem} as Hot",
+      "invalidHotOrder": "Hot collections must stay above non-Hot collections."
+    }
+  }
+}

@@ -1,0 +1,846 @@
+{
+  "common": {
+    "languageMenu": {
+      "label": "언어",
+      "korean": "한국어"
+    },
+    "actions": {
+      "search": "검색",
+      "clearSearchSentenceCase": "검색어 지우기",
+      "clearSearchTitleCase": "검색어 지우기",
+      "tryAgain": "다시 시도",
+      "clearFilters": "필터 초기화",
+      "clearSearch": "검색어 지우기",
+      "viewAll": "모두 보기",
+      "done": "완료",
+      "cancel": "취소",
+      "retry": "다시 시도",
+      "discardChanges": "변경 사항 취소",
+      "keepEditing": "계속 편집",
+      "saveChanges": "변경사항 저장",
+      "replace": "교체",
+      "delete": "삭제",
+      "remove": "제거",
+      "add": "추가",
+      "edit": "편집",
+      "save": "저장",
+      "deselectAll": "전체 선택 해제",
+      "selectAll": "전체 선택",
+      "moreActions": "추가 작업",
+      "clearSelection": "선택 항목 지우기",
+      "clearFiltersAndSearch": "필터 및 검색 초기화",
+      "clearTags": "태그 지우기",
+      "close": "닫기"
+    },
+    "error": {
+      "networkError": "네트워크 오류",
+      "couldnTLoad": "불러올 수 없음",
+      "pageNotFound": "404 - 페이지를 찾을 수 없음",
+      "pageNotFoundDescription": "죄송합니다. 찾으시는 페이지가 존재하지 않거나 이동되었을 수 있습니다.",
+      "couldNotLoadPage": "페이지를 불러올 수 없습니다",
+      "imageRequestFailedStatus": "이미지 요청 실패: {status}",
+      "requestFailed": "요청 실패",
+      "networkErrorPleaseTryAgainLater": "네트워크 오류가 발생했습니다. 나중에 다시 시도해 주세요.",
+      "client": {
+        "gET": "GET"
+      },
+      "request": {
+        "requestFailedStatusPleaseTryAgain": "요청 실패({status}). 다시 시도해 주세요."
+      },
+      "pleaseCheckYourConnection": "네트워크 연결을 확인해 주세요.",
+      "checkYourConnectionOrTryAgainInAMoment": "인터넷 연결을 확인하거나 잠시 후 다시 시도해 주세요.",
+      "somethingWentWrongPleaseTryAgain": "문제가 발생했습니다. 다시 시도해 주세요.",
+      "templateResponse": {
+        "invalidTemplateResponse": "템플릿 응답이 잘못되었습니다"
+      }
+    },
+    "empty": {
+      "notResults": "결과 없음",
+      "noTemplatesAvailableYet": "아직 사용할 수 있는 템플릿이 없습니다",
+      "noMatchingTemplates": "일치하는 템플릿 없음",
+      "noMatchingCollections": "일치하는 컬렉션 없음",
+      "noEmojiFoundTryAnotherKeyword": "이모지를 찾을 수 없습니다. 다른 키워드로 검색해 보세요.",
+      "weCouldnTFindAMatch": "일치하는 항목을 찾지 못했습니다",
+      "noResultsFound": "검색 결과가 없습니다.",
+      "noResults": "검색 결과 없음",
+      "newTemplatesWillAppearHereOnceTheyRePublished": "게시된 새 템플릿이 여기에 표시됩니다.",
+      "thisCollectionDoesnTHaveAnyTemplatesYet": "이 컬렉션에는 아직 템플릿이 없습니다.",
+      "youCanFindMoreTemplatesInTheVNTemplateStore": "VN 템플릿 스토어에서 더 많은 템플릿을 찾아보세요.",
+      "tryADifferentCategoryOrSearchKeyword": "다른 카테고리나 검색어를 사용해 보세요.",
+      "tryADifferentSearchKeyword": "다른 검색어로 검색해 보세요.",
+      "noMatchDescription": "다른 키워드를 사용하거나 오타를 확인하세요.<br></br><reset>{action}</reset>하면 모든 {items}을(를) 볼 수 있습니다."
+    },
+    "feedback": {
+      "loading": "불러오는 중",
+      "moreTemplates": "템플릿 더 보기",
+      "theStoreWasUpdatedRefreshThisPage": "스토어가 업데이트되었습니다. 이 페이지를 새로고침하세요.",
+      "bulkActions": "일괄 작업",
+      "pleaseTryAgain": "다시 시도해 주세요.",
+      "typeToSearchEnterToCreate": "#을 입력해 검색하고 Enter를 눌러 만드세요",
+      "loadingVariant2001303836": "불러오는 중",
+      "added": "추가됨",
+      "rootElementNotFound": "루트 요소를 찾을 수 없습니다",
+      "actions": "작업",
+      "selectedItemActions": "선택한 항목의 작업",
+      "removeLabel": "{label} 제거",
+      "iconOptional": "아이콘(선택 사항)",
+      "aboutChildren": "{children} 소개",
+      "filterByToLowerCase": "{toLowerCase} 기준으로 필터링",
+      "searchToLowerCase": "{toLowerCase} 검색",
+      "removeTag": "태그 {tag} 제거",
+      "selectAnOption": "옵션을 선택하세요",
+      "options": "옵션"
+    },
+    "validation": {
+      "eachTagCanContainUpToMaxLengthMaxLengthPluralOneCharacter": "태그는 하나당 최대 {maxLength}자까지 입력할 수 있습니다.",
+      "enterAValidNumber": "유효한 숫자를 입력하세요.",
+      "required": "{label}은(는) 필수입니다.",
+      "maxLength": "{label}은(는) 최대 {count}자까지 입력할 수 있습니다.",
+      "typeMismatch": "유효한 {label}을(를) 입력하세요.",
+      "nonNegative": "{label}은(는) 0 이상이어야 합니다.",
+      "maximum": "{label}이(가) 허용된 최대값을 초과했습니다.",
+      "invalidValue": "{label}의 값이 올바르지 않습니다.",
+      "youCanAddUpToMaxTagsMaxTagsPluralOneTagOther": "태그는 최대 {maxTags}개까지 추가할 수 있습니다."
+    },
+    "fields": {
+      "status": "상태",
+      "published": "게시됨",
+      "tags": "태그",
+      "name": "이름",
+      "description": "설명",
+      "logo": "로고",
+      "emailAddress": "이메일 주소",
+      "password": "비밀번호",
+      "title": "제목",
+      "icon": "아이콘",
+      "featured": "추천",
+      "category": "카테고리",
+      "created": "생성됨",
+      "unpublished": "미게시"
+    },
+    "nouns": {
+      "template": "{count, plural, one {템플릿} other {템플릿}}",
+      "templateTitle": "{count, plural, one {템플릿} other {템플릿}}",
+      "collection": "{count, plural, one {컬렉션} other {컬렉션}}",
+      "collectionTitle": "{count, plural, one {컬렉션} other {컬렉션}}",
+      "use": "{count, plural, one {회 사용} other {회 사용}}",
+      "useTitle": "{count, plural, one {회 사용} other {회 사용}}",
+      "clip": "{count, plural, one {클립} other {클립}}",
+      "clipTitle": "{count, plural, one {클립} other {클립}}",
+      "category": "{count, plural, one {카테고리} other {카테고리}}",
+      "categoryTitle": "{count, plural, one {카테고리} other {카테고리}}",
+      "tag": "{count, plural, one {태그} other {태그}}",
+      "tagTitle": "{count, plural, one {태그} other {태그}}",
+      "character": "{count, plural, one {자} other {자}}",
+      "characterTitle": "{count, plural, one {자} other {자}}",
+      "item": "{count, plural, one {항목} other {항목}}",
+      "itemTitle": "{count, plural, one {항목} other {항목}}",
+      "file": "{count, plural, one {파일} other {파일}}",
+      "fileTitle": "{count, plural, one {파일} other {파일}}",
+      "token": "{count, plural, one {토큰} other {토큰}}",
+      "tokenTitle": "{count, plural, one {토큰} other {토큰}}",
+      "image": "{count, plural, one {이미지} other {이미지}}",
+      "imageTitle": "{count, plural, one {이미지} other {이미지}}",
+      "video": "{count, plural, one {동영상} other {동영상}}",
+      "videoTitle": "{count, plural, one {동영상} other {동영상}}"
+    },
+    "counts": {
+      "showingTemplates": "템플릿 {total}개 중 {visible}개 표시",
+      "collectionRange": "컬렉션 {total}개 중 {start}~{end}개",
+      "selected": "{count}개 선택됨"
+    },
+    "pagination": {
+      "page": "페이지 {page}",
+      "range": "{resource} {total}개 중 {start}~{end}개",
+      "emptyRange": "0 {resource}",
+      "pagination": "페이지 번호",
+      "previousPage": "이전 페이지",
+      "nextPage": "다음 페이지",
+      "rowsPerPage": "페이지당 행 수"
+    },
+    "files": {
+      "labels": {
+        "vNTFile": "VNT 파일",
+        "coverImage": "커버 이미지",
+        "previewVideo": "미리보기 동영상"
+      },
+      "metadata": {
+        "expectedAJSONObject": "JSON 객체가 필요합니다.",
+        "theTemplateFieldMustBeAnObject": "템플릿 필드는 객체여야 합니다.",
+        "fieldMustBeANonNegativeWholeNumber": "{field}은(는) 0 이상의 정수여야 합니다.",
+        "noDurationOrClipsFoundInThisFile": "이 파일에 길이 또는 클립 정보가 없습니다."
+      },
+      "imageHelp": "이미지를 여기에 놓아 선택하거나 교체하세요. {hasLimit, select, yes {최대 {limit}. } other {}}제출 시 업로드됩니다.",
+      "itsTemplatesWillBecomeUncategorized": " 이 카테고리의 템플릿은 미분류로 변경됩니다.",
+      "dragAndDropSubjectOr": "{subject}을(를) 끌어다 놓거나",
+      "browse": "찾아보기",
+      "uploadLabel": "업로드 {label}",
+      "aFile": "a 파일",
+      "browseFiles": "파일 찾아보기"
+    },
+    "navigation": {
+      "breadcrumb": "탐색 경로",
+      "showHiddenPages": "숨겨진 페이지 표시",
+      "hiddenPages": "숨김 페이지"
+    },
+    "emoji": {
+      "searchEmoji": "이모지 검색",
+      "clearIcon": "지우기 아이콘",
+      "chooseEmoji": "이모지 선택",
+      "searchByNameOrKeywordThenSelectAnEmoji": "이름이나 키워드로 검색한 후 이모지를 선택하세요.",
+      "emojiIcons": "이모지 아이콘"
+    },
+    "notifications": {
+      "notifications": "알림",
+      "dismissNotification": "알림 닫기"
+    },
+    "media": {
+      "previewAlt": "미리보기 {alt}",
+      "closeImagePreview": "닫기 이미지 미리보기"
+    },
+    "confirm": {
+      "closeConfirmation": "확인 대화 상자 닫기",
+      "templatesWillNotBeDeleted": " 템플릿은 삭제되지 않습니다.",
+      "deleteKind": "삭제 {kind}",
+      "delete": "삭제 {slice1}",
+      "areYouSureYouWantToDeleteThisThisActionCannotBe": "이 {kind}을(를) 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다.{templatesWillNotBeDeleted}"
+    }
+  },
+  "showcase": {
+    "scrollbars": {
+      "pageScroll": "페이지 스크롤",
+      "previewScroll": "미리보기 스크롤"
+    },
+    "footer": {
+      "downloadVN": "다운로드 VN",
+      "terms": "이용 약관",
+      "privacy": "개인정보 처리방침",
+      "operatedBy": "{operator}에서 운영",
+      "support": "고객 지원"
+    },
+    "categories": {
+      "templateCategories": "템플릿 카테고리",
+      "previousCategories": "이전 카테고리",
+      "moreCategories": "카테고리 더 보기",
+      "all": "전체"
+    },
+    "tags": {
+      "popularTags": "인기 태그",
+      "loadingTags": "불러오기 태그",
+      "unableToLoadTags": "태그를 불러올 수 없습니다"
+    },
+    "placeholders": {
+      "searchCollections": "검색 컬렉션",
+      "searchByNameOrTypeForTags": "이름으로 검색하거나 태그를 찾으려면 #을 입력하세요",
+      "collection": "컬렉션"
+    },
+    "collectionHeadings": {
+      "moreCollections": "컬렉션 더 보기",
+      "allCollections": "전체 컬렉션"
+    },
+    "pagination": {
+      "pagination": "페이지 번호",
+      "previousPage": "이전 페이지",
+      "nextPage": "다음 페이지"
+    },
+    "app": {
+      "openInVN": "VN에서 열기",
+      "openInBrowser": "VN을 실행하려면 Safari 또는 시스템 브라우저에서 이 페이지를 여세요. QR 코드를 저장한 후 VN으로 가져올 수도 있습니다.",
+      "downloadVN": "VN 다운로드",
+      "qrImage": "QR 코드 이미지",
+      "saveToPhotosHelp": "이미지를 길게 누른 후 사진에 저장을 선택하세요. 이 옵션이 없으면 스크린샷을 찍으세요.",
+      "downloadHelp": "VN 앱이 없으신가요?"
+    },
+    "text": {
+      "hOT": "인기",
+      "templates": "템플릿",
+      "collections": "컬렉션",
+      "loadingCollections": "불러오기 컬렉션",
+      "trendingCollections": "인기 컬렉션",
+      "browse": "둘러보기",
+      "storeInformation": "스토어 정보",
+      "contact": "문의",
+      "duration": "길이",
+      "browseTemplates": "템플릿 둘러보기",
+      "loadingTemplates": "불러오기 템플릿",
+      "loadingTemplatesVariant167713169": "템플릿 불러오는 중…",
+      "loadMore": "더 불러오기",
+      "makeAVideoWithVNTemplates": "VN 템플릿으로 동영상 만들기",
+      "previewATemplateScanItsQRCodeInTheVNApp": "템플릿을 미리 보고 VN 앱에서 QR 코드를 스캔한 다음, 내 사진과 동영상을 추가하세요.",
+      "closeTemplateDetails": "닫기 템플릿 세부 정보",
+      "loadingPreview": "불러오는 중 미리보기…",
+      "templateInformation": "템플릿 정보",
+      "loadingTemplateDetails": "불러오기 템플릿 세부 정보",
+      "useTemplateInVN": "VN에서 템플릿 사용",
+      "useVNAppToScan": "VN 앱으로 스캔",
+      "openTheVNApp": "VN 앱 열기",
+      "scanTheQRCode": "QR 코드 스캔",
+      "addYourOwnPhotosAndVideos": "나만의 사진과 동영상을 추가하세요.",
+      "saveQRCode": "저장 QR 코드",
+      "thisTemplateIsUnpublishedPublishItBeforeSharingWithTheVN": "이 템플릿은 게시되지 않았습니다. VN 앱에 공유하기 전에 게시하세요."
+    },
+    "search": {
+      "in": "{name}에서 검색"
+    },
+    "collections": {
+      "previous": "{count, plural, one {이전 컬렉션} other {이전 컬렉션}}",
+      "next": "{count, plural, one {다음 컬렉션} other {다음 컬렉션}}"
+    },
+    "preview": {
+      "findMore": "더 많은 영감 찾기",
+      "unavailable": "Preview Unavailable",
+      "loadFailed": "Preview Couldn’t Load",
+      "loadTimeout": "Preview Couldn’t Load",
+      "loadFailureDescription": "Please check your connection and try again.",
+      "duration": "재생 시간 {value}"
+    },
+    "templateDetailPage": {
+      "vNTemplateStore": "VN 템플릿 스토어",
+      "notFound": "템플릿을 찾을 수 없습니다",
+      "notFoundDescription": "이 템플릿은 삭제되었거나 존재하지 않습니다.",
+      "templateDetails": "템플릿 세부 정보",
+      "other": "{clips} {clips, plural, one {클립} other {클립}}"
+    },
+    "showcaseLayout": {
+      "vNTemplateStore": "VN 템플릿 스토어"
+    },
+    "collectionHeader": {
+      "collection": "컬렉션"
+    },
+    "templateBrowser": {
+      "clearTag": "태그 지우기: {tag}"
+    },
+    "templateCard": {
+      "other": "사용 횟수 {applyNum}"
+    },
+    "collectionCards": {
+      "otherMessagec42499a4": "{count} {count, plural, one {템플릿} other {템플릿}}"
+    },
+    "availability": {
+      "title": "스토어를 일시적으로 이용할 수 없습니다",
+      "description": "스토어를 업데이트하고 있습니다. 잠시 후 페이지를 새로고침해 주세요."
+    },
+    "collectionAbout": "{name} 소개"
+  },
+  "admin": {
+    "publication": {
+      "states": {}
+    },
+    "seo": {
+      "contentPreviewHelp": "이름, 설명, 이미지로 미리보기를 자동 생성합니다. 콘텐츠를 저장하고 게시하면 공개 페이지가 업데이트됩니다.",
+      "contentPreviewUnavailable": "스토어 정보를 불러오지 못했습니다. 콘텐츠는 저장할 수 있습니다."
+    },
+    "settings": {
+      "softwareUpdates": "소프트웨어 업데이트",
+      "currentVersion": "현재 버전",
+      "updateCheckUnavailable": "지금은 업데이트를 확인할 수 없습니다.",
+      "updateAvailable": "버전 {version}을 사용할 수 있습니다.",
+      "upToDate": "최신 버전을 실행 중입니다.",
+      "checkingForUpdates": "업데이트 확인 중…",
+      "viewReleaseNotes": "릴리스 노트 보기",
+      "upgradeOnAWS": "AWS에서 업그레이드",
+      "confirmAwsUpgrade": "{version}(으)로 업그레이드하시겠습니까?",
+      "confirmAwsUpgradeBody": "스토어 데이터를 백업합니다. 업데이트 중에는 스토어를 잠시 이용할 수 없습니다.",
+      "startAwsUpgrade": "업그레이드 시작",
+      "awsUpgradeStatus": "업그레이드 상태",
+      "awsUpgradeQueued": "대기 중",
+      "awsUpgradeRunning": "스토어 업데이트 중…",
+      "awsUpgradeStack": "AWS 스택 확인 중…",
+      "awsUpgradeReconnecting": "다시 연결 중…",
+      "awsUpgradeSucceeded": "업데이트 완료",
+      "awsUpgradeFailed": "업데이트 실패",
+      "releaseNotesTitle": "버전 {version} 릴리스 노트",
+      "closeReleaseNotes": "닫기",
+      "eGClaudeCodeLaptop": "예: Claude Code - 노트북",
+      "storeNameIsRequired": "스토어 이름을 입력하세요.",
+      "neverUsed": "사용한 적 없음",
+      "revokeToken": "토큰 폐기",
+      "revoke": "폐기",
+      "aPIAccess": "API 액세스",
+      "createNew": "Create New",
+      "copy": "Copy",
+      "copied": "Copied",
+      "copyUrl": "Copy {label}",
+      "mcpServerHelpTitle": "Connect an MCP client",
+      "mcpServerHelp": "Add this URL to your MCP client. Select Streamable HTTP and enter your API token as the bearer token.",
+      "viewMcpSetupGuide": "View MCP Setup Guide",
+      "restApiDescription": "For scripts and integrations.",
+      "viewOpenApiDocument": "View OpenAPI Document",
+      "useAnAPITokenToManageThisStoreFromAIAssistants": "AI 어시스턴트(MCP)나 자체 스크립트(REST API)로 이 스토어를 관리하려면 API 토큰을 사용하세요.",
+      "aPIBaseURL": "API 기본 URL",
+      "sendTheTokenAsAuthorizationBearerToken": "다음 형식으로 토큰을 보내세요: Authorization: Bearer '<token>'",
+      "mCPServerURL": "MCP 서버 URL",
+      "openAPIDocument": "OpenAPI 문서",
+      "aPIDocs": "API 문서",
+      "tokens": "토큰",
+      "noAPITokensYetMCPAndAPIAccessAreOff": "아직 API 토큰이 없습니다. MCP 및 API 액세스가 꺼져 있습니다.",
+      "aPITokens": "API 토큰",
+      "created": "· 생성",
+      "lastUsed": "· 마지막 사용",
+      "revoking": "폐기 중…",
+      "createToken": "토큰 만들기",
+      "tokenCreated": "토큰이 생성되었습니다",
+      "copyThisTokenNowYouWonTBeAbleToSee": "토큰을 지금 복사하세요. 나중에는 다시 볼 수 없습니다.",
+      "token": "토큰",
+      "copyToken": "토큰 복사",
+      "rESTAPI": "REST API",
+      "sendTheTokenInTheAuthorizationHeader": "Authorization 헤더에 토큰을 넣어 보내세요:",
+      "command": "명령어",
+      "copyCommand": "명령어 복사",
+      "mCP": "MCP",
+      "addTheStoreToClaudeCode": "Claude Code에 스토어를 추가하려면:",
+      "orAddItToCursorSCursorMcpJson": "또는 Cursor의 .cursor/mcp.json에 추가하세요:",
+      "configuration": "설정",
+      "copyConfiguration": "설정 복사",
+      "createTokenVariant239932917": "토큰 만들기",
+      "tokenNameIsRequired": "토큰 이름을 입력하세요.",
+      "tokenName": "토큰 이름",
+      "retrySettings": "다시 시도 설정",
+      "storeInformation": "스토어 정보",
+      "changeIcon": "아이콘 변경",
+      "resetLogo": "재설정",
+      "jPGOrPNGUpTo10MB512X512Px": "JPG 또는 PNG, 최대 10MB. 512 x 512px 권장.",
+      "chooseANonEmptyJPGOrPNGWithinTheUploadLimit": "업로드 제한(최대 10MB) 내에서 비어 있지 않은 JPG 또는 PNG를 선택하세요.",
+      "contactLink": "연락처 링크",
+      "termsOfServiceURL": "서비스 약관 URL",
+      "privacyPolicyURL": "개인정보 처리방침 URL",
+      "copyrightText": "저작권 텍스트",
+      "enterCopyrightTextInsteadOfAURL": "URL 대신 저작권 텍스트를 입력하세요.",
+      "identityContact": "스토어 정보 및 연락처",
+      "store": "스토어",
+      "useAnHTTPSOrMailtoLinkLeaveBlankToHide": "HTTP(S) 또는 mailto 링크를 사용하세요. 숨기려면 비워 두세요.",
+      "useAnHTTPSLinkLeaveBlankToHide": "HTTP(S) 링크를 사용하세요. 숨기려면 비워 두세요.",
+      "legalCopyright": "법적 고지 및 저작권",
+      "optionalCopyrightTextDisplayedInTheStoreFooter": "스토어 하단에 표시할 저작권 문구입니다. 입력하지 않아도 됩니다.",
+      "optionalHTTPSURLLeaveBlankToHide": "선택적 HTTP(S) URL입니다. 숨기려면 비워 두세요.",
+      "discardChanges": "변경사항을 버리시겠습니까?",
+      "unsavedChanges": "저장하지 않은 변경사항",
+      "yourUnsavedChangesWillBeLost": "저장하지 않은 변경사항은 사라집니다.",
+      "settingsSections": "설정 항목",
+      "integrations": "연동",
+      "pleaseTryAgain": "다시 시도해 주세요.",
+      "vNAppConnection": "VN 앱 연결",
+      "hostAddress": "호스트 주소",
+      "useThisAddressToConnectTheVNAppToYourStore": "이 주소를 사용해 VN 앱을 스토어에 연결하세요.",
+      "storeKey": "스토어 키",
+      "replacingTheKeyDisconnectsAppsUsingTheCurrentKey": "키를 교체하면 기존 키를 사용하는 앱의 연결이 끊어집니다.",
+      "configured": "설정됨",
+      "notConfigured": "설정되지 않음",
+      "replaceStoreKey": "스토어 키 교체",
+      "replaceTheStoreKeyTheCurrentKeyWillStopWorkingImmediately": "스토어 키를 교체하시겠습니까? 현재 키는 즉시 사용할 수 없게 됩니다.",
+      "generateAndReplaceKey": "키를 생성하고 교체",
+      "newStoreKey": "새 스토어 키",
+      "copyThisKeyNowItIsShownOnlyOnceUpdateThe": "이 키를 지금 복사하세요. 한 번만 표시됩니다. VN 앱에 새 키를 입력하세요.",
+      "copyKey": "키 복사",
+      "general": "일반",
+      "aPIMCP": "API & MCP",
+      "theServerDidNotReturnAPublicImageAddressRetryThe": "서버가 공개 이미지 주소를 반환하지 않았습니다. 다시 업로드하세요.",
+      "couldNotUploadImage": "이미지를 업로드하지 못했습니다.",
+      "optionalChooseAnImageToUploadReplaceOrRemoveLeaveBlank": "선택 사항입니다. 이미지를 업로드하거나 교체하거나 제거할 수 있습니다. 비워 두면 페이지 이미지를 사용합니다.",
+      "couldNotLoadUploadSettings": "업로드 설정을 불러오지 못했습니다.",
+      "searchPreview": "검색 미리보기",
+      "footerDetails": "Add the details you want to show in your store's footer.",
+      "information": {
+        "operator": "Store Operator",
+        "terms": "Terms of Service URL",
+        "privacy": "Privacy Policy URL",
+        "contact": "Support Contact"
+      },
+      "supportPlaceholder": "Email address or support page URL",
+      "invalidSupport": "Enter a valid email address or a URL starting with http:// or https://.",
+      "informationPlaceholders": {
+        "operator": "Company, team, or individual name",
+        "terms": "e.g. https://example.com/terms",
+        "privacy": "e.g. https://example.com/privacy"
+      },
+      "invalidUrl": "Enter a valid URL starting with http:// or https://."
+    },
+    "adminApplication": {
+      "pageNotFound": "페이지를 찾을 수 없습니다."
+    },
+    "authComponents": {
+      "vNTemplateStore": "VN 템플릿 스토어"
+    },
+    "authProvider": {
+      "adminAuthIsUnavailable": "관리자 인증을 사용할 수 없습니다"
+    },
+    "initialPasswordPage": {
+      "theNewPasswordsDoNotMatch": "새 비밀번호가 일치하지 않습니다.",
+      "changeYourInitialPassword": "초기 비밀번호 변경",
+      "chooseANewPasswordWithAtLeast8Characters": "8자 이상의 새 비밀번호를 입력하세요.",
+      "currentPassword": "현재 비밀번호",
+      "newPassword": "새 비밀번호",
+      "confirmNewPassword": "새 비밀번호 확인",
+      "changePassword": "비밀번호 변경"
+    },
+    "loginPage": {
+      "usernameOrEmail": "사용자 이름 또는 이메일",
+      "hidePassword": "비밀번호 숨기기",
+      "showPassword": "비밀번호 표시",
+      "rememberMe": "로그인 상태 유지",
+      "signingIn": "로그인 중…",
+      "signIn": "로그인"
+    },
+    "adminModal": {
+      "closeDialog": "대화 상자 닫기"
+    },
+    "adminSidePanel": {
+      "closePanel": "패널 닫기"
+    },
+    "uploadedFileCard": {
+      "change": "변경",
+      "changeActionLabel": "{actionLabel} 변경",
+      "removeActionLabel": "{actionLabel} 제거",
+      "labelUploadProgress": "{label} 업로드 진행률"
+    },
+    "adminAccountMenu": {
+      "couldNotSignOut": "로그아웃하지 못했습니다.",
+      "administrator": "관리자",
+      "account": "계정",
+      "accountSettings": "계정 설정",
+      "signOut": "로그아웃",
+      "accountMenuForEmailName": "{emailName} 계정 메뉴"
+    },
+    "adminLayout": {
+      "categories": "카테고리",
+      "templates": "템플릿",
+      "collections": "컬렉션",
+      "settings": "설정",
+      "administrationSidebar": "관리자 사이드바",
+      "vNTemplateStore": "VN 템플릿 스토어",
+      "collapseNavigation": "탐색 메뉴 접기",
+      "expandNavigation": "탐색 메뉴 펼치기",
+      "adminNavigation": "관리자 탐색 메뉴",
+      "closeNavigation": "탐색 메뉴 닫기"
+    },
+    "accountPage": {
+      "theNewPasswordsDoNotMatch": "새 비밀번호가 일치하지 않습니다.",
+      "account": "계정",
+      "profile": "프로필",
+      "emailAddress": "이메일 주소",
+      "security": "보안",
+      "currentPassword": "현재 비밀번호",
+      "newPassword": "새 비밀번호",
+      "useAtLeast8Characters": "8자 이상 입력하세요.",
+      "confirmPassword": "비밀번호 확인",
+      "updatePassword": "비밀번호 업데이트"
+    },
+    "bannerPanel": {
+      "titleImageAndTargetAreRequired": "제목, 이미지, 연결 대상은 필수입니다.",
+      "editBanner": "배너 편집",
+      "addBanner": "배너 추가",
+      "applyChanges": "변경사항 적용",
+      "properties": "속성",
+      "buttonText": "버튼 텍스트",
+      "files": "파일",
+      "bannerImage": "배너 이미지"
+    },
+    "bannerTargetPicker": {
+      "unavailableTargetId": "사용할 수 없는 대상(#{id})",
+      "targetType": "연결 대상 유형",
+      "collection": "컬렉션",
+      "template": "템플릿",
+      "target": "연결 대상",
+      "onlyPublishedTargetsAvailableToVisitorsWillAppearInThePublic": "방문자가 볼 수 있는 게시된 항목만 공개 배너에 표시됩니다.",
+      "selectATarget": "연결 대상 선택",
+      "theSavedTargetIsUnavailableChooseAnotherTargetBeforeSaving": "저장한 연결 대상을 사용할 수 없습니다. 다른 대상을 선택한 후 저장하세요."
+    },
+    "categoriesPage": {
+      "templates": "템플릿",
+      "visibility": "공개 상태",
+      "categories": "카테고리",
+      "searchCategories": "카테고리 검색",
+      "addCategory": "카테고리 추가",
+      "loadingCategories": "불러오기 카테고리",
+      "order": "순서",
+      "select": "선택",
+      "actions": "작업",
+      "couldNotLoadCategories": "카테고리를 불러오지 못했습니다.",
+      "noCategories": "카테고리가 없습니다",
+      "tryAdjustingTheFiltersOrUsingADifferentSearchTerm": "필터를 조정하거나 다른 검색어를 사용해 보세요.",
+      "addACategoryToYourVnTemplatesStore": "VN 템플릿 스토어에 카테고리를 추가하세요.",
+      "categoriesTable": "카테고리 목록",
+      "selectAllCategories": "모든 카테고리 선택",
+      "deleteCategory": "카테고리 삭제",
+      "deleteNameItsCountPluralOneTemplateOtherTemplatesWillBecome": "‘{name}’을(를) 삭제하시겠습니까? {count, plural, other {템플릿 #개}}가 미분류로 바뀝니다. 이 작업은 취소할 수 없습니다.",
+      "reorderName": "{name} 순서 변경",
+      "selectName": "{name} 선택",
+      "showName": "{name} 표시",
+      "actionsForName": "{name}의 작업"
+    },
+    "categoryBulkActions": {
+      "move": "Move",
+      "moveToTop": "Move to Top",
+      "moveToBottom": "Move to Bottom",
+      "moveToPosition": "Move to Position",
+      "moveDialogTitle": "Move Categories",
+      "moveBeforeDescription": "Select a category to move the selected categories before it.",
+      "targetCategory": "Target Category",
+      "noMatchingCategories": "No matching categories.",
+      "countCategoriesCouldNotBeUpdatedRetryTheSelectedCategories": "카테고리 {count}개를 업데이트하지 못했습니다. 해당 카테고리를 다시 업데이트해 주세요.",
+      "deleteCategories": "카테고리 삭제",
+      "deleteCountSelectedCategoriesTheirTemplatesWillBecomeUncategorizedThisAction": "선택한 카테고리 {count}개를 삭제하시겠습니까? 포함된 템플릿은 미분류로 바뀝니다. 이 작업은 취소할 수 없습니다.",
+      "selectedCategoryActions": "선택한 카테고리의 작업",
+      "showVisibility": "공개로 설정",
+      "hiddenVisibility": "숨김으로 설정",
+      "changesProcessedButCategoriesCouldNotBeRefreshedPleaseRetryLoadingThe": "변경을 처리했지만 카테고리 목록을 새로 고치지 못했습니다. 다시 불러와 주세요."
+    },
+    "categoryPanel": {
+      "editCategory": "카테고리 편집",
+      "addCategory": "카테고리 추가",
+      "properties": "속성",
+      "categoryNameIsRequired": "카테고리 이름을 입력하세요.",
+      "categoryName": "카테고리 이름",
+      "visibility": "공개 상태",
+      "templatesSelectedFromAnotherCategoryMoveHereWhenYouSaveChanges": "저장하면 다른 카테고리에서 선택한 템플릿이 여기로 이동합니다.",
+      "templates": "템플릿"
+    },
+    "templatePickerPopover": {
+      "selectedTemplates": "선택한 템플릿",
+      "selectTemplates": "템플릿 선택",
+      "select": "선택",
+      "searchTemplates": "검색 템플릿",
+      "templates": "템플릿",
+      "noTemplatesYet": "아직 템플릿이 없습니다.",
+      "untitledTemplate": "제목 없는 템플릿"
+    },
+    "collectionPanel": {
+      "nameAndKeywordAreRequiredTheKeywordCannotContainAComma": "이름과 키워드를 입력하세요. 키워드에는 쉼표를 사용할 수 없습니다.",
+      "editCollection": "컬렉션 편집",
+      "addCollection": "컬렉션 추가",
+      "properties": "속성",
+      "templatesBelongToThisCollectionWhenOneOfTheirTagsMatches": "태그 중 하나가 이 키워드와 일치하는 템플릿이 이 컬렉션에 포함됩니다.",
+      "files": "파일",
+      "coverImage": "커버 이미지",
+      "coverImageDescription": "컬렉션 카드와 컬렉션 페이지 상단에 표시됩니다.",
+      "longDescription": "Long Description"
+    },
+    "collectionTemplatesPage": {
+      "collectionNotFound": "컬렉션을 찾을 수 없습니다",
+      "couldNotLoadCollection": "컬렉션을 불러오지 못했습니다.",
+      "loadingCollectionTemplates": "불러오기 컬렉션 템플릿",
+      "template": "템플릿",
+      "publish": "게시",
+      "actions": "작업"
+    },
+    "useCollectionTemplates": {
+      "collectionNotFound": "컬렉션을 찾을 수 없습니다.",
+      "theOrderWasSavedButTheListCouldNotBeRefreshed": "순서를 저장했지만 목록을 새로 고치지 못했습니다. 다시 시도해 주세요."
+    },
+    "bulkContentActions": {
+      "markAsHot": "Mark as Hot",
+      "removeHot": "Remove Hot",
+      "publish": "게시",
+      "unpublish": "게시 취소",
+      "feature": "추천으로 설정",
+      "unfeature": "추천 해제"
+    },
+    "contentImageField": {
+      "chooseANonEmptyImageWithinTheUploadLimit": "내용이 있고 업로드 용량 제한 이내인 이미지를 선택하세요.",
+      "anImage": "이미지",
+      "chooseImage": "이미지 선택",
+      "chooseOneImageFor": "{label}에 사용할 이미지 한 장을 선택하세요.",
+      "useImage": "이미지 사용",
+      "cancelSelection": "선택 취소",
+      "supportsImagesOneImageOnlyLoadingUploadSettings": "이미지는 한 장만 지원합니다.{loadingUploadSettings}"
+    },
+    "contentTable": {
+      "templates": "템플릿",
+      "target": "연결 대상",
+      "collections": "컬렉션",
+      "banners": "배너",
+      "order": "순서",
+      "selectAllFilteredItems": "필터에 맞는 항목 모두 선택",
+      "banner": "배너",
+      "actions": "작업",
+      "noBannerImage": "배너 이미지 없음",
+      "reorderItemNameItem": "{itemNameItem} 순서 변경",
+      "selectItemNameItem": "{itemNameItem} 선택",
+      "itemNameItemBanner": "{itemNameItem} 배너",
+      "templateCountTemplatesInItemNameItem": "‘{itemNameItem}’에 템플릿 {templateCount}개",
+      "publishItemNameItem": "{itemNameItem} 게시",
+      "featureItemNameItem": "{itemNameItem}을(를) 추천으로 설정",
+      "actionsForItemNameItem": "{itemNameItem}의 작업"
+    },
+    "keywordField": {
+      "typeToSearchTags": "#을 입력해 태그 검색",
+      "theKeywordCannotContainAComma": "키워드에는 쉼표를 사용할 수 없습니다.",
+      "keyword": "키워드"
+    },
+    "managedContentPage": {
+      "collections": "컬렉션",
+      "banners": "배너",
+      "collection": "컬렉션",
+      "banner": "배너",
+      "deleteLengthSingularTitle": "{lengthSingularTitle} 삭제",
+      "deleteCountSelectedToLowerCaseMessage": "선택한 {toLowerCase} {count}개를 삭제하시겠습니까?{message}",
+      "all": "전체",
+      "notFeatured": "추천되지 않음",
+      "templates": "템플릿",
+      "target": "연결 대상",
+      "tryAdjustingTheFiltersOrUsingADifferentSearchTerm": "필터를 조정하거나 다른 검색어를 사용해 보세요.",
+      "addACollectionToGroupTemplatesByKeyword": "키워드로 템플릿을 묶을 컬렉션을 추가하세요.",
+      "addSingular": "{singular} 추가",
+      "noTitle": "{title} 없음",
+      "loadingToLowerCase": "{toLowerCase} 불러오는 중",
+      "order": "순서",
+      "select": "선택",
+      "published": "게시됨",
+      "add": "{singular} 추가"
+    },
+    "useContentList": {
+      "couldNotReloadTheListAnySavedChangesRemainSavedPlease": "목록을 다시 불러오지 못했습니다. 저장한 변경사항은 유지됩니다. 다시 시도해 주세요.",
+      "anotherOperationIsStillInProgress": "다른 작업이 진행 중입니다."
+    },
+    "apiAccessSection": {
+      "whatCopied": "{what} 복사 완료.",
+      "revokeNameAppsAndAssistantsUsingThisTokenWillStopWorking": "‘{name}’을(를) 폐기하시겠습니까? 이 토큰을 사용하는 앱과 어시스턴트는 즉시 액세스할 수 없게 됩니다.",
+      "nameWasRevoked": "‘{name}’을(를) 폐기했습니다.",
+      "revokeName": "{name} 폐기",
+      "youCanHaveUpToTokensRevokeOneToCreateAnother": "토큰은 최대 {tOKENLIMIT}개까지 만들 수 있습니다. 새로 만들려면 기존 토큰을 하나 폐기하세요."
+    },
+    "categorySelect": {
+      "selectACategory": "카테고리 선택",
+      "noCategory": "미분류"
+    },
+    "sampleMetadataImport": {
+      "chooseAJSONMetadataFileSmallerThan1MB": "1 MB 미만의 JSON 메타데이터 파일을 선택하세요.",
+      "invalidJSONFile": "올바르지 않음 JSON 파일",
+      "couldNotReadMetadata": "메타데이터를 읽지 못했습니다.",
+      "manualEditsTakePriorityOverSampleJsonPreviewDurationIsUsed": "수동 편집 값이 sample.json보다 우선합니다. 길이가 지정되지 않은 경우에만 미리보기 길이를 사용합니다.",
+      "metadata": "메타데이터",
+      "importMetadata": "메타데이터 가져오기",
+      "chooseOneJSONMetadataFile": "JSON 메타데이터 파일 하나를 선택하세요.",
+      "change": "변경",
+      "aJSONFile": "a JSON 파일",
+      "supportsJSONOneFileOnlyMax1MB": "JSON 지원. 파일 한 개, 최대 1 MB.",
+      "importSampleJson": "sample.json 가져오기",
+      "importedNameManualEditsArePreserved": "{name}을(를) 가져왔습니다. 수동 편집 내용은 유지됩니다."
+    },
+    "templateBulkActions": {
+      "selectedTemplateActions": "선택한 템플릿의 작업",
+      "publish": "게시",
+      "unpublish": "게시 취소"
+    },
+    "templateBulkEditDialog": {
+      "clearCategory": "Clear Category",
+      "tooManyTags": "Each template can have up to 30 tags. Remove tags before applying changes.",
+      "someTemplatesWouldExceed30TagsRemoveTagsOrUseReplace": "일부 템플릿의 태그가 30개를 초과합니다. 태그를 제거하거나 ‘모든 태그 교체’를 사용하세요.",
+      "changeTags": "변경 태그",
+      "changeCategory": "카테고리 변경",
+      "applyChanges": "변경사항 적용",
+      "action": "템플릿",
+      "addTags": "추가 태그",
+      "removeTags": "제거 태그",
+      "replaceAllTags": "모든 태그 교체",
+      "updateSelectedOther": "선택한 템플릿 {count}개를 업데이트합니다.",
+      "partialFailure": "템플릿 {count}개를 업데이트하지 못했습니다. 다시 적용하면 실패한 템플릿만 재시도합니다."
+    },
+    "templateFilePicker": {
+      "vNTFile": "VNT 파일",
+      "flowFile": "FLOW 파일",
+      "aFlowFile": "FLOW 파일",
+      "coverImage": "표지 이미지",
+      "previewVideo": "미리보기 동영상",
+      "vNT": "VNT",
+      "aVNTFile": "VNT 파일",
+      "anImage": "이미지",
+      "aVideo": " 동영상",
+      "supportsVNTKindCoverImagesVideosOneFileOnlyLoadingUploadSettings": "{vNTKindCoverImagesVideos} 지원. 파일은 하나만 선택할 수 있습니다.{loadingUploadSettings}",
+      "browseFileLabelsKind": "{fileLabelsKind} 찾아보기"
+    },
+    "templateMetadataFields": {
+      "durationS": "길이(초)",
+      "duration": "길이",
+      "enterTheNumberOfReplaceableClipsInTheTemplate": "템플릿에서 교체할 수 있는 클립 수를 입력하세요.",
+      "clips": "클립",
+      "clipsMustBeAWholeNumberOf0OrGreater": "클립 수는 0 이상의 정수여야 합니다."
+    },
+    "templatesPage": {
+      "template": "템플릿",
+      "publish": "게시",
+      "deleteCountPluralOneTemplateOtherTemplates": "{count, plural, other {템플릿 삭제}}",
+      "deleteCountSelectedCountPluralOneTemplateOtherTemplatesThisAction": "선택한 템플릿 {count}개를 삭제하시겠습니까? 이 작업은 취소할 수 없습니다.",
+      "changesProcessedButTheListCouldNotBeRefreshedStringCause": "변경을 처리했지만 목록을 새로 고치지 못했습니다: {stringCause}",
+      "orderSavedButTheListCouldNotBeRefreshedStringCause": "순서를 저장했지만 목록을 새로 고치지 못했습니다: {stringCause}",
+      "collections": "컬렉션",
+      "searchTemplates": "템플릿 검색",
+      "all": "전체",
+      "noCategory": "미분류",
+      "addTemplate": "템플릿 추가",
+      "templates": "템플릿",
+      "loadingTemplates": "불러오기 템플릿",
+      "order": "순서",
+      "select": "선택",
+      "actions": "작업",
+      "couldNotLoadTemplates": "템플릿을 불러오지 못했습니다.",
+      "noTemplates": "아니요 템플릿",
+      "addYourFirstTemplateToGetStarted": "첫 번째 템플릿을 추가해 시작하세요.",
+      "tryAdjustingTheFiltersOrUsingADifferentSearchTerm": "필터를 조정하거나 다른 검색어를 사용해 보세요.",
+      "templatesTable": "템플릿 목록",
+      "selectAllTemplatesOnThisPage": "이 페이지의 모든 템플릿 선택",
+      "preview": "미리보기",
+      "deleteTemplate": "템플릿 삭제",
+      "deleteTitleThisActionCannotBeUndone": "‘{title}’을(를) 삭제하시겠습니까? 이 작업은 취소할 수 없습니다.",
+      "editTemplate": "템플릿 편집",
+      "properties": "속성",
+      "templateNameIsRequired": "템플릿 이름을 입력하세요.",
+      "templateName": "템플릿 이름",
+      "files": "파일",
+      "couldNotLoadUploadSettings": "업로드 설정을 불러오지 못했습니다.",
+      "changesSavedButTheListCouldNotBeRefreshedStringCause": "변경사항을 저장했지만 목록을 새로 고치지 못했습니다: {stringCause}",
+      "reorderTitle": "{title} 순서 변경",
+      "selectTitle": "{title} 선택",
+      "publishTitle": "{title} 게시",
+      "actionsForTitle": "{title}의 작업",
+      "templatesMatchTheTagUnsortedNewTemplatesAppearBeforeManuallySortedTemplates": "‘{keyword}’ 태그가 있는 템플릿을 표시합니다. 정렬하지 않은 새 템플릿은 수동으로 정렬한 템플릿보다 먼저 표시됩니다.",
+      "bulkUpdateFailure": "템플릿 {count}개를 업데이트하지 못했습니다. 해당 템플릿을 다시 업데이트해 주세요."
+    },
+    "uploadTemplateDialog": {
+      "addTemplate": "템플릿 추가",
+      "properties": "속성",
+      "templateNameIsRequired": "템플릿 이름을 입력하세요.",
+      "templateName": "템플릿 이름",
+      "templateType": "템플릿 유형",
+      "video": "동영상",
+      "photo": "사진",
+      "filesUploadWhenSelectedAddCreatesTheTemplateAfterUploadsFinish": "파일을 선택하면 업로드가 시작됩니다. 완료된 후 ‘추가’를 누르면 템플릿이 생성됩니다.",
+      "files": "파일",
+      "couldNotLoadUploadSettings": "업로드 설정을 불러오지 못했습니다."
+    },
+    "useTemplateUploads": {
+      "uploadFailedPleaseTryAgain": "업로드에 실패했습니다. 다시 시도해 주세요."
+    },
+    "usePreviewDuration": {
+      "durationDetectedFromThePreviewVideoYouCanAdjustItIfNeeded": "미리보기 동영상에서 길이를 확인했습니다. 필요한 경우 조정할 수 있습니다.",
+      "couldNotReadPreviewDurationEnterItManually": "미리보기 동영상의 길이를 확인하지 못했습니다. 직접 입력하세요."
+    },
+    "logoPicker": {},
+    "imageCrop": {
+      "crop": "자르기",
+      "cropLabel": "{label} 자르기",
+      "title": "이미지 자르기",
+      "help": "이미지를 드래그해 자를 영역을 조정하세요. 스크롤로 확대하거나 축소하고 안내선을 사용해 정렬할 수 있습니다.",
+      "aspectRatio": "가로세로 비율",
+      "original": "원본 비율",
+      "apply": "적용",
+      "loadFailed": "잘라내기 위해 이미지를 불러올 수 없습니다. 다시 업로드해 주세요.",
+      "exportFailed": "이미지를 잘라낼 수 없습니다. 선택 영역을 줄이거나 다른 이미지를 업로드해 주세요.",
+      "bannerRatio": "커버 2:1",
+      "dragToMove": "드래그하여 이동",
+      "scrollToZoom": "스크롤하여 확대/축소"
+    },
+    "collections": {
+      "moveCollections": "Move Collections",
+      "searchCollections": "Search collections",
+      "targetCollection": "Target Collection",
+      "mixedMoveHint": "Select only Hot or only non-Hot collections to move them.",
+      "noMoveTargetHint": "Leave at least one collection in the same group unselected to move them.",
+      "hot": "Hot",
+      "notHot": "Non-Hot",
+      "collection": "Collection",
+      "hotName": "Mark {itemNameItem} as Hot",
+      "invalidHotOrder": "Hot collections must stay above non-Hot collections."
+    }
+  }
+}

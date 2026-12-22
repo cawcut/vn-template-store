@@ -1,0 +1,44 @@
+.admin-software-update-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.admin-software-update-notes {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.admin-software-upgrade-progress {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.admin-software-upgrade-bar {
+  height: var(--sizing-loader-bar-height);
+  overflow: hidden;
+  border-radius: var(--radius-loader-bar);
+  background: var(--color-loader-bar-track);
+}
+
+.admin-software-upgrade-bar-fill {
+  width: 35%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-primary-blue);
+  animation: admin-software-upgrade-slide var(--duration-loader-bar-shimmer)
+    ease-in-out infinite alternate;
+}
+
+@keyframes admin-software-upgrade-slide {
+  to {
+    transform: translateX(185%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-software-upgrade-bar-fill {
+    animation: none;
+  }
+}

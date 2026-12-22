@@ -1,0 +1,197 @@
+.showcase-scroll > .showcase-footer {
+  flex: none;
+}
+
+.showcase-footer {
+  /* margin-top: var(--space-32); */
+  background: var(--color-showcase-footer-bg);
+  color: var(--color-showcase-footer-text);
+}
+.showcase-footer-content {
+  max-width: var(--sizing-showcase-footer-max);
+  margin-inline: auto;
+  padding: var(--space-48) clamp(16px, 4vw, 32px);
+}
+.showcase-footer-top,
+.showcase-footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-24);
+}
+.showcase-footer-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-12) var(--space-24);
+}
+.showcase-footer-brand {
+  grid-column: 1;
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: var(--font-size-showcase-footer-brand);
+  font-weight: var(--font-weight-showcase-footer-brand);
+}
+.showcase-footer-brand .app-image {
+  flex: none;
+  object-fit: contain;
+  background: var(--color-showcase-footer-text);
+  border-radius: var(--radius-small);
+}
+.showcase-footer-description {
+  grid-column: 1;
+  grid-row: 2;
+  margin: 0;
+  color: var(--color-showcase-footer-muted);
+  line-height: 1.6;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.showcase-footer a {
+  color: var(--color-showcase-footer-muted);
+  text-decoration: none;
+}
+.showcase-footer a:hover {
+  color: var(--color-showcase-footer-text);
+}
+.showcase-footer a[data-focus-visible] {
+  outline: var(--outline-showcase-focus);
+  outline-offset: var(--space-4);
+}
+.showcase-footer-actions {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 3);
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: end;
+}
+.showcase-footer a:hover {
+  text-decoration: underline;
+}
+.showcase-footer-bottom {
+  margin-top: var(--space-8);
+  color: var(--color-showcase-footer-text);
+  font-size: var(--font-size-body);
+}
+.showcase-footer-bottom small {
+  font: inherit;
+  overflow-wrap: anywhere;
+}
+.showcase-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-12) var(--space-24);
+  margin-inline-start: auto;
+}
+@media (max-width: 600px) {
+  .showcase-footer-content {
+    padding: var(--space-32) clamp(16px, 4vw, 32px);
+  }
+  .showcase-footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .showcase-footer-top {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-8);
+  }
+  .showcase-footer-actions {
+    grid-column: 1;
+    grid-row: 3;
+    justify-self: start;
+  }
+  .showcase-footer nav {
+    margin-inline-start: 0;
+  }
+}
+
+.showcase-footer-operator {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+@media (max-width: 600px) {
+  .showcase-footer nav {
+    margin-inline-start: 0;
+  }
+}
+
+.showcase-footer-identity {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+.showcase-footer-operator {
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-regular);
+  color: var(--color-showcase-footer-muted);
+}
+
+.showcase-footer-bottom {
+  padding-inline-start: 0;
+}
+
+.showcase-footer-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-8) var(--space-24);
+}
+.showcase-footer-content > .showcase-footer-operator {
+  grid-column: 1;
+  grid-row: 2;
+  padding-inline-start: 0;
+}
+.showcase-footer-content > nav {
+  grid-column: 2;
+  grid-row: 2;
+}
+@media (max-width: 600px) {
+  .showcase-footer-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-16);
+  }
+  .showcase-footer-brand {
+    align-items: center;
+    width: 100%;
+  }
+  .showcase-footer-content > .showcase-footer-operator {
+    padding-inline-start: 0;
+    margin-top: calc(-1 * var(--space-8));
+  }
+  .showcase-footer-content > nav {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: var(--space-16);
+    margin-inline-start: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .showcase-footer-brand {
+    line-height: 1.4;
+  }
+  .showcase-footer-operator {
+    font-size: var(--font-size-body);
+    line-height: 1.5;
+  }
+  .showcase-footer nav a {
+    font-size: var(--font-size-body);
+    line-height: 1.5;
+  }
+}
+
+.showcase-footer nav a {
+  font-size: var(--font-size-body);
+}
+
+.showcase-footer-brand .app-image.showcase-footer-default-logo {
+  background: transparent;
+}

@@ -1,0 +1,46 @@
+{
+  "name": "web",
+  "private": true,
+  "version": "0.7.10",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr",
+    "preview": "vite preview",
+    "preview:showcase": "npm --prefix .. start"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "^5.108.7",
+    "@tanstack/react-query-persist-client": "^5.108.7",
+    "axios": "1.20.0",
+    "emojibase": "^17.0.0",
+    "emojibase-data": "^17.0.0",
+    "idb-keyval": "^6.3.0",
+    "lucide-react": "^1.89.0",
+    "qrcode.react": "^4.2.0",
+    "react": "^19.3.1",
+    "react-aria-components": "1.21.0",
+    "react-dom": "^19.3.1",
+    "react-easy-crop": "^6.2.5",
+    "react-router-dom": "^7.18.7",
+    "react-use": "^17.6.1",
+    "styled-components": "6.1.19",
+    "use-intl": "4.16.2",
+    "yet-another-react-lightbox": "^3.33.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^5.2.0",
+    "prettier": "3.6.0",
+    "typescript": "~5.9",
+    "vite": "^7.3.8"
+  },
+  "overrides": {
+    "styled-components": {
+      "postcss": "^8.5.23"
+    },
+    "follow-redirects": "^1.16.2"
+  }
+}

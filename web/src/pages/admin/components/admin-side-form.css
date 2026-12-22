@@ -1,0 +1,107 @@
+/* Side-panel fields retain a single column: label above control. */
+.admin-modal-side {
+  background: var(--color-admin-side-form-bg);
+}
+.admin-modal-side .admin-modal-header {
+  padding: var(--space-16) var(--space-48) var(--space-16) var(--space-16);
+}
+.admin-modal-side .admin-modal-close {
+  top: var(--space-16);
+  right: var(--space-16);
+}
+.admin-modal-side .admin-modal-body {
+  padding: 0 var(--space-16) var(--space-16);
+  gap: var(--space-16);
+}
+.admin-modal-side .category-panel-section {
+  padding: var(--space-16);
+  gap: var(--space-16);
+  border-radius: var(--radius-small);
+  background: var(--color-bg-surface);
+}
+.admin-modal-side .category-property-group,
+.admin-modal-side .content-panel-fields {
+  gap: var(--space-16);
+}
+.admin-modal-side .category-property-group + .category-property-group {
+  border-top: 0;
+  padding-top: 0;
+}
+.admin-modal-side
+  .admin-modal-body
+  .category-panel-section
+  :is(
+    .category-property-row,
+    .admin-emoji-picker,
+    .admin-input-tag,
+    .template-category-property .admin-selector,
+    .content-image-field
+  ) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-4);
+  min-width: 0;
+}
+.admin-modal-side
+  .admin-modal-body
+  .category-panel-section
+  :is(
+    label,
+    .category-property-row > span:first-child,
+    .admin-selector-label,
+    .content-image-label
+  ) {
+  padding-block: 0;
+  color: var(--color-admin-side-form-label);
+  font-size: var(--font-size-admin-side-form-label);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--space-20);
+}
+.admin-modal-side .admin-modal-body .category-property-hint {
+  padding-left: 0;
+}
+.admin-modal-side .admin-modal-body .admin-input-error,
+.admin-modal-side .admin-modal-body .template-metadata-hint {
+  grid-column: 1;
+}
+.admin-modal-side .admin-modal-footer {
+  padding: var(--space-24) var(--space-16);
+  background: var(--color-admin-side-form-bg);
+  border-top: 0;
+  gap: var(--space-8);
+}
+.admin-modal-side .admin-modal-footer > .ui-button[data-tone='neutral'] {
+  --button-bg: transparent;
+  --button-hover: var(--color-interaction-hover);
+  --button-active: var(--color-interaction-active);
+}
+
+.admin-modal-side .admin-settings-section {
+  padding-inline: var(--space-16);
+}
+.admin-modal-side .admin-modal-body .admin-settings-field {
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: var(--space-4);
+}
+.admin-modal-side .admin-settings-control > :is(input, textarea) {
+  width: 100%;
+  max-width: none;
+}
+
+.admin-modal-side .admin-settings-section .content-image-field {
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: var(--space-4);
+}
+.admin-modal-side .content-image-label {
+  padding-block: 0;
+}
+
+/* Errors must not create an implicit second column in stacked panel fields. */
+.admin-modal-side
+  .admin-modal-body
+  .category-panel-section
+  :is(.category-property-row, .admin-input-tag)
+  > :is(.admin-input-error, .admin-input-tag-error) {
+  grid-column: 1 / -1;
+}

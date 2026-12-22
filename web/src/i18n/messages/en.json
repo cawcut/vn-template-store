@@ -1,0 +1,846 @@
+{
+  "common": {
+    "languageMenu": {
+      "label": "Language",
+      "korean": "Korean (한국어)"
+    },
+    "actions": {
+      "search": "Search",
+      "clearSearchSentenceCase": "Clear search",
+      "clearSearchTitleCase": "Clear Search",
+      "tryAgain": "Try Again",
+      "clearFilters": "Clear Filters",
+      "clearSearch": "clear search",
+      "viewAll": "View All",
+      "done": "Done",
+      "cancel": "Cancel",
+      "retry": "Retry",
+      "discardChanges": "Leave Without Saving",
+      "keepEditing": "Stay",
+      "saveChanges": "Save Changes",
+      "replace": "Replace",
+      "delete": "Delete",
+      "remove": "Remove",
+      "add": "Add",
+      "edit": "Edit",
+      "save": "Save",
+      "deselectAll": "Deselect All",
+      "selectAll": "Select All",
+      "moreActions": "More Actions",
+      "clearSelection": "Clear Selection",
+      "clearFiltersAndSearch": "clear filters and search",
+      "clearTags": "Clear tags",
+      "close": "Close"
+    },
+    "error": {
+      "networkError": "Network Error",
+      "couldnTLoad": "Couldn't Load",
+      "pageNotFound": "404 - Not Found",
+      "pageNotFoundDescription": "Sorry, it appears the page you're looking for no longer exists or may have been moved.",
+      "couldNotLoadPage": "Could not load page",
+      "imageRequestFailedStatus": "Image request failed: {status}",
+      "requestFailed": "Request failed",
+      "networkErrorPleaseTryAgainLater": "Network error, please try again later.",
+      "client": {
+        "gET": "GET"
+      },
+      "request": {
+        "requestFailedStatusPleaseTryAgain": "Request failed ({status}). Please try again."
+      },
+      "pleaseCheckYourConnection": "Please check your connection.",
+      "checkYourConnectionOrTryAgainInAMoment": "Check your connection or try again in a moment.",
+      "somethingWentWrongPleaseTryAgain": "Something went wrong. Please try again.",
+      "templateResponse": {
+        "invalidTemplateResponse": "Invalid template response"
+      }
+    },
+    "empty": {
+      "notResults": "No Results",
+      "noTemplatesAvailableYet": "No templates available yet",
+      "noMatchingTemplates": "No Matching Templates",
+      "noMatchingCollections": "No Matching Collections",
+      "noEmojiFoundTryAnotherKeyword": "No emoji found. Try another keyword.",
+      "weCouldnTFindAMatch": "We Couldn't Find a Match",
+      "noResultsFound": "No results found.",
+      "noResults": "No Results",
+      "newTemplatesWillAppearHereOnceTheyRePublished": "New templates will appear here once they’re published.",
+      "thisCollectionDoesnTHaveAnyTemplatesYet": "This collection doesn’t have any templates yet.",
+      "youCanFindMoreTemplatesInTheVNTemplateStore": "You can find more templates in the VN Template Store.",
+      "tryADifferentCategoryOrSearchKeyword": "Try a different category or search keyword.",
+      "tryADifferentSearchKeyword": "Try a different search keyword.",
+      "noMatchDescription": "Try different keywords, check for typos, or<br></br><reset>{action}</reset> to see all {items}."
+    },
+    "feedback": {
+      "loading": "Loading…",
+      "moreTemplates": "More Templates",
+      "theStoreWasUpdatedRefreshThisPage": "The store was updated. Refresh this page.",
+      "bulkActions": "Bulk actions",
+      "pleaseTryAgain": "Please try again.",
+      "typeToSearchEnterToCreate": "Type # to search, Enter to create",
+      "loadingVariant2001303836": "Loading",
+      "added": "Added",
+      "rootElementNotFound": "Root element not found",
+      "actions": "Actions",
+      "selectedItemActions": "Selected item actions",
+      "removeLabel": "Remove {label}",
+      "iconOptional": "Icon (optional)",
+      "aboutChildren": "About {children}",
+      "filterByToLowerCase": "Filter by {toLowerCase}",
+      "searchToLowerCase": "Search {toLowerCase}",
+      "removeTag": "Remove {tag}",
+      "selectAnOption": "Select an option",
+      "options": "Options"
+    },
+    "validation": {
+      "eachTagCanContainUpToMaxLengthMaxLengthPluralOneCharacter": "Each tag can contain up to {maxLength} {maxLength, plural, one {character} other {characters}}.",
+      "enterAValidNumber": "Enter a valid number.",
+      "required": "{label} is required.",
+      "maxLength": "{label} must be {count} {count, plural, one {character} other {characters}} or fewer.",
+      "typeMismatch": "Enter a valid {label}.",
+      "nonNegative": "{label} must be 0 or greater.",
+      "maximum": "{label} exceeds the allowed maximum.",
+      "invalidValue": "{label} has an invalid value.",
+      "youCanAddUpToMaxTagsMaxTagsPluralOneTagOther": "You can add up to {maxTags} {maxTags, plural, one {tag} other {tags}}."
+    },
+    "fields": {
+      "status": "Status",
+      "published": "Published",
+      "tags": "Tags",
+      "name": "Name",
+      "description": "Description",
+      "logo": "Logo",
+      "emailAddress": "Email address",
+      "password": "Password",
+      "title": "Title",
+      "icon": "Icon",
+      "featured": "Featured",
+      "category": "Category",
+      "created": "Created",
+      "unpublished": "Unpublished"
+    },
+    "nouns": {
+      "template": "{count, plural, one {template} other {templates}}",
+      "templateTitle": "{count, plural, one {Template} other {Templates}}",
+      "collection": "{count, plural, one {collection} other {collections}}",
+      "collectionTitle": "{count, plural, one {Collection} other {Collections}}",
+      "use": "{count, plural, one {use} other {uses}}",
+      "useTitle": "{count, plural, one {Use} other {Uses}}",
+      "clip": "{count, plural, one {footage} other {footages}}",
+      "clipTitle": "{count, plural, one {Footage} other {Footages}}",
+      "category": "{count, plural, one {category} other {categories}}",
+      "categoryTitle": "{count, plural, one {Category} other {Categories}}",
+      "tag": "{count, plural, one {tag} other {tags}}",
+      "tagTitle": "{count, plural, one {Tag} other {Tags}}",
+      "character": "{count, plural, one {character} other {characters}}",
+      "characterTitle": "{count, plural, one {Character} other {Characters}}",
+      "item": "{count, plural, one {item} other {items}}",
+      "itemTitle": "{count, plural, one {Item} other {Items}}",
+      "file": "{count, plural, one {file} other {files}}",
+      "fileTitle": "{count, plural, one {File} other {Files}}",
+      "token": "{count, plural, one {token} other {tokens}}",
+      "tokenTitle": "{count, plural, one {Token} other {Tokens}}",
+      "image": "{count, plural, one {image} other {images}}",
+      "imageTitle": "{count, plural, one {Image} other {Images}}",
+      "video": "{count, plural, one {video} other {videos}}",
+      "videoTitle": "{count, plural, one {Video} other {Videos}}"
+    },
+    "counts": {
+      "showingTemplates": "Showing {visible} of {total} {total, plural, one {template} other {templates}}",
+      "collectionRange": "{start}–{end} of {total} {total, plural, one {collection} other {collections}}",
+      "selected": "{count} selected"
+    },
+    "pagination": {
+      "page": "Page {page}",
+      "range": "{start}–{end} of {total} {resource}",
+      "emptyRange": "0 {resource}",
+      "pagination": "Pagination",
+      "previousPage": "Previous page",
+      "nextPage": "Next page",
+      "rowsPerPage": "Rows per page"
+    },
+    "files": {
+      "labels": {
+        "vNTFile": "VNT file",
+        "coverImage": "Cover image",
+        "previewVideo": "Preview video"
+      },
+      "metadata": {
+        "expectedAJSONObject": "Expected a JSON object.",
+        "theTemplateFieldMustBeAnObject": "The template field must be an object.",
+        "fieldMustBeANonNegativeWholeNumber": "{field} must be a non-negative whole number.",
+        "noDurationOrClipsFoundInThisFile": "No duration or footages found in this file."
+      },
+      "imageHelp": "Drop an image here to select or replace it. {hasLimit, select, yes {Up to {limit}. } other {}}Uploaded when you submit.",
+      "itsTemplatesWillBecomeUncategorized": " Its templates will become uncategorized.",
+      "dragAndDropSubjectOr": "Drag and drop {subject}, or",
+      "browse": "Browse",
+      "uploadLabel": "Upload {label}",
+      "aFile": "a file",
+      "browseFiles": "Browse files"
+    },
+    "navigation": {
+      "breadcrumb": "Breadcrumb",
+      "showHiddenPages": "Show hidden pages",
+      "hiddenPages": "Hidden pages"
+    },
+    "emoji": {
+      "searchEmoji": "Search emoji",
+      "clearIcon": "Clear icon",
+      "chooseEmoji": "Choose emoji",
+      "searchByNameOrKeywordThenSelectAnEmoji": "Search by name or keyword, then select an emoji.",
+      "emojiIcons": "Emoji icons"
+    },
+    "notifications": {
+      "notifications": "Notifications",
+      "dismissNotification": "Dismiss notification"
+    },
+    "media": {
+      "previewAlt": "Preview {alt}",
+      "closeImagePreview": "Close image preview"
+    },
+    "confirm": {
+      "closeConfirmation": "Close confirmation",
+      "templatesWillNotBeDeleted": " Templates will not be deleted.",
+      "deleteKind": "Delete {kind}",
+      "delete": "Delete {slice1}",
+      "areYouSureYouWantToDeleteThisThisActionCannotBe": "Are you sure you want to delete this {kind}? This action cannot be undone.{templatesWillNotBeDeleted}"
+    }
+  },
+  "showcase": {
+    "scrollbars": {
+      "pageScroll": "Page Scroll",
+      "previewScroll": "Preview Scroll"
+    },
+    "footer": {
+      "downloadVN": "Download VN",
+      "terms": "Terms of Service",
+      "privacy": "Privacy Policy",
+      "operatedBy": "Operated by {operator}",
+      "support": "Contact Support"
+    },
+    "categories": {
+      "templateCategories": "Template categories",
+      "previousCategories": "Previous categories",
+      "moreCategories": "More categories",
+      "all": "All"
+    },
+    "tags": {
+      "popularTags": "Popular tags",
+      "loadingTags": "Loading tags",
+      "unableToLoadTags": "Unable to load tags"
+    },
+    "placeholders": {
+      "searchCollections": "Search collections",
+      "searchByNameOrTypeForTags": "Search by name or type # for tags",
+      "collection": "collection"
+    },
+    "collectionHeadings": {
+      "moreCollections": "More Collections",
+      "allCollections": "All Collections"
+    },
+    "pagination": {
+      "pagination": "Pagination",
+      "previousPage": "Previous page",
+      "nextPage": "Next page"
+    },
+    "app": {
+      "openInVN": "Open in VN",
+      "openInBrowser": "Open this page in Safari or your system browser to launch VN. You can also save the QR code and import it in VN.",
+      "downloadVN": "Download VN",
+      "qrImage": "QR Code Image",
+      "saveToPhotosHelp": "Touch and hold the image, then choose Save to Photos. If this option is unavailable, take a screenshot.",
+      "downloadHelp": "Don’t have the VN app?"
+    },
+    "text": {
+      "hOT": "HOT",
+      "templates": "Templates",
+      "collections": "Collections",
+      "loadingCollections": "Loading collections",
+      "trendingCollections": "Trending Collections",
+      "browse": "Browse",
+      "storeInformation": "Store information",
+      "contact": "Contact",
+      "duration": "Duration",
+      "browseTemplates": "Browse Templates",
+      "loadingTemplates": "Loading templates",
+      "loadingTemplatesVariant167713169": "Loading templates…",
+      "loadMore": "Load more",
+      "makeAVideoWithVNTemplates": "Make a Video with VN Templates",
+      "previewATemplateScanItsQRCodeInTheVNApp": "Preview a template, scan its QR code in the VN app, and add your own photos and videos.",
+      "closeTemplateDetails": "Close template details",
+      "loadingPreview": "Loading preview…",
+      "templateInformation": "Template information",
+      "loadingTemplateDetails": "Loading template details",
+      "useTemplateInVN": "Use Template in VN",
+      "useVNAppToScan": "Use VN app to scan",
+      "openTheVNApp": "Open the VN app",
+      "scanTheQRCode": "Scan the QR code",
+      "addYourOwnPhotosAndVideos": "Add your own photos and videos.",
+      "saveQRCode": "Save QR Code",
+      "thisTemplateIsUnpublishedPublishItBeforeSharingWithTheVN": "This template is unpublished. Publish it before sharing with the VN app."
+    },
+    "search": {
+      "in": "Search in {name}"
+    },
+    "collections": {
+      "previous": "Previous {count, plural, one {collection} other {collections}}",
+      "next": "Next {count, plural, one {collection} other {collections}}"
+    },
+    "preview": {
+      "findMore": "Find more inspiration",
+      "unavailable": "Preview Unavailable",
+      "loadFailed": "Preview Couldn't Load",
+      "loadTimeout": "Preview Couldn't Load",
+      "loadFailureDescription": "Please check your connection and try again.",
+      "duration": "Duration {value}"
+    },
+    "templateDetailPage": {
+      "vNTemplateStore": "VN Template Store",
+      "notFound": "Template Not Found",
+      "notFoundDescription": "This template has been removed or does not exist.",
+      "templateDetails": "Template details",
+      "other": "{clips} {clips, plural, one {footage} other {footages}}"
+    },
+    "showcaseLayout": {
+      "vNTemplateStore": "VN Template Store"
+    },
+    "collectionHeader": {
+      "collection": "Collection"
+    },
+    "templateBrowser": {
+      "clearTag": "Clear tag: {tag}"
+    },
+    "templateCard": {
+      "other": "{applyNum} {applyNum, plural, one {use} other {uses}}"
+    },
+    "collectionCards": {
+      "otherMessagec42499a4": "{count} {count, plural, one {template} other {templates}}"
+    },
+    "availability": {
+      "title": "Store Temporarily Unavailable",
+      "description": "The store is being updated. Please refresh the page in a moment."
+    },
+    "collectionAbout": "About {name}"
+  },
+  "admin": {
+    "publication": {
+      "states": {}
+    },
+    "seo": {
+      "contentPreviewHelp": "Generated automatically from the name, description, and image. Save your content and publish to update the public page.",
+      "contentPreviewUnavailable": "The store information could not be loaded. Your content can still be saved."
+    },
+    "settings": {
+      "softwareUpdates": "Software Updates",
+      "currentVersion": "Current Version",
+      "updateCheckUnavailable": "Unable to check for updates right now.",
+      "updateAvailable": "Version {version} is available.",
+      "upToDate": "You’re running the latest version.",
+      "checkingForUpdates": "Checking for updates…",
+      "viewReleaseNotes": "View release notes",
+      "upgradeOnAWS": "Upgrade on AWS",
+      "confirmAwsUpgrade": "Upgrade to {version}?",
+      "confirmAwsUpgradeBody": "The store backs up its data and briefly goes offline.",
+      "startAwsUpgrade": "Start Upgrade",
+      "awsUpgradeStatus": "Upgrade Status",
+      "awsUpgradeQueued": "Queued",
+      "awsUpgradeRunning": "Updating store…",
+      "awsUpgradeStack": "Checking AWS stack…",
+      "awsUpgradeReconnecting": "Reconnecting…",
+      "awsUpgradeSucceeded": "Update complete",
+      "awsUpgradeFailed": "Update failed",
+      "releaseNotesTitle": "Release Notes for {version}",
+      "closeReleaseNotes": "Close",
+      "eGClaudeCodeLaptop": "e.g. Claude Code - laptop",
+      "storeNameIsRequired": "Store name is required.",
+      "neverUsed": "Never used",
+      "revokeToken": "Revoke Token",
+      "revoke": "Revoke",
+      "aPIAccess": "API Access",
+      "createNew": "Create New",
+      "copy": "Copy",
+      "copied": "Copied",
+      "copyUrl": "Copy {label}",
+      "mcpServerHelpTitle": "Connect an MCP client",
+      "mcpServerHelp": "Add this URL to your MCP client. Select Streamable HTTP and enter your API token as the bearer token.",
+      "viewMcpSetupGuide": "View MCP Setup Guide",
+      "restApiDescription": "For scripts and integrations.",
+      "viewOpenApiDocument": "View OpenAPI Document",
+      "useAnAPITokenToManageThisStoreFromAIAssistants": "Use an API token to manage this store from AI assistants (MCP) or your own scripts (REST API).",
+      "aPIBaseURL": "API Base URL",
+      "sendTheTokenAsAuthorizationBearerToken": "Send the token as: Authorization: Bearer '<token>'",
+      "mCPServerURL": "MCP Server URL",
+      "openAPIDocument": "OpenAPI Document",
+      "aPIDocs": "API Docs",
+      "tokens": "Tokens",
+      "noAPITokensYetMCPAndAPIAccessAreOff": "No API tokens yet. MCP and API access are off.",
+      "aPITokens": "API Tokens",
+      "created": "· Created",
+      "lastUsed": "· Last used",
+      "revoking": "Revoking…",
+      "createToken": "Create Token",
+      "tokenCreated": "Token Created",
+      "copyThisTokenNowYouWonTBeAbleToSee": "Copy this token now. You won't be able to see it again.",
+      "token": "Token",
+      "copyToken": "Copy token",
+      "rESTAPI": "REST API",
+      "sendTheTokenInTheAuthorizationHeader": "Send the token in the Authorization header:",
+      "command": "Command",
+      "copyCommand": "Copy command",
+      "mCP": "MCP",
+      "addTheStoreToClaudeCode": "Add the store to Claude Code:",
+      "orAddItToCursorSCursorMcpJson": "Or add it to Cursor's .cursor/mcp.json:",
+      "configuration": "Configuration",
+      "copyConfiguration": "Copy configuration",
+      "createTokenVariant239932917": "Create",
+      "tokenNameIsRequired": "Token name is required.",
+      "tokenName": "Token Name",
+      "retrySettings": "Retry settings",
+      "storeInformation": "Store Information",
+      "changeIcon": "Change",
+      "resetLogo": "Reset",
+      "jPGOrPNGUpTo10MB512X512Px": "JPG or PNG, up to 10 MB. 512 x 512 px recommended.",
+      "chooseANonEmptyJPGOrPNGWithinTheUploadLimit": "Choose a non-empty JPG or PNG within the upload limit (up to 10 MB).",
+      "contactLink": "Contact Link",
+      "termsOfServiceURL": "Terms Of Service URL",
+      "privacyPolicyURL": "Privacy Policy URL",
+      "copyrightText": "Copyright Text",
+      "enterCopyrightTextInsteadOfAURL": "Enter copyright text instead of a URL.",
+      "identityContact": "Identity & Contact",
+      "store": "Store",
+      "useAnHTTPSOrMailtoLinkLeaveBlankToHide": "Use an HTTP(S) or mailto link. Leave blank to hide.",
+      "useAnHTTPSLinkLeaveBlankToHide": "Use an HTTP(S) link. Leave blank to hide.",
+      "legalCopyright": "Legal & Copyright",
+      "optionalCopyrightTextDisplayedInTheStoreFooter": "Optional copyright text displayed in the store footer.",
+      "optionalHTTPSURLLeaveBlankToHide": "Optional HTTP(S) URL. Leave blank to hide.",
+      "discardChanges": "Unsaved changes",
+      "unsavedChanges": "Unsaved changes",
+      "yourUnsavedChangesWillBeLost": "You have unsaved changes. Are you sure you want to leave this page?",
+      "settingsSections": "Settings sections",
+      "integrations": "Integrations",
+      "pleaseTryAgain": "Please try again.",
+      "vNAppConnection": "VN App Connection",
+      "hostAddress": "Host Address",
+      "useThisAddressToConnectTheVNAppToYourStore": "Use this address to connect the VN app to your store.",
+      "storeKey": "Store Key",
+      "replacingTheKeyDisconnectsAppsUsingTheCurrentKey": "Replacing the key disconnects apps using the current key.",
+      "configured": "Configured",
+      "notConfigured": "Not configured",
+      "replaceStoreKey": "Replace Store Key",
+      "replaceTheStoreKeyTheCurrentKeyWillStopWorkingImmediately": "Replace the Store key? The current key will stop working immediately.",
+      "generateAndReplaceKey": "Generate and replace key",
+      "newStoreKey": "New Store Key",
+      "copyThisKeyNowItIsShownOnlyOnceUpdateThe": "Copy this key now. It is shown only once. Update the VN app with the new key.",
+      "copyKey": "Copy key",
+      "general": "General",
+      "aPIMCP": "API & MCP",
+      "theServerDidNotReturnAPublicImageAddressRetryThe": "The server did not return a public image address.",
+      "couldNotUploadImage": "Could not upload image.",
+      "optionalChooseAnImageToUploadReplaceOrRemoveLeaveBlank": "Optional. Choose an image to upload, replace or remove. Leave blank to use the page image.",
+      "couldNotLoadUploadSettings": "Could not load upload settings.",
+      "searchPreview": "Search Preview",
+      "footerDetails": "Add the details you want to show in your store's footer.",
+      "information": {
+        "operator": "Store Operator",
+        "terms": "Terms of Service URL",
+        "privacy": "Privacy Policy URL",
+        "contact": "Support Contact"
+      },
+      "supportPlaceholder": "Email address or support page URL",
+      "invalidSupport": "Enter a valid email address or a URL starting with http:// or https://.",
+      "informationPlaceholders": {
+        "operator": "Company, team, or individual name",
+        "terms": "e.g. https://example.com/terms",
+        "privacy": "e.g. https://example.com/privacy"
+      },
+      "invalidUrl": "Enter a valid URL starting with http:// or https://."
+    },
+    "adminApplication": {
+      "pageNotFound": "Page not found."
+    },
+    "authComponents": {
+      "vNTemplateStore": "VN Template Store"
+    },
+    "authProvider": {
+      "adminAuthIsUnavailable": "Admin auth is unavailable"
+    },
+    "initialPasswordPage": {
+      "theNewPasswordsDoNotMatch": "The new passwords do not match",
+      "changeYourInitialPassword": "Change Your Initial Password",
+      "chooseANewPasswordWithAtLeast8Characters": "Choose a new password with at least 8 characters.",
+      "currentPassword": "Current password",
+      "newPassword": "New password",
+      "confirmNewPassword": "Confirm new password",
+      "changePassword": "Change password"
+    },
+    "loginPage": {
+      "usernameOrEmail": "Username or email",
+      "hidePassword": "Hide password",
+      "showPassword": "Show password",
+      "rememberMe": "Remember Me",
+      "signingIn": "Signing in…",
+      "signIn": "Sign In"
+    },
+    "adminModal": {
+      "closeDialog": "Close dialog"
+    },
+    "adminSidePanel": {
+      "closePanel": "Close panel"
+    },
+    "uploadedFileCard": {
+      "change": "Change",
+      "changeActionLabel": "Change {actionLabel}",
+      "removeActionLabel": "Remove {actionLabel}",
+      "labelUploadProgress": "{label} upload progress"
+    },
+    "adminAccountMenu": {
+      "couldNotSignOut": "Could not sign out",
+      "administrator": "Administrator",
+      "account": "Account",
+      "accountSettings": "Account Settings",
+      "signOut": "Sign Out",
+      "accountMenuForEmailName": "Account menu for {emailName}"
+    },
+    "adminLayout": {
+      "categories": "Categories",
+      "templates": "Templates",
+      "collections": "Collections",
+      "settings": "Settings",
+      "administrationSidebar": "Administration sidebar",
+      "vNTemplateStore": "VN Template Store",
+      "collapseNavigation": "Collapse navigation",
+      "expandNavigation": "Expand navigation",
+      "adminNavigation": "Admin navigation",
+      "closeNavigation": "Close navigation"
+    },
+    "accountPage": {
+      "theNewPasswordsDoNotMatch": "The new passwords do not match",
+      "account": "Account",
+      "profile": "Profile",
+      "emailAddress": "Email Address",
+      "security": "Security",
+      "currentPassword": "Current Password",
+      "newPassword": "New Password",
+      "useAtLeast8Characters": "Use at least 8 characters.",
+      "confirmPassword": "Confirm Password",
+      "updatePassword": "Update password"
+    },
+    "bannerPanel": {
+      "titleImageAndTargetAreRequired": "Title, image, and target are required.",
+      "editBanner": "Edit Banner",
+      "addBanner": "Add Banner",
+      "applyChanges": "Apply Changes",
+      "properties": "Properties",
+      "buttonText": "Button Text",
+      "files": "Files",
+      "bannerImage": "Banner Image"
+    },
+    "bannerTargetPicker": {
+      "unavailableTargetId": "Unavailable Target (#{id})",
+      "targetType": "Target Type",
+      "collection": "Collection",
+      "template": "Template",
+      "target": "Target",
+      "onlyPublishedTargetsAvailableToVisitorsWillAppearInThePublic": "Only published targets available to visitors will appear in the public banner area.",
+      "selectATarget": "Select a target",
+      "theSavedTargetIsUnavailableChooseAnotherTargetBeforeSaving": "The saved target is unavailable. Choose another target before saving."
+    },
+    "categoriesPage": {
+      "templates": "Templates",
+      "visibility": "Visibility",
+      "categories": "Categories",
+      "searchCategories": "Search categories",
+      "addCategory": "Add Category",
+      "loadingCategories": "Loading categories",
+      "order": "Order",
+      "select": "Select",
+      "actions": "Actions",
+      "couldNotLoadCategories": "Could not load categories",
+      "noCategories": "No Categories",
+      "tryAdjustingTheFiltersOrUsingADifferentSearchTerm": "Try adjusting the filters or using a different search term.",
+      "addACategoryToYourVnTemplatesStore": "Add a category to your vn templates store.",
+      "categoriesTable": "Categories table",
+      "selectAllCategories": "Select all categories",
+      "deleteCategory": "Delete Category",
+      "deleteNameItsCountPluralOneTemplateOtherTemplatesWillBecome": "Delete {name}? Its {count, plural, one {template} other {templates}} will become uncategorized. This action cannot be undone.",
+      "reorderName": "Reorder {name}",
+      "selectName": "Select {name}",
+      "showName": "Show {name}",
+      "actionsForName": "Actions for {name}"
+    },
+    "categoryBulkActions": {
+      "move": "Move",
+      "moveToTop": "Move to Top",
+      "moveToBottom": "Move to Bottom",
+      "moveToPosition": "Move to Position",
+      "moveDialogTitle": "Move Categories",
+      "moveBeforeDescription": "Select a category to move the selected categories before it.",
+      "targetCategory": "Target Category",
+      "noMatchingCategories": "No matching categories.",
+      "countCategoriesCouldNotBeUpdatedRetryTheSelectedCategories": "{count} {count, plural, one {category} other {categories}} could not be updated.",
+      "deleteCategories": "Delete Categories",
+      "deleteCountSelectedCategoriesTheirTemplatesWillBecomeUncategorizedThisAction": "Delete {count} selected categories? Their templates will become uncategorized. This action cannot be undone.",
+      "selectedCategoryActions": "Selected category actions",
+      "showVisibility": "Set Visible",
+      "hiddenVisibility": "Set Hidden",
+      "changesProcessedButCategoriesCouldNotBeRefreshedPleaseRetryLoadingThe": "Changes processed, but categories could not be refreshed."
+    },
+    "categoryPanel": {
+      "editCategory": "Edit Category",
+      "addCategory": "Add Category",
+      "properties": "Properties",
+      "categoryNameIsRequired": "Category name is required.",
+      "categoryName": "Category name",
+      "visibility": "Visibility",
+      "templatesSelectedFromAnotherCategoryMoveHereWhenYouSaveChanges": "Templates selected from another category move here when you save changes.",
+      "templates": "Templates"
+    },
+    "templatePickerPopover": {
+      "selectedTemplates": "Selected templates",
+      "selectTemplates": "Select templates",
+      "select": "Select",
+      "searchTemplates": "Search templates",
+      "templates": "Templates",
+      "noTemplatesYet": "No templates yet.",
+      "untitledTemplate": "Untitled template"
+    },
+    "collectionPanel": {
+      "nameAndKeywordAreRequiredTheKeywordCannotContainAComma": "Name and keyword are required. The keyword cannot contain a comma.",
+      "editCollection": "Edit Collection",
+      "addCollection": "Add Collection",
+      "properties": "Properties",
+      "templatesBelongToThisCollectionWhenOneOfTheirTagsMatches": "Templates belong to this collection when one of their tags matches this keyword.",
+      "files": "Files",
+      "coverImage": "Cover Image",
+      "coverImageDescription": "Shown on collection cards and at the top of the collection page.",
+      "longDescription": "Long Description"
+    },
+    "collectionTemplatesPage": {
+      "collectionNotFound": "Collection not found",
+      "couldNotLoadCollection": "Could Not Load Collection",
+      "loadingCollectionTemplates": "Loading collection templates",
+      "template": "Template",
+      "publish": "Publish",
+      "actions": "Actions"
+    },
+    "useCollectionTemplates": {
+      "collectionNotFound": "Collection not found.",
+      "theOrderWasSavedButTheListCouldNotBeRefreshed": "The order was saved, but the list could not be refreshed."
+    },
+    "bulkContentActions": {
+      "markAsHot": "Mark as Hot",
+      "removeHot": "Remove Hot",
+      "publish": "Publish",
+      "unpublish": "Unpublish",
+      "feature": "Feature",
+      "unfeature": "Unfeature"
+    },
+    "contentImageField": {
+      "chooseANonEmptyImageWithinTheUploadLimit": "Choose a non-empty image within the upload limit.",
+      "anImage": "an image",
+      "chooseImage": "Choose Image",
+      "chooseOneImageFor": "Choose one image for {label}.",
+      "useImage": "Use Image",
+      "cancelSelection": "Cancel Selection",
+      "supportsImagesOneImageOnlyLoadingUploadSettings": "Supports images. One image only{loadingUploadSettings}"
+    },
+    "contentTable": {
+      "templates": "Templates",
+      "target": "Target",
+      "collections": "Collections",
+      "banners": "Banners",
+      "order": "Order",
+      "selectAllFilteredItems": "Select all filtered items",
+      "banner": "Banner",
+      "actions": "Actions",
+      "noBannerImage": "No banner image",
+      "reorderItemNameItem": "Reorder {itemNameItem}",
+      "selectItemNameItem": "Select {itemNameItem}",
+      "itemNameItemBanner": "{itemNameItem} banner",
+      "templateCountTemplatesInItemNameItem": "{templateCount} {templateCount, plural, one {template} other {templates}} in {itemNameItem}",
+      "publishItemNameItem": "Publish {itemNameItem}",
+      "featureItemNameItem": "Feature {itemNameItem}",
+      "actionsForItemNameItem": "Actions for {itemNameItem}"
+    },
+    "keywordField": {
+      "typeToSearchTags": "Type # to search tags",
+      "theKeywordCannotContainAComma": "The keyword cannot contain a comma.",
+      "keyword": "Keyword"
+    },
+    "managedContentPage": {
+      "collections": "Collections",
+      "banners": "Banners",
+      "collection": "Collection",
+      "banner": "Banner",
+      "deleteLengthSingularTitle": "Delete {lengthSingularTitle}",
+      "deleteCountSelectedToLowerCaseMessage": "Delete {count} selected {toLowerCase}?{message}",
+      "all": "All",
+      "notFeatured": "Not Featured",
+      "templates": "Templates",
+      "target": "Target",
+      "tryAdjustingTheFiltersOrUsingADifferentSearchTerm": "Try adjusting the filters or using a different search term.",
+      "addACollectionToGroupTemplatesByKeyword": "Add a collection to group templates by keyword.",
+      "addSingular": "Add {singular}",
+      "noTitle": "No {title}",
+      "loadingToLowerCase": "Loading {toLowerCase}",
+      "order": "Order",
+      "select": "Select",
+      "published": "Published",
+      "add": "Add {singular}"
+    },
+    "useContentList": {
+      "couldNotReloadTheListAnySavedChangesRemainSavedPlease": "Could not reload the list. Any saved changes remain saved.",
+      "anotherOperationIsStillInProgress": "Another operation is still in progress."
+    },
+    "apiAccessSection": {
+      "whatCopied": "{what} copied.",
+      "revokeNameAppsAndAssistantsUsingThisTokenWillStopWorking": "Revoke \"{name}\"? Apps and assistants using this token will stop working immediately.",
+      "nameWasRevoked": "\"{name}\" was revoked.",
+      "revokeName": "Revoke {name}",
+      "youCanHaveUpToTokensRevokeOneToCreateAnother": "You can have up to {tOKENLIMIT} {tOKENLIMIT, plural, one {token} other {tokens}}. Revoke one to create another."
+    },
+    "categorySelect": {
+      "selectACategory": "Select a category",
+      "noCategory": "No Category"
+    },
+    "sampleMetadataImport": {
+      "chooseAJSONMetadataFileSmallerThan1MB": "Choose a JSON metadata file smaller than 1 MB.",
+      "invalidJSONFile": "Invalid JSON file.",
+      "couldNotReadMetadata": "Could not read metadata.",
+      "manualEditsTakePriorityOverSampleJsonPreviewDurationIsUsed": "Manual edits take priority over sample.json. Preview duration is used only as a fallback.",
+      "metadata": "Metadata",
+      "importMetadata": "Import metadata",
+      "chooseOneJSONMetadataFile": "Choose one JSON metadata file.",
+      "change": "Change",
+      "aJSONFile": "a JSON file",
+      "supportsJSONOneFileOnlyMax1MB": "Supports JSON. One file only, max 1 MB.",
+      "importSampleJson": "Import sample.json",
+      "importedNameManualEditsArePreserved": "Imported {name}. Manual edits are preserved."
+    },
+    "templateBulkActions": {
+      "selectedTemplateActions": "Selected template actions",
+      "publish": "Publish",
+      "unpublish": "Unpublish"
+    },
+    "templateBulkEditDialog": {
+      "clearCategory": "Clear Category",
+      "tooManyTags": "Each template can have up to 30 tags. Remove tags before applying changes.",
+      "someTemplatesWouldExceed30TagsRemoveTagsOrUseReplace": "Some templates would exceed 30 tags. Remove tags or use Replace All Tags.",
+      "changeTags": "Change Tags",
+      "changeCategory": "Change Category",
+      "applyChanges": "Apply Changes",
+      "action": "Action",
+      "addTags": "Add Tags",
+      "removeTags": "Remove Tags",
+      "replaceAllTags": "Replace All Tags",
+      "updateSelectedOther": "Update {count} selected {count, plural, one {template} other {templates}}.",
+      "partialFailure": "{count} {count, plural, one {template} other {templates}} could not be updated."
+    },
+    "templateFilePicker": {
+      "vNTFile": "VNT File",
+      "flowFile": "FLOW File",
+      "aFlowFile": "a FLOW file",
+      "coverImage": "Cover Image",
+      "previewVideo": "Preview Video",
+      "vNT": "VNT",
+      "aVNTFile": "a VNT file",
+      "anImage": "an image",
+      "aVideo": "a video",
+      "supportsVNTKindCoverImagesVideosOneFileOnlyLoadingUploadSettings": "Supports {vNTKindCoverImagesVideos}. One file only{loadingUploadSettings}",
+      "browseFileLabelsKind": "Browse {fileLabelsKind}"
+    },
+    "templateMetadataFields": {
+      "durationS": "Duration (s)",
+      "duration": "Duration",
+      "enterTheNumberOfReplaceableClipsInTheTemplate": "Enter the number of replaceable footages in the template.",
+      "clips": "Footages",
+      "clipsMustBeAWholeNumberOf0OrGreater": "Footages must be a whole number of 0 or greater."
+    },
+    "templatesPage": {
+      "template": "Template",
+      "publish": "Publish",
+      "deleteCountPluralOneTemplateOtherTemplates": "Delete {count, plural, one {Template} other {Templates}}",
+      "deleteCountSelectedCountPluralOneTemplateOtherTemplatesThisAction": "Delete {count} selected {count, plural, one {template} other {templates}}? This action cannot be undone.",
+      "changesProcessedButTheListCouldNotBeRefreshedStringCause": "Changes processed, but the list could not be refreshed: {stringCause}",
+      "orderSavedButTheListCouldNotBeRefreshedStringCause": "Order saved, but the list could not be refreshed: {stringCause}",
+      "collections": "Collections",
+      "searchTemplates": "Search templates",
+      "all": "All",
+      "noCategory": "No Category",
+      "addTemplate": "Add Template",
+      "templates": "Templates",
+      "loadingTemplates": "Loading templates",
+      "order": "Order",
+      "select": "Select",
+      "actions": "Actions",
+      "couldNotLoadTemplates": "Could Not Load Templates",
+      "noTemplates": "No Templates",
+      "addYourFirstTemplateToGetStarted": "Add your first template to get started.",
+      "tryAdjustingTheFiltersOrUsingADifferentSearchTerm": "Try adjusting the filters or using a different search term.",
+      "templatesTable": "Templates table",
+      "selectAllTemplatesOnThisPage": "Select all templates on this page",
+      "preview": "Preview",
+      "deleteTemplate": "Delete Template",
+      "deleteTitleThisActionCannotBeUndone": "Delete {title}? This action cannot be undone.",
+      "editTemplate": "Edit Template",
+      "properties": "Properties",
+      "templateNameIsRequired": "Template name is required.",
+      "templateName": "Template name",
+      "files": "Files",
+      "couldNotLoadUploadSettings": "Could not load upload settings.",
+      "changesSavedButTheListCouldNotBeRefreshedStringCause": "Changes saved, but the list could not be refreshed: {stringCause}",
+      "reorderTitle": "Reorder {title}",
+      "selectTitle": "Select {title}",
+      "publishTitle": "Publish {title}",
+      "actionsForTitle": "Actions for {title}",
+      "templatesMatchTheTagUnsortedNewTemplatesAppearBeforeManuallySortedTemplates": "A template appears in this collection when one of its tags matches the collection keyword  “{keyword}”.",
+      "bulkUpdateFailure": "{count} {count, plural, one {template} other {templates}} could not be updated."
+    },
+    "uploadTemplateDialog": {
+      "addTemplate": "Add Template",
+      "properties": "Properties",
+      "templateNameIsRequired": "Template name is required.",
+      "templateName": "Template name",
+      "templateType": "Template Type",
+      "video": "Video",
+      "photo": "Photo",
+      "filesUploadWhenSelectedAddCreatesTheTemplateAfterUploadsFinish": "Files upload when selected. Add creates the template after uploads finish.",
+      "files": "Files",
+      "couldNotLoadUploadSettings": "Could not load upload settings."
+    },
+    "useTemplateUploads": {
+      "uploadFailedPleaseTryAgain": "Upload failed."
+    },
+    "usePreviewDuration": {
+      "durationDetectedFromThePreviewVideoYouCanAdjustItIfNeeded": "Duration detected from the preview video. You can adjust it if needed.",
+      "couldNotReadPreviewDurationEnterItManually": "Could not read preview duration. Enter it manually."
+    },
+    "logoPicker": {},
+    "imageCrop": {
+      "crop": "Crop",
+      "cropLabel": "Crop {label}",
+      "title": "Crop Image",
+      "help": "Drag the image to compose your crop. Scroll to zoom; guides help you align it.",
+      "aspectRatio": "Aspect Ratio",
+      "original": "Original",
+      "apply": "Apply",
+      "loadFailed": "This image could not be loaded for cropping. Try uploading it again.",
+      "exportFailed": "The image could not be cropped. Try a smaller selection or upload another image.",
+      "bannerRatio": "Cover 2:1",
+      "dragToMove": "Drag to move",
+      "scrollToZoom": "Scroll to zoom"
+    },
+    "collections": {
+      "moveCollections": "Move Collections",
+      "searchCollections": "Search collections",
+      "targetCollection": "Target Collection",
+      "mixedMoveHint": "Select only Hot or only non-Hot collections to move them.",
+      "noMoveTargetHint": "Leave at least one collection in the same group unselected to move them.",
+      "hot": "Hot",
+      "notHot": "Non-Hot",
+      "collection": "Collection",
+      "hotName": "Mark {itemNameItem} as Hot",
+      "invalidHotOrder": "Hot collections must stay above non-Hot collections."
+    }
+  }
+}

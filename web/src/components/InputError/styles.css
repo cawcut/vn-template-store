@@ -1,0 +1,8 @@
+.admin-input-error {
+  color: var(--color-danger);
+  font-size: var(--font-size-small);
+  line-height: var(--space-16);
+}
+.category-panel-section .category-property-row > .admin-input-error {
+  grid-column: 2;
+}

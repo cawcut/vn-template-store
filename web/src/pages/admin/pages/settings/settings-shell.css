@@ -1,0 +1,243 @@
+.admin-content:has(> .settings-shell) {
+  padding: 0;
+  overflow: hidden;
+}
+.settings-shell {
+  display: flex;
+  height: 100%;
+  min-height: 0;
+}
+.settings-navigation {
+  width: var(--sizing-settings-navigation);
+  flex: 0 0 var(--sizing-settings-navigation);
+  padding: var(--space-12);
+  border-right: var(--border-divider);
+  overflow-y: auto;
+}
+.settings-navigation section + section {
+  border-top: var(--border-divider);
+  margin-top: var(--space-12);
+  padding-top: var(--space-12);
+}
+.settings-navigation h2 {
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-semibold);
+  margin: 0 0 var(--space-8) var(--space-8);
+}
+.settings-navigation-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-height: var(--space-32);
+  padding: var(--space-6) var(--space-8);
+  border-radius: var(--radius-settings-navigation);
+  color: var(--color-text-primary);
+  text-decoration: none;
+  font-size: var(--font-size-medium);
+}
+.settings-navigation-item svg {
+  width: var(--space-20);
+  height: var(--space-20);
+  stroke-width: 1;
+  flex: 0 0 auto;
+}
+.settings-navigation-item:hover,
+.settings-navigation-item[aria-current='page'] {
+  background: var(--color-settings-navigation-active);
+  color: var(--color-text-primary);
+}
+.settings-navigation-item[data-focus-visible] {
+  outline: 2px solid var(--color-primary-blue);
+  outline-offset: -2px;
+}
+.settings-content {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  position: relative;
+  padding: var(--space-20);
+}
+.settings-form-footer {
+  position: sticky;
+  bottom: calc(-1 * var(--space-20));
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+  min-height: var(--sizing-settings-footer);
+  background: var(--color-bg-surface);
+  margin-top: var(--space-24);
+}
+.settings-content .admin-settings-page {
+  min-height: 100%;
+}
+.settings-content form:not(.settings-edit-form):has(> .settings-form-footer) {
+  min-height: 100%;
+}
+.settings-content .admin-settings-section:has(form) {
+  min-height: calc(100% - var(--space-32));
+}
+.settings-content .admin-settings-field {
+  grid-template-columns: var(--sizing-settings-label) minmax(0, 1fr);
+  max-width: var(--sizing-settings-row);
+  column-gap: 0;
+}
+.settings-content .admin-settings-label {
+  padding-right: 0;
+}
+.settings-content .admin-settings-control > input,
+.settings-content .admin-settings-control > textarea {
+  width: 100%;
+  max-width: var(--sizing-settings-input);
+}
+.settings-content .admin-settings-control textarea {
+  min-height: var(--sizing-settings-footer);
+}
+.settings-content .settings-selector {
+  max-width: var(--sizing-settings-row);
+}
+.settings-content .settings-selector > .admin-field-label {
+  width: var(--sizing-settings-label);
+  flex: 0 0 var(--sizing-settings-label);
+}
+.settings-content .settings-selector {
+  display: flex;
+  align-items: flex-start;
+}
+.settings-content .settings-selector .admin-selector-trigger {
+  width: var(--sizing-settings-input);
+  max-width: 100%;
+}
+.settings-content .content-image-field {
+  grid-template-columns: var(--sizing-settings-label) minmax(0, 1fr);
+  max-width: var(--sizing-settings-row);
+  column-gap: 0;
+}
+@media (max-width: 960px) {
+  .settings-content {
+    --sizing-settings-label: 160px;
+  }
+}
+@media (max-width: 600px) {
+  .settings-shell {
+    flex-direction: column;
+  }
+  .settings-navigation {
+    width: 100%;
+    flex: 0 0 auto;
+    max-height: 160px;
+    display: flex;
+    overflow: auto;
+    gap: var(--space-16);
+    border-right: 0;
+    border-bottom: var(--border-divider);
+  }
+  .settings-navigation section {
+    flex: 0 0 auto;
+  }
+  .settings-navigation section + section {
+    border-top: 0;
+    margin: 0;
+    padding-top: 0;
+  }
+  .settings-content {
+    padding: var(--space-12);
+    --sizing-settings-label: 108px;
+  }
+  .settings-content .admin-settings-label {
+    padding-right: 0;
+  }
+  .settings-form-footer {
+    bottom: calc(-1 * var(--space-12));
+  }
+}
+.settings-content .admin-settings-page {
+  display: flex;
+  flex-direction: column;
+}
+.settings-edit-form {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.settings-edit-form > .settings-form-footer {
+  margin-top: auto;
+  flex-shrink: 0;
+}
+.admin-side-panel .admin-settings-field {
+  max-width: 100%;
+}
+
+.settings-edit-form > .settings-form-footer {
+  margin-bottom: calc(-1 * var(--space-20));
+}
+@media (max-width: 600px) {
+  .settings-edit-form > .settings-form-footer {
+    margin-bottom: calc(-1 * var(--space-12));
+  }
+}
+
+/* A single value column applies to inputs, selectors, media and previews. */
+.settings-content .admin-settings-control,
+.settings-content .content-image-control {
+  width: 100%;
+  max-width: var(--sizing-settings-input);
+}
+.settings-content .admin-settings-control > .admin-selector,
+.settings-content .admin-settings-control > .admin-selector-trigger,
+.settings-content .admin-settings-control > .settings-search-preview {
+  width: 100%;
+}
+.settings-content .admin-settings-section:only-of-type > h2,
+.settings-content .admin-settings-section[data-hide-heading] > h2 {
+  display: none;
+}
+.settings-content .admin-settings-actions {
+  margin-left: var(--sizing-settings-label);
+  max-width: var(--sizing-settings-input);
+}
+.settings-logo-picker {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+}
+.settings-logo-preview {
+  cursor: pointer;
+}
+.settings-logo-preview[data-focus-visible] {
+  outline: var(--outline-focusvisible);
+  outline-offset: var(--space-2);
+}
+.settings-logo-preview[data-disabled] {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.settings-content .admin-settings-actions {
+  flex-wrap: wrap;
+}
+
+.settings-content .content-image-label {
+  padding-block: 0;
+}
+
+.settings-logo-progress {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  background: var(--color-bg-surface);
+  pointer-events: none;
+}
+
+.settings-logo-preview .settings-logo-fallback {
+  width: var(--space-24);
+  height: var(--space-24);
+  object-fit: contain;
+  opacity: 0.65;
+}

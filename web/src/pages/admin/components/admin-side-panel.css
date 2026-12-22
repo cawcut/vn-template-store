@@ -1,0 +1,118 @@
+/* Shared UI SidePanel: fixed header, a shared scroll area and sticky footer. */
+.admin-modal.admin-side-panel {
+  position: fixed;
+  inset: 0 0 0 auto;
+  z-index: var(--z-index-admin-modal);
+  width: min(100%, var(--sizing-admin-side-panel));
+  max-height: 100dvh;
+  background: var(--color-admin-side-form-bg);
+  box-shadow: var(--shadow-admin-side-panel);
+  animation: admin-side-panel-in var(--duration-admin-side-panel) ease-in;
+}
+.admin-side-panel[data-closing] {
+  animation: admin-side-panel-out var(--duration-admin-side-panel) ease-in
+    forwards;
+  pointer-events: none;
+}
+.admin-side-panel .admin-modal-dialog {
+  height: 100%;
+}
+.admin-modal.admin-side-panel .admin-modal-header {
+  display: flex;
+  align-items: center;
+  min-height: var(--space-48);
+  padding: var(--space-8) var(--space-16);
+  background: var(--color-admin-side-form-bg);
+}
+.admin-side-panel .admin-modal-header h2 {
+  flex: 1;
+  margin-left: 0;
+  text-align: left;
+  font-size: var(--font-size-large);
+  line-height: var(--space-24);
+}
+.admin-modal.admin-side-panel .admin-modal-close {
+  position: static;
+  width: var(--space-32);
+  height: var(--space-32);
+  flex: none;
+}
+.admin-side-panel .admin-modal-close svg {
+  width: var(--sizing-icon-medium);
+  height: var(--sizing-icon-medium);
+}
+.admin-modal.admin-side-panel .admin-modal-form {
+  flex: 1;
+  padding-bottom: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  overscroll-behavior: contain;
+}
+.admin-modal.admin-side-panel .admin-modal-body {
+  flex: 1 0 auto;
+  overflow: visible;
+  padding: 0 var(--space-2) 0 var(--space-16);
+}
+.admin-modal.admin-side-panel .admin-modal-footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--space-24) var(--space-16);
+  background: linear-gradient(
+    180deg,
+    transparent,
+    color-mix(in hsl, var(--color-admin-side-form-bg) 86%, transparent) 9.03%,
+    var(--color-admin-side-form-bg) 50%
+  );
+  border: 0;
+}
+.admin-side-panel .admin-modal-form::-webkit-scrollbar {
+  width: var(--space-16);
+}
+.admin-side-panel .admin-modal-form::-webkit-scrollbar-track {
+  background: transparent;
+}
+.admin-side-panel .admin-modal-form::-webkit-scrollbar-thumb {
+  background: var(--color-scrollbar-thumb);
+  border: var(--space-4) solid transparent;
+  border-radius: var(--radius-pill);
+  background-clip: padding-box;
+}
+@supports (-moz-appearance: none) {
+  .admin-side-panel .admin-modal-form {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-scrollbar-thumb) transparent;
+  }
+  .admin-modal.admin-side-panel .admin-modal-body {
+    padding-right: var(--space-8);
+  }
+}
+@supports not (scrollbar-gutter: stable) {
+  .admin-modal.admin-side-panel .admin-modal-form {
+    overflow-y: scroll;
+  }
+}
+@keyframes admin-side-panel-in {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+@keyframes admin-side-panel-out {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .admin-modal.admin-side-panel {
+    animation-duration: 1ms;
+  }
+}

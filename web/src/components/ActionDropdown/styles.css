@@ -1,0 +1,79 @@
+.admin-action-trigger {
+  display: inline-grid;
+  place-items: center;
+  width: var(--sizing-button-medium);
+  height: var(--sizing-button-medium);
+  padding: 0;
+  line-height: 0;
+  vertical-align: middle;
+  border: 0;
+  border-radius: var(--radius-small);
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+.admin-action-trigger svg {
+  display: block;
+  width: var(--sizing-icon-medium);
+  height: var(--sizing-icon-medium);
+  fill: none;
+}
+.admin-action-trigger:hover,
+.admin-action-trigger[data-pressed] {
+  background: var(--color-interaction-hover);
+  color: var(--color-text-primary);
+}
+.admin-action-trigger:focus-visible {
+  outline: var(--outline-focusvisible);
+  outline-offset: var(--space-2);
+}
+.admin-action-trigger:disabled {
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+  background: transparent;
+}
+.admin-action-popover {
+  min-width: 160px;
+  max-width: calc(100vw - var(--space-24));
+  padding: var(--space-8);
+  border: var(--border-divider);
+  border-radius: var(--radius-medium);
+  box-shadow: var(--shadow-popover);
+  background: var(--color-bg-raised);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-medium);
+}
+.admin-action-menu {
+  outline: none;
+}
+.admin-action-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  padding: var(--space-8);
+  border-radius: var(--radius-small);
+  outline: none;
+  cursor: pointer;
+}
+.admin-action-item svg {
+  width: var(--sizing-icon-medium);
+  height: var(--sizing-icon-medium);
+}
+.admin-action-item[data-focused] {
+  background: var(--color-list-bg-hover);
+}
+.admin-action-item[data-pressed] {
+  background: var(--color-interaction-active);
+}
+.admin-action-item.is-destructive {
+  --icon-color: var(--color-red-06, var(--desktop-color-red-06));
+  color: var(--color-red-06, var(--desktop-color-red-06));
+}
+.admin-action-item.is-destructive[data-focused] {
+  background: var(--color-red-01);
+}
+.admin-action-item[data-disabled] {
+  color: var(--color-text-disabled);
+  background: transparent;
+  cursor: not-allowed;
+}

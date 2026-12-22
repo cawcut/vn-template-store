@@ -1,0 +1,18 @@
+node_modules/
+dist/
+data/
+.env
+*.log
+samples/
+.idea/
+.vscode/
+# Playwright generated reports and browser artifacts
+/test-results/
+/playwright-report/
+/blob-report/
+
+# Server rendering bundle
+web/dist-ssr/
+
+# Local-only development documents
+/docs/internal/

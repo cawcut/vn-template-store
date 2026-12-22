@@ -1,0 +1,34 @@
+.ui-empty-result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-12);
+  max-width: 400px;
+  margin: auto;
+  padding: var(--space-40) var(--space-16);
+  color: var(--color-text-primary);
+  text-align: center;
+}
+.ui-empty-result .ui-empty-title {
+  margin: 0;
+  line-height: 24px;
+  font-size: var(--desktop-font-size-large);
+  color: var(--font-color-primary);
+}
+.ui-empty-result .ui-empty-description {
+  margin: var(--space-4) 0 0;
+  color: var(--color-text-muted);
+}
+.ui-empty-icon {
+  --icon-size: var(--space-32, 32px);
+  --icon-color: var(--color-neutral-05, var(--desktop-color-neutral-05));
+  color: var(--icon-color);
+}
+.ui-empty-icon svg {
+  width: var(--icon-size);
+  height: var(--icon-size);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}

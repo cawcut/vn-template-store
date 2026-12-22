@@ -1,0 +1,4 @@
+/* Login keeps native required validation without decorative label markers. */
+.admin-login-form .admin-field[data-required] label::after {
+  content: none;
+}

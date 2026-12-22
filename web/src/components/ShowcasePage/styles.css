@@ -1,0 +1,59 @@
+.showcase-breadcrumbs .ui-breadcrumb-link:hover,
+.showcase-breadcrumbs .ui-breadcrumb-link[data-hovered],
+.showcase-breadcrumbs .ui-breadcrumb-link[data-pressed] {
+  color: var(--font-color-primary);
+  text-decoration: underline;
+}
+.showcase-breadcrumbs .ui-breadcrumb {
+  gap: var(--space-16);
+  color: var(--font-color-primary);
+}
+.showcase-breadcrumbs .ui-breadcrumb + .ui-breadcrumb {
+  margin-inline-start: var(--space-16);
+}
+.showcase-breadcrumbs .ui-breadcrumb-link {
+  color: var(--font-color-primary);
+
+  text-underline-offset: var(--space-2);
+}
+.showcase-breadcrumbs .ui-breadcrumb-current {
+  color: var(--font-color-secondary);
+  font-weight: normal;
+}
+.showcase .showcase-breadcrumbs {
+  min-height: var(--space-20);
+  margin-block: 0 var(--space-24);
+}
+.showcase .showcase-breadcrumbs > .ui-breadcrumb:first-child {
+  flex-shrink: 0;
+}
+.showcase .showcase-breadcrumbs > .ui-breadcrumb:last-child {
+  flex: 0 1 auto;
+}
+.showcase .showcase-breadcrumbs .ui-breadcrumb-link,
+.showcase .showcase-breadcrumbs .ui-breadcrumb-current {
+  min-width: 0;
+  max-width: 100%;
+}
+@media (max-width: 600px) {
+  .showcase .showcase-breadcrumbs .ui-breadcrumb + .ui-breadcrumb {
+    margin-inline-start: var(--space-8);
+    gap: var(--space-8);
+  }
+}
+@media (max-width: 600px) {
+  .showcase .showcase-breadcrumbs > .ui-breadcrumb:not(:last-child) {
+    flex-shrink: 0;
+    max-width: 40%;
+  }
+  .showcase .showcase-breadcrumbs > .ui-breadcrumb:last-child {
+    flex: 1 1 0;
+    overflow: hidden;
+  }
+  .showcase .showcase-breadcrumbs .ui-breadcrumb-link > span {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}

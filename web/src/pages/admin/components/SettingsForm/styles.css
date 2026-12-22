@@ -1,0 +1,178 @@
+.admin-settings-page {
+  min-width: 0;
+  color: var(--color-text-primary);
+  font-size: var(--font-size-medium);
+}
+.admin-settings-page > h1 {
+  margin: 0 0 var(--space-24);
+  font-size: var(--font-size-large);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--space-24);
+}
+.admin-settings-section {
+  padding-bottom: var(--space-24);
+}
+.admin-settings-section + .admin-settings-section {
+  padding-top: var(--space-20);
+  border-top: var(--border-divider);
+}
+.admin-settings-section > h2 {
+  margin: 0 0 var(--space-16);
+  font-size: var(--font-size-medium);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--space-20);
+}
+.admin-settings-fields,
+.admin-settings-fields form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  min-width: 0;
+}
+.admin-settings-field {
+  display: grid;
+  grid-template-columns: var(--sizing-admin-settings-label) minmax(0, 1fr);
+  align-items: center;
+  column-gap: var(--space-16);
+  row-gap: var(--space-4);
+  min-width: 0;
+  max-width: var(--sizing-admin-settings-content);
+}
+.admin-settings-label {
+  padding-block: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-medium);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--space-20);
+}
+.admin-settings-control {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-8);
+  min-width: 0;
+}
+.admin-settings-control > input {
+  max-width: var(--sizing-admin-settings-input);
+}
+.admin-settings-description {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-small);
+  line-height: var(--space-16);
+}
+.admin-settings-actions {
+  margin-left: calc(var(--sizing-admin-settings-label) + var(--space-16));
+  display: flex;
+  gap: var(--space-8);
+}
+.admin-settings-value {
+  display: flex;
+  align-items: center;
+  min-height: var(--sizing-button-medium);
+  color: var(--color-text-secondary);
+}
+.admin-settings-key {
+  display: block;
+  max-width: 100%;
+  margin: 0;
+  padding: var(--space-8) var(--space-12);
+  border: var(--border-divider);
+  border-radius: var(--radius-small);
+  background: var(--color-neutral-01);
+  color: var(--color-text-primary);
+  font-family: monospace;
+  font-size: var(--font-size-medium);
+  line-height: var(--space-20);
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+@media (max-width: 800px) {
+  .admin-settings-page {
+    --sizing-admin-settings-label: 160px;
+  }
+}
+@media (max-width: 600px) {
+  .admin-settings-field {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .admin-settings-label {
+    padding-block: 0;
+  }
+  .admin-settings-control > input {
+    max-width: 100%;
+  }
+  .admin-settings-actions {
+    margin-left: 0;
+  }
+}
+
+.admin-modal .admin-settings-field {
+  grid-template-columns: var(--sizing-admin-side-form-label) minmax(0, 1fr);
+}
+
+.admin-settings-field[data-multiline] {
+  align-items: start;
+}
+.admin-settings-field[data-multiline] > .admin-field-label {
+  align-self: start;
+}
+.admin-settings-control {
+  min-height: var(--sizing-button-medium);
+  justify-content: center;
+}
+.admin-settings-field[data-multiline] > .admin-settings-control {
+  justify-content: flex-start;
+}
+
+.admin-settings-field:has(> .admin-settings-control > :nth-child(2)) {
+  align-items: start;
+}
+.admin-settings-field[data-multiline] .admin-settings-value,
+.admin-settings-field:has(> .admin-settings-control > :nth-child(2))
+  .admin-settings-value {
+  min-height: 0;
+}
+
+.settings-search-preview {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.settings-search-preview-heading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-width: 0;
+}
+.settings-identity-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--space-32);
+  height: var(--space-32);
+  padding: 0;
+  border: var(--border-divider);
+  border-radius: var(--space-8);
+  background: var(--color-neutral-01);
+  overflow: hidden;
+}
+.settings-identity-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.settings-search-preview > p {
+  margin: 0;
+}
+
+.admin-settings-section > h2[data-has-description] {
+  margin-bottom: var(--space-4);
+}
+.admin-settings-section-description {
+  margin: 0 0 var(--space-16);
+  color: var(--color-text-secondary);
+  line-height: var(--space-20);
+}

@@ -1,0 +1,588 @@
+.admin-shell {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 48px 24px;
+  color: var(--color-text-primary);
+}
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+.admin-header h1 {
+  font-size: 28px;
+  margin: 0;
+}
+.admin-eyebrow {
+  color: var(--color-text-muted);
+  margin: 0 0 6px;
+}
+.admin-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 20px;
+}
+.admin-card {
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 24px;
+  max-width: 600px;
+}
+.admin-card h2 {
+  margin: 0 0 8px;
+  font-size: 20px;
+}
+.admin-card p {
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+.admin-card form {
+  display: grid;
+  gap: 16px;
+  margin-top: 20px;
+}
+.admin-field {
+  display: grid;
+  gap: 7px;
+}
+.admin-notice {
+  padding: 12px 14px;
+  border-radius: 6px;
+}
+.admin-notice {
+  background: var(--color-green-01);
+  color: var(--color-green-09);
+}
+.admin-key {
+  margin-top: 18px;
+  display: grid;
+  gap: 12px;
+}
+.admin-key code {
+  overflow-wrap: anywhere;
+  padding: 12px;
+  background: var(--color-input-bg);
+  border-radius: 6px;
+}
+@media (max-width: 600px) {
+  .admin-shell {
+    padding: 24px 16px;
+  }
+  .admin-card {
+    padding: 18px;
+  }
+}
+
+/* Login and first-password-change layout. */
+.admin-auth-screen {
+  box-sizing: border-box;
+  min-height: 100dvh;
+  width: 100%;
+  padding: 24px;
+  display: flex;
+  align-items: flex-start;
+  padding-block-start: max(
+    var(--space-24),
+    calc(
+      (
+          100svh -
+            var(
+              --admin-auth-card-height,
+              var(--sizing-admin-auth-reference-height)
+            )
+        ) /
+        2
+    )
+  );
+  justify-content: center;
+  background: var(--color-admin-auth-bg);
+  color: var(--color-text-primary);
+}
+.admin-auth-card {
+  box-sizing: border-box;
+  width: min(100%, 400px);
+  padding: 48px 40px;
+  border-radius: 16px;
+  background: var(--color-bg-surface);
+  box-shadow: var(--shadow-admin-auth);
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+.admin-auth-brand {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 12px;
+  text-align: center;
+}
+.admin-auth-brand h1 {
+  margin: 0;
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 700;
+}
+.admin-auth-logo {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  object-fit: contain;
+}
+.admin-auth-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.admin-auth-content h2 {
+  margin: 0;
+  text-align: center;
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 600;
+}
+.admin-auth-content p {
+  margin: 0;
+  color: var(--color-text-muted);
+  text-align: center;
+  line-height: 20px;
+}
+.admin-auth-content form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.admin-auth-content .admin-field {
+  text-align: left;
+}
+.admin-auth-screen .admin-notice {
+  margin: 0;
+}
+@media (max-width: 480px) {
+  .admin-auth-screen {
+    padding-inline: var(--space-16);
+    padding-block-end: var(--space-16);
+  }
+  .admin-auth-card {
+    padding: 32px 24px;
+  }
+}
+.admin-page-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.admin-page-heading h1 {
+  margin: 0 0 6px;
+  font-size: 24px;
+  line-height: 32px;
+}
+.admin-page-heading p {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+.admin-count {
+  color: var(--color-text-muted);
+  font-size: 13px;
+}
+.admin-panels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 20px;
+}
+.admin-panel {
+  margin-bottom: 20px;
+  padding: 24px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: var(--color-bg-surface);
+}
+.admin-panel-narrow {
+  max-width: 520px;
+}
+.admin-panel h2 {
+  margin: 0 0 20px;
+  font-size: 16px;
+}
+.admin-panel h2:not(:first-child) {
+  margin-top: 28px;
+}
+.admin-panel p {
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+.admin-panel form {
+  display: grid;
+  gap: 16px;
+}
+.admin-panel .admin-inline-form {
+  grid-template-columns: minmax(180px, 1fr) minmax(140px, 220px) auto;
+  align-items: end;
+}
+.admin-table-wrap {
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+.admin-table {
+  width: 100%;
+  min-width: var(--sizing-admin-table-min);
+  border-collapse: collapse;
+  text-align: left;
+  white-space: nowrap;
+  font-size: 13px;
+}
+.admin-table th {
+  padding: 12px 14px;
+  background: var(--color-neutral-01);
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+.admin-table td {
+  padding: 14px;
+  border-bottom: 1px solid var(--color-border);
+}
+.admin-table td:last-child {
+  white-space: nowrap;
+}
+.admin-template-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 300px;
+}
+.admin-template-cell strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.admin-template-cell .app-image,
+.admin-template-placeholder {
+  width: 52px;
+  height: 42px;
+  flex: 0 0 52px;
+  object-fit: cover;
+  border-radius: 5px;
+  background: var(--color-neutral-02);
+}
+.admin-category-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  vertical-align: middle;
+  line-height: 1;
+  width: 28px;
+  height: 28px;
+  margin-right: 8px;
+  border-radius: 6px;
+  background: transparent;
+}
+.admin-badge {
+  padding: 4px 8px;
+  border-radius: 12px;
+  background: var(--color-neutral-03);
+  color: var(--color-text-muted);
+  font-size: 11px;
+}
+.admin-badge.is-visible {
+  background: var(--color-green-01);
+  color: var(--color-green-07);
+}
+.admin-toolbar {
+  margin: 0 0 16px;
+}
+.admin-select-button {
+  min-width: 160px;
+  padding: 8px 12px;
+  border: 1px solid var(--color-input-border);
+  border-radius: 6px;
+  background: var(--color-bg-surface);
+  color: var(--color-text-primary);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.admin-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  color: var(--color-text-muted);
+  font-size: 13px;
+}
+@media (max-width: 800px) {
+  .admin-panel .admin-inline-form {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .admin-panel {
+    padding: 18px;
+  }
+  .admin-panel .admin-inline-form {
+    grid-template-columns: 1fr;
+  }
+}
+
+.admin-heading-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.admin-file-picker {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 8px 12px;
+}
+.admin-file-picker > span:first-child {
+  font-weight: 500;
+}
+.admin-file-picker > span:last-child {
+  grid-column: 1 / -1;
+  color: var(--color-text-muted);
+  overflow-wrap: anywhere;
+}
+[data-app-theme='admin'] .react-aria-Popover {
+  min-width: 160px;
+  padding: 5px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-bg-surface);
+  box-shadow: var(--shadow-popover);
+}
+[data-app-theme='admin'] .react-aria-ListBoxItem {
+  padding: 8px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+[data-app-theme='admin'] .react-aria-ListBoxItem[data-focused],
+[data-app-theme='admin'] .react-aria-ListBoxItem[data-selected] {
+  background: var(--color-list-bg-selected);
+}
+
+/* Sign-in uses the CawPlan auth surfaces and the shared admin controls. */
+.admin-login-screen {
+  background: var(--color-admin-auth-bg);
+}
+.admin-login-screen .admin-auth-card {
+  gap: 40px;
+  padding: 48px 40px;
+  border-radius: 16px;
+  box-shadow: var(--shadow-admin-auth);
+}
+.admin-login-screen .admin-auth-brand {
+  gap: 10px;
+}
+.admin-login-screen .admin-auth-logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+}
+.admin-login-screen .admin-auth-brand h1 {
+  font-size: 22px;
+  line-height: 28px;
+}
+.admin-login-screen .admin-auth-content form {
+  gap: 15px;
+}
+.admin-login-screen .admin-field {
+  gap: 5px;
+}
+.admin-login-screen .admin-field label {
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--color-text-muted);
+}
+@media (max-width: 480px) {
+  .admin-login-screen .admin-auth-card {
+    min-height: 0;
+    padding: 36px 24px;
+  }
+}
+
+.admin-password-wrap {
+  position: relative;
+  display: block;
+}
+.admin-password-wrap input {
+  padding-right: 42px;
+}
+.admin-password-wrap button {
+  position: absolute;
+  right: 3px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+.admin-password-wrap button:hover {
+  background: var(--color-interaction-hover);
+  color: var(--color-text-primary);
+}
+.admin-password-wrap button:focus-visible {
+  outline: 2px solid var(--color-border-focus);
+}
+.admin-password-wrap svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.admin-template-row {
+  cursor: pointer;
+}
+.admin-template-row:hover {
+  background: var(--color-interaction-hover);
+}
+.admin-template-cell a {
+  color: var(--color-text-primary);
+  text-decoration: none;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.admin-template-cell a:hover {
+  color: var(--color-brand);
+  text-decoration: underline;
+}
+.admin-template-cell a:focus-visible {
+  outline: 2px solid var(--color-border-focus);
+  outline-offset: 2px;
+}
+.admin-auth-content .admin-notice {
+  color: var(--color-green-09);
+}
+.admin-select-button:hover:not(:disabled) {
+  border-color: var(--color-input-border-hover);
+}
+.admin-select-button:focus-visible {
+  outline: 2px solid var(--color-border-focus);
+  outline-offset: 2px;
+}
+.admin-select-button:disabled {
+  color: var(--color-text-disabled);
+  background: var(--color-input-bg-disabled);
+  opacity: 1;
+}
+
+/* Keep wide table contents inside their own scroll viewport. */
+.admin-panel,
+.admin-panels > *,
+.admin-field {
+  min-width: 0;
+}
+.admin-page-heading,
+.admin-heading-actions,
+.admin-pagination {
+  flex-wrap: wrap;
+}
+.admin-page-heading p,
+.admin-panel p {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 600px) {
+  .admin-page-heading {
+    align-items: flex-start;
+    gap: var(--space-12);
+  }
+  .admin-heading-actions {
+    width: 100%;
+    gap: var(--space-8);
+  }
+  .admin-panels {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .admin-panel {
+    padding: var(--space-12);
+  }
+  .admin-pagination {
+    justify-content: flex-start;
+    gap: var(--space-8);
+  }
+  .admin-file-picker {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .admin-select-button {
+    min-width: 0;
+    max-width: 100%;
+  }
+}
+
+/* Auth buttons share appearance with admin; only placement belongs here. */
+.admin-auth-content .ui-button {
+  width: 100%;
+  margin-top: var(--space-8);
+}
+
+.admin-login-remember {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: var(--space-8);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-medium);
+  line-height: var(--space-20);
+  cursor: pointer;
+}
+.admin-login-checkbox {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--space-16);
+  height: var(--space-16);
+  border: 1px solid var(--color-input-border);
+  border-radius: var(--radius-small);
+  background: var(--color-bg-surface);
+}
+.admin-login-checkbox svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--color-button-label-inverse-enabled);
+  stroke-width: 1.5;
+  visibility: hidden;
+}
+.admin-login-remember[data-selected] .admin-login-checkbox {
+  border-color: var(--color-brand);
+  background: var(--color-brand);
+}
+.admin-login-remember[data-selected] svg {
+  visibility: visible;
+}
+.admin-login-remember[data-hovered] .admin-login-checkbox {
+  border-color: var(--color-brand-hover);
+}
+.admin-login-remember[data-pressed] .admin-login-checkbox {
+  border-color: var(--color-brand-active);
+}
+.admin-login-remember[data-focus-visible] .admin-login-checkbox {
+  outline: var(--outline-focusvisible);
+  outline-offset: var(--space-2);
+}
+.admin-login-remember[data-disabled] {
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+.admin-login-remember[data-disabled] .admin-login-checkbox {
+  opacity: 0.5;
+}

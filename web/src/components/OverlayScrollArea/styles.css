@@ -1,0 +1,58 @@
+.overlay-scroll-frame {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+.overlay-scroll-native {
+  width: 100%;
+  height: 100%;
+  scrollbar-width: none;
+  scrollbar-gutter: auto;
+}
+.overlay-scroll-native::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+.overlay-scroll-track {
+  position: absolute;
+  inset-block: var(--sizing-showcase-scrollbar-inset);
+  inset-inline-end: 0;
+  width: var(--sizing-showcase-scrollbar-hit);
+  z-index: var(--z-showcase-scrollbar);
+  pointer-events: none;
+}
+.overlay-scroll-thumb {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  cursor: default;
+}
+.overlay-scroll-thumb::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline: var(--space-4);
+  border-radius: var(--radius-pill);
+  background: var(--color-showcase-scrollbar-thumb);
+}
+.overlay-scroll-thumb:is(
+    [data-hovered],
+    [data-pressed],
+    :focus-visible
+  )::before {
+  background: var(--color-showcase-scrollbar-thumb-hover);
+}
+.overlay-scroll-thumb:focus-visible {
+  outline: var(--outline-showcase-focus);
+  outline-offset: calc(-1 * var(--space-2));
+}

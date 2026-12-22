@@ -1,0 +1,97 @@
+.ui-button-inline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-small);
+  background: transparent;
+  color: var(--color-brand);
+  font-family: var(--font-family-default);
+  font-size: var(--font-size-medium);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--space-20);
+  text-decoration: none;
+  cursor: pointer;
+}
+.ui-button-inline[data-hovered] {
+  color: var(--color-brand-hover);
+}
+.ui-button-inline[data-pressed] {
+  color: var(--color-brand-active);
+}
+.ui-button-inline[data-tone='neutral'] {
+  color: var(--color-text-secondary);
+}
+.ui-button-inline[data-tone='neutral'][data-hovered],
+.ui-button-inline[data-tone='neutral'][data-pressed] {
+  color: var(--color-text-primary);
+}
+.ui-button-inline[data-tone='destructive'] {
+  color: var(--color-danger);
+}
+.ui-button-inline[data-tone='destructive'][data-hovered],
+.ui-button-inline[data-tone='destructive'][data-pressed] {
+  color: var(--color-red-07);
+}
+.ui-button-inline:focus,
+.ui-button-inline:focus-visible,
+.ui-button-inline[data-focus-visible] {
+  outline: none;
+  box-shadow: none;
+}
+.ui-button-inline[data-focus-visible] {
+  text-decoration: underline;
+  text-underline-offset: var(--space-2);
+}
+.ui-button-inline[data-disabled] {
+  cursor: not-allowed;
+}
+.ui-button-inline-content > svg {
+  width: var(--space-16);
+  height: var(--space-16);
+  fill: none;
+  stroke: currentColor;
+}
+
+.ui-button-inline[data-pending] {
+  position: relative;
+  cursor: default;
+}
+.ui-button-inline[data-pending] .ui-button-inline-content {
+  opacity: 0;
+}
+.ui-button-inline .ui-button-inline-pending {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  color: inherit;
+}
+
+.ui-button-inline-content {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: inherit;
+}
+.ui-button-inline[data-pending] {
+  color: var(--color-brand);
+}
+.ui-button-inline[data-pending][data-tone='neutral'] {
+  color: var(--color-text-secondary);
+}
+.ui-button-inline[data-pending][data-tone='destructive'] {
+  color: var(--color-danger);
+}
+
+.ui-button-inline[data-disabled]:not([data-pending]) {
+  color: var(--color-button-label-emphasis-disabled);
+}
+.ui-button-inline[data-tone='neutral'][data-disabled]:not([data-pending]) {
+  color: var(--color-text-disabled);
+}
+.ui-button-inline[data-tone='destructive'][data-disabled]:not([data-pending]) {
+  color: var(--color-danger);
+  opacity: 1;
+}

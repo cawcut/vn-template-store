@@ -1,0 +1,129 @@
+.api-access-intro {
+  max-width: var(--sizing-admin-settings-content);
+  margin: 0;
+}
+.api-access-tokens {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: var(--border-divider);
+  border-radius: var(--radius-small);
+}
+.api-access-token {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-16);
+  min-width: 0;
+  padding: var(--space-8) var(--space-12);
+}
+.api-access-token + .api-access-token {
+  border-top: var(--border-divider);
+}
+.api-access-token-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+.api-access-token-name {
+  color: var(--color-text-primary);
+  line-height: var(--space-20);
+  overflow-wrap: anywhere;
+}
+.api-access-link {
+  display: flex;
+  align-items: center;
+  min-height: var(--sizing-button-medium);
+  color: var(--color-primary-blue);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.api-access-created {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-8);
+  min-width: 0;
+}
+.api-access-created > h3 {
+  margin: var(--space-16) 0 0;
+  font-size: var(--font-size-medium);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--space-20);
+}
+.api-access-created .admin-settings-description {
+  margin: 0;
+}
+/* Multi-line JSON keeps its indentation and scrolls rather than wraps. */
+.api-access-config {
+  width: 100%;
+  overflow-x: auto;
+  white-space: pre;
+}
+.api-access-warning {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--space-20);
+}
+@media (max-width: 600px) {
+  .api-access-token {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+}
+.api-access-section-heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+.api-access-section-heading > h2 {
+  margin: 0;
+  font-size: var(--font-size-medium);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--space-20);
+}
+.api-access-section-heading > p {
+  margin: 0;
+}
+
+.api-access-link:hover {
+  text-decoration: underline;
+}
+
+.api-access-mcp-help {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+.api-access-mcp-help > strong {
+  font-weight: var(--font-weight-semibold);
+}
+.api-access-mcp-help > p {
+  margin: 0;
+}
+.api-access-mcp-help > a {
+  color: var(--color-primary-blue);
+  text-decoration: underline;
+}
+
+.api-access-divider {
+  width: 100%;
+  max-width: var(--sizing-admin-settings-content);
+  margin: var(--space-8) 0;
+  border: 0;
+  border-top: var(--border-divider);
+}
+
+.admin-modal .api-access-token-form .admin-settings-field {
+  grid-template-columns: minmax(0, 1fr);
+}
+.api-access-token-form .admin-settings-control > input {
+  width: 100%;
+  max-width: 100%;
+}

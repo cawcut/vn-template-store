@@ -1,0 +1,846 @@
+{
+  "common": {
+    "languageMenu": {
+      "label": "Idioma",
+      "korean": "Coreano (한국어)"
+    },
+    "actions": {
+      "search": "pesquisar",
+      "clearSearchSentenceCase": "Limpar pesquisa",
+      "clearSearchTitleCase": "Limpar pesquisa",
+      "tryAgain": "tentar otra vez",
+      "clearFilters": "Limpar filtros",
+      "clearSearch": "Limpar pesquisa",
+      "viewAll": "Ver tudo",
+      "done": "Concluir",
+      "cancel": "cancelar",
+      "retry": "Rever",
+      "discardChanges": "descartar alterações",
+      "keepEditing": "Sigue editando",
+      "saveChanges": "Salvar alterações",
+      "replace": "Substituir",
+      "delete": "excluar",
+      "remove": "Remover",
+      "add": "adicionar",
+      "edit": "editar",
+      "save": "Salvar",
+      "deselectAll": "deselecionar todoss",
+      "selectAll": "selecionar todoss",
+      "moreActions": "Mais ações",
+      "clearSelection": "excluar selección",
+      "clearFiltersAndSearch": "limpar filtros e pesquisa",
+      "clearTags": "excluar etiquetas",
+      "close": "Fechar"
+    },
+    "error": {
+      "networkError": "erro de red",
+      "couldnTLoad": "não foi possível carregar",
+      "pageNotFound": "404 - Página não encontrada",
+      "pageNotFoundDescription": "Desculpe, parece que a página que você procura não existe mais ou foi movida.",
+      "couldNotLoadPage": "Não foi possível carregar a página",
+      "imageRequestFailedStatus": "Erro ao solicitar a imagem: {status}",
+      "requestFailed": "Solicitud com falha",
+      "networkErrorPleaseTryAgainLater": "erro de red, tente de novo mais tarde.",
+      "client": {
+        "gET": "GET"
+      },
+      "request": {
+        "requestFailedStatusPleaseTryAgain": "A solicitação falhou ({status}). Tente novamente."
+      },
+      "pleaseCheckYourConnection": "Verifique sua conexão.",
+      "checkYourConnectionOrTryAgainInAMoment": "Comprueba tu conexão o vuelve a tentarlo en un momento.",
+      "somethingWentWrongPleaseTryAgain": "Algo deu errado. Tente novamente.",
+      "templateResponse": {
+        "invalidTemplateResponse": "Resposta de modelo inválida"
+      }
+    },
+    "empty": {
+      "notResults": "Nenhum resultado",
+      "noTemplatesAvailableYet": "Nenhum modelo disponível ainda",
+      "noMatchingTemplates": "Nenhum modelo correspondente",
+      "noMatchingCollections": "Nenhuma coleção correspondente",
+      "noEmojiFoundTryAnotherKeyword": "Nenhum emoji encontrado. Tente outra palavra-chave.",
+      "weCouldnTFindAMatch": "Nenhum resultado encontrado",
+      "noResultsFound": "Nenhum resultado encontrado.",
+      "noResults": "Nenhum resultado",
+      "newTemplatesWillAppearHereOnceTheyRePublished": "Novos modelos serão exibidos aqui após a publicação.",
+      "thisCollectionDoesnTHaveAnyTemplatesYet": "Esta coleção ainda não tem modelos.",
+      "youCanFindMoreTemplatesInTheVNTemplateStore": "Você encontra mais modelos na Loja de modelos VN.",
+      "tryADifferentCategoryOrSearchKeyword": "Tente uma categoria diferente ou uma palavra-chave de pesquisa.",
+      "tryADifferentSearchKeyword": "Tente uma palavra-chave de pesquisa diferente.",
+      "noMatchDescription": "Tente outras palavras-chave, verifique se há erros de digitação ou <br></br><reset>{action}</reset> para ver todos os {items}."
+    },
+    "feedback": {
+      "loading": "carregando…",
+      "moreTemplates": "mais modelos",
+      "theStoreWasUpdatedRefreshThisPage": "A loja foi atualizada. Recarregue esta página.",
+      "bulkActions": "Acciones masivas",
+      "pleaseTryAgain": "Tente novamente.",
+      "typeToSearchEnterToCreate": "Digite # para buscar e pressione Enter para criar",
+      "loadingVariant2001303836": "carregando",
+      "added": "Adicionado",
+      "rootElementNotFound": "Elemento raíz no encontrado",
+      "actions": "Ações",
+      "selectedItemActions": "Ações dos itens selecionados",
+      "removeLabel": "Quitar {label}",
+      "iconOptional": "Icono (opcional)",
+      "aboutChildren": "Acerca de {children}",
+      "filterByToLowerCase": "filtrar por {toLowerCase}",
+      "searchToLowerCase": "pesquisar {toLowerCase}",
+      "removeTag": "Quitar {tag}",
+      "selectAnOption": "Escolha uma opção",
+      "options": "Opciones"
+    },
+    "validation": {
+      "eachTagCanContainUpToMaxLengthMaxLengthPluralOneCharacter": "Cada tag pode ter até {maxLength} {maxLength, plural, one {caractere} other {caracteres}}.",
+      "enterAValidNumber": "Introduzca un número válido.",
+      "required": "Preencha {label}.",
+      "maxLength": "{label}: máximo de {count} {count, plural, one {caractere} other {caracteres}}.",
+      "typeMismatch": "Introduzca un {label} válido.",
+      "nonNegative": "{label} debe ser 0 o mayor.",
+      "maximum": "{label} ultrapassa o limite permitido.",
+      "invalidValue": "{label} tiene un valor no válido.",
+      "youCanAddUpToMaxTagsMaxTagsPluralOneTagOther": "Você pode adicionar até {maxTags} {maxTags, plural, one {tag} other {tags}}."
+    },
+    "fields": {
+      "status": "Status",
+      "published": "Publicado",
+      "tags": "Tags",
+      "name": "Nome",
+      "description": "descrição",
+      "logo": "Logotipo",
+      "emailAddress": "Dirección de e-mail",
+      "password": "senha",
+      "title": "título",
+      "icon": "Icono",
+      "featured": "Presentado",
+      "category": "Categoria",
+      "created": "Creado",
+      "unpublished": "Não publicado"
+    },
+    "nouns": {
+      "template": "{count, plural, one {modelo} other {modelos}}",
+      "templateTitle": "{count, plural, one {Modelo} other {Modelos}}",
+      "collection": "{count, plural, one {coleção} other {coleções}}",
+      "collectionTitle": "{count, plural, one {Coleção} other {Coleções}}",
+      "use": "{count, plural, one {uso} other {usos}}",
+      "useTitle": "{count, plural, one {Uso} other {Usos}}",
+      "clip": "{count, plural, one {clipe} other {clipes}}",
+      "clipTitle": "{count, plural, one {Clipe} other {Clipes}}",
+      "category": "{count, plural, one {categoria} other {categorias}}",
+      "categoryTitle": "{count, plural, one {Categoria} other {Categorias}}",
+      "tag": "{count, plural, one {tag} other {tags}}",
+      "tagTitle": "{count, plural, one {Tag} other {Tags}}",
+      "character": "{count, plural, one {caractere} other {caracteres}}",
+      "characterTitle": "{count, plural, one {Caractere} other {Caracteres}}",
+      "item": "{count, plural, one {item} other {itens}}",
+      "itemTitle": "{count, plural, one {Item} other {Itens}}",
+      "file": "{count, plural, one {arquivo} other {arquivos}}",
+      "fileTitle": "{count, plural, one {Arquivo} other {Arquivos}}",
+      "token": "{count, plural, one {token} other {tokens}}",
+      "tokenTitle": "{count, plural, one {Token} other {Tokens}}",
+      "image": "{count, plural, one {imagem} other {imagens}}",
+      "imageTitle": "{count, plural, one {Imagem} other {Imagens}}",
+      "video": "{count, plural, one {vídeo} other {vídeos}}",
+      "videoTitle": "{count, plural, one {Vídeo} other {Vídeos}}"
+    },
+    "counts": {
+      "showingTemplates": "Exibindo {visible} de {total} {total, plural, one {modelo} other {modelos}}",
+      "collectionRange": "{start}–{end} de {total} {total, plural, one {coleção} other {coleções}}",
+      "selected": "{count} {count, plural, one {selecionado} other {selecionados}}"
+    },
+    "pagination": {
+      "page": "página {page}",
+      "range": "{start}–{end} de {total} {resource}",
+      "emptyRange": "0 {resource}",
+      "pagination": "Paginação",
+      "previousPage": "página anterior",
+      "nextPage": "Próxima página",
+      "rowsPerPage": "Filas por página"
+    },
+    "files": {
+      "labels": {
+        "vNTFile": "Arquivo VNT",
+        "coverImage": "Imagem de capa",
+        "previewVideo": "prévia de vídeo"
+      },
+      "metadata": {
+        "expectedAJSONObject": "Se aguardeba un objeto JSON.",
+        "theTemplateFieldMustBeAnObject": "O campo do modelo deve ser um objeto.",
+        "fieldMustBeANonNegativeWholeNumber": "{field} debe ser un número entero no negativo.",
+        "noDurationOrClipsFoundInThisFile": "O arquivo não contém informações de duração ou de clipes."
+      },
+      "imageHelp": "Solte uma imagem aqui para selecioná-la ou substituí-la. {hasLimit, select, yes {Até {limit}. } other {}}Enviado ao salvar.",
+      "itsTemplatesWillBecomeUncategorized": " Os modelos ficarão sem categoria.",
+      "dragAndDropSubjectOr": "Arrastre y suelte {subject}, o",
+      "browse": "Navegar",
+      "uploadLabel": "enviar {label}",
+      "aFile": "un arquivo",
+      "browseFiles": "Explorar arquivos"
+    },
+    "navigation": {
+      "breadcrumb": "Caminho de navegação",
+      "showHiddenPages": "mostrar páginas ocultas",
+      "hiddenPages": "paginas ocultas"
+    },
+    "emoji": {
+      "searchEmoji": "Pesquisar emojis",
+      "clearIcon": "Icono de excluar",
+      "chooseEmoji": "Elige emojis",
+      "searchByNameOrKeywordThenSelectAnEmoji": "Busque por nome ou palavra-chave e, em seguida, selecione um emoji.",
+      "emojiIcons": "Iconos emojis"
+    },
+    "notifications": {
+      "notifications": "notificações",
+      "dismissNotification": "descartar notificação"
+    },
+    "media": {
+      "previewAlt": "Prévia de {alt}",
+      "closeImagePreview": "Fechar prévia da imagem"
+    },
+    "confirm": {
+      "closeConfirmation": "Fechar confirmação",
+      "templatesWillNotBeDeleted": " Os modelos não serão excluídos.",
+      "deleteKind": "excluir {kind}",
+      "delete": "excluir {slice1}",
+      "areYouSureYouWantToDeleteThisThisActionCannotBe": "Excluir {kind}? Esta ação não pode ser desfeita.{templatesWillNotBeDeleted}"
+    }
+  },
+  "showcase": {
+    "scrollbars": {
+      "pageScroll": "Rolagem da página",
+      "previewScroll": "Rolagem da prévia"
+    },
+    "footer": {
+      "downloadVN": "Baixar VN",
+      "terms": "Termos de uso",
+      "privacy": "Política de privacidade",
+      "operatedBy": "Operado por {operator}",
+      "support": "Suporte"
+    },
+    "categories": {
+      "templateCategories": "Categorias de modelos",
+      "previousCategories": "Categorias anteriores",
+      "moreCategories": "Mais categorias",
+      "all": "todoss"
+    },
+    "tags": {
+      "popularTags": "Etiquetas populares",
+      "loadingTags": "carregando etiquetas",
+      "unableToLoadTags": "No se pueden carregar etiquetas"
+    },
+    "placeholders": {
+      "searchCollections": "Pesquisar coleções",
+      "searchByNameOrTypeForTags": "Busque por nome ou digite # para etiquetas",
+      "collection": "coleção"
+    },
+    "collectionHeadings": {
+      "moreCollections": "Mais coleções",
+      "allCollections": "Todas as coleções"
+    },
+    "pagination": {
+      "pagination": "Paginação",
+      "previousPage": "Página anterior",
+      "nextPage": "Próxima página"
+    },
+    "app": {
+      "openInVN": "Abrir no VN",
+      "openInBrowser": "Abra esta página no Safari ou no navegador do sistema para iniciar o VN. Você também pode salvar o código QR e importá-lo no VN.",
+      "downloadVN": "Baixar VN",
+      "qrImage": "Imagem do código QR",
+      "saveToPhotosHelp": "Toque e segure a imagem e escolha Salvar em Fotos. Se essa opção não estiver disponível, faça uma captura de tela.",
+      "downloadHelp": "Ainda não tem o app VN?"
+    },
+    "text": {
+      "hOT": "EM ALTA",
+      "templates": "Modelos",
+      "collections": "Coleções",
+      "loadingCollections": "carregando coleções",
+      "trendingCollections": "Coleções em alta",
+      "browse": "Navegar",
+      "storeInformation": "Informações da loja",
+      "contact": "Contato",
+      "duration": "Duração",
+      "browseTemplates": "Explorar modelos",
+      "loadingTemplates": "carregando modelos",
+      "loadingTemplatesVariant167713169": "carregando modelos…",
+      "loadMore": "Carregar mais",
+      "makeAVideoWithVNTemplates": "Crie um vídeo com modelos VN",
+      "previewATemplateScanItsQRCodeInTheVNApp": "Pré-visualize um modelo, escaneie o código QR no app VN e adicione suas fotos e vídeos.",
+      "closeTemplateDetails": "Fechar",
+      "loadingPreview": "carregando prévia…",
+      "templateInformation": "Informações do modelo",
+      "loadingTemplateDetails": "Carregando detalhes do modelo",
+      "useTemplateInVN": "Usar modelo no VN",
+      "useVNAppToScan": "Use o app VN para escanear",
+      "openTheVNApp": "Abra o app VN",
+      "scanTheQRCode": "Escaneie o código QR",
+      "addYourOwnPhotosAndVideos": "Adicione suas próprias fotos e vídeos.",
+      "saveQRCode": "Salvar código QR",
+      "thisTemplateIsUnpublishedPublishItBeforeSharingWithTheVN": "Este modelo não está publicado. Publique-o antes de compartilhá-lo com o app VN."
+    },
+    "search": {
+      "in": "Pesquisar em {name}"
+    },
+    "collections": {
+      "previous": "{count, plural, one {Coleção anterior} other {Coleções anteriores}}",
+      "next": "{count, plural, one {Próxima coleção} other {Próximas coleções}}"
+    },
+    "preview": {
+      "findMore": "Encontre mais inspiração",
+      "unavailable": "Preview Unavailable",
+      "loadFailed": "Preview Couldn’t Load",
+      "loadTimeout": "Preview Couldn’t Load",
+      "loadFailureDescription": "Please check your connection and try again.",
+      "duration": "Duración {value}"
+    },
+    "templateDetailPage": {
+      "vNTemplateStore": "Loja de modelos VN",
+      "notFound": "Modelo não encontrado",
+      "notFoundDescription": "Este modelo foi removido ou não existe.",
+      "templateDetails": "Detalles de la plantilla",
+      "other": "{clips} {clips, plural, =0 {clipes} one {clipe} other {clipes}}"
+    },
+    "showcaseLayout": {
+      "vNTemplateStore": "Loja de modelos VN"
+    },
+    "collectionHeader": {
+      "collection": "Coleção"
+    },
+    "templateBrowser": {
+      "clearTag": "excluar etiqueta: {tag}"
+    },
+    "templateCard": {
+      "other": "{applyNum} {applyNum, plural, =0 {usos} one {uso} other {usos}}"
+    },
+    "collectionCards": {
+      "otherMessagec42499a4": "{count} {count, plural, =0 {modelos} one {modelo} other {modelos}}"
+    },
+    "availability": {
+      "title": "Loja temporariamente indisponível",
+      "description": "A loja está sendo atualizada. Atualize a página em instantes."
+    },
+    "collectionAbout": "Sobre {name}"
+  },
+  "admin": {
+    "publication": {
+      "states": {}
+    },
+    "seo": {
+      "contentPreviewHelp": "A prévia é gerada automaticamente a partir do nome, da descrição e da imagem. Salve e publique o conteúdo para atualizar a página pública.",
+      "contentPreviewUnavailable": "Não foi possível carregar as informações da loja. Você ainda pode salvar o conteúdo."
+    },
+    "settings": {
+      "softwareUpdates": "Atualizações de software",
+      "currentVersion": "Versão atual",
+      "updateCheckUnavailable": "Não foi possível verificar atualizações agora.",
+      "updateAvailable": "A versão {version} está disponível.",
+      "upToDate": "Você está usando a versão mais recente.",
+      "checkingForUpdates": "Verificando atualizações…",
+      "viewReleaseNotes": "Ver notas da versão",
+      "upgradeOnAWS": "Atualizar no AWS",
+      "confirmAwsUpgrade": "Atualizar para {version}?",
+      "confirmAwsUpgradeBody": "A loja fará um backup dos dados e ficará indisponível por alguns instantes durante a atualização.",
+      "startAwsUpgrade": "Iniciar atualização",
+      "awsUpgradeStatus": "Status da atualização",
+      "awsUpgradeQueued": "Na fila",
+      "awsUpgradeRunning": "Atualizando a loja…",
+      "awsUpgradeStack": "Verificando a pilha da AWS…",
+      "awsUpgradeReconnecting": "Reconectando…",
+      "awsUpgradeSucceeded": "Atualização concluída",
+      "awsUpgradeFailed": "Falha na atualização",
+      "releaseNotesTitle": "Notas da versão {version}",
+      "closeReleaseNotes": "Fechar",
+      "eGClaudeCodeLaptop": "p.ej. Claude Code - computadora portátil",
+      "storeNameIsRequired": "Informe o nome da loja.",
+      "neverUsed": "Nunca usado",
+      "revokeToken": "Revogar token",
+      "revoke": "Revocar",
+      "aPIAccess": "Acesso à API",
+      "createNew": "Create New",
+      "copy": "Copy",
+      "copied": "Copied",
+      "copyUrl": "Copy {label}",
+      "mcpServerHelpTitle": "Connect an MCP client",
+      "mcpServerHelp": "Add this URL to your MCP client. Select Streamable HTTP and enter your API token as the bearer token.",
+      "viewMcpSetupGuide": "View MCP Setup Guide",
+      "restApiDescription": "For scripts and integrations.",
+      "viewOpenApiDocument": "View OpenAPI Document",
+      "useAnAPITokenToManageThisStoreFromAIAssistants": "Use um token de API para gerenciar esta loja a partir de assistentes de IA (MCP) ou seus próprios scripts (REST API).",
+      "aPIBaseURL": "URL base da API",
+      "sendTheTokenAsAuthorizationBearerToken": "Envie o token no formato: Authorization: Bearer '<token>'",
+      "mCPServerURL": "URL do servidor MCP",
+      "openAPIDocument": "Documento OpenAPI",
+      "aPIDocs": "Documentação da API",
+      "tokens": "Fichas",
+      "noAPITokensYetMCPAndAPIAccessAreOff": "Ainda não há tokens de API. O acesso a MCP e à API está desativado.",
+      "aPITokens": "Tokens de API",
+      "created": "· Criado",
+      "lastUsed": "· Último uso",
+      "revoking": "Revogando…",
+      "createToken": "Criar token",
+      "tokenCreated": "Token criado",
+      "copyThisTokenNowYouWonTBeAbleToSee": "Copie o token agora. Ele não será exibido novamente.",
+      "token": "Token",
+      "copyToken": "Copiar token",
+      "rESTAPI": "REST API",
+      "sendTheTokenInTheAuthorizationHeader": "Envie o token no cabeçalho Authorization:",
+      "command": "Comando",
+      "copyCommand": "Copiar comando",
+      "mCP": "MCP",
+      "addTheStoreToClaudeCode": "Adicionar a loja ao Claude Code:",
+      "orAddItToCursorSCursorMcpJson": "Ou adicione à configuração .cursor/mcp.json do Cursor:",
+      "configuration": "Configuração",
+      "copyConfiguration": "Copiar configuração",
+      "createTokenVariant239932917": "Criar token",
+      "tokenNameIsRequired": "Informe o nome do token.",
+      "tokenName": "Nome do token",
+      "retrySettings": "Retentar configuração",
+      "storeInformation": "Informações da loja",
+      "changeIcon": "Alterar ícone",
+      "resetLogo": "Redefinir",
+      "jPGOrPNGUpTo10MB512X512Px": "JPG o PNG, hasta 10 MB. Se recomienda 512 x 512 píxeles.",
+      "chooseANonEmptyJPGOrPNGWithinTheUploadLimit": "Escolha um arquivo JPG ou PNG com conteúdo e até 10 MB.",
+      "contactLink": "Link de contato",
+      "termsOfServiceURL": "URL dos termos de serviço",
+      "privacyPolicyURL": "URL da política de privacidade",
+      "copyrightText": "texto de derechos de autor",
+      "enterCopyrightTextInsteadOfAURL": "Insira o texto de direitos autorais em vez de uma URL.",
+      "identityContact": "Identidade e contato",
+      "store": "Loja",
+      "useAnHTTPSOrMailtoLinkLeaveBlankToHide": "Use um link HTTP(S) ou mailto. Deixe em branco para ocultar.",
+      "useAnHTTPSLinkLeaveBlankToHide": "Use um link HTTP(S). Deixe em branco para ocultar.",
+      "legalCopyright": "Legal y derechos de autor",
+      "optionalCopyrightTextDisplayedInTheStoreFooter": "Aviso de direitos autorais opcional, exibido no rodapé da loja.",
+      "optionalHTTPSURLLeaveBlankToHide": "URL HTTP(S) opcional. Deixe em branco para ocultar.",
+      "discardChanges": "Descartar alterações?",
+      "unsavedChanges": "Alterações não salvas",
+      "yourUnsavedChangesWillBeLost": "As alterações que você ainda não salvou serão perdidas.",
+      "settingsSections": "Seções de configurações",
+      "integrations": "Integrações",
+      "pleaseTryAgain": "Tente novamente.",
+      "vNAppConnection": "Conexão com o app VN",
+      "hostAddress": "Endereço do host",
+      "useThisAddressToConnectTheVNAppToYourStore": "Use este endereço para conectar o app VN à sua loja.",
+      "storeKey": "Chave da loja",
+      "replacingTheKeyDisconnectsAppsUsingTheCurrentKey": "Substituir a chave desconecta os apps que usam a chave atual.",
+      "configured": "Configurado",
+      "notConfigured": "No configurado",
+      "replaceStoreKey": "Reemplazar clave de loja",
+      "replaceTheStoreKeyTheCurrentKeyWillStopWorkingImmediately": "Substituir a chave da loja? A chave atual deixará de funcionar imediatamente.",
+      "generateAndReplaceKey": "Generar y reemplazar clave",
+      "newStoreKey": "nova clave de loja",
+      "copyThisKeyNowItIsShownOnlyOnceUpdateThe": "Copie esta chave agora. Ela só será exibida uma vez. Atualize o app VN com a nova chave.",
+      "copyKey": "Copiar chave",
+      "general": "Geral",
+      "aPIMCP": "API Y MCP",
+      "theServerDidNotReturnAPublicImageAddressRetryThe": "O servidor não retornou o endereço público da imagem. Tente enviá-la novamente.",
+      "couldNotUploadImage": "Não foi possível enviar a imagem.",
+      "optionalChooseAnImageToUploadReplaceOrRemoveLeaveBlank": "Opcional. Envie, substitua ou remova a imagem. Deixe em branco para usar a imagem da página.",
+      "couldNotLoadUploadSettings": "Não foi possível carregar as configurações de envio.",
+      "searchPreview": "prévia de pesquisa",
+      "footerDetails": "Add the details you want to show in your store's footer.",
+      "information": {
+        "operator": "Store Operator",
+        "terms": "Terms of Service URL",
+        "privacy": "Privacy Policy URL",
+        "contact": "Support Contact"
+      },
+      "supportPlaceholder": "Email address or support page URL",
+      "invalidSupport": "Enter a valid email address or a URL starting with http:// or https://.",
+      "informationPlaceholders": {
+        "operator": "Company, team, or individual name",
+        "terms": "e.g. https://example.com/terms",
+        "privacy": "e.g. https://example.com/privacy"
+      },
+      "invalidUrl": "Enter a valid URL starting with http:// or https://."
+    },
+    "adminApplication": {
+      "pageNotFound": "Página não encontrada."
+    },
+    "authComponents": {
+      "vNTemplateStore": "Loja de modelos VN"
+    },
+    "authProvider": {
+      "adminAuthIsUnavailable": "A autenticação de administradores está indisponível"
+    },
+    "initialPasswordPage": {
+      "theNewPasswordsDoNotMatch": "As novas senhas não coincidem.",
+      "changeYourInitialPassword": "Alterar senha inicial",
+      "chooseANewPasswordWithAtLeast8Characters": "Escolha uma nova senha com pelo menos 8 caracteres.",
+      "currentPassword": "Senha atual",
+      "newPassword": "Nova senha",
+      "confirmNewPassword": "Confirmar nova senha",
+      "changePassword": "Alterar senha"
+    },
+    "loginPage": {
+      "usernameOrEmail": "Nome de usuário ou e-mail",
+      "hidePassword": "Ocultar senha",
+      "showPassword": "Mostrar senha",
+      "rememberMe": "Manter sessão iniciada",
+      "signingIn": "Entrando…",
+      "signIn": "Entrar"
+    },
+    "adminModal": {
+      "closeDialog": "Fechar caixa de diálogo"
+    },
+    "adminSidePanel": {
+      "closePanel": "Fechar painel"
+    },
+    "uploadedFileCard": {
+      "change": "Cambiar",
+      "changeActionLabel": "Alterar {actionLabel}",
+      "removeActionLabel": "Remover {actionLabel}",
+      "labelUploadProgress": "Progresso do envio de {label}"
+    },
+    "adminAccountMenu": {
+      "couldNotSignOut": "Não foi possível sair.",
+      "administrator": "Administrador",
+      "account": "Conta",
+      "accountSettings": "Configurações da conta",
+      "signOut": "Sair",
+      "accountMenuForEmailName": "Menu da conta de {emailName}"
+    },
+    "adminLayout": {
+      "categories": "Categorias",
+      "templates": "Modelos",
+      "collections": "Coleções",
+      "settings": "Configurações",
+      "administrationSidebar": "Barra lateral de administração",
+      "vNTemplateStore": "Loja de modelos VN",
+      "collapseNavigation": "Recolher navegação",
+      "expandNavigation": "Ampliar navegação",
+      "adminNavigation": "Navegação administrativa",
+      "closeNavigation": "Fechar navegação"
+    },
+    "accountPage": {
+      "theNewPasswordsDoNotMatch": "As novas senhas não coincidem.",
+      "account": "conta",
+      "profile": "Perfil",
+      "emailAddress": "Dirección de e-mail",
+      "security": "segurança",
+      "currentPassword": "Senha atual",
+      "newPassword": "Nova senha",
+      "useAtLeast8Characters": "Use pelo menos 8 caracteres.",
+      "confirmPassword": "Confirmar senha",
+      "updatePassword": "Atualizar senha"
+    },
+    "bannerPanel": {
+      "titleImageAndTargetAreRequired": "Informe o título, a imagem e o destino.",
+      "editBanner": "editar banner",
+      "addBanner": "adicionar banner",
+      "applyChanges": "Aplicar alterações",
+      "properties": "Propriedades",
+      "buttonText": "Texto do botão",
+      "files": "arquivos",
+      "bannerImage": "Imagem do banner"
+    },
+    "bannerTargetPicker": {
+      "unavailableTargetId": "Destino indisponível (#{id})",
+      "targetType": "Tipo de destino",
+      "collection": "Coleção",
+      "template": "modelo",
+      "target": "Destino",
+      "onlyPublishedTargetsAvailableToVisitorsWillAppearInThePublic": "A área pública de banners exibe apenas itens publicados e acessíveis aos visitantes.",
+      "selectATarget": "Selecione um destino",
+      "theSavedTargetIsUnavailableChooseAnotherTargetBeforeSaving": "O destino salvo está indisponível. Escolha outro antes de salvar."
+    },
+    "categoriesPage": {
+      "templates": "Modelos",
+      "visibility": "Visibilidade",
+      "categories": "Categorias",
+      "searchCategories": "Buscar categorias",
+      "addCategory": "Adicionar categoria",
+      "loadingCategories": "Carregando categorias",
+      "order": "Ordem",
+      "select": "selecionar",
+      "actions": "Ações",
+      "couldNotLoadCategories": "Não foi possível carregar as categorias.",
+      "noCategories": "Nenhuma categoria",
+      "tryAdjustingTheFiltersOrUsingADifferentSearchTerm": "Ajuste os filtros ou tente outro termo de pesquisa.",
+      "addACategoryToYourVnTemplatesStore": "Adicione uma categoria à sua loja de modelos VN.",
+      "categoriesTable": "Lista de categorias",
+      "selectAllCategories": "Selecionar todas as categorias",
+      "deleteCategory": "Excluir categoria",
+      "deleteNameItsCountPluralOneTemplateOtherTemplatesWillBecome": "Excluir “{name}”? {count, plural, one {O modelo vinculado ficará sem categoria} other {Os # modelos vinculados ficarão sem categoria}}. Esta ação não pode ser desfeita.",
+      "reorderName": "Reordenar {name}",
+      "selectName": "Selecionar {name}",
+      "showName": "Mostrar {name}",
+      "actionsForName": "Ações para {name}"
+    },
+    "categoryBulkActions": {
+      "move": "Move",
+      "moveToTop": "Move to Top",
+      "moveToBottom": "Move to Bottom",
+      "moveToPosition": "Move to Position",
+      "moveDialogTitle": "Move Categories",
+      "moveBeforeDescription": "Select a category to move the selected categories before it.",
+      "targetCategory": "Target Category",
+      "noMatchingCategories": "No matching categories.",
+      "countCategoriesCouldNotBeUpdatedRetryTheSelectedCategories": "Não foi possível atualizar {count} {count, plural, one {categoria} other {categorias}}. Tente novamente.",
+      "deleteCategories": "Excluir categorias",
+      "deleteCountSelectedCategoriesTheirTemplatesWillBecomeUncategorizedThisAction": "Excluir as {count} categorias selecionadas? Os modelos ficarão sem categoria. Esta ação não pode ser desfeita.",
+      "selectedCategoryActions": "Ações das categorias selecionadas",
+      "showVisibility": "Tornar visível",
+      "hiddenVisibility": "Ocultar",
+      "changesProcessedButCategoriesCouldNotBeRefreshedPleaseRetryLoadingThe": "As alterações foram processadas, mas não foi possível recarregar as categorias. Tente novamente."
+    },
+    "categoryPanel": {
+      "editCategory": "Editar categoria",
+      "addCategory": "Adicionar categoria",
+      "properties": "Propriedades",
+      "categoryNameIsRequired": "Informe o nome da categoria.",
+      "categoryName": "Nome da categoria",
+      "visibility": "Visibilidade",
+      "templatesSelectedFromAnotherCategoryMoveHereWhenYouSaveChanges": "Ao salvar, os modelos selecionados em outra categoria serão movidos para cá.",
+      "templates": "Modelos"
+    },
+    "templatePickerPopover": {
+      "selectedTemplates": "modelos seleccionadas",
+      "selectTemplates": "selecionar modelos",
+      "select": "selecionar",
+      "searchTemplates": "modelos de pesquisa",
+      "templates": "Modelos",
+      "noTemplatesYet": "Aún no hay modelos.",
+      "untitledTemplate": "modelo sin título"
+    },
+    "collectionPanel": {
+      "nameAndKeywordAreRequiredTheKeywordCannotContainAComma": "Nome e palavra-chave são obrigatórios. A palavra-chave não pode conter vírgula.",
+      "editCollection": "Editar coleção",
+      "addCollection": "Adicionar coleção",
+      "properties": "Propriedades",
+      "templatesBelongToThisCollectionWhenOneOfTheirTagsMatches": "Os modelos entram nesta coleção quando uma das tags corresponde à palavra-chave.",
+      "files": "arquivos",
+      "coverImage": "Imagem de capa",
+      "coverImageDescription": "Exibida nos cartões de coleção e no topo da página da coleção.",
+      "longDescription": "Long Description"
+    },
+    "collectionTemplatesPage": {
+      "collectionNotFound": "coleção no encontrada",
+      "couldNotLoadCollection": "Não foi possível carregar a coleção.",
+      "loadingCollectionTemplates": "carregando modelos de coleção",
+      "template": "modelo",
+      "publish": "publicar",
+      "actions": "Ações"
+    },
+    "useCollectionTemplates": {
+      "collectionNotFound": "coleção no encontrada.",
+      "theOrderWasSavedButTheListCouldNotBeRefreshed": "A ordem foi salva, mas não foi possível recarregar a lista. Tente novamente."
+    },
+    "bulkContentActions": {
+      "markAsHot": "Mark as Hot",
+      "removeHot": "Remove Hot",
+      "publish": "publicar",
+      "unpublish": "Cancelar publicação",
+      "feature": "Colocar em destaque",
+      "unfeature": "Remover dos destaques"
+    },
+    "contentImageField": {
+      "chooseANonEmptyImageWithinTheUploadLimit": "Escolha um arquivo de imagem com conteúdo e dentro do limite de envio.",
+      "anImage": "uma imagem",
+      "chooseImage": "Selecionar imagem",
+      "chooseOneImageFor": "Escolha uma imagem para {label}.",
+      "useImage": "Usar imagem",
+      "cancelSelection": "cancelar selección",
+      "supportsImagesOneImageOnlyLoadingUploadSettings": "Compatível com imagens. Apenas uma imagem.{loadingUploadSettings}"
+    },
+    "contentTable": {
+      "templates": "Modelos",
+      "target": "Destino",
+      "collections": "Coleções",
+      "banners": "pancartas",
+      "order": "Ordem",
+      "selectAllFilteredItems": "Selecionar todos os itens filtrados",
+      "banner": "Bandera",
+      "actions": "Ações",
+      "noBannerImage": "Sem imagem de banner",
+      "reorderItemNameItem": "Reordenar {itemNameItem}",
+      "selectItemNameItem": "Selecionar {itemNameItem}",
+      "itemNameItemBanner": "Banner de {itemNameItem}",
+      "templateCountTemplatesInItemNameItem": "{templateCount} {templateCount, plural, one {modelo} other {modelos}} em “{itemNameItem}”",
+      "publishItemNameItem": "Publicar {itemNameItem}",
+      "featureItemNameItem": "Destacar {itemNameItem}",
+      "actionsForItemNameItem": "Ações para {itemNameItem}"
+    },
+    "keywordField": {
+      "typeToSearchTags": "Digite # para buscar tags",
+      "theKeywordCannotContainAComma": "A palavra-chave não pode conter vírgula.",
+      "keyword": "Palabra clave"
+    },
+    "managedContentPage": {
+      "collections": "Coleções",
+      "banners": "pancartas",
+      "collection": "Coleção",
+      "banner": "Bandera",
+      "deleteLengthSingularTitle": "Excluir {lengthSingularTitle}",
+      "deleteCountSelectedToLowerCaseMessage": "Excluir {count} {toLowerCase} selecionados?{message}",
+      "all": "todoss",
+      "notFeatured": "No em destaque",
+      "templates": "Modelos",
+      "target": "Destino",
+      "tryAdjustingTheFiltersOrUsingADifferentSearchTerm": "Ajuste os filtros ou tente outro termo de pesquisa.",
+      "addACollectionToGroupTemplatesByKeyword": "Adicione uma coleção para agrupar modelos por palavra-chave.",
+      "addSingular": "Adicionar {singular}",
+      "noTitle": "Nenhum item: {title}",
+      "loadingToLowerCase": "Carregando {toLowerCase}",
+      "order": "Ordem",
+      "select": "selecionar",
+      "published": "Publicado",
+      "add": "Adicionar {singular}"
+    },
+    "useContentList": {
+      "couldNotReloadTheListAnySavedChangesRemainSavedPlease": "Não foi possível recarregar a lista. As alterações salvas foram mantidas. Tente novamente.",
+      "anotherOperationIsStillInProgress": "Outra operação ainda está em andamento."
+    },
+    "apiAccessSection": {
+      "whatCopied": "{what} copiado.",
+      "revokeNameAppsAndAssistantsUsingThisTokenWillStopWorking": "Revogar “{name}”? Apps e assistentes que usam esse token perderão o acesso imediatamente.",
+      "nameWasRevoked": "“{name}” foi revogado.",
+      "revokeName": "Revogar {name}",
+      "youCanHaveUpToTokensRevokeOneToCreateAnother": "Você pode ter até {tOKENLIMIT} {tOKENLIMIT, plural, one {token} other {tokens}}. Revogue um para criar outro."
+    },
+    "categorySelect": {
+      "selectACategory": "Selecione uma categoria",
+      "noCategory": "Sem categoria"
+    },
+    "sampleMetadataImport": {
+      "chooseAJSONMetadataFileSmallerThan1MB": "Escolha um arquivo de metadados JSON com menos de 1 MB.",
+      "invalidJSONFile": "arquivo JSON no válido.",
+      "couldNotReadMetadata": "Não foi possível ler os metadados.",
+      "manualEditsTakePriorityOverSampleJsonPreviewDurationIsUsed": "As edições manuais prevalecem sobre sample.json. A duração da prévia só é usada quando não houver outra duração.",
+      "metadata": "Metadatos",
+      "importMetadata": "Importar metadados",
+      "chooseOneJSONMetadataFile": "Escolha um arquivo de metadados JSON.",
+      "change": "Cambiar",
+      "aJSONFile": "un arquivo JSON",
+      "supportsJSONOneFileOnlyMax1MB": "Compatível com JSON. Apenas um arquivo, de até 1 MB.",
+      "importSampleJson": "Importar sample.json",
+      "importedNameManualEditsArePreserved": "{name} foi importado. As edições manuais foram preservadas."
+    },
+    "templateBulkActions": {
+      "selectedTemplateActions": "Ações dos modelos selecionados",
+      "publish": "publicar",
+      "unpublish": "Cancelar publicação"
+    },
+    "templateBulkEditDialog": {
+      "clearCategory": "Clear Category",
+      "tooManyTags": "Each template can have up to 30 tags. Remove tags before applying changes.",
+      "someTemplatesWouldExceed30TagsRemoveTagsOrUseReplace": "Alguns modelos ficariam com mais de 30 tags. Remova tags ou use “Substituir todas as tags”.",
+      "changeTags": "Cambiar Tags",
+      "changeCategory": "Alterar categoria",
+      "applyChanges": "Aplicar alterações",
+      "action": "Acción",
+      "addTags": "adicionar Tags",
+      "removeTags": "Quitar Tags",
+      "replaceAllTags": "Substituir todas as tags",
+      "updateSelectedOther": "Atualizar {count} {count, plural, one {modelo selecionado} other {modelos selecionados}}.",
+      "partialFailure": "Não foi possível atualizar {count} {count, plural, one {modelo} other {modelos}}. Aplique novamente para tentar atualizar apenas os que falharam."
+    },
+    "templateFilePicker": {
+      "vNTFile": "arquivo VNT",
+      "flowFile": "Arquivo FLOW",
+      "aFlowFile": "um arquivo FLOW",
+      "coverImage": "Imagem de capa",
+      "previewVideo": "Vídeo de prévia",
+      "vNT": "VNT",
+      "aVNTFile": "um arquivo VNT",
+      "anImage": "uma imagem",
+      "aVideo": "un vídeo",
+      "supportsVNTKindCoverImagesVideosOneFileOnlyLoadingUploadSettings": "Compatível com {vNTKindCoverImagesVideos}. Apenas um arquivo{loadingUploadSettings}",
+      "browseFileLabelsKind": "Procurar {fileLabelsKind}"
+    },
+    "templateMetadataFields": {
+      "durationS": "Duração (s)",
+      "duration": "Duração",
+      "enterTheNumberOfReplaceableClipsInTheTemplate": "Informe quantos clipes podem ser substituídos no modelo.",
+      "clips": "clips",
+      "clipsMustBeAWholeNumberOf0OrGreater": "A quantidade de clipes deve ser um número inteiro maior ou igual a 0."
+    },
+    "templatesPage": {
+      "template": "modelo",
+      "publish": "publicar",
+      "deleteCountPluralOneTemplateOtherTemplates": "{count, plural, one {Excluir modelo} other {Excluir modelos}}",
+      "deleteCountSelectedCountPluralOneTemplateOtherTemplatesThisAction": "Excluir {count} {count, plural, one {modelo selecionado} other {modelos selecionados}}? Esta ação não pode ser desfeita.",
+      "changesProcessedButTheListCouldNotBeRefreshedStringCause": "As alterações foram processadas, mas não foi possível recarregar a lista: {stringCause}",
+      "orderSavedButTheListCouldNotBeRefreshedStringCause": "A ordem foi salva, mas não foi possível recarregar a lista: {stringCause}",
+      "collections": "Coleções",
+      "searchTemplates": "Buscar modelos",
+      "all": "todoss",
+      "noCategory": "Sem categoria",
+      "addTemplate": "Adicionar modelo",
+      "templates": "Modelos",
+      "loadingTemplates": "carregando modelos",
+      "order": "Ordem",
+      "select": "selecionar",
+      "actions": "Ações",
+      "couldNotLoadTemplates": "Não foi possível carregar os modelos.",
+      "noTemplates": "Sin modelos",
+      "addYourFirstTemplateToGetStarted": "Adicione o primeiro modelo para começar.",
+      "tryAdjustingTheFiltersOrUsingADifferentSearchTerm": "Ajuste os filtros ou tente outro termo de pesquisa.",
+      "templatesTable": "Lista de modelos",
+      "selectAllTemplatesOnThisPage": "Selecione todos os modelos desta página.",
+      "preview": "Avance",
+      "deleteTemplate": "Excluir modelo",
+      "deleteTitleThisActionCannotBeUndone": "Excluir “{title}”? Esta ação não pode ser desfeita.",
+      "editTemplate": "Editar modelo",
+      "properties": "Propriedades",
+      "templateNameIsRequired": "Informe o nome do modelo.",
+      "templateName": "Nome do modelo",
+      "files": "arquivos",
+      "couldNotLoadUploadSettings": "Não foi possível carregar as configurações de envio.",
+      "changesSavedButTheListCouldNotBeRefreshedStringCause": "As alterações foram salvas, mas não foi possível recarregar a lista: {stringCause}",
+      "reorderTitle": "Reordenar {title}",
+      "selectTitle": "Selecionar {title}",
+      "publishTitle": "Publicar {title}",
+      "actionsForTitle": "Ações para {title}",
+      "templatesMatchTheTagUnsortedNewTemplatesAppearBeforeManuallySortedTemplates": "São exibidos os modelos com a tag “{keyword}”. Modelos novos sem ordem definida aparecem antes dos ordenados manualmente.",
+      "bulkUpdateFailure": "Não foi possível atualizar {count} {count, plural, one {modelo} other {modelos}}. Tente novamente."
+    },
+    "uploadTemplateDialog": {
+      "addTemplate": "Adicionar modelo",
+      "properties": "Propriedades",
+      "templateNameIsRequired": "Informe o nome do modelo.",
+      "templateName": "Nome do modelo",
+      "templateType": "Tipo de modelo",
+      "video": "Vídeo",
+      "photo": "Foto",
+      "filesUploadWhenSelectedAddCreatesTheTemplateAfterUploadsFinish": "O envio começa ao selecionar os arquivos. Depois que terminar, clique em Adicionar para criar o modelo.",
+      "files": "arquivos",
+      "couldNotLoadUploadSettings": "Não foi possível carregar as configurações de envio."
+    },
+    "useTemplateUploads": {
+      "uploadFailedPleaseTryAgain": "Falha no envio. Tente novamente."
+    },
+    "usePreviewDuration": {
+      "durationDetectedFromThePreviewVideoYouCanAdjustItIfNeeded": "A duração foi detectada pelo vídeo de prévia. Ajuste-a se necessário.",
+      "couldNotReadPreviewDurationEnterItManually": "Não foi possível identificar a duração da prévia. Informe-a manualmente."
+    },
+    "logoPicker": {},
+    "imageCrop": {
+      "crop": "Recortar",
+      "cropLabel": "Recortar {label}",
+      "title": "Recortar imagem",
+      "help": "Arraste a imagem para ajustar o recorte. Role para ampliar ou reduzir e use as guias para alinhar.",
+      "aspectRatio": "Proporção",
+      "original": "Original",
+      "apply": "Aplicar",
+      "loadFailed": "Não foi possível carregar esta imagem para recortá-la. Tente enviá-la novamente.",
+      "exportFailed": "Não foi possível recortar a imagem. Tente uma seleção menor ou envie outra imagem.",
+      "bannerRatio": "Cover 2:1",
+      "dragToMove": "Arraste para mover",
+      "scrollToZoom": "Role para aplicar zoom"
+    },
+    "collections": {
+      "moveCollections": "Move Collections",
+      "searchCollections": "Search collections",
+      "targetCollection": "Target Collection",
+      "mixedMoveHint": "Select only Hot or only non-Hot collections to move them.",
+      "noMoveTargetHint": "Leave at least one collection in the same group unselected to move them.",
+      "hot": "Hot",
+      "notHot": "Non-Hot",
+      "collection": "Collection",
+      "hotName": "Mark {itemNameItem} as Hot",
+      "invalidHotOrder": "Hot collections must stay above non-Hot collections."
+    }
+  }
+}

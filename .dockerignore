@@ -1,0 +1,15 @@
+node_modules
+web/node_modules
+dist
+web/dist
+data
+.env
+**/.env
+test
+*.log
+
+.git
+.vscode
+web/dist-ssr
+playwright-report
+test-results

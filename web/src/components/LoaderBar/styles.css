@@ -1,0 +1,64 @@
+/* Ported from web-product's LoaderBar; CSS handles the entry animation. */
+.loader-bar {
+  position: absolute;
+  top: var(--space-8);
+  left: 50%;
+  transform: translateX(-50%);
+  width: var(--sizing-loader-bar-width);
+  height: var(--sizing-loader-bar-height);
+  border-radius: var(--radius-loader-bar);
+  background: var(--color-loader-bar-track);
+}
+
+.loader-bar-content {
+  position: relative;
+  height: 100%;
+  width: 80%;
+  overflow: hidden;
+  border-radius: inherit;
+  background: var(--color-loader-bar-fill);
+  animation: loader-bar-enter var(--duration-loader-bar-enter)
+    cubic-bezier(0.51, 0.27, 0.33, 0.74);
+}
+
+.loader-bar-content::before,
+.loader-bar-content::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: var(--gradient-loader-bar-shimmer);
+  animation: loader-bar-shimmer var(--duration-loader-bar-shimmer) linear
+    infinite;
+  animation-delay: var(--delay-loader-bar-shimmer);
+}
+
+.loader-bar-content::before {
+  animation-delay: var(--delay-loader-bar-shimmer-secondary);
+}
+
+@keyframes loader-bar-enter {
+  from {
+    width: 5%;
+  }
+  to {
+    width: 80%;
+  }
+}
+
+@keyframes loader-bar-shimmer {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loader-bar-content,
+  .loader-bar-content::before,
+  .loader-bar-content::after {
+    animation: none;
+  }
+}

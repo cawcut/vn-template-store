@@ -1,0 +1,44 @@
+.ui-loading-skeleton {
+  width: 100%;
+  min-width: 0;
+}
+.ui-loading-skeleton-row {
+  display: flex;
+  gap: var(--space-16);
+  min-width: 0;
+  align-items: center;
+}
+.ui-loading-skeleton-row + .ui-loading-skeleton-row {
+  margin-top: var(--space-16);
+}
+.ui-loading-skeleton-label {
+  width: var(--sizing-admin-settings-label, 25%);
+  flex: none;
+}
+.ui-loading-skeleton-control {
+  width: 100%;
+  max-width: var(--sizing-admin-settings-input, 400px);
+}
+.ui-loading-skeleton-label,
+.ui-loading-skeleton-control {
+  height: var(--sizing-button-medium, 32px);
+}
+.ui-loading-skeleton-panel .ui-loading-skeleton-row {
+  padding: var(--space-16);
+  border-radius: var(--radius-small);
+  background: var(--color-bg-surface);
+}
+.ui-loading-skeleton-panel .ui-loading-skeleton-control {
+  max-width: none;
+  height: var(--sizing-loading-panel-card);
+}
+.ui-loading-skeleton-field .ui-loading-skeleton-control {
+  max-width: none;
+}
+@media (max-width: 600px) {
+  .ui-loading-skeleton-form .ui-loading-skeleton-row {
+    flex-direction: column;
+    align-items: start;
+    gap: var(--space-8);
+  }
+}

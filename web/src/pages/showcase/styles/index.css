@@ -1,0 +1,6 @@
+/* Stable global-to-feature cascade; component-specific additions stay beside their owner. */
+@import './base.css';
+@import '../layout/ShowcaseHeader.css';
+@import '../layout/StoreFooter.css';
+@import '../templates/list/TemplateList.css';
+@import '../templates/detail/TemplatePreview.css';

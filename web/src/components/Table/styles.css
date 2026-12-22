@@ -1,0 +1,32 @@
+.table-sort-button {
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.table-sort-button[data-disabled] {
+  cursor: default;
+}
+.table-sort-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+.table-sort-label .table-sort-icon {
+  opacity: 0;
+  color: inherit !important;
+}
+th:hover .table-sort-icon,
+th:focus-visible .table-sort-icon,
+.table-sort-button[data-focus-visible] .table-sort-icon,
+.table-sort-label[data-active] .table-sort-icon {
+  opacity: 1;
+}
+.table-sort-button[data-focus-visible] {
+  outline: var(--outline-focusvisible);
+  outline-offset: var(--space-2);
+}

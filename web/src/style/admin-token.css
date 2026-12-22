@@ -1,0 +1,520 @@
+/* Admin design tokens, scoped to the admin theme. */
+/**
+ * Hand-maintained design tokens. No generator is required or provided.
+ * Public roles first; legacy aliases are a migration boundary, not a second scale.
+ */
+[data-app-theme='admin'] {
+  --font-family-default:
+    'Inter', system-ui, -apple-system, BlinkMacSystemFont,
+    'Segoe UI', sans-serif;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-size-xsmall: 9px;
+  --font-size-small: 11px;
+  --font-size-medium: 13px;
+  --font-size-large: 15px;
+  --font-size-xlarge-1: 19px;
+  --font-size-xlarge-2: 23px;
+  --font-size-xlarge-3: 27px;
+  --font-size-xlarge-4: 35px;
+
+  /* The only spacing scale (suffix = actual CSS pixels). */
+  --space-0: 0px;
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-48: 48px;
+  --space-56: 56px;
+
+  /* Component dimensions are not an arbitrary spacing ladder. */
+  --sizing-appheader-standard: 56px;
+  --sizing-avatar-large: 24px;
+  --sizing-density-small: 24px;
+  --sizing-icon-small: 16px;
+  --sizing-icon-medium: 20px;
+  --sizing-button-xsmall: 20px;
+  --sizing-button-small: 24px;
+  --sizing-button-medium: 32px;
+  --sizing-button-large: 40px;
+
+  --radius-none: 0px;
+  --radius-small: 4px;
+  --radius-medium: 8px;
+  --radius-large: 16px;
+  --radius-round: 50%;
+  --radius-infinity: 99999px;
+  --timing-quickly: 100ms;
+  --timing-promptly: 200ms;
+
+  /* Theme-independent, intentionally dark tooltip surface. */
+  --color-tooltip-bg: hsl(0 0% 22%);
+  --color-tooltip-text: hsl(0 0% 88%);
+  --color-tooltip-title: hsl(0 0% 98%);
+  --color-tooltip-border: hsl(0 0% 98% / 7%);
+
+  /* Compatibility: existing spacing props/styles, all backed by one scale. */
+  --spacing-none: var(--space-0);
+  --spacing-xxsmall: var(--space-2);
+  --spacing-xsmall: var(--space-4);
+  --spacing-small: var(--space-8);
+  --spacing-compact-medium: var(--space-12);
+  --spacing-medium: var(--space-16);
+  --spacing-compact-large: var(--space-20);
+  --spacing-large-1: var(--space-24);
+  --spacing-large-2: var(--space-32);
+  --spacing-xlarge-1: var(--space-40);
+  --spacing-xlarge-2: var(--space-48);
+  --spacing-xlarge-3: var(--space-56);
+  --spacing-base-02: var(--space-8);
+  --radius-btn-regular: var(--radius-small);
+  --color-depth-bg-3-oncolor: var(--color-tooltip-bg);
+  --color-text-1-oncolor: var(--color-tooltip-title);
+  --color-text-2-oncolor: var(--color-tooltip-text);
+  --color-divider-border-oncolor: var(--color-tooltip-border);
+}
+
+/* No motif-theme attribute means light. Theme scopes also support nesting. */
+[data-app-theme='admin'],
+[data-app-theme='admin'][motif-theme='light'] {
+  --color-neutral-00: hsl(0 0% 100%);
+  --color-neutral-01: hsl(214 8% 98%);
+  --color-neutral-02: hsl(214 8% 96%);
+  --color-neutral-03: hsl(214 8% 94%);
+  --color-neutral-04: hsl(214 8% 88%);
+  --color-neutral-05: hsl(214 8% 82%);
+  --color-neutral-06: hsl(214 8% 78%);
+  --color-neutral-07: hsl(214 8% 65%);
+  --color-neutral-08: hsl(214 8% 54%);
+  --color-neutral-09: hsl(214 8% 44%);
+  --color-neutral-10: hsl(214 8% 34%);
+  --color-neutral-11: hsl(214 8% 25%);
+  --color-neutral-12: hsl(214 8% 14%);
+  --color-neutral-inverse: white;
+  --color-ublue-01: hsl(214 100% 95%);
+  --color-ublue-02: hsl(214 100% 90%);
+  --color-ublue-03: hsl(214 100% 80%);
+  --color-ublue-04: hsl(214 100% 70%);
+  --color-ublue-05: hsl(214 100% 60%);
+  --color-ublue-06: hsl(214 100% 50%);
+  --color-ublue-07: hsl(214 100% 40%);
+  --color-ublue-08: hsl(214 100% 33%);
+  --color-ublue-09: hsl(214 100% 25%);
+  --color-ublue-10: hsl(214 100% 17%);
+  --color-green-01: hsl(138 60% 95%);
+  --color-green-02: hsl(138 60% 90%);
+  --color-green-03: hsl(138 60% 81%);
+  --color-green-04: hsl(138 59% 71%);
+  --color-green-05: hsl(138 59% 61%);
+  --color-green-06: hsl(138 59% 51%);
+  --color-green-07: hsl(138 56% 41%);
+  --color-green-08: hsl(138 56% 33%);
+  --color-green-09: hsl(138 57% 25%);
+  --color-green-10: hsl(138 56% 18%);
+  --color-red-01: hsl(357 82% 96%);
+  --color-red-02: hsl(359 86% 92%);
+  --color-red-03: hsl(358 86% 83%);
+  --color-red-04: hsl(359 86% 75%);
+  --color-red-05: hsl(358 86% 67%);
+  --color-red-06: hsl(359 86% 58%);
+  --color-red-07: hsl(358 61% 47%);
+  --color-red-08: hsl(359 61% 38%);
+  --color-red-09: hsl(359 61% 29%);
+  --color-red-10: hsl(358 62% 20%);
+  --color-orange-01: hsl(37 91% 95%);
+  --color-orange-02: hsl(37 91% 91%);
+  --color-orange-03: hsl(37 91% 82%);
+  --color-orange-04: hsl(37 91% 73%);
+  --color-orange-05: hsl(37 91% 64%);
+  --color-orange-06: hsl(37 91% 55%);
+  --color-orange-07: hsl(37 75% 44%);
+  --color-orange-08: hsl(37 75% 36%);
+  --color-orange-09: hsl(37 74% 27%);
+  --color-orange-10: hsl(37 76% 19%);
+  --color-purple-01: hsl(273 70% 96%);
+  --color-purple-02: hsl(273 71% 92%);
+  --color-purple-03: hsl(273 72% 84%);
+  --color-purple-04: hsl(273 72% 76%);
+  --color-purple-05: hsl(273 73% 69%);
+  --color-purple-06: hsl(273 72% 61%);
+  --color-purple-07: hsl(273 47% 49%);
+  --color-purple-08: hsl(273 47% 39%);
+  --color-purple-09: hsl(273 47% 30%);
+  --color-purple-10: hsl(273 46% 21%);
+
+  --color-bg-canvas: var(--color-neutral-01);
+  --color-bg-surface: var(--color-neutral-00);
+  --color-bg-raised: var(--color-neutral-00);
+  --color-depth-bg-1: var(--color-bg-surface);
+  --color-border: hsl(214 8% 14% / 7%);
+  --color-interaction-hover: hsl(214 8% 14% / 4%);
+  --color-interaction-active: hsl(214 8% 14% / 7%);
+  --color-interaction-selected: hsl(214 100% 50% / 10%);
+  --color-interaction-neutral: hsl(214 8% 14% / 2%);
+  --color-focus-ring: var(--color-ublue-04);
+  --color-engagement: linear-gradient(96.1deg, #338cff 0.54%, #6bd2fd 100%);
+  --color-button-engagement-bg-disabled: hsl(0 0% 100% / 60%);
+  --shadow-sm: 0 4px 12px hsl(214 8% 14% / 8%), 0 0 1px hsl(214 8% 14% / 8%);
+  --shadow-popover:
+    0 8px 24px hsl(214 8% 14% / 8%), 0 0 1px hsl(214 8% 14% / 8%);
+  --shadow-dialog:
+    0 12px 48px hsl(214 8% 14% / 12%), 0 0 1px hsl(214 8% 14% / 8%);
+  --shadow-initial: 0 0 1px hsl(214 8% 14% / 8%);
+  --shadow-tooltip-pointer-afterbottom: 0 -4px 4px -4px hsl(214 8% 14% / 8%);
+}
+
+[data-app-theme='admin'][motif-theme='dark'] {
+  --color-neutral-00: hsl(214 8% 8%);
+  --color-neutral-01: hsl(214 8% 12%);
+  --color-neutral-02: hsl(214 8% 17%);
+  --color-neutral-03: hsl(214 8% 22%);
+  --color-neutral-04: hsl(214 8% 28%);
+  --color-neutral-05: hsl(214 8% 34%);
+  --color-neutral-06: hsl(214 8% 49%);
+  --color-neutral-07: hsl(214 8% 63%);
+  --color-neutral-08: hsl(214 8% 74%);
+  --color-neutral-09: hsl(214 8% 81%);
+  --color-neutral-10: hsl(214 8% 88%);
+  --color-neutral-11: hsl(214 8% 93%);
+  --color-neutral-12: hsl(214 8% 98%);
+  --color-neutral-inverse: white;
+  --color-ublue-01: hsl(213 88% 16%);
+  --color-ublue-02: hsl(215 88% 26%);
+  --color-ublue-03: hsl(215 88% 36%);
+  --color-ublue-04: hsl(214 88% 45%);
+  --color-ublue-05: hsl(214 88% 55%);
+  --color-ublue-06: hsl(214 100% 64%);
+  --color-ublue-07: hsl(214 100% 75%);
+  --color-ublue-08: hsl(214 100% 85%);
+  --color-ublue-09: hsl(214 100% 90%);
+  --color-ublue-10: hsl(214 100% 95%);
+  --color-green-01: hsl(138 55% 16%);
+  --color-green-02: hsl(138 55% 22%);
+  --color-green-03: hsl(138 55% 29%);
+  --color-green-04: hsl(138 55% 35%);
+  --color-green-05: hsl(138 55% 41%);
+  --color-green-06: hsl(138 55% 48%);
+  --color-green-07: hsl(138 55% 64%);
+  --color-green-08: hsl(138 55% 72%);
+  --color-green-09: hsl(138 55% 81%);
+  --color-green-10: hsl(138 55% 92%);
+  --color-red-01: hsl(357 51% 16%);
+  --color-red-02: hsl(358 50% 24%);
+  --color-red-03: hsl(358 50% 38%);
+  --color-red-04: hsl(358 50% 48%);
+  --color-red-05: hsl(358 65% 59%);
+  --color-red-06: hsl(358 80% 66%);
+  --color-red-07: hsl(358 80% 78%);
+  --color-red-08: hsl(358 91% 87%);
+  --color-red-09: hsl(357 90% 92%);
+  --color-red-10: hsl(0 90% 96%);
+  --color-orange-01: hsl(37 81% 16%);
+  --color-orange-02: hsl(37 80% 24%);
+  --color-orange-03: hsl(37 80% 31%);
+  --color-orange-04: hsl(37 80% 38%);
+  --color-orange-05: hsl(37 80% 44%);
+  --color-orange-06: hsl(37 85% 49%);
+  --color-orange-07: hsl(37 85% 60%);
+  --color-orange-08: hsl(37 85% 72%);
+  --color-orange-09: hsl(37 85% 82%);
+  --color-orange-10: hsl(37 84% 90%);
+  --color-purple-01: hsl(272 54% 24%);
+  --color-purple-02: hsl(273 55% 32%);
+  --color-purple-03: hsl(273 55% 40%);
+  --color-purple-04: hsl(273 55% 47%);
+  --color-purple-05: hsl(273 55% 58%);
+  --color-purple-06: hsl(274 60% 68%);
+  --color-purple-07: hsl(273 50% 75%);
+  --color-purple-08: hsl(273 50% 82%);
+  --color-purple-09: hsl(273 50% 89%);
+  --color-purple-10: hsl(273 52% 95%);
+
+  --color-bg-canvas: var(--color-neutral-00);
+  --color-bg-surface: var(--color-neutral-00);
+  --color-bg-raised: var(--color-neutral-02);
+  --color-depth-bg-1: var(--color-neutral-01);
+  --color-border: hsl(214 8% 98% / 7%);
+  --color-interaction-hover: hsl(214 8% 98% / 4%);
+  --color-interaction-active: hsl(214 8% 98% / 7%);
+  --color-interaction-selected: hsl(214 100% 64% / 10%);
+  --color-interaction-neutral: hsl(214 8% 98% / 2%);
+  --color-focus-ring: var(--color-ublue-04);
+  --color-engagement: linear-gradient(96.1deg, #005ed9 0.54%, #3ca9d7 100%);
+  --color-button-engagement-bg-disabled: hsl(214 8% 8% / 60%);
+  --shadow-sm: 0 4px 12px hsl(0 0% 0% / 40%), 0 0 1px hsl(214 8% 98% / 8%);
+  --shadow-popover: 0 8px 24px hsl(0 0% 0%), 0 0 1px hsl(214 8% 98% / 8%);
+  --shadow-dialog: 0 12px 48px hsl(0 0% 0%), 0 0 1px hsl(214 8% 98% / 8%);
+  --shadow-initial: 0 0 1px hsl(214 8% 98% / 8%);
+  --shadow-tooltip-pointer-afterbottom: 0 -4px 4px -4px hsl(0 0% 0%);
+}
+
+/* Resolve aliases on every theme scope, not only on the document root. */
+[data-app-theme='admin'],
+[data-app-theme='admin'][motif-theme='light'],
+[data-app-theme='admin'][motif-theme='dark'] {
+  --color-text-primary: var(--color-neutral-12);
+  --color-text-secondary: var(--color-neutral-10);
+  --color-text-muted: var(--color-neutral-08);
+  --color-text-subtle: var(--color-neutral-06);
+  --color-text-placeholder: var(--color-neutral-07);
+  --color-text-disabled: var(--color-neutral-06);
+  --color-brand: var(--color-ublue-06);
+  --color-brand-hover: var(--color-ublue-07);
+  --color-brand-active: var(--color-ublue-08);
+  --color-success: var(--color-green-06);
+  --color-warning: var(--color-orange-06);
+  --color-danger: var(--color-red-06);
+  --color-border-focus: var(--color-brand);
+  --border-divider: 1px solid var(--color-border);
+  --outline-focusvisible: 1px solid var(--color-focus-ring);
+
+  --color-input-bg: var(--color-bg-surface);
+  --color-input-bg-disabled: var(--color-neutral-02);
+  --color-input-border: var(--color-neutral-04);
+  --color-input-border-hover: var(--color-neutral-07);
+  --color-input-border-focus: var(--color-border-focus);
+  --color-input-border-invalid: var(--color-danger);
+  --color-list-bg-hover: var(--color-interaction-hover);
+  --color-list-bg-selected: var(--color-interaction-selected);
+  --color-list-text-selected: var(--color-brand);
+
+  /* Button's actual state contract; do not generate every component/state pair. */
+  --color-button-primary-bg-emphasis-enabled: var(--color-brand);
+  --color-button-primary-bg-emphasis-hover: var(--color-brand-hover);
+  --color-button-primary-bg-emphasis-active: var(--color-brand-active);
+  --color-button-primary-bg-emphasis-disabled: var(--color-ublue-03);
+  --color-button-primary-bg-positive-enabled: var(--color-success);
+  --color-button-primary-bg-positive-hover: var(--color-green-07);
+  --color-button-primary-bg-positive-active: var(--color-green-08);
+  --color-button-primary-bg-positive-disabled: var(--color-green-03);
+  --color-button-primary-bg-destructive-enabled: var(--color-danger);
+  --color-button-primary-bg-destructive-hover: var(--color-red-07);
+  --color-button-primary-bg-destructive-active: var(--color-red-08);
+  --color-button-primary-bg-destructive-disabled: var(--color-red-03);
+  --color-button-primary-bg-neutral-enabled: var(--color-interaction-neutral);
+  --color-button-primary-bg-neutral-hover: var(--color-interaction-hover);
+  --color-button-primary-bg-neutral-active: var(--color-interaction-active);
+  --color-button-secondary-bg-enabled: transparent;
+  --color-button-secondary-bg-neutral-hover: var(--color-interaction-hover);
+  --color-button-secondary-bg-neutral-active: var(--color-interaction-active);
+  --color-button-secondary-bg-emphasis-hover: var(--color-ublue-01);
+  --color-button-secondary-bg-destructive-hover: var(--color-red-01);
+  --color-button-tertiary-bg-neutral-hover: var(--color-interaction-hover);
+  --color-button-tertiary-bg-neutral-active: var(--color-interaction-active);
+  --color-border-button-secondary-neutral-enabled: var(--color-neutral-04);
+  --color-border-button-secondary-neutral-disabled: var(--color-neutral-02);
+  --color-button-label-emphasis-enabled: var(--color-brand);
+  --color-button-label-emphasis-disabled: var(--color-ublue-03);
+  --color-button-label-destructive-enabled: var(--color-danger);
+  --color-button-label-destructive-disabled: var(--color-red-03);
+  --color-button-label-neutral-enabled: var(--color-neutral-09);
+  --color-button-label-neutral-hover: var(--color-neutral-10);
+  --color-button-label-neutral-active: var(--color-neutral-11);
+  --color-button-label-neutral-disabled: var(--color-text-disabled);
+  --color-button-label-inverse-enabled: white;
+  --color-button-label-inverse-disabled: hsl(0 0% 100% / 44%);
+  --color-button-engagement-bg-enabled: var(--color-engagement);
+
+  /* Existing consumers. New code should use the roles above. */
+  --color-text-1: var(--color-text-primary);
+  --color-text-2: var(--color-text-secondary);
+  --color-text-3: var(--color-text-muted);
+  --color-text-4: var(--color-text-subtle);
+  --color-global-primary: var(--color-brand);
+  --color-mainbody-bg: var(--color-bg-surface);
+  --color-depth-bg-0: var(--color-bg-canvas);
+  --color-depth-bg-2: var(--color-bg-raised);
+  --color-menu-bg: var(--color-bg-raised);
+  --color-divider: var(--color-border);
+  --color-input-bg-generic-hover: var(--color-interaction-active);
+  --color-table-cell-selected: var(--color-interaction-selected);
+  --color-input-placeholder: var(--color-text-placeholder);
+  --color-input-value-disabled: var(--color-text-disabled);
+  --color-input-value-resting: var(--color-text-primary);
+  --color-slider-ticklabel-disabled: var(--color-text-disabled);
+  --color-scrollbar-thumb: color-mix(
+    in srgb,
+    var(--color-text-primary) 10%,
+    transparent
+  );
+  --shadow-superlow: var(--shadow-sm);
+  --shadow-low: var(--shadow-popover);
+  --shadow-high: var(--shadow-dialog);
+  --shadow-selector-optionmenu: var(--shadow-popover);
+  --shadow-modaldialog: var(--shadow-dialog);
+  --shadow-inlinedialog: var(--shadow-popover);
+  --shadow-toast: var(--shadow-dialog);
+}
+
+/* Legacy density opt-in only. Never reorder the Inter-first font stack. */
+[data-app-theme='admin'][data-legacy-font] {
+  --font-size-xsmall: 10px;
+  --font-size-small: 12px;
+  --font-size-medium: 14px;
+  --font-size-large: 16px;
+  --font-size-xlarge-1: 20px;
+  --font-size-xlarge-2: 24px;
+  --font-size-xlarge-3: 28px;
+  --font-size-xlarge-4: 36px;
+  --font-weight-semibold: 700;
+}
+
+/* CawPlan AppLayout / Navigation / AuthLayout roles used by this application. */
+[data-app-theme='admin'] {
+  --sizing-admin-navigation-expanded: 248px;
+  --sizing-admin-navigation-collapsed: 52px;
+  --sizing-admin-navigation-row: 36px;
+  --sizing-admin-brand: 20px;
+  --sizing-admin-table-min: 680px;
+  --sizing-admin-account-menu: 280px;
+  --color-admin-navigation-bg: #faf9f8;
+  --color-admin-navigation-selected: #f0efed;
+  --color-admin-auth-bg: #f7f6f5;
+  --shadow-admin-auth: 0 0 1px #f0efed, 0 8px 24px #f0efed;
+  --color-admin-overlay: hsl(214 8% 14% / 30%);
+}
+
+/* Shared admin modal dimensions and overlay from UIC Modal. */
+[data-app-theme='admin'] {
+  --sizing-admin-modal-small: 400px;
+  --sizing-admin-modal-medium: 600px;
+  --z-index-admin-modal: 7500;
+  --color-admin-modal-overlay: hsl(0 0% 8% / 40%);
+}
+
+[data-app-theme='admin'] {
+  --sizing-admin-emoji-list: 256px;
+}
+
+/* UIC TextInput roles. Focus is drawn on the border, with no external outline. */
+[data-app-theme='admin'] {
+  --color-admin-input-bg: var(--color-interaction-hover);
+  --color-admin-input-bg-hover: var(--color-interaction-active);
+  --color-admin-input-bg-disabled: var(--color-interaction-neutral);
+  --color-admin-input-placeholder: var(--color-neutral-06);
+  --color-admin-input-focus: var(--color-focus-ring);
+  --sizing-admin-textarea-min: 96px;
+}
+
+[data-app-theme='admin'] {
+  --z-index-admin-toast: 8000;
+  --sizing-admin-toast: 340px;
+  --sizing-admin-toast-min: 56px;
+  --radius-admin-toast: 12px;
+}
+
+[data-app-theme='admin'] {
+  --sizing-admin-file-preview: 160px;
+}
+
+[data-app-theme='admin'] {
+  --sizing-admin-selector-min: 140px;
+  --sizing-admin-selector-list: 240px;
+}
+
+[data-app-theme='admin'] {
+  --sizing-admin-pagination-caption: 240px;
+  --sizing-admin-pagination-size: 76px;
+}
+
+[data-app-theme='admin'] {
+  --sizing-admin-settings-label: 240px;
+  --sizing-admin-settings-input: 345px;
+  --sizing-admin-settings-content: 920px;
+}
+
+[data-app-theme='admin'] {
+  --z-index-admin-image-preview: 9000;
+  --color-admin-image-overlay: hsl(0 0% 0% / 50%);
+  --color-admin-image-toolbar: hsl(214 8% 25% / 75%);
+}
+
+[data-app-theme='admin'] {
+  --sizing-template-status-column: 120px;
+  --sizing-templates-table-min: 800px;
+  --sizing-template-metadata-unit: 15%;
+  --sizing-template-category-column: calc(
+    var(--sizing-template-metadata-unit) * 1.5
+  );
+  --sizing-template-publish-column: var(--sizing-template-metadata-unit);
+  --sizing-template-created-column: var(--sizing-template-metadata-unit);
+  --sizing-template-actions-column: var(--sizing-admin-actions-column);
+}
+
+[data-app-theme='admin'] {
+  --sizing-admin-delete-dialog: 400px;
+  --color-admin-delete-dialog-bg: var(--color-neutral-12);
+}
+
+[data-app-theme='admin'] {
+  --sizing-admin-filter-trigger: 180px;
+  --sizing-admin-filter-popover: 220px;
+}
+
+[data-app-theme='admin'] {
+  --sizing-admin-auth-reference-height: 432px;
+}
+
+[data-app-theme='admin'] {
+  --sizing-content-image-thumbnail: 96px;
+  --sizing-content-banner-thumbnail: 218px;
+}
+
+[data-app-theme='admin'] {
+  --sizing-content-table-banner: 80px;
+  --sizing-collections-table-min: 960px;
+  --sizing-collection-metadata-unit: 13.125%;
+  --sizing-collection-count-column: var(--sizing-collection-metadata-unit);
+  --sizing-collection-switch-column: var(--sizing-collection-metadata-unit);
+}
+
+[data-app-theme='admin'] {
+  --z-index-template-bulk: 710;
+  --sizing-template-bulk-bottom: 48px;
+  --sizing-template-selection-column: 44px;
+  --color-template-bulk-bg: #282b2f;
+  --color-template-bulk-text: #b7bcc2;
+  --color-template-bulk-border: rgb(249 250 250 / 7%);
+  --color-template-bulk-hover: rgb(249 250 250 / 7%);
+  --color-template-bulk-destructive-label: hsl(358 80% 66%);
+  --color-template-bulk-destructive-hover: rgb(240 58 62 / 16%);
+}
+
+[data-app-theme='admin'] {
+  --sizing-admin-table-control-column: 40px;
+}
+
+[data-app-theme='admin'] {
+  --color-admin-side-form-bg: var(--color-neutral-01);
+  --color-admin-side-form-label: var(--color-text-muted);
+  --font-size-admin-side-form-label: var(--font-size-small);
+}
+
+[data-app-theme='admin'] {
+  --sizing-admin-field-info: 20px;
+  --sizing-admin-tooltip: 280px;
+  --color-admin-tooltip-bg: hsl(0 0% 17%);
+  --shadow-tooltip:
+    0 8px 24px hsl(214 8% 14% / 8%), 0 0 1px hsl(214 8% 14% / 8%);
+  --z-index-admin-tooltip: 7900;
+}
+
+[data-app-theme='admin'] {
+  --sizing-admin-actions-column: 48px;
+  --sizing-admin-actions-with-navigation: 128px;
+}
+
+[data-app-theme='admin'] {
+  --sizing-admin-side-panel: 400px;
+  --duration-admin-side-panel: 200ms;
+  --shadow-admin-side-panel:
+    -8px 0 48px hsl(214 8% 14% / 8%), 0 0 1px hsl(214 8% 14% / 8%);
+}

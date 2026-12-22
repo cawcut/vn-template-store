@@ -1,0 +1,104 @@
+.template-file-picker {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  min-width: 0;
+}
+.template-file-cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-12);
+}
+.template-file-conflict {
+  padding: var(--space-12);
+  border: 1px solid var(--color-orange-03);
+  border-radius: var(--radius-medium);
+  background: var(--color-orange-01);
+}
+.template-file-conflict strong {
+  font-weight: var(--font-weight-medium);
+}
+.template-file-conflict p {
+  margin: var(--space-4) 0;
+  font-size: var(--font-size-small);
+}
+.template-file-conflict > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+}
+.template-file-conflict > div > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.template-file-conflict button {
+  flex-shrink: 0;
+}
+.template-file-conflict small {
+  color: var(--color-text-muted);
+}
+.template-file-errors,
+.template-file-error {
+  color: var(--color-danger);
+  font-size: var(--font-size-small);
+  overflow-wrap: anywhere;
+}
+.template-file-errors {
+  padding: var(--space-8) var(--space-12);
+  border-radius: var(--radius-medium);
+  background: var(--color-red-01);
+}
+.template-file-errors p {
+  margin: 0;
+}
+.template-file-error {
+  padding: 0 var(--space-8) var(--space-8);
+  margin: 0;
+}
+.template-file-hint {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-small);
+  line-height: var(--space-16);
+}
+.template-upload-progress {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  padding: 0 var(--space-8) var(--space-8);
+  font-size: var(--font-size-small);
+}
+.template-progress-track {
+  flex: 1;
+  height: var(--space-4);
+  overflow: hidden;
+  border-radius: var(--radius-infinity);
+  background: var(--color-neutral-03);
+}
+.template-progress-track > div {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-brand);
+}
+.template-overall-progress {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  font-size: var(--font-size-small);
+}
+.template-overall-progress .template-progress-track {
+  flex: none;
+}
+@media (max-width: 600px) {
+  .template-file-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.template-file-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}

@@ -1,0 +1,164 @@
+/* UIC Modal: header 20px / body 16px 20px / footer 0 20px 20px. */
+.admin-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-index-admin-modal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-16);
+  background: var(--color-admin-modal-overlay);
+}
+.admin-modal {
+  width: min(100%, var(--sizing-admin-modal-small));
+  max-height: min(80dvh, calc(100dvh - var(--space-32)));
+  min-width: 0;
+  overflow: hidden;
+  border-radius: var(--radius-medium);
+  background: var(--color-bg-surface);
+  box-shadow: var(--shadow-dialog);
+  color: var(--color-text-primary);
+  font-family: var(--font-family-default);
+  font-size: var(--font-size-medium);
+  line-height: var(--space-20);
+  outline: none;
+}
+.admin-modal-medium {
+  width: min(100%, var(--sizing-admin-modal-medium));
+}
+.admin-modal-dialog {
+  display: flex;
+  flex-direction: column;
+  max-height: inherit;
+  min-height: 0;
+  outline: none;
+}
+.admin-modal-header {
+  position: relative;
+  flex-shrink: 0;
+  padding: var(--space-20) var(--space-48) 0 var(--space-20);
+}
+.admin-modal-header h2 {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-size: var(--font-size-medium);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--space-20);
+  overflow-wrap: anywhere;
+}
+.admin-modal-close {
+  position: absolute;
+  top: var(--space-20);
+  right: var(--space-20);
+  display: grid;
+  place-items: center;
+  width: var(--sizing-icon-medium);
+  height: var(--sizing-icon-medium);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-small);
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+.admin-modal-close svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+}
+.admin-modal-close:hover {
+  color: var(--color-text-secondary);
+}
+.admin-modal-close[data-pressed] {
+  background: var(--color-interaction-active);
+}
+.admin-modal-close:focus-visible {
+  outline: var(--outline-focusvisible);
+  outline-offset: var(--space-2);
+}
+.admin-modal-close:disabled {
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+.admin-modal-form {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  padding-bottom: 0;
+}
+.admin-modal-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  gap: var(--space-16);
+  overflow-y: auto;
+  padding: var(--space-16) var(--space-20);
+  color: var(--color-text-secondary);
+}
+.admin-modal-body > * {
+  flex-shrink: 0;
+}
+.admin-modal-body .admin-field {
+  gap: var(--space-4);
+}
+.admin-modal-body label,
+.admin-modal-body .admin-file-picker > span:first-child {
+  color: var(--color-text-primary);
+  font-size: var(--font-size-medium);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--space-20);
+}
+.admin-modal-body .admin-select-button {
+  min-height: var(--sizing-button-medium);
+  padding: var(--space-6) var(--space-8);
+  border-radius: var(--radius-small);
+  font-size: var(--font-size-medium);
+  line-height: var(--space-20);
+}
+.admin-modal-body [data-rac][role='group'] {
+  min-width: 0;
+}
+.admin-modal-footer {
+  display: flex;
+  flex-shrink: 0;
+  justify-content: flex-end;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  padding: 0 var(--space-20) var(--space-20);
+}
+@media (max-width: 600px) {
+  .admin-modal {
+    max-height: calc(100dvh - var(--space-32));
+  }
+}
+.admin-modal-overlay:has(.admin-modal-side) {
+  justify-content: flex-end;
+  padding: 0;
+  background: transparent;
+}
+.admin-modal-side {
+  width: min(100%, var(--sizing-category-panel));
+  height: 100dvh;
+  max-height: 100dvh;
+  border-radius: 0;
+  background: var(--desktop-color-neutral-01);
+}
+.admin-modal-side .admin-modal-dialog {
+  height: 100%;
+}
+.admin-modal-side .admin-modal-header {
+  padding-bottom: var(--space-16);
+}
+.admin-modal-side .admin-modal-form {
+  flex: 1;
+}
+.admin-modal-side .admin-modal-footer {
+  padding-top: var(--space-16);
+  background: var(--color-bg-surface);
+  border-top: 1px solid var(--color-divider);
+}

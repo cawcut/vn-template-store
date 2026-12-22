@@ -1,0 +1,42 @@
+services:
+  store:
+    build: .
+    restart: unless-stopped
+    environment:
+      DEPLOYMENT_TYPE: docker_compose
+    env_file:
+      - .env
+    # With the https profile, set STORE_BIND=127.0.0.1 so the Store key never
+    # travels over plain HTTP from outside the host.
+    ports:
+      - "${STORE_BIND:-0.0.0.0}:${STORE_PORT:-3000}:3000"
+    volumes:
+      # Host folder holding the database and uploaded files (DATA_PATH in .env).
+      - ${DATA_PATH:-./data}:/app/data
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # Optional automatic HTTPS: `docker compose --profile https up -d` with
+  # DOMAIN set and ports 80/443 reachable from the internet.
+  caddy:
+    image: caddy:2-alpine
+    profiles: ["https"]
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    environment:
+      DOMAIN: ${DOMAIN}
+    depends_on:
+      - store
+
+volumes:
+  caddy_data:
+  caddy_config:

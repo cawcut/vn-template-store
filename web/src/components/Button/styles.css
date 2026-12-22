@@ -1,0 +1,112 @@
+.ui-button {
+  --button-bg: var(--color-button-primary-bg-emphasis-enabled);
+  --button-hover: var(--color-button-primary-bg-emphasis-hover);
+  --button-active: var(--color-button-primary-bg-emphasis-active);
+  --button-disabled: var(--color-button-primary-bg-emphasis-disabled);
+  --button-label: var(--color-button-label-inverse-enabled);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  box-sizing: border-box;
+  min-height: var(--sizing-button-medium);
+  padding: var(--space-6) var(--space-16);
+  border: 1px solid transparent;
+  border-radius: var(--radius-small);
+  background: var(--button-bg);
+  color: var(--button-label);
+  font-family: var(--font-family-default);
+  font-size: var(--font-size-medium);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--space-20);
+  text-decoration: none;
+  cursor: pointer;
+}
+.ui-button[data-tone='neutral'] {
+  --button-bg: var(--color-button-primary-bg-neutral-enabled);
+  --button-hover: var(--color-button-primary-bg-neutral-hover);
+  --button-active: var(--color-button-primary-bg-neutral-active);
+  --button-disabled: var(--color-interaction-neutral);
+  --button-label: var(--color-text-primary);
+}
+.ui-button[data-tone='positive'] {
+  --button-bg: var(--color-button-primary-bg-positive-enabled);
+  --button-hover: var(--color-button-primary-bg-positive-hover);
+  --button-active: var(--color-button-primary-bg-positive-active);
+  --button-disabled: var(--color-button-primary-bg-positive-disabled);
+}
+.ui-button[data-tone='destructive'] {
+  --button-bg: var(--color-button-primary-bg-destructive-enabled);
+  --button-hover: var(--color-button-primary-bg-destructive-hover);
+  --button-active: var(--color-button-primary-bg-destructive-active);
+  --button-disabled: var(--color-button-primary-bg-destructive-disabled);
+}
+.ui-button[data-variant='secondary'],
+.ui-button[data-variant='tertiary'] {
+  --button-bg: transparent;
+  --button-hover: var(--color-interaction-hover);
+  --button-active: var(--color-interaction-active);
+  --button-disabled: transparent;
+  --button-label: var(--color-brand);
+}
+.ui-button[data-variant='secondary'] {
+  border-color: var(--color-border-button-secondary-neutral-enabled);
+}
+.ui-button:not([data-variant='primary'])[data-tone='neutral'] {
+  --button-label: var(--color-text-primary);
+}
+.ui-button:not([data-variant='primary'])[data-tone='destructive'] {
+  --button-label: var(--color-danger);
+  --button-hover: var(--color-red-01);
+  --button-active: var(--color-red-02);
+}
+.ui-button:not([data-variant='primary'])[data-tone='positive'] {
+  --button-label: var(--color-success);
+}
+.ui-button[data-hovered] {
+  background: var(--button-hover);
+}
+.ui-button[data-pressed] {
+  background: var(--button-active);
+}
+.ui-button[data-focus-visible] {
+  outline: var(--outline-focusvisible);
+  outline-offset: var(--space-2);
+}
+.ui-button[data-disabled] {
+  background: var(--button-disabled);
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+.ui-button[data-variant='primary']:not([data-tone='neutral'])[data-disabled] {
+  color: var(--color-button-label-inverse-disabled);
+}
+.ui-button[data-size='small'] {
+  min-height: var(--sizing-button-small);
+  padding: var(--space-2) var(--space-8);
+}
+.ui-button[data-size='large'] {
+  min-height: var(--sizing-button-large);
+  padding: var(--space-8) var(--space-16);
+}
+
+.ui-button-content {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: inherit;
+}
+.ui-button[data-pending] {
+  position: relative;
+  cursor: default;
+  background: var(--button-disabled);
+}
+.ui-button[data-pending] .ui-button-content {
+  opacity: 0;
+}
+.ui-button .ui-button-pending {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  color: var(--button-label);
+}

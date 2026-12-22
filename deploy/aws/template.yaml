@@ -1,0 +1,1086 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Disposable VN Template Store trial on one EC2 instance. Deleting the stack deletes the instance and its disk; an S3 file bucket is kept.
+
+Parameters:
+  AdminEmail:
+    Type: String
+    Default: admin@example.com
+    AllowedPattern: '[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,63}'
+    Description: Email address required to sign in to the VN Template Store admin console.
+  AdminPassword:
+    Type: String
+    Default: ''
+    NoEcho: true
+    AllowedPattern: '(?:[!-~]{8,128})?'
+    ConstraintDescription: Leave blank or enter 8 to 128 ASCII letters, numbers, or symbols without spaces.
+    Description: Initial admin login password. Leave blank to generate one in AWS Secrets Manager.
+  DomainName:
+    Type: String
+    Default: ''
+    MaxLength: 253
+    AllowedPattern: '(?:(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?)?'
+    ConstraintDescription: Enter a lowercase DNS hostname such as templates.example.com or leave blank.
+    Description: Optional HTTPS hostname. After deployment, point its DNS A record to the PublicIp output.
+  ImageTag:
+    Type: String
+    Default: '0.1.0'
+    AllowedPattern: '(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(\.(0|[1-9][0-9]*))?'
+    Description: Published version of ghcr.io/cawcut/vn-template-store.
+  SiteLanguage:
+    Type: String
+    Default: preserve
+    AllowedValues: [preserve, en, pt-BR, es-ES, fr-FR, ko, hi, ja, zh-CN, zh-TW]
+    Description: Initial storefront language only. Use preserve for an existing stack, or to start a new store in English. The admin interface is always English.
+  FileStorage:
+    Type: String
+    Default: s3
+    AllowedValues: [s3, ebs]
+    Description: Use s3 for a private bucket served through CloudFront or ebs to keep uploads on the instance disk. Set this when creating the stack.
+  AmazonLinuxAmi:
+    Type: AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>
+    Default: /aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64
+
+Conditions:
+  HasCustomPassword: !Not [!Equals [!Ref AdminPassword, '']]
+  HasCustomDomain: !Not [!Equals [!Ref DomainName, '']]
+  UseS3: !Equals [!Ref FileStorage, s3]
+  HasSiteLanguage: !Not [!Equals [!Ref SiteLanguage, preserve]]
+
+Resources:
+  TrialVpc:
+    Type: AWS::EC2::VPC
+    Properties:
+      CidrBlock: 10.203.0.0/24
+      EnableDnsSupport: true
+      EnableDnsHostnames: true
+      Tags:
+        - Key: Name
+          Value: !Ref AWS::StackName
+
+  PublicSubnet:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref TrialVpc
+      CidrBlock: 10.203.0.0/26
+
+  InternetGateway:
+    Type: AWS::EC2::InternetGateway
+
+  GatewayAttachment:
+    Type: AWS::EC2::VPCGatewayAttachment
+    Properties:
+      VpcId: !Ref TrialVpc
+      InternetGatewayId: !Ref InternetGateway
+
+  PublicRouteTable:
+    Type: AWS::EC2::RouteTable
+    Properties:
+      VpcId: !Ref TrialVpc
+
+  InternetRoute:
+    Type: AWS::EC2::Route
+    DependsOn: GatewayAttachment
+    Properties:
+      RouteTableId: !Ref PublicRouteTable
+      DestinationCidrBlock: 0.0.0.0/0
+      GatewayId: !Ref InternetGateway
+
+  SubnetRouteAssociation:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties:
+      SubnetId: !Ref PublicSubnet
+      RouteTableId: !Ref PublicRouteTable
+
+  StoreSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Public IPv4 access for VN Template Store
+      VpcId: !Ref TrialVpc
+      SecurityGroupIngress:
+        - !If
+          - HasCustomDomain
+          - {IpProtocol: tcp, FromPort: 80, ToPort: 80, CidrIp: 0.0.0.0/0}
+          - {IpProtocol: tcp, FromPort: 3000, ToPort: 3000, CidrIp: 0.0.0.0/0}
+        - !If
+          - HasCustomDomain
+          - {IpProtocol: tcp, FromPort: 443, ToPort: 443, CidrIp: 0.0.0.0/0}
+          - !Ref AWS::NoValue
+
+  StoreNetworkInterface:
+    Type: AWS::EC2::NetworkInterface
+    Properties:
+      SubnetId: !Ref PublicSubnet
+      GroupSet: [!Ref StoreSecurityGroup]
+
+  StoreAddress:
+    Type: AWS::EC2::EIP
+    DependsOn: GatewayAttachment
+    Properties:
+      Domain: vpc
+
+  StoreAddressAssociation:
+    Type: AWS::EC2::EIPAssociation
+    DependsOn: GatewayAttachment
+    Properties:
+      AllocationId: !GetAtt StoreAddress.AllocationId
+      NetworkInterfaceId: !Ref StoreNetworkInterface
+
+  AdminSecret:
+    Type: AWS::SecretsManager::Secret
+    DeletionPolicy: Delete
+    UpdateReplacePolicy: Delete
+    Properties:
+      Description: Initial VN Template Store admin password. Change it at first sign-in.
+      SecretString: !If [HasCustomPassword, !Ref AdminPassword, !Ref 'AWS::NoValue']
+      GenerateSecretString:
+        !If [HasCustomPassword, !Ref 'AWS::NoValue', {PasswordLength: 32, ExcludePunctuation: true}]
+
+  FileBucket:
+    Type: AWS::S3::Bucket
+    Condition: UseS3
+    # Kept when the stack is deleted, so uploaded files are never lost by
+    # accident. Empty and delete it yourself when you no longer need it.
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      OwnershipControls:
+        Rules:
+          - ObjectOwnership: BucketOwnerEnforced
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      LifecycleConfiguration:
+        Rules:
+          - Id: AbortIncompleteUploads
+            Status: Enabled
+            AbortIncompleteMultipartUpload:
+              DaysAfterInitiation: 2
+          - Id: ExpireStagedUploads
+            Status: Enabled
+            Prefix: .uploads/
+            ExpirationInDays: 2
+
+  FileOriginAccessControl:
+    Type: AWS::CloudFront::OriginAccessControl
+    Condition: UseS3
+    Properties:
+      OriginAccessControlConfig:
+        Name: !Sub '${AWS::StackName}-files'
+        OriginAccessControlOriginType: s3
+        SigningBehavior: always
+        SigningProtocol: sigv4
+
+  FileCdn:
+    Type: AWS::CloudFront::Distribution
+    Condition: UseS3
+    Properties:
+      DistributionConfig:
+        Enabled: true
+        Comment: !Sub 'VN Template Store files (${AWS::StackName})'
+        HttpVersion: http2and3
+        PriceClass: PriceClass_100
+        Origins:
+          - Id: files
+            DomainName: !GetAtt FileBucket.RegionalDomainName
+            OriginAccessControlId: !GetAtt FileOriginAccessControl.Id
+            S3OriginConfig:
+              OriginAccessIdentity: ''
+        DefaultCacheBehavior:
+          TargetOriginId: files
+          ViewerProtocolPolicy: redirect-to-https
+          AllowedMethods: [GET, HEAD]
+          CachedMethods: [GET, HEAD]
+          Compress: false
+          # Managed-CachingOptimized. File names are random ids, so cached
+          # copies never go stale.
+          CachePolicyId: 658327ea-f89d-4fab-a63d-7e88639e58f6
+
+  FileBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Condition: UseS3
+    Properties:
+      Bucket: !Ref FileBucket
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: cloudfront.amazonaws.com
+            Action: s3:GetObject
+            Resource: !Sub '${FileBucket.Arn}/*'
+            Condition:
+              StringEquals:
+                AWS:SourceArn: !Sub 'arn:${AWS::Partition}:cloudfront::${AWS::AccountId}:distribution/${FileCdn}'
+          - Effect: Deny
+            Principal:
+              Service: cloudfront.amazonaws.com
+            Action: s3:GetObject
+            Resource:
+              - !Sub '${FileBucket.Arn}/.uploads/*'
+              - !Sub '${FileBucket.Arn}/.healthcheck'
+
+  StoreInstalledVersion:
+    Type: AWS::SSM::Parameter
+    Properties:
+      Name: !Sub
+        - '/vn-template-store/${StackSuffix}/installed-version'
+        - StackSuffix: !Select [2, !Split ['/', !Ref AWS::StackId]]
+      Type: String
+      Value: unrecorded
+      AllowedPattern: '^(unrecorded|(0|[1-9][0-9]{0,8})\.(0|[1-9][0-9]{0,8})(\.(0|[1-9][0-9]{0,8}))?)$'
+      Description: Last version that passed the store upgrade health check.
+
+  StorePermissionsBoundary:
+    Type: AWS::IAM::ManagedPolicy
+    Properties:
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Action:
+              - ssm:DescribeAssociation
+              - ssm:GetDeployablePatchSnapshotForInstance
+              - ssm:GetDocument
+              - ssm:DescribeDocument
+              - ssm:GetManifest
+              - ssm:GetParameter
+              - ssm:GetParameters
+              - ssm:ListAssociations
+              - ssm:ListInstanceAssociations
+              - ssm:PutInventory
+              - ssm:PutComplianceItems
+              - ssm:PutConfigurePackageResult
+              - ssm:UpdateAssociationStatus
+              - ssm:UpdateInstanceAssociationStatus
+              - ssm:UpdateInstanceInformation
+              - ssmmessages:CreateControlChannel
+              - ssmmessages:CreateDataChannel
+              - ssmmessages:OpenControlChannel
+              - ssmmessages:OpenDataChannel
+              - ec2messages:AcknowledgeMessage
+              - ec2messages:DeleteMessage
+              - ec2messages:FailMessage
+              - ec2messages:GetEndpoint
+              - ec2messages:GetMessages
+              - ec2messages:SendReply
+            Resource: '*'
+          - Effect: Allow
+            Action: [ssm:GetParameter, ssm:PutParameter]
+            Resource: !Sub 'arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter${StoreInstalledVersion}'
+          - Effect: Allow
+            Action: secretsmanager:GetSecretValue
+            Resource: !Ref AdminSecret
+          - !If
+            - UseS3
+            - Effect: Allow
+              Action: [s3:PutObject, s3:GetObject, s3:DeleteObject, s3:AbortMultipartUpload, s3:ListMultipartUploadParts]
+              Resource: !Sub '${FileBucket.Arn}/*'
+            - !Ref AWS::NoValue
+          - !If
+            - UseS3
+            - Effect: Allow
+              Action: [s3:ListBucket, s3:GetBucketLocation]
+              Resource: !GetAtt FileBucket.Arn
+            - !Ref AWS::NoValue
+          - Effect: Allow
+            Action: ssm:StartAutomationExecution
+            Resource:
+              - !Sub
+                - 'arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:document/VNTemplateStoreUpgrade-${StackSuffix}'
+                - StackSuffix: !Select [2, !Split ['/', !Ref AWS::StackId]]
+              - !Sub
+                - 'arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:automation-definition/VNTemplateStoreUpgrade-${StackSuffix}:*'
+                - StackSuffix: !Select [2, !Split ['/', !Ref AWS::StackId]]
+          - Effect: Allow
+            Action: ssm:StartAutomationExecution
+            Resource: !Sub 'arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:automation-execution/*'
+          - Effect: Allow
+            Action: ssm:GetAutomationExecution
+            Resource: !Sub 'arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:automation-execution/*'
+            Condition:
+              StringEquals:
+                aws:ResourceTag/StoreUpgrade: !Sub
+                  - 'VNTemplateStoreUpgrade-${StackSuffix}'
+                  - StackSuffix: !Select [2, !Split ['/', !Ref AWS::StackId]]
+          - Effect: Allow
+            Action: iam:PassRole
+            Resource: !GetAtt StoreUpgradeRole.Arn
+            Condition:
+              StringEquals:
+                iam:PassedToService: !Sub 'ssm.${AWS::URLSuffix}'
+          - Effect: Allow
+            Action: cloudwatch:PutMetricData
+            Resource: '*'
+            Condition:
+              StringEquals:
+                cloudwatch:namespace: !Sub 'VNTemplateStore/${AWS::StackName}'
+
+  StoreRole:
+    Type: AWS::IAM::Role
+    Properties:
+      PermissionsBoundary: !Ref StorePermissionsBoundary
+      ManagedPolicyArns:
+        - !Sub 'arn:${AWS::Partition}:iam::aws:policy/AmazonSSMManagedInstanceCore'
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: ec2.amazonaws.com
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: StoreInstalledVersion
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: [ssm:GetParameter, ssm:PutParameter]
+                Resource: !Sub 'arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter${StoreInstalledVersion}'
+        - PolicyName: ReadInitialAdminPassword
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: secretsmanager:GetSecretValue
+                Resource: !Ref AdminSecret
+        - !If
+          - UseS3
+          - PolicyName: StoreFiles
+            PolicyDocument:
+              Version: '2012-10-17'
+              Statement:
+                - Effect: Allow
+                  Action:
+                    - s3:PutObject
+                    - s3:GetObject
+                    - s3:DeleteObject
+                    - s3:AbortMultipartUpload
+                    - s3:ListMultipartUploadParts
+                  Resource: !Sub '${FileBucket.Arn}/*'
+                - Effect: Allow
+                  Action: s3:ListBucket
+                  Resource: !GetAtt FileBucket.Arn
+          - !Ref AWS::NoValue
+
+  StoreReleasePermissions:
+    Type: AWS::IAM::ManagedPolicy
+    Properties:
+      Roles: [!Ref StoreRole]
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          # Reserved for grants introduced by a release within the store boundary.
+          - Sid: StoreMetrics
+            Effect: Deny
+            Action: cloudwatch:PutMetricData
+            Resource: '*'
+            Condition:
+              StringEquals:
+                cloudwatch:namespace: !Sub 'VNTemplateStore/${AWS::StackName}'
+
+  StoreInstanceProfile:
+    Type: AWS::IAM::InstanceProfile
+    Properties:
+      Roles: [!Ref StoreRole]
+
+  StoreLaunchTemplate:
+    Type: AWS::EC2::LaunchTemplate
+    Properties:
+      LaunchTemplateData:
+        MetadataOptions:
+          HttpTokens: required
+          # The bridged store container uses instance-role credentials for SSM and S3.
+          HttpPutResponseHopLimit: 2
+        BlockDeviceMappings:
+          - DeviceName: /dev/xvda
+            Ebs:
+              VolumeType: gp3
+              VolumeSize: 20
+              Encrypted: true
+              DeleteOnTermination: true
+
+  StoreInstance:
+    Type: AWS::EC2::Instance
+    DependsOn: [InternetRoute, SubnetRouteAssociation, StoreAddressAssociation]
+    CreationPolicy:
+      ResourceSignal:
+        Count: 1
+        Timeout: PT15M
+    Properties:
+      ImageId: !Ref AmazonLinuxAmi
+      InstanceType: t3.small
+      LaunchTemplate:
+        LaunchTemplateId: !Ref StoreLaunchTemplate
+        Version: !GetAtt StoreLaunchTemplate.LatestVersionNumber
+      IamInstanceProfile: !Ref StoreInstanceProfile
+      NetworkInterfaces:
+        - DeviceIndex: '0'
+          NetworkInterfaceId: !Ref StoreNetworkInterface
+      Tags:
+        - Key: Name
+          Value: !Ref AWS::StackName
+      UserData:
+        Fn::Base64: !Sub
+          - |
+            #!/bin/bash
+            set -euo pipefail
+            umask 077
+
+            signal_stack() {
+              result=$?
+              trap - EXIT
+              if [[ -x /opt/aws/bin/cfn-signal ]]; then
+                /opt/aws/bin/cfn-signal --exit-code "$result" --stack '${AWS::StackId}' \
+                  --resource StoreInstance --region '${AWS::Region}'
+              fi
+              exit "$result"
+            }
+            trap signal_stack EXIT
+
+            dnf install -y docker aws-cfn-bootstrap
+            systemctl enable --now docker
+            if ! rpm -q amazon-ssm-agent >/dev/null; then
+              dnf install -y 'https://s3.${AWS::Region}.${AWS::URLSuffix}/amazon-ssm-${AWS::Region}/latest/linux_amd64/amazon-ssm-agent.rpm'
+            fi
+            systemctl enable --now amazon-ssm-agent
+            install -d -m 0700 /opt/vn-template-store/data
+
+            ADMIN_PASSWORD=''
+            for attempt in {1..12}; do
+              if ADMIN_PASSWORD=$(aws secretsmanager get-secret-value --region '${AWS::Region}' \
+                --secret-id '${AdminSecret}' --query SecretString --output text --no-cli-pager) &&
+                [[ -n "$ADMIN_PASSWORD" && "$ADMIN_PASSWORD" != None ]]; then
+                break
+              fi
+              sleep 5
+            done
+            if [[ -z "$ADMIN_PASSWORD" || "$ADMIN_PASSWORD" == None ]]; then
+              echo 'Could not read the initial administrator password.' >&2
+              exit 1
+            fi
+
+            domain='${DomainName}'
+            if [[ -n "$domain" ]]; then
+              public_url="https://$domain"
+              store_bind=127.0.0.1
+              trust_proxy=true
+            else
+              public_url='http://${StoreAddress}:3000'
+              store_bind=0.0.0.0
+              trust_proxy=false
+            fi
+
+            printf '%s\n' "PUBLIC_URL=$public_url" 'ADMIN_EMAIL=${AdminEmail}' \
+              "TRUST_PROXY=$trust_proxy" "AUTH_SECRET=$(openssl rand -hex 32)" \
+              'DEPLOYMENT_TYPE=aws_cloudformation' 'AWS_IN_APP_UPGRADE=true' 'AWS_STACK_UPGRADE=true' \
+              'AWS_UPGRADE_URL=https://console.aws.amazon.com/systems-manager/automation/execute/VNTemplateStoreUpgrade-${StackSuffix}?region=${AWS::Region}' \
+              ${SiteLanguageArgument}> /opt/vn-template-store/store.env
+            file_bucket='${FileBucketName}'
+            if [[ -n "$file_bucket" ]]; then
+              printf '%s\n' "S3_BUCKET=$file_bucket" 'S3_REGION=${AWS::Region}' \
+                'S3_PUBLIC_BASE_URL=https://${FileCdnDomain}' >> /opt/vn-template-store/store.env
+            fi
+
+            image_tag='${ImageTag}'
+            if installed_version=$(aws ssm get-parameter --region '${AWS::Region}' \
+              --name '${StoreInstalledVersion}' --query Parameter.Value --output text --no-cli-pager 2>&1); then
+              if [[ "$installed_version" != unrecorded ]]; then
+                if [[ ! "$installed_version" =~ ^(0|[1-9][0-9]{0,8})\.(0|[1-9][0-9]{0,8})(\.(0|[1-9][0-9]{0,8}))?$ ]]; then
+                  echo 'The recorded store version is invalid.' >&2
+                  exit 1
+                fi
+                image_tag=$installed_version
+              fi
+            elif [[ "$installed_version" != *'(ParameterNotFound)'* ]]; then
+              printf 'Unable to read the recorded store version: %s\n' "$installed_version" >&2
+              exit 1
+            fi
+
+            docker network create vn-template-store
+            export ADMIN_PASSWORD
+            docker run --detach --name vn-template-store --restart unless-stopped \
+              --network vn-template-store --network-alias store \
+              --env-file /opt/vn-template-store/store.env --env ADMIN_PASSWORD \
+              --publish "$store_bind:3000:3000" \
+              --mount type=bind,src=/opt/vn-template-store/data,dst=/app/data \
+              --log-opt max-size=10m --log-opt max-file=3 \
+              "ghcr.io/cawcut/vn-template-store:$image_tag"
+            unset ADMIN_PASSWORD
+
+            if [[ -n "$domain" ]]; then
+              cat > /opt/vn-template-store/Caddyfile <<'CADDYFILE'
+            {$DOMAIN} {
+              reverse_proxy store:3000
+            }
+            CADDYFILE
+              docker run --detach --name vn-template-store-caddy --restart unless-stopped \
+                --network vn-template-store --publish 80:80 --publish 443:443 \
+                --env "DOMAIN=$domain" \
+                --mount type=bind,src=/opt/vn-template-store/Caddyfile,dst=/etc/caddy/Caddyfile,readonly \
+                --mount type=volume,src=vn-template-store-caddy-data,dst=/data \
+                --mount type=volume,src=vn-template-store-caddy-config,dst=/config \
+                --log-opt max-size=10m --log-opt max-file=3 \
+                caddy:2-alpine
+            fi
+
+            for attempt in {1..30}; do
+              if health=$(curl --fail --silent --max-time 3 http://127.0.0.1:3000/healthz) &&
+                { [[ -z "$domain" ]] || [[ "$(docker inspect --format '{{.State.Status}}' vn-template-store-caddy)" == running ]]; }; then
+                if [[ -n "$file_bucket" ]] && ! grep -Eq '"storage"[[:space:]]*:[[:space:]]*"s3"' <<< "$health"; then
+                  echo 'S3 storage was selected but the image did not report S3 on /healthz. Use an image with S3 storage support.' >&2
+                  exit 1
+                fi
+                exit 0
+              fi
+              sleep 2
+            done
+            echo 'VN Template Store did not become ready.' >&2
+            exit 1
+          - SiteLanguageArgument: !If [HasSiteLanguage, !Sub "'SITE_LANGUAGE=${SiteLanguage}' ", '']
+            FileBucketName: !If [UseS3, !Ref FileBucket, '']
+            FileCdnDomain: !If [UseS3, !GetAtt FileCdn.DomainName, '']
+            StackSuffix: !Select [2, !Split ['/', !Ref AWS::StackId]]
+
+  StoreUpgradeCommand:
+    Type: AWS::SSM::Document
+    Properties:
+      DocumentType: Command
+      UpdateMethod: NewVersion
+      TargetType: /AWS::EC2::Instance
+      Content:
+        schemaVersion: '2.2'
+        description: Upgrade the VN Template Store container with backup and recovery.
+        parameters:
+          TargetVersion:
+            type: String
+            allowedPattern: '^(0|[1-9][0-9]{0,8})\.(0|[1-9][0-9]{0,8})(\.(0|[1-9][0-9]{0,8}))?$'
+          PinnedRelease:
+            type: String
+            default: ''
+            allowedPattern: '^(|sha256:[a-f0-9]{64},[0-9.]{3,29})$'
+        mainSteps:
+          - action: aws:runShellScript
+            name: upgradeStore
+            inputs:
+              timeoutSeconds: '3600'
+              runCommand:
+                - !Sub
+                  - |
+                    #!/bin/bash
+                    set -euo pipefail
+                    umask 077
+
+                    target='{{ TargetVersion }}'
+                    root=/opt/vn-template-store
+                    store=vn-template-store
+                    previous=vn-template-store-before-upgrade
+                    candidate=vn-template-store-upgrade-check
+                    upgrade_url='https://console.aws.amazon.com/systems-manager/automation/execute/VNTemplateStoreUpgrade-${StackSuffix}?region=${AWS::Region}'
+                    release_url=https://vn-template-store-deploy.s3.us-west-2.amazonaws.com/releases/release.json
+                    exec 9>"$root/upgrade.lock"
+                    flock -n 9 || { echo 'An upgrade is already running.' >&2; exit 1; }
+                    for container in "$previous" "$candidate"; do
+                      if docker container inspect "$container" >/dev/null 2>&1; then
+                        echo "Resolve the interrupted upgrade before continuing. Container $container still exists." >&2
+                        exit 1
+                      fi
+                    done
+
+                    record_installed_version() {
+                      if ! aws ssm put-parameter --region '${AWS::Region}' --name '${StoreInstalledVersion}' \
+                        --type String --value "$target" --overwrite --no-cli-pager >/dev/null; then
+                        # If the response was lost, check whether the write reached Parameter Store.
+                        local recorded
+                        recorded=$(aws ssm get-parameter --region '${AWS::Region}' --name '${StoreInstalledVersion}' \
+                          --query Parameter.Value --output text --no-cli-pager) || return 1
+                        [[ "$recorded" == "$target" ]] || return 1
+                      fi
+                      echo "Recorded installed version $target in Parameter Store."
+                    }
+
+                    read_health() {
+                      curl -fsS --max-time 3 "http://127.0.0.1:$1/healthz" |
+                        python3 -c 'import json,sys; h=json.load(sys.stdin); assert h["ok"] is True; print(h["version"], h["storage"])'
+                    }
+                    test -f "$root/data/store.db"
+                    test -f "$root/store.env"
+                    health=$(read_health 3000)
+                    read -r current storage <<< "$health"
+                    [[ "$storage" == local || "$storage" == s3 ]]
+                    if [[ "$current" == "$target" ]]; then
+                      record_installed_version
+                      echo "Version $target is already running."
+                      exit 0
+                    fi
+
+                    pinned='{{ PinnedRelease }}'
+                    release_payload="$pinned"
+                    if [[ -z "$release_payload" ]]; then
+                      release_payload=$(curl -fsS --max-time 20 --max-filesize 65536 "$release_url")
+                    fi
+                    image_digest=$(printf '%s' "$release_payload" |
+                      python3 -c '
+                    import json, re, sys
+                    def version(value):
+                        if not re.fullmatch(r"(?:0|[1-9][0-9]{0,8})\.(?:0|[1-9][0-9]{0,8})(?:\.(?:0|[1-9][0-9]{0,8}))?", value):
+                            sys.exit("Expected a numeric release version.")
+                        return tuple((list(map(int, value.split("."))) + [0])[:3])
+                    target, current, pinned = sys.argv[1:]
+                    if pinned:
+                        digest, minimum = sys.stdin.read().split(",")
+                    else:
+                        release = json.load(sys.stdin)
+                        if release["version"] != target:
+                            sys.exit("Choose the current published version.")
+                        digest, minimum = release["image_digest"], release["minimum_version"]
+                    if not version(minimum) <= version(current) < version(target):
+                        sys.exit("Check the minimum supported upgrade version.")
+                    if not re.fullmatch(r"sha256:[0-9a-f]{64}", digest):
+                        sys.exit("The release image digest is invalid.")
+                    print(digest)
+                    ' "$target" "$current" "$pinned")
+                    image="ghcr.io/cawcut/vn-template-store@$image_digest"
+                    docker pull "$image"
+
+                    publish_address=0.0.0.0
+                    if grep -qx 'TRUST_PROXY=true' "$root/store.env"; then
+                      publish_address=127.0.0.1
+                    fi
+                    run_store() {
+                      local name=$1 network=$2 port=$3 restart=$4
+                      shift 4
+                      docker run --detach --name "$name" --network "$network" --publish "$port" --restart "$restart" \
+                        --env-file "$root/store.env" --env AWS_IN_APP_UPGRADE=true --env AWS_STACK_UPGRADE=true --env "AWS_UPGRADE_URL=$upgrade_url" \
+                        --mount "type=bind,src=$root/data,dst=/app/data" --log-opt max-size=10m --log-opt max-file=3 \
+                        "$@" "$image"
+                    }
+                    wait_for_health() {
+                      for attempt in {1..45}; do
+                        if [[ "$(read_health "$1" 2>/dev/null)" == "$target $storage" ]]; then return 0; fi
+                        sleep 2
+                      done
+                      echo "Version $target did not pass the $storage storage health check on port $1." >&2
+                      return 1
+                    }
+
+                    install -d -m 0700 "$root/backups"
+                    backup=$(mktemp -d "$root/backups/$current.XXXXXXXX")
+                    snapshot=false
+                    restore_data=false
+                    restore_container=false
+                    rollback() {
+                      result=$?
+                      trap - EXIT
+                      if (( result == 0 )); then return; fi
+                      set +e
+                      if docker container inspect "$candidate" >/dev/null 2>&1; then
+                        docker rm -f "$candidate" >/dev/null || exit "$result"
+                      fi
+                      if "$restore_container"; then
+                        if docker container inspect "$store" >/dev/null 2>&1; then
+                          docker rm -f "$store" >/dev/null || exit "$result"
+                        fi
+                        docker rename "$previous" "$store" || exit "$result"
+                      fi
+                      if "$restore_data"; then
+                        mv "$root/data" "$backup/failed-data" || exit "$result"
+                        mv "$backup/data" "$root/data" || exit "$result"
+                      fi
+                      if ! "$snapshot"; then
+                        rm -rf -- "$backup/data"
+                        rmdir "$backup"
+                      fi
+                      docker start "$store" >/dev/null && echo "Restarted version $current after the upgrade failed."
+                      exit "$result"
+                    }
+                    trap rollback EXIT
+                    trap 'exit 130' INT
+                    trap 'exit 143' TERM
+
+                    # Copy offline so the database and local uploads are consistent.
+                    docker stop -t 30 "$store" >/dev/null
+                    cp -a "$root/data" "$backup/data"
+                    snapshot=true
+                    restore_data=true
+
+                    # Validate the new image privately before routing traffic to it.
+                    run_store "$candidate" bridge 127.0.0.1:3001:3000 no
+                    wait_for_health 3001
+                    docker stop -t 30 "$candidate" >/dev/null
+                    docker rm "$candidate" >/dev/null
+                    docker rename "$store" "$previous"
+                    restore_container=true
+                    run_store "$store" vn-template-store "$publish_address:3000:3000" unless-stopped --network-alias store
+                    wait_for_health 3000
+                    record_installed_version
+                    trap - EXIT INT TERM
+                    docker rm "$previous" || echo "The stopped prior container $previous still exists. The new version is running."
+                    echo "Upgrade to $target complete. Pre-upgrade files are in $backup/data."
+                  - StackSuffix: !Select [2, !Split ['/', !Ref AWS::StackId]]
+
+  StoreUpgradeRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: !Sub 'ssm.${AWS::URLSuffix}'
+            Action: sts:AssumeRole
+            Condition:
+              StringEquals:
+                aws:SourceAccount: !Ref AWS::AccountId
+              ArnLike:
+                aws:SourceArn: !Sub 'arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:automation-execution/*'
+  StoreUpgradeRunCommandPolicy:
+    Type: AWS::IAM::Policy
+    Properties:
+      PolicyName: RunStoreUpgradeCommand
+      Roles: [!Ref StoreUpgradeRole]
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Action: ssm:SendCommand
+            Resource:
+              - !Sub 'arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:document/${StoreUpgradeCommand}'
+              - !Sub 'arn:${AWS::Partition}:ec2:${AWS::Region}:${AWS::AccountId}:instance/${StoreInstance}'
+          - Effect: Allow
+            Action: [ssm:DescribeInstanceInformation, ssm:GetCommandInvocation, ssm:ListCommandInvocations, ssm:ListCommands]
+            Resource: '*'
+
+  StoreDeploymentRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              AWS: !GetAtt StoreUpgradeRole.Arn
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: ApplyStoreReleaseChangeSet
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: [cloudformation:DescribeStacks, cloudformation:DescribeChangeSet]
+                Resource: !Ref AWS::StackId
+              - Effect: Allow
+                Action: ssm:GetParameters
+                Resource: !Sub 'arn:${AWS::Partition}:ssm:${AWS::Region}::parameter/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64'
+              - Effect: Allow
+                Action: ec2:DescribeImages
+                Resource: '*'
+                Condition:
+                  StringEquals:
+                    aws:RequestedRegion: !Ref AWS::Region
+              - Effect: Allow
+                Action:
+                  - cloudformation:CreateChangeSet
+                  - cloudformation:ExecuteChangeSet
+                  - cloudformation:DeleteChangeSet
+                Resource: !Ref AWS::StackId
+                Condition:
+                  StringLike:
+                    cloudformation:ChangeSetName: VNStoreRelease-*
+              - Effect: Allow
+                Action:
+                  - iam:CreatePolicyVersion
+                  - iam:DeletePolicyVersion
+                  - iam:GetPolicy
+                  - iam:GetPolicyVersion
+                  - iam:ListPolicyVersions
+                  - iam:ListEntitiesForPolicy
+                  - iam:SetDefaultPolicyVersion
+                Resource: !Ref StoreReleasePermissions
+
+  StoreDeploymentReadPolicy:
+    Type: AWS::IAM::Policy
+    Properties:
+      PolicyName: ReadStoreStackRoles
+      Roles: [!Ref StoreDeploymentRole]
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Action: iam:GetRole
+            Resource:
+              - !GetAtt StoreRole.Arn
+              - !GetAtt StoreUpgradeRole.Arn
+              - !GetAtt StoreDeploymentRole.Arn
+
+  StoreUpgradeDeploymentPolicy:
+    Type: AWS::IAM::Policy
+    Properties:
+      PolicyName: DeployStoreStack
+      Roles: [!Ref StoreUpgradeRole]
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Action: sts:AssumeRole
+            Resource: !GetAtt StoreDeploymentRole.Arn
+          - Effect: Allow
+            Action: ssm:AddTagsToResource
+            Resource: !Sub 'arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:automation-execution/*'
+            Condition:
+              StringEquals:
+                aws:RequestTag/StoreUpgrade: !Sub
+                  - 'VNTemplateStoreUpgrade-${StackSuffix}'
+                  - StackSuffix: !Select [2, !Split ['/', !Ref AWS::StackId]]
+              'ForAllValues:StringEquals':
+                aws:TagKeys: [StoreUpgrade]
+
+  StoreUpgradeAutomation:
+    Type: AWS::SSM::Document
+    DependsOn: [StoreUpgradeRunCommandPolicy, StoreUpgradeDeploymentPolicy]
+    Properties:
+      Name: !Sub
+        - 'VNTemplateStoreUpgrade-${StackSuffix}'
+        - StackSuffix: !Select [2, !Split ['/', !Ref AWS::StackId]]
+      DocumentType: Automation
+      UpdateMethod: NewVersion
+      Content:
+        schemaVersion: '0.3'
+        description: Upgrade this VN Template Store deployment to the selected public version.
+        assumeRole: !GetAtt StoreUpgradeRole.Arn
+        parameters:
+          TargetVersion:
+            type: String
+            description: The available release version shown in the VN Template Store admin console.
+            allowedPattern: '^(0|[1-9][0-9]{0,8})\.(0|[1-9][0-9]{0,8})(\.(0|[1-9][0-9]{0,8}))?$'
+        mainSteps:
+          - action: aws:executeAwsApi
+            name: tagStoreExecution
+            inputs:
+              Service: ssm
+              Api: AddTagsToResource
+              ResourceType: Automation
+              ResourceId: '{{ automation:EXECUTION_ID }}'
+              Tags:
+                - Key: StoreUpgrade
+                  Value: !Sub
+                    - 'VNTemplateStoreUpgrade-${StackSuffix}'
+                    - StackSuffix: !Select [2, !Split ['/', !Ref AWS::StackId]]
+          - action: aws:executeScript
+            name: applyStackChanges
+            timeoutSeconds: 600
+            outputs:
+              - Name: PinnedRelease
+                Selector: $.Payload.pinned_release
+                Type: String
+            inputs:
+              Runtime: python3.12
+              Handler: apply_release
+              InputPayload:
+                stack_id: !Ref AWS::StackId
+                role_arn: !GetAtt StoreDeploymentRole.Arn
+                target: '{{ TargetVersion }}'
+              Script: |
+                import hashlib
+                import json
+                import re
+                import time
+                import uuid
+                import urllib.request
+
+                import boto3
+                from botocore.config import Config
+
+                ORIGIN = "https://vn-template-store-deploy.s3.us-west-2.amazonaws.com"
+                VERSION = r"(?:0|[1-9][0-9]{0,8})\.(?:0|[1-9][0-9]{0,8})(?:\.(?:0|[1-9][0-9]{0,8}))?"
+                STACK_READY = {"CREATE_COMPLETE", "UPDATE_COMPLETE", "UPDATE_ROLLBACK_COMPLETE"}
+
+                def download(url, limit):
+                    with urllib.request.urlopen(url, timeout=15) as response:
+                        if response.geturl() != url:
+                            raise ValueError("Unexpected redirect when reading the release.")
+                        data = response.read(limit + 1)
+                    if len(data) > limit:
+                        raise ValueError("Release artifact exceeds the size limit.")
+                    return data
+
+                def validate_changes(changes):
+                    for change in changes:
+                        resource = change.get("ResourceChange", {})
+                        if (
+                            resource.get("LogicalResourceId") != "StoreReleasePermissions"
+                            or resource.get("ResourceType") != "AWS::IAM::ManagedPolicy"
+                            or resource.get("Action") != "Modify"
+                            or resource.get("Replacement") != "False"
+                            or set(resource.get("Scope", [])) != {"Properties"}
+                            or not resource.get("Details")
+                            or any(
+                                detail.get("Target", {}).get("Name") != "PolicyDocument"
+                                for detail in resource["Details"]
+                            )
+                        ):
+                            raise ValueError("This release requires AWS administrator approval for its stack changes.")
+
+                def update_stack(cfn, stack_id, template):
+                    def get_stack():
+                        return cfn.describe_stacks(StackName=stack_id)["Stacks"][0]
+
+                    stack = get_stack()
+                    if stack.get("RoleARN") or stack["StackStatus"] not in STACK_READY:
+                        raise ValueError("The stack is busy or uses a custom CloudFormation service role.")
+                    change_set = "VNStoreRelease-" + uuid.uuid4().hex
+                    deadline = time.monotonic() + 510
+                    executed = False
+                    cfn.create_change_set(
+                        StackName=stack_id,
+                        ChangeSetName=change_set,
+                        ChangeSetType="UPDATE",
+                        TemplateBody=template,
+                        Capabilities=["CAPABILITY_IAM"],
+                        Parameters=[
+                            {"ParameterKey": parameter["ParameterKey"], "UsePreviousValue": True}
+                            for parameter in stack.get("Parameters", [])
+                        ],
+                    )
+                    try:
+                        while time.monotonic() < deadline:
+                            result = cfn.describe_change_set(StackName=stack_id, ChangeSetName=change_set)
+                            if result["Status"] == "CREATE_COMPLETE":
+                                break
+                            if result["Status"] == "FAILED":
+                                if "didn't contain changes" in result.get("StatusReason", ""):
+                                    return
+                                raise ValueError("CloudFormation could not prepare the release change set.")
+                            time.sleep(5)
+                        else:
+                            raise TimeoutError("The release change set did not finish in time.")
+                        validate_changes(result.get("Changes", []))
+                        while result.get("NextToken"):
+                            result = cfn.describe_change_set(
+                                StackName=stack_id, ChangeSetName=change_set, NextToken=result["NextToken"]
+                            )
+                            validate_changes(result.get("Changes", []))
+                        cfn.execute_change_set(StackName=stack_id, ChangeSetName=change_set)
+                        executed = True
+                        while time.monotonic() < deadline:
+                            current = get_stack()
+                            if current.get("LastUpdatedTime") != stack.get("LastUpdatedTime"):
+                                status = current["StackStatus"]
+                                if status == "UPDATE_COMPLETE":
+                                    return
+                                if status in {"UPDATE_ROLLBACK_COMPLETE", "UPDATE_ROLLBACK_FAILED", "UPDATE_FAILED"}:
+                                    raise ValueError("The stack update failed. The store upgrade did not start.")
+                            time.sleep(5)
+                        raise TimeoutError("The stack update is still running. Check CloudFormation before retrying.")
+                    finally:
+                        if not executed:
+                            try:
+                                cfn.delete_change_set(StackName=stack_id, ChangeSetName=change_set)
+                            except Exception as cleanup_error:
+                                print("Could not remove the unused change set: " + str(cleanup_error))
+
+                def apply_release(event, context):
+                    manifest = json.loads(download(ORIGIN + "/releases/release.json", 65536))
+                    if manifest["version"] != event["target"]:
+                        raise ValueError("Select the current published release.")
+                    image = manifest["image_digest"]
+                    minimum = manifest["minimum_version"]
+                    if not re.fullmatch(r"sha256:[a-f0-9]{64}", image) or not re.fullmatch(VERSION, minimum):
+                        raise ValueError("Invalid release version or image digest.")
+                    digest = manifest.get("stack_template_sha256")
+                    if digest is not None:
+                        if not re.fullmatch(r"[a-f0-9]{64}", digest):
+                            raise ValueError("Invalid stack template digest.")
+                        url = ORIGIN + "/releases/managed/" + digest + "/template.yaml"
+                        artifact = download(url, 51200)
+                        if hashlib.sha256(artifact).hexdigest() != digest:
+                            raise ValueError("The stack template digest does not match the release.")
+                        credentials = boto3.client("sts").assume_role(
+                            RoleArn=event["role_arn"], RoleSessionName="VNStoreRelease"
+                        )["Credentials"]
+                        cfn = boto3.client(
+                            "cloudformation",
+                            aws_access_key_id=credentials["AccessKeyId"],
+                            aws_secret_access_key=credentials["SecretAccessKey"],
+                            aws_session_token=credentials["SessionToken"],
+                            config=Config(retries={"mode": "standard", "max_attempts": 4}),
+                        )
+                        update_stack(cfn, event["stack_id"], artifact.decode("utf-8"))
+                    return {"pinned_release": image + "," + minimum}
+          - action: aws:runCommand
+            name: upgradeStoreInstance
+            timeoutSeconds: 3900
+            inputs:
+              DocumentName: !Ref StoreUpgradeCommand
+              InstanceIds: [!Ref StoreInstance]
+              Parameters:
+                TargetVersion: ['{{ TargetVersion }}']
+                PinnedRelease: ['{{ applyStackChanges.PinnedRelease }}']
+
+  StoreInAppUpgradePolicy:
+    Type: AWS::IAM::Policy
+    Properties:
+      PolicyName: StartStoreUpgradeFromAdmin
+      Roles: [!Ref StoreRole]
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Action: ssm:StartAutomationExecution
+            Resource:
+              - !Sub 'arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:document/${StoreUpgradeAutomation}'
+              - !Sub 'arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:automation-definition/${StoreUpgradeAutomation}:*'
+          - Effect: Allow
+            Action: ssm:StartAutomationExecution
+            Resource: !Sub 'arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:automation-execution/*'
+          - Effect: Allow
+            Action: ssm:GetAutomationExecution
+            Resource: !Sub 'arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:automation-execution/*'
+            Condition:
+              StringEquals:
+                aws:ResourceTag/StoreUpgrade: !Ref StoreUpgradeAutomation
+          - Effect: Allow
+            Action: iam:PassRole
+            Resource: !GetAtt StoreUpgradeRole.Arn
+            Condition:
+              StringEquals:
+                iam:PassedToService: !Sub 'ssm.${AWS::URLSuffix}'
+
+Outputs:
+  PublicIp:
+    Description: Elastic IP for the storefront and the target of the custom domain DNS A record.
+    Value: !Ref StoreAddress
+  DomainDnsRecord:
+    Condition: HasCustomDomain
+    Description: Create this DNS A record. HTTPS becomes available after DNS and certificate issuance.
+    Value: !Sub '${DomainName} A ${StoreAddress}'
+  StoreUrl:
+    Value: !If [HasCustomDomain, !Sub 'https://${DomainName}', !Sub 'http://${StoreAddress}:3000']
+  AdminUrl:
+    Value: !If [HasCustomDomain, !Sub 'https://${DomainName}/admin', !Sub 'http://${StoreAddress}:3000/admin']
+  HealthUrl:
+    Value: !If [HasCustomDomain, !Sub 'https://${DomainName}/healthz', !Sub 'http://${StoreAddress}:3000/healthz']
+  UpgradeUrl:
+    Description: Open this deployment's upgrade runbook in AWS Systems Manager.
+    Value: !Sub 'https://console.aws.amazon.com/systems-manager/automation/execute/${StoreUpgradeAutomation}?region=${AWS::Region}'
+  AdminEmail:
+    Value: !Ref AdminEmail
+  FileStorageMode:
+    Description: Storage mode selected when creating the stack.
+    Value: !Ref FileStorage
+  FileBucketName:
+    Condition: UseS3
+    Description: S3 bucket holding uploaded files. It is kept when the stack is deleted.
+    Value: !Ref FileBucket
+  FileCdnDomain:
+    Condition: UseS3
+    Description: CloudFront domain that serves uploaded files.
+    Value: !GetAtt FileCdn.DomainName
+  AdminSecretArn:
+    Description: Open this secret in Secrets Manager to retrieve the initial password.
+    Value: !Ref AdminSecret

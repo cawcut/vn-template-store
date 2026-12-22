@@ -1,0 +1,200 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Shared public entrance for the four independent VN Template Store storefronts.
+
+Parameters:
+  DomainName:
+    Type: String
+    Default: template.vlognow.me
+    AllowedPattern: '[a-z0-9.-]+'
+  HostedZoneId:
+    Type: AWS::Route53::HostedZone::Id
+  PublishDns:
+    Type: String
+    Default: 'false'
+    AllowedValues: ['true', 'false']
+  CertificateArn:
+    Type: String
+    AllowedPattern: 'arn:aws:acm:us-east-1:[0-9]{12}:certificate/[0-9a-f-]+'
+  JapanOrigin:
+    Type: String
+    Default: jp.template.vlognow.me
+    AllowedPattern: '[A-Za-z0-9.-]+'
+  KoreaOrigin:
+    Type: String
+    Default: kr.template.vlognow.me
+    AllowedPattern: '[A-Za-z0-9.-]+'
+  IndiaOrigin:
+    Type: String
+    Default: in.template.vlognow.me
+    AllowedPattern: '[A-Za-z0-9.-]+'
+  ChinaOrigin:
+    Type: String
+    Default: cn.template.vlognow.me
+    AllowedPattern: '[A-Za-z0-9.-]+'
+
+Conditions:
+  EnableDns: !Equals [!Ref PublishDns, 'true']
+
+Resources:
+  StorefrontQueryPolicy:
+    Type: AWS::CloudFront::OriginRequestPolicy
+    Properties:
+      OriginRequestPolicyConfig:
+        Name: !Sub '${AWS::StackName}-storefront-query'
+        CookiesConfig:
+          CookieBehavior: none
+        HeadersConfig:
+          HeaderBehavior: none
+        QueryStringsConfig:
+          QueryStringBehavior: all
+
+  StorefrontIndex:
+    Type: AWS::CloudFront::Function
+    Properties:
+      AutoPublish: true
+      Name: !Sub '${AWS::StackName}-storefront-index'
+      FunctionConfig:
+        Comment: Market index, sitemap and bare market URL handling.
+        Runtime: cloudfront-js-2.0
+      FunctionCode: !Sub |
+        function respond(statusCode, type, body, method) {
+          const response = {
+            statusCode,
+            headers: { 'content-type': { value: type + '; charset=utf-8' } }
+          };
+          if (method !== 'HEAD') response.body = body;
+          return response;
+        }
+        function handler(event) {
+          const request = event.request;
+          const uri = request.uri;
+          const method = request.method;
+          const markets = { jp: '日本', kr: '한국', in: 'भारत', cn: '中国' };
+          if (uri === '/') {
+            const links = Object.keys(markets).map(function (key) {
+              return '<li><a href="/' + key + '/">' + markets[key] + '</a></li>';
+            }).join('');
+            return respond(200, 'text/html', '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>VN Template Store</title><main><h1>VN Template Store</h1><ul>' + links + '</ul></main></html>', method);
+          }
+          if (uri === '/robots.txt') {
+            return respond(200, 'text/plain', 'User-agent: *\nSitemap: https://${DomainName}/sitemap.xml\n', method);
+          }
+          if (uri === '/sitemap.xml') {
+            const entries = Object.keys(markets).map(function (key) {
+              return '<sitemap><loc>https://${DomainName}/' + key + '/sitemap.xml</loc></sitemap>';
+            }).join('');
+            return respond(200, 'application/xml', '<?xml version="1.0" encoding="UTF-8"?><sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + entries + '</sitemapindex>', method);
+          }
+          if (/^\/(jp|kr|in|cn)$/.test(uri)) {
+            const pairs = [];
+            Object.keys(request.querystring).forEach(function (key) {
+              const entry = request.querystring[key];
+              (entry.multiValue || [entry]).forEach(function (item) {
+                pairs.push(key + '=' + item.value);
+              });
+            });
+            const query = pairs.join('&');
+            return {
+              statusCode: 302,
+              headers: { location: { value: uri + '/' + (query ? '?' + query : '') } }
+            };
+          }
+          return respond(404, 'text/plain', 'Not found', method);
+        }
+
+  StorefrontGateway:
+    Type: AWS::CloudFront::Distribution
+    Properties:
+      DistributionConfig:
+        Enabled: true
+        IPV6Enabled: true
+        HttpVersion: http2and3
+        Aliases: [!Ref DomainName]
+        ViewerCertificate:
+          AcmCertificateArn: !Ref CertificateArn
+          SslSupportMethod: sni-only
+          MinimumProtocolVersion: TLSv1.2_2021
+        Origins:
+          - Id: jp
+            DomainName: !Ref JapanOrigin
+            CustomOriginConfig:
+              OriginProtocolPolicy: https-only
+              OriginSSLProtocols: [TLSv1.2]
+          - Id: kr
+            DomainName: !Ref KoreaOrigin
+            CustomOriginConfig:
+              OriginProtocolPolicy: https-only
+              OriginSSLProtocols: [TLSv1.2]
+          - Id: in
+            DomainName: !Ref IndiaOrigin
+            CustomOriginConfig:
+              OriginProtocolPolicy: https-only
+              OriginSSLProtocols: [TLSv1.2]
+          - Id: cn
+            DomainName: !Ref ChinaOrigin
+            CustomOriginConfig:
+              OriginProtocolPolicy: https-only
+              OriginSSLProtocols: [TLSv1.2]
+        DefaultCacheBehavior:
+          TargetOriginId: jp
+          ViewerProtocolPolicy: redirect-to-https
+          CachePolicyId: 4135ea2d-6df8-44a3-9df3-4b5a84be39ad
+          FunctionAssociations:
+            - EventType: viewer-request
+              FunctionARN: !GetAtt StorefrontIndex.FunctionARN
+        CacheBehaviors:
+          - PathPattern: '/jp/*'
+            TargetOriginId: jp
+            ViewerProtocolPolicy: redirect-to-https
+            AllowedMethods: [GET, HEAD, OPTIONS, PUT, PATCH, POST, DELETE]
+            CachedMethods: [GET, HEAD]
+            CachePolicyId: 4135ea2d-6df8-44a3-9df3-4b5a84be39ad
+            OriginRequestPolicyId: !Ref StorefrontQueryPolicy
+            Compress: true
+          - PathPattern: '/kr/*'
+            TargetOriginId: kr
+            ViewerProtocolPolicy: redirect-to-https
+            AllowedMethods: [GET, HEAD, OPTIONS, PUT, PATCH, POST, DELETE]
+            CachedMethods: [GET, HEAD]
+            CachePolicyId: 4135ea2d-6df8-44a3-9df3-4b5a84be39ad
+            OriginRequestPolicyId: !Ref StorefrontQueryPolicy
+            Compress: true
+          - PathPattern: '/in/*'
+            TargetOriginId: in
+            ViewerProtocolPolicy: redirect-to-https
+            AllowedMethods: [GET, HEAD, OPTIONS, PUT, PATCH, POST, DELETE]
+            CachedMethods: [GET, HEAD]
+            CachePolicyId: 4135ea2d-6df8-44a3-9df3-4b5a84be39ad
+            OriginRequestPolicyId: !Ref StorefrontQueryPolicy
+            Compress: true
+          - PathPattern: '/cn/*'
+            TargetOriginId: cn
+            ViewerProtocolPolicy: redirect-to-https
+            AllowedMethods: [GET, HEAD, OPTIONS, PUT, PATCH, POST, DELETE]
+            CachedMethods: [GET, HEAD]
+            CachePolicyId: 4135ea2d-6df8-44a3-9df3-4b5a84be39ad
+            OriginRequestPolicyId: !Ref StorefrontQueryPolicy
+            Compress: true
+
+  GatewayDns:
+    Condition: EnableDns
+    Type: AWS::Route53::RecordSetGroup
+    Properties:
+      HostedZoneId: !Ref HostedZoneId
+      RecordSets:
+        - Name: !Ref DomainName
+          Type: A
+          AliasTarget:
+            DNSName: !GetAtt StorefrontGateway.DomainName
+            HostedZoneId: Z2FDTNDATAQYW2
+        - Name: !Ref DomainName
+          Type: AAAA
+          AliasTarget:
+            DNSName: !GetAtt StorefrontGateway.DomainName
+            HostedZoneId: Z2FDTNDATAQYW2
+
+Outputs:
+  StorefrontUrl:
+    Value: !Sub 'https://${DomainName}/'
+  DistributionDomainName:
+    Value: !GetAtt StorefrontGateway.DomainName

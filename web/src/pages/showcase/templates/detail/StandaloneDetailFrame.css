@@ -1,0 +1,94 @@
+.showcase-standalone-panel {
+  border: 1px solid var(--component-border-color);
+  border-radius: 24px;
+  overflow: hidden;
+  background: var(--color-surface);
+}
+.showcase-standalone-panel > .showcase-dialog {
+  height: 662px;
+}
+.showcase-related {
+  margin-top: 48px;
+}
+.showcase-related header {
+  margin-bottom: var(--space-24);
+}
+.showcase-related h2 {
+  font-size: 20px;
+}
+@media (max-width: 960px) {
+  .showcase-standalone-panel > .showcase-dialog {
+    height: auto;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+    overflow: visible;
+  }
+  .showcase-standalone-panel .showcase-media {
+    height: 55dvh;
+  }
+  .showcase-standalone-panel .showcase-detail {
+    overflow: visible;
+  }
+}
+
+.showcase-standalone-mobile-action {
+  display: none;
+}
+.showcase-app-browser-hint {
+  max-width: min(420px, calc(100vw - var(--space-32)));
+  padding: var(--space-24);
+  border-radius: var(--radius-small);
+  background: var(--color-surface);
+}
+.showcase-app-browser-hint [role='dialog'] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  outline: none;
+}
+.showcase-standalone-mobile-action a.showcase-app-open[data-focus-visible] {
+  outline: var(--outline-showcase-focus);
+  outline-offset: var(--space-4);
+}
+@media (max-width: 960px) {
+  .showcase-standalone-panel {
+    border: 0;
+    border-radius: 0;
+    overflow: visible;
+  }
+  .showcase-standalone-panel .showcase-detail {
+    padding-inline: 0;
+  }
+  .showcase-standalone .showcase-dialog a.showcase-app-open-primary {
+    display: none;
+  }
+  .showcase-standalone-panel .showcase-app {
+    display: none;
+  }
+  .showcase-standalone-mobile-action {
+    display: flex;
+    position: fixed;
+    inset: auto 0 0;
+    z-index: var(--z-showcase-mobile-action);
+    padding: var(--space-16);
+    padding-left: max(var(--space-16), env(safe-area-inset-left, 0px));
+    padding-right: max(var(--space-16), env(safe-area-inset-right, 0px));
+    padding-bottom: max(var(--space-16), env(safe-area-inset-bottom, 0px));
+    background: var(--color-surface);
+  }
+  .showcase-standalone-mobile-action a.showcase-app-open {
+    min-height: var(--space-40);
+    padding: var(--space-8);
+    font-weight: 400;
+    line-height: var(--space-20);
+  }
+  .showcase-scroll:has(.showcase-standalone-mobile-action) {
+    scroll-padding-bottom: var(--sizing-showcase-mobile-action);
+  }
+  .showcase-scroll:has(.showcase-standalone-mobile-action)::after {
+    content: '';
+    display: block;
+    flex: none;
+    height: var(--sizing-showcase-mobile-action);
+  }
+}

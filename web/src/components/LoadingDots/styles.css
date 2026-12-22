@@ -1,0 +1,41 @@
+.ui-loading-dots {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4, 4px);
+  width: var(--space-20, 20px);
+  height: var(--space-20, 20px);
+  flex: none;
+  vertical-align: middle;
+  color: inherit;
+}
+.ui-loading-dots > span {
+  flex: none;
+  width: var(--space-4, 4px);
+  height: var(--space-4, 4px);
+  border-radius: 50%;
+  background: currentColor;
+  animation: ui-loading-dot var(--duration-loading-dots) infinite;
+}
+.ui-loading-dots > span:nth-child(2) {
+  animation-delay: var(--delay-loading-dot-second);
+}
+.ui-loading-dots > span:nth-child(3) {
+  animation-delay: var(--delay-loading-dot-third);
+}
+@keyframes ui-loading-dot {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  33.4%,
+  66.7% {
+    opacity: 0.25;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui-loading-dots > span {
+    animation: none;
+    opacity: 0.65;
+  }
+}

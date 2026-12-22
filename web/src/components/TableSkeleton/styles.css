@@ -1,0 +1,23 @@
+.admin-table-skeleton .admin-table {
+  table-layout: fixed;
+}
+.admin-table-skeleton-bar {
+  display: block;
+  width: 85%;
+  height: var(--space-16);
+  margin-block: var(--space-4);
+  border-radius: var(--radius-small);
+}
+.admin-table-skeleton th .admin-table-skeleton-bar {
+  width: 65%;
+}
+.admin-table-skeleton
+  tbody
+  tr:nth-child(even)
+  td:first-child
+  .admin-table-skeleton-bar {
+  width: 75%;
+}
+.admin-list-page .admin-table-skeleton .admin-table tbody tr:hover {
+  background: transparent;
+}

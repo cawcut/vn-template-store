@@ -1,0 +1,5 @@
+{$DOMAIN} {
+	# Caddy sets no request body limit by default, so VN's 5 MB upload
+	# parts pass through unchanged.
+	reverse_proxy store:3000
+}

@@ -1,0 +1,846 @@
+{
+  "common": {
+    "languageMenu": {
+      "label": "語言",
+      "korean": "韓文（한국어）"
+    },
+    "actions": {
+      "search": "搜尋",
+      "clearSearchSentenceCase": "清除搜尋",
+      "clearSearchTitleCase": "清除搜尋",
+      "tryAgain": "再試一次",
+      "clearFilters": "清除篩選條件",
+      "clearSearch": "清除搜尋",
+      "viewAll": "檢視全部",
+      "done": "完成",
+      "cancel": "取消",
+      "retry": "重試",
+      "discardChanges": "捨棄變更",
+      "keepEditing": "繼續編輯",
+      "saveChanges": "儲存變更",
+      "replace": "替換",
+      "delete": "刪除",
+      "remove": "移除",
+      "add": "新增",
+      "edit": "編輯",
+      "save": "儲存",
+      "deselectAll": "取消全選",
+      "selectAll": "全選",
+      "moreActions": "更多操作",
+      "clearSelection": "清除選取項目",
+      "clearFiltersAndSearch": "清除篩選條件與搜尋",
+      "clearTags": "清除標籤",
+      "close": "關閉"
+    },
+    "error": {
+      "networkError": "網路錯誤",
+      "couldnTLoad": "無法載入",
+      "pageNotFound": "404 - 找不到頁面",
+      "pageNotFoundDescription": "抱歉，您要尋找的頁面可能已不存在或已被移動。",
+      "couldNotLoadPage": "無法載入頁面",
+      "imageRequestFailedStatus": "圖片請求失敗：{status}",
+      "requestFailed": "請求失敗",
+      "networkErrorPleaseTryAgainLater": "網路錯誤，請稍後重試。",
+      "client": {
+        "gET": "GET"
+      },
+      "request": {
+        "requestFailedStatusPleaseTryAgain": "請求失敗 ({status})。請再試一次。"
+      },
+      "pleaseCheckYourConnection": "請檢查您的連線。",
+      "checkYourConnectionOrTryAgainInAMoment": "檢查您的連線或稍後重試。",
+      "somethingWentWrongPleaseTryAgain": "出了點問題。請再試一次。",
+      "templateResponse": {
+        "invalidTemplateResponse": "模板回應無效"
+      }
+    },
+    "empty": {
+      "notResults": "無結果",
+      "noTemplatesAvailableYet": "尚無可用模板",
+      "noMatchingTemplates": "找不到符合條件的模板",
+      "noMatchingCollections": "找不到符合條件的合輯",
+      "noEmojiFoundTryAnotherKeyword": "找不到表情符號，請試試其他關鍵字。",
+      "weCouldnTFindAMatch": "找不到符合條件的項目",
+      "noResultsFound": "沒有找到結果。",
+      "noResults": "沒有結果",
+      "newTemplatesWillAppearHereOnceTheyRePublished": "新模板發布後就會顯示在這裡。",
+      "thisCollectionDoesnTHaveAnyTemplatesYet": "這個合輯目前沒有模板。",
+      "youCanFindMoreTemplatesInTheVNTemplateStore": "您可以在 VN 模板商店中找到更多模板。",
+      "tryADifferentCategoryOrSearchKeyword": "嘗試不同的類別或搜尋關鍵字。",
+      "tryADifferentSearchKeyword": "嘗試不同的搜尋關鍵字。",
+      "noMatchDescription": "請嘗試其他關鍵字或檢查拼字是否有誤，或<br></br><reset>{action}</reset>以檢視全部{items}。"
+    },
+    "feedback": {
+      "loading": "載入中…",
+      "moreTemplates": "更多模板",
+      "theStoreWasUpdatedRefreshThisPage": "商店已更新。重新整理此頁面。",
+      "bulkActions": "批次操作",
+      "pleaseTryAgain": "請再試一次。",
+      "typeToSearchEnterToCreate": "輸入 # 搜尋，按 Enter 新增",
+      "loadingVariant2001303836": "載入中",
+      "added": "已新增",
+      "rootElementNotFound": "未找到根元素",
+      "actions": "操作",
+      "selectedItemActions": "對所選項目的操作",
+      "removeLabel": "刪除 {label}",
+      "iconOptional": "圖示（可選）",
+      "aboutChildren": "關於{children}",
+      "filterByToLowerCase": "依{toLowerCase}篩選",
+      "searchToLowerCase": "搜尋 {toLowerCase}",
+      "removeTag": "移除 {tag}",
+      "selectAnOption": "選擇一個選項",
+      "options": "選項"
+    },
+    "validation": {
+      "eachTagCanContainUpToMaxLengthMaxLengthPluralOneCharacter": "每個標籤最多可輸入 {maxLength} 個字元。",
+      "enterAValidNumber": "輸入有效號碼。",
+      "required": "請填寫{label}。",
+      "maxLength": "{label}最多可輸入 {count} 個字元。",
+      "typeMismatch": "輸入有效的 {label}。",
+      "nonNegative": "{label}不得小於 0。",
+      "maximum": "{label} 超出允許的最大值。",
+      "invalidValue": "{label} 的值無效。",
+      "youCanAddUpToMaxTagsMaxTagsPluralOneTagOther": "最多可新增 {maxTags} 個標籤。"
+    },
+    "fields": {
+      "status": "狀態",
+      "published": "已發布",
+      "tags": "標籤",
+      "name": "名稱",
+      "description": "描述",
+      "logo": "商標",
+      "emailAddress": "電子郵件",
+      "password": "密碼",
+      "title": "標題",
+      "icon": "圖示",
+      "featured": "精選",
+      "category": "類別",
+      "created": "建立時間",
+      "unpublished": "未發布"
+    },
+    "nouns": {
+      "template": "{count, plural, one {模板} other {模板}}",
+      "templateTitle": "{count, plural, one {模板} other {模板}}",
+      "collection": "{count, plural, one {合輯} other {合輯}}",
+      "collectionTitle": "{count, plural, one {合輯} other {合輯}}",
+      "use": "{count, plural, one {次使用} other {次使用}}",
+      "useTitle": "{count, plural, one {次使用} other {次使用}}",
+      "clip": "{count, plural, one {片段} other {片段}}",
+      "clipTitle": "{count, plural, one {片段} other {片段}}",
+      "category": "{count, plural, one {類別} other {類別}}",
+      "categoryTitle": "{count, plural, one {類別} other {類別}}",
+      "tag": "{count, plural, one {標籤} other {標籤}}",
+      "tagTitle": "{count, plural, one {標籤} other {標籤}}",
+      "character": "{count, plural, one {字元} other {字元}}",
+      "characterTitle": "{count, plural, one {字元} other {字元}}",
+      "item": "{count, plural, one {項目} other {項目}}",
+      "itemTitle": "{count, plural, one {項目} other {項目}}",
+      "file": "{count, plural, one {檔案} other {檔案}}",
+      "fileTitle": "{count, plural, one {檔案} other {檔案}}",
+      "token": "{count, plural, one {權杖} other {權杖}}",
+      "tokenTitle": "{count, plural, one {權杖} other {權杖}}",
+      "image": "{count, plural, one {圖片} other {圖片}}",
+      "imageTitle": "{count, plural, one {圖片} other {圖片}}",
+      "video": "{count, plural, one {影片} other {影片}}",
+      "videoTitle": "{count, plural, one {影片} other {影片}}"
+    },
+    "counts": {
+      "showingTemplates": "顯示 {visible} / {total} 個模板",
+      "collectionRange": "第 {start}–{end} 個合輯，共 {total} 個",
+      "selected": "已選取 {count} 個"
+    },
+    "pagination": {
+      "page": "第 {page} 頁",
+      "range": "第 {start}–{end} 項，共 {total} {resource}",
+      "emptyRange": "0 {resource}",
+      "pagination": "分頁",
+      "previousPage": "上一頁",
+      "nextPage": "下一頁",
+      "rowsPerPage": "每頁筆數"
+    },
+    "files": {
+      "labels": {
+        "vNTFile": "VNT 檔案",
+        "coverImage": "封面圖片",
+        "previewVideo": "預覽影片"
+      },
+      "metadata": {
+        "expectedAJSONObject": "需要一個 JSON 物件。",
+        "theTemplateFieldMustBeAnObject": "模板欄位必須是一個物件。",
+        "fieldMustBeANonNegativeWholeNumber": "{field} 必須是非負整數。",
+        "noDurationOrClipsFoundInThisFile": "這個檔案未包含片段資訊或影片長度。"
+      },
+      "imageHelp": "將圖片拖放到此處以選取或取代它。 {hasLimit, select, yes {最多 {limit}。 } other {}}送出時上傳。",
+      "itsTemplatesWillBecomeUncategorized": "其模板將變為未分類。",
+      "dragAndDropSubjectOr": "拖放 {subject}，或",
+      "browse": "瀏覽",
+      "uploadLabel": "上傳{label}",
+      "aFile": "一個檔案",
+      "browseFiles": "瀏覽檔案"
+    },
+    "navigation": {
+      "breadcrumb": "導覽路徑",
+      "showHiddenPages": "顯示隱藏頁面",
+      "hiddenPages": "隱藏頁面"
+    },
+    "emoji": {
+      "searchEmoji": "搜尋表情符號",
+      "clearIcon": "清除圖示",
+      "chooseEmoji": "選擇表情符號",
+      "searchByNameOrKeywordThenSelectAnEmoji": "按名稱或關鍵字搜尋，然後選擇表情符號。",
+      "emojiIcons": "表情符號圖示"
+    },
+    "notifications": {
+      "notifications": "通知",
+      "dismissNotification": "關閉通知"
+    },
+    "media": {
+      "previewAlt": "{alt}預覽",
+      "closeImagePreview": "關閉圖片預覽"
+    },
+    "confirm": {
+      "closeConfirmation": "關閉確認",
+      "templatesWillNotBeDeleted": "模板會保留。",
+      "deleteKind": "刪除 {kind}",
+      "delete": "刪除 {slice1}",
+      "areYouSureYouWantToDeleteThisThisActionCannotBe": "確定要刪除此{kind}嗎？此操作無法復原。{templatesWillNotBeDeleted}"
+    }
+  },
+  "showcase": {
+    "scrollbars": {
+      "pageScroll": "捲動頁面",
+      "previewScroll": "捲動預覽"
+    },
+    "footer": {
+      "downloadVN": "下載 VN",
+      "terms": "使用條款",
+      "privacy": "隱私權政策",
+      "operatedBy": "由 {operator} 營運",
+      "support": "聯絡客服"
+    },
+    "categories": {
+      "templateCategories": "模板類別",
+      "previousCategories": "往前瀏覽類別",
+      "moreCategories": "更多類別",
+      "all": "全部"
+    },
+    "tags": {
+      "popularTags": "熱門標籤",
+      "loadingTags": "正在載入標籤",
+      "unableToLoadTags": "無法載入標籤"
+    },
+    "placeholders": {
+      "searchCollections": "搜尋合輯",
+      "searchByNameOrTypeForTags": "按名稱搜尋或輸入 # 查詢標籤",
+      "collection": "合輯"
+    },
+    "collectionHeadings": {
+      "moreCollections": "更多合輯",
+      "allCollections": "所有合輯"
+    },
+    "pagination": {
+      "pagination": "分頁",
+      "previousPage": "上一頁",
+      "nextPage": "下一頁"
+    },
+    "app": {
+      "openInVN": "在 VN 中開啟",
+      "openInBrowser": "請在 Safari 或系統瀏覽器中開啟此頁面，以啟動 VN。您也可以儲存 QR Code，並在 VN 中匯入。",
+      "downloadVN": "下載 VN",
+      "qrImage": "QR Code 圖片",
+      "saveToPhotosHelp": "長按圖片，然後選擇「儲存至相片」。如果沒有此選項，請截圖。",
+      "downloadHelp": "還沒有 VN 應用程式？"
+    },
+    "text": {
+      "hOT": "熱門",
+      "templates": "模板",
+      "collections": "合輯",
+      "loadingCollections": "載入合輯",
+      "trendingCollections": "熱門合輯",
+      "browse": "瀏覽",
+      "storeInformation": "商店資訊",
+      "contact": "聯絡",
+      "duration": "影片長度",
+      "browseTemplates": "瀏覽模板",
+      "loadingTemplates": "載入模板",
+      "loadingTemplatesVariant167713169": "正在載入模板...",
+      "loadMore": "載入更多",
+      "makeAVideoWithVNTemplates": "使用 VN 模板製作影片",
+      "previewATemplateScanItsQRCodeInTheVNApp": "預覽模板，在 VN 應用程式內掃描二維碼，新增您自己的照片和影片。",
+      "closeTemplateDetails": "關閉模板詳情",
+      "loadingPreview": "正在載入預覽...",
+      "templateInformation": "模板資訊",
+      "loadingTemplateDetails": "正在載入模板詳情",
+      "useTemplateInVN": "在 VN 中使用模板",
+      "useVNAppToScan": "使用 VN 應用程式掃描",
+      "openTheVNApp": "開啟 VN 應用程式",
+      "scanTheQRCode": "掃描 QR Code",
+      "addYourOwnPhotosAndVideos": "新增您自己的照片和影片。",
+      "saveQRCode": "儲存 QR Code",
+      "thisTemplateIsUnpublishedPublishItBeforeSharingWithTheVN": "這個模板尚未發布。請先發布，再分享到 VN 應用程式。"
+    },
+    "search": {
+      "in": "在 {name} 中搜尋"
+    },
+    "collections": {
+      "previous": "{count, plural, one {上一個合輯} other {往前瀏覽合輯}}",
+      "next": "{count, plural, one {下一個合輯} other {往後瀏覽合輯}}"
+    },
+    "preview": {
+      "findMore": "探索更多靈感",
+      "unavailable": "Preview Unavailable",
+      "loadFailed": "Preview Couldn’t Load",
+      "loadTimeout": "Preview Couldn’t Load",
+      "loadFailureDescription": "Please check your connection and try again.",
+      "duration": "持續時間{value}"
+    },
+    "templateDetailPage": {
+      "vNTemplateStore": "VN 模板商店",
+      "notFound": "找不到範本",
+      "notFoundDescription": "此範本已下架、刪除或不存在。",
+      "templateDetails": "模板詳細資訊",
+      "other": "{clips} {clips, plural, one {個片段} other {個片段}}"
+    },
+    "showcaseLayout": {
+      "vNTemplateStore": "VN 模板商店"
+    },
+    "collectionHeader": {
+      "collection": "合輯"
+    },
+    "templateBrowser": {
+      "clearTag": "清除 {tag}"
+    },
+    "templateCard": {
+      "other": "{applyNum} {applyNum, plural, one {次使用} other {次使用}}"
+    },
+    "collectionCards": {
+      "otherMessagec42499a4": "{count} {count, plural, one {模板} other {模板}}"
+    },
+    "availability": {
+      "title": "商店暫時無法存取",
+      "description": "商店正在更新，請稍後重新整理頁面。"
+    },
+    "collectionAbout": "關於 {name}"
+  },
+  "admin": {
+    "publication": {
+      "states": {}
+    },
+    "seo": {
+      "contentPreviewHelp": "預覽依名稱、描述和圖片自動產生。儲存並發布內容後，公開頁面就會更新。",
+      "contentPreviewUnavailable": "無法載入商店資訊，仍可儲存內容。"
+    },
+    "settings": {
+      "softwareUpdates": "軟體更新",
+      "currentVersion": "目前版本",
+      "updateCheckUnavailable": "目前無法檢查更新。",
+      "updateAvailable": "可用版本：{version}",
+      "upToDate": "目前已是最新版本。",
+      "checkingForUpdates": "正在檢查更新…",
+      "viewReleaseNotes": "查看版本說明",
+      "upgradeOnAWS": "在 AWS 上升級",
+      "confirmAwsUpgrade": "要升級到 {version} 嗎？",
+      "confirmAwsUpgradeBody": "商店會先備份資料，更新期間將短暫離線。",
+      "startAwsUpgrade": "開始升級",
+      "awsUpgradeStatus": "升級狀態",
+      "awsUpgradeQueued": "等待中",
+      "awsUpgradeRunning": "正在更新商店…",
+      "awsUpgradeStack": "正在檢查 AWS 堆疊…",
+      "awsUpgradeReconnecting": "正在重新連線…",
+      "awsUpgradeSucceeded": "更新完成",
+      "awsUpgradeFailed": "更新失敗",
+      "releaseNotesTitle": "{version} 版本說明",
+      "closeReleaseNotes": "關閉",
+      "eGClaudeCodeLaptop": "例如 Claude Code - 筆記型電腦",
+      "storeNameIsRequired": "請輸入商店名稱。",
+      "neverUsed": "從未使用",
+      "revokeToken": "撤銷權杖",
+      "revoke": "撤銷",
+      "aPIAccess": "API 存取",
+      "createNew": "Create New",
+      "copy": "Copy",
+      "copied": "Copied",
+      "copyUrl": "Copy {label}",
+      "mcpServerHelpTitle": "Connect an MCP client",
+      "mcpServerHelp": "Add this URL to your MCP client. Select Streamable HTTP and enter your API token as the bearer token.",
+      "viewMcpSetupGuide": "View MCP Setup Guide",
+      "restApiDescription": "For scripts and integrations.",
+      "viewOpenApiDocument": "View OpenAPI Document",
+      "useAnAPITokenToManageThisStoreFromAIAssistants": "使用 API 權杖透過 AI 助手（MCP）或您自己的指令碼（REST API）管理此商店。",
+      "aPIBaseURL": "API 基礎 URL",
+      "sendTheTokenAsAuthorizationBearerToken": "請用以下格式傳送權杖：Authorization: Bearer '<token>'",
+      "mCPServerURL": "MCP 伺服器 URL",
+      "openAPIDocument": "OpenAPI 文件",
+      "aPIDocs": "API 文件",
+      "tokens": "權杖",
+      "noAPITokensYetMCPAndAPIAccessAreOff": "目前沒有 API 權杖，MCP 和 API 存取已停用。",
+      "aPITokens": "API 權杖",
+      "created": "· 已建立",
+      "lastUsed": "· 最後使用",
+      "revoking": "正在撤銷…",
+      "createToken": "建立權杖",
+      "tokenCreated": "權杖已建立",
+      "copyThisTokenNowYouWonTBeAbleToSee": "請立即複製權杖，這是唯一一次顯示的機會。",
+      "token": "權杖",
+      "copyToken": "複製權杖",
+      "rESTAPI": "REST API",
+      "sendTheTokenInTheAuthorizationHeader": "請在 Authorization 標頭中傳送權杖：",
+      "command": "指令",
+      "copyCommand": "複製指令",
+      "mCP": "MCP",
+      "addTheStoreToClaudeCode": "將商店新增至 Claude Code：",
+      "orAddItToCursorSCursorMcpJson": "或將其加到 Cursor 的 .cursor/mcp.json：",
+      "configuration": "設定內容",
+      "copyConfiguration": "複製設定",
+      "createTokenVariant239932917": "建立權杖",
+      "tokenNameIsRequired": "請輸入權杖名稱。",
+      "tokenName": "權杖名稱",
+      "retrySettings": "重試設定",
+      "storeInformation": "商店資訊",
+      "changeIcon": "更換圖示",
+      "resetLogo": "重設",
+      "jPGOrPNGUpTo10MB512X512Px": "支援 JPG 或 PNG，上限 10 MB。建議使用 512 × 512 像素。",
+      "chooseANonEmptyJPGOrPNGWithinTheUploadLimit": "在上傳限制（最多 10 MB）內選擇非空 JPG 或 PNG。",
+      "contactLink": "聯絡連結",
+      "termsOfServiceURL": "服務條款 URL",
+      "privacyPolicyURL": "隱私權政策 URL",
+      "copyrightText": "版權文字",
+      "enterCopyrightTextInsteadOfAURL": "請輸入版權文字，無須填寫 URL。",
+      "identityContact": "商店資料與聯絡方式",
+      "store": "商店",
+      "useAnHTTPSOrMailtoLinkLeaveBlankToHide": "使用 HTTP(S) 或 mailto 連結；留空即可隱藏。",
+      "useAnHTTPSLinkLeaveBlankToHide": "使用 HTTP(S) 連結；留空即可隱藏。",
+      "legalCopyright": "法律與版權",
+      "optionalCopyrightTextDisplayedInTheStoreFooter": "選填，會顯示在商店頁尾。",
+      "optionalHTTPSURLLeaveBlankToHide": "可選的 HTTP(S) URL；留空即可隱藏。",
+      "discardChanges": "要捨棄變更嗎？",
+      "unsavedChanges": "尚未儲存的變更",
+      "yourUnsavedChangesWillBeLost": "尚未儲存的變更會遺失。",
+      "settingsSections": "設定項目",
+      "integrations": "整合",
+      "pleaseTryAgain": "請再試一次。",
+      "vNAppConnection": "VN 應用程式連線",
+      "hostAddress": "主機位址",
+      "useThisAddressToConnectTheVNAppToYourStore": "使用這個位址將 VN 應用程式連線到商店。",
+      "storeKey": "商店金鑰",
+      "replacingTheKeyDisconnectsAppsUsingTheCurrentKey": "更換金鑰會中斷使用現有金鑰的應用程式連線。",
+      "configured": "已設定",
+      "notConfigured": "未設定",
+      "replaceStoreKey": "更換商店金鑰",
+      "replaceTheStoreKeyTheCurrentKeyWillStopWorkingImmediately": "要更換商店金鑰嗎？目前的金鑰會立即失效。",
+      "generateAndReplaceKey": "產生並更換金鑰",
+      "newStoreKey": "新商店金鑰",
+      "copyThisKeyNowItIsShownOnlyOnceUpdateThe": "請立即複製新金鑰，這是唯一一次顯示的機會。接著在 VN 應用程式中更新金鑰。",
+      "copyKey": "複製金鑰",
+      "general": "一般",
+      "aPIMCP": "API 和 MCP",
+      "theServerDidNotReturnAPublicImageAddressRetryThe": "伺服器未回傳圖片的公開網址。請重新上傳。",
+      "couldNotUploadImage": "無法上傳圖片。",
+      "optionalChooseAnImageToUploadReplaceOrRemoveLeaveBlank": "選填。可上傳、更換或移除圖片。留空時會使用頁面圖片。",
+      "couldNotLoadUploadSettings": "無法載入上傳設定。",
+      "searchPreview": "搜尋預覽",
+      "footerDetails": "Add the details you want to show in your store's footer.",
+      "information": {
+        "operator": "Store Operator",
+        "terms": "Terms of Service URL",
+        "privacy": "Privacy Policy URL",
+        "contact": "Support Contact"
+      },
+      "supportPlaceholder": "Email address or support page URL",
+      "invalidSupport": "Enter a valid email address or a URL starting with http:// or https://.",
+      "informationPlaceholders": {
+        "operator": "Company, team, or individual name",
+        "terms": "e.g. https://example.com/terms",
+        "privacy": "e.g. https://example.com/privacy"
+      },
+      "invalidUrl": "Enter a valid URL starting with http:// or https://."
+    },
+    "adminApplication": {
+      "pageNotFound": "找不到頁面。"
+    },
+    "authComponents": {
+      "vNTemplateStore": "VN 模板商店"
+    },
+    "authProvider": {
+      "adminAuthIsUnavailable": "目前無法驗證管理員身分。"
+    },
+    "initialPasswordPage": {
+      "theNewPasswordsDoNotMatch": "兩次輸入的新密碼不同。",
+      "changeYourInitialPassword": "變更初始密碼",
+      "chooseANewPasswordWithAtLeast8Characters": "選擇至少 8 個字元的新密碼。",
+      "currentPassword": "目前的密碼",
+      "newPassword": "新密碼",
+      "confirmNewPassword": "確認新密碼",
+      "changePassword": "更改密碼"
+    },
+    "loginPage": {
+      "usernameOrEmail": "使用者名稱或電子郵件",
+      "hidePassword": "隱藏密碼",
+      "showPassword": "顯示密碼",
+      "rememberMe": "記住我的登入狀態",
+      "signingIn": "正在登入...",
+      "signIn": "登入"
+    },
+    "adminModal": {
+      "closeDialog": "關閉對話框"
+    },
+    "adminSidePanel": {
+      "closePanel": "關閉面板"
+    },
+    "uploadedFileCard": {
+      "change": "更換",
+      "changeActionLabel": "更換{actionLabel}",
+      "removeActionLabel": "移除{actionLabel}",
+      "labelUploadProgress": "{label}的上傳進度"
+    },
+    "adminAccountMenu": {
+      "couldNotSignOut": "無法登出",
+      "administrator": "管理員",
+      "account": "帳號",
+      "accountSettings": "帳號設定",
+      "signOut": "登出",
+      "accountMenuForEmailName": "{emailName} 的帳號選單"
+    },
+    "adminLayout": {
+      "categories": "類別",
+      "templates": "模板",
+      "collections": "合輯",
+      "settings": "設定",
+      "administrationSidebar": "管理側邊欄",
+      "vNTemplateStore": "VN 模板商店",
+      "collapseNavigation": "收合導覽列",
+      "expandNavigation": "展開導覽列",
+      "adminNavigation": "管理導覽列",
+      "closeNavigation": "關閉導覽列"
+    },
+    "accountPage": {
+      "theNewPasswordsDoNotMatch": "兩次輸入的新密碼不同。",
+      "account": "帳號",
+      "profile": "個人資料",
+      "emailAddress": "電子郵件",
+      "security": "安全",
+      "currentPassword": "目前的密碼",
+      "newPassword": "新密碼",
+      "useAtLeast8Characters": "至少使用 8 個字元。",
+      "confirmPassword": "確認密碼",
+      "updatePassword": "更新密碼"
+    },
+    "bannerPanel": {
+      "titleImageAndTargetAreRequired": "標題、圖片和連結目標都是必填欄位。",
+      "editBanner": "編輯橫幅",
+      "addBanner": "新增橫幅",
+      "applyChanges": "套用變更",
+      "properties": "屬性",
+      "buttonText": "按鈕文字",
+      "files": "檔案",
+      "bannerImage": "橫幅圖片"
+    },
+    "bannerTargetPicker": {
+      "unavailableTargetId": "目標無法使用（#{id}）",
+      "targetType": "目標類型",
+      "collection": "合輯",
+      "template": "模板",
+      "target": "目標",
+      "onlyPublishedTargetsAvailableToVisitorsWillAppearInThePublic": "公開橫幅只會顯示已發布且訪客可瀏覽的項目。",
+      "selectATarget": "選擇目標",
+      "theSavedTargetIsUnavailableChooseAnotherTargetBeforeSaving": "儲存的目標不可用。儲存前選擇另一個目標。"
+    },
+    "categoriesPage": {
+      "templates": "模板",
+      "visibility": "公開狀態",
+      "categories": "類別",
+      "searchCategories": "搜尋類別",
+      "addCategory": "新增類別",
+      "loadingCategories": "載入類別",
+      "order": "排序",
+      "select": "選擇",
+      "actions": "操作",
+      "couldNotLoadCategories": "無法載入類別",
+      "noCategories": "尚無類別",
+      "tryAdjustingTheFiltersOrUsingADifferentSearchTerm": "請調整篩選條件或改用其他搜尋字詞。",
+      "addACategoryToYourVnTemplatesStore": "將類別新增到您的 VN 模板商店。",
+      "categoriesTable": "類別清單",
+      "selectAllCategories": "選取所有類別",
+      "deleteCategory": "刪除類別",
+      "deleteNameItsCountPluralOneTemplateOtherTemplatesWillBecome": "要刪除「{name}」嗎？其中的 {count, plural, other {# 個模板}}將變為未分類。此操作無法復原。",
+      "reorderName": "調整{name}的順序",
+      "selectName": "選取{name}",
+      "showName": "顯示{name}",
+      "actionsForName": "{name}的操作"
+    },
+    "categoryBulkActions": {
+      "move": "Move",
+      "moveToTop": "Move to Top",
+      "moveToBottom": "Move to Bottom",
+      "moveToPosition": "Move to Position",
+      "moveDialogTitle": "Move Categories",
+      "moveBeforeDescription": "Select a category to move the selected categories before it.",
+      "targetCategory": "Target Category",
+      "noMatchingCategories": "No matching categories.",
+      "countCategoriesCouldNotBeUpdatedRetryTheSelectedCategories": "有 {count} 個類別未能更新。請重試更新這些類別。",
+      "deleteCategories": "刪除類別",
+      "deleteCountSelectedCategoriesTheirTemplatesWillBecomeUncategorizedThisAction": "要刪除選取的 {count} 個類別嗎？其中的模板會變為未分類。此操作無法復原。",
+      "selectedCategoryActions": "選定類別的操作",
+      "showVisibility": "設為公開",
+      "hiddenVisibility": "設為隱藏",
+      "changesProcessedButCategoriesCouldNotBeRefreshedPleaseRetryLoadingThe": "已處理變更，但無法重新載入類別。請重試。"
+    },
+    "categoryPanel": {
+      "editCategory": "編輯類別",
+      "addCategory": "新增類別",
+      "properties": "屬性",
+      "categoryNameIsRequired": "類別名稱為必填項。",
+      "categoryName": "類別名稱",
+      "visibility": "公開狀態",
+      "templatesSelectedFromAnotherCategoryMoveHereWhenYouSaveChanges": "儲存變更時，選自其他類別的模板會移到這個類別。",
+      "templates": "模板"
+    },
+    "templatePickerPopover": {
+      "selectedTemplates": "選定的模板",
+      "selectTemplates": "選擇模板",
+      "select": "選擇",
+      "searchTemplates": "搜尋模板",
+      "templates": "模板",
+      "noTemplatesYet": "還沒有模板。",
+      "untitledTemplate": "無標題模板"
+    },
+    "collectionPanel": {
+      "nameAndKeywordAreRequiredTheKeywordCannotContainAComma": "名稱和關鍵字是必需的。關鍵字不能包含逗號。",
+      "editCollection": "編輯合輯",
+      "addCollection": "新增合輯",
+      "properties": "屬性",
+      "templatesBelongToThisCollectionWhenOneOfTheirTagsMatches": "模板的標籤與此關鍵字相符時，就會加入這個合輯。",
+      "files": "檔案",
+      "coverImage": "封面圖片",
+      "coverImageDescription": "顯示於合集卡片及合集頁面頂部。",
+      "longDescription": "Long Description"
+    },
+    "collectionTemplatesPage": {
+      "collectionNotFound": "找不到合輯",
+      "couldNotLoadCollection": "無法載入合輯",
+      "loadingCollectionTemplates": "正在載入合輯中的模板",
+      "template": "模板",
+      "publish": "發布",
+      "actions": "操作"
+    },
+    "useCollectionTemplates": {
+      "collectionNotFound": "找不到合輯。",
+      "theOrderWasSavedButTheListCouldNotBeRefreshed": "已儲存排序，但無法重新載入清單。請重試。"
+    },
+    "bulkContentActions": {
+      "markAsHot": "Mark as Hot",
+      "removeHot": "Remove Hot",
+      "publish": "發布",
+      "unpublish": "取消發布",
+      "feature": "設為精選",
+      "unfeature": "取消精選"
+    },
+    "contentImageField": {
+      "chooseANonEmptyImageWithinTheUploadLimit": "請選擇大小符合上傳限制且內容不為空的圖片。",
+      "anImage": "圖片",
+      "chooseImage": "選擇圖片",
+      "chooseOneImageFor": "請為{label}選擇一張圖片。",
+      "useImage": "使用圖片",
+      "cancelSelection": "取消選擇",
+      "supportsImagesOneImageOnlyLoadingUploadSettings": "支援圖片。僅一張圖片。{loadingUploadSettings}"
+    },
+    "contentTable": {
+      "templates": "模板",
+      "target": "目標",
+      "collections": "合輯",
+      "banners": "橫幅",
+      "order": "排序",
+      "selectAllFilteredItems": "選取所有符合篩選條件的項目",
+      "banner": "橫幅",
+      "actions": "操作",
+      "noBannerImage": "無橫幅圖片",
+      "reorderItemNameItem": "調整{itemNameItem}的順序",
+      "selectItemNameItem": "選取{itemNameItem}",
+      "itemNameItemBanner": "{itemNameItem}的橫幅",
+      "templateCountTemplatesInItemNameItem": "「{itemNameItem}」有 {templateCount} 個模板",
+      "publishItemNameItem": "發布{itemNameItem}",
+      "featureItemNameItem": "將{itemNameItem}設為精選",
+      "actionsForItemNameItem": "{itemNameItem}的操作"
+    },
+    "keywordField": {
+      "typeToSearchTags": "輸入#來搜尋標籤",
+      "theKeywordCannotContainAComma": "關鍵字不能包含逗號。",
+      "keyword": "關鍵字"
+    },
+    "managedContentPage": {
+      "collections": "合輯",
+      "banners": "橫幅",
+      "collection": "合輯",
+      "banner": "橫幅",
+      "deleteLengthSingularTitle": "刪除{lengthSingularTitle}",
+      "deleteCountSelectedToLowerCaseMessage": "要刪除選取的 {count} 個{toLowerCase}嗎？{message}",
+      "all": "全部",
+      "notFeatured": "非精選",
+      "templates": "模板",
+      "target": "目標",
+      "tryAdjustingTheFiltersOrUsingADifferentSearchTerm": "請調整篩選條件或改用其他搜尋字詞。",
+      "addACollectionToGroupTemplatesByKeyword": "新增合輯，依關鍵字彙整模板。",
+      "addSingular": "新增{singular}",
+      "noTitle": "沒有{title}",
+      "loadingToLowerCase": "正在載入{toLowerCase}",
+      "order": "排序",
+      "select": "選擇",
+      "published": "已發布",
+      "add": "新增{singular}"
+    },
+    "useContentList": {
+      "couldNotReloadTheListAnySavedChangesRemainSavedPlease": "無法重新載入清單。已儲存的變更會保留，請稍後重試。",
+      "anotherOperationIsStillInProgress": "另一項操作仍在進行。"
+    },
+    "apiAccessSection": {
+      "whatCopied": "已複製{what}。",
+      "revokeNameAppsAndAssistantsUsingThisTokenWillStopWorking": "要撤銷「{name}」嗎？使用此權杖的應用程式和助理會立即失去存取權。",
+      "nameWasRevoked": "已撤銷「{name}」。",
+      "revokeName": "撤銷{name}",
+      "youCanHaveUpToTokensRevokeOneToCreateAnother": "最多可建立 {tOKENLIMIT} 個權杖。請先撤銷一個，再建立新的權杖。"
+    },
+    "categorySelect": {
+      "selectACategory": "選擇一個類別",
+      "noCategory": "未分類"
+    },
+    "sampleMetadataImport": {
+      "chooseAJSONMetadataFileSmallerThan1MB": "選擇小於 1 MB 的 JSON 後設資料檔案。",
+      "invalidJSONFile": "JSON 檔案無效。",
+      "couldNotReadMetadata": "無法讀取後設資料。",
+      "manualEditsTakePriorityOverSampleJsonPreviewDurationIsUsed": "手動編輯優先於 sample.json。預覽時間僅作為備用值。",
+      "metadata": "後設資料",
+      "importMetadata": "匯入後設資料",
+      "chooseOneJSONMetadataFile": "選擇一個 JSON 後設資料檔案。",
+      "change": "改變",
+      "aJSONFile": "JSON 檔案",
+      "supportsJSONOneFileOnlyMax1MB": "支援 JSON。僅一個檔案，最大 1 MB。",
+      "importSampleJson": "匯入 sample.json",
+      "importedNameManualEditsArePreserved": "已匯入 {name}，並保留手動編輯的內容。"
+    },
+    "templateBulkActions": {
+      "selectedTemplateActions": "選定的模板操作",
+      "publish": "發布",
+      "unpublish": "取消發布"
+    },
+    "templateBulkEditDialog": {
+      "clearCategory": "Clear Category",
+      "tooManyTags": "Each template can have up to 30 tags. Remove tags before applying changes.",
+      "someTemplatesWouldExceed30TagsRemoveTagsOrUseReplace": "有些模板會超過 30 個標籤。刪除標籤或使用替換所有標籤。",
+      "changeTags": "變更標籤",
+      "changeCategory": "變更類別",
+      "applyChanges": "套用變更",
+      "action": "操作",
+      "addTags": "新增標籤",
+      "removeTags": "移除標籤",
+      "replaceAllTags": "替換所有標籤",
+      "updateSelectedOther": "更新選取的 {count} 個模板。",
+      "partialFailure": "有 {count} 個模板未能更新。再次套用即可重試更新這些模板。"
+    },
+    "templateFilePicker": {
+      "vNTFile": "VNT檔案",
+      "flowFile": "FLOW 檔案",
+      "aFlowFile": "一個 FLOW 檔案",
+      "coverImage": "封面圖片",
+      "previewVideo": "預覽影片",
+      "vNT": "VNT",
+      "aVNTFile": ".VNT 檔案",
+      "anImage": "圖片",
+      "aVideo": "影片",
+      "supportsVNTKindCoverImagesVideosOneFileOnlyLoadingUploadSettings": "支援{vNTKindCoverImagesVideos}。僅一個檔案{loadingUploadSettings}",
+      "browseFileLabelsKind": "瀏覽{fileLabelsKind}"
+    },
+    "templateMetadataFields": {
+      "durationS": "影片長度（秒）",
+      "duration": "影片長度",
+      "enterTheNumberOfReplaceableClipsInTheTemplate": "輸入模板中可替換的片段數量。",
+      "clips": "剪輯",
+      "clipsMustBeAWholeNumberOf0OrGreater": "片段數量必須是大於或等於 0 的整數。"
+    },
+    "templatesPage": {
+      "template": "模板",
+      "publish": "發布",
+      "deleteCountPluralOneTemplateOtherTemplates": "{count, plural, other {刪除模板}}",
+      "deleteCountSelectedCountPluralOneTemplateOtherTemplatesThisAction": "要刪除選取的 {count} 個模板嗎？此操作無法復原。",
+      "changesProcessedButTheListCouldNotBeRefreshedStringCause": "變更已處理，但無法重新整理清單：{stringCause}",
+      "orderSavedButTheListCouldNotBeRefreshedStringCause": "排序已儲存，但無法重新整理清單：{stringCause}",
+      "collections": "合輯",
+      "searchTemplates": "搜尋模板",
+      "all": "全部",
+      "noCategory": "未分類",
+      "addTemplate": "新增模板",
+      "templates": "模板",
+      "loadingTemplates": "載入模板",
+      "order": "排序",
+      "select": "選擇",
+      "actions": "操作",
+      "couldNotLoadTemplates": "無法載入模板",
+      "noTemplates": "尚無模板",
+      "addYourFirstTemplateToGetStarted": "新增您的第一個模板即可開始。",
+      "tryAdjustingTheFiltersOrUsingADifferentSearchTerm": "請調整篩選條件或改用其他搜尋字詞。",
+      "templatesTable": "模板清單",
+      "selectAllTemplatesOnThisPage": "選取本頁所有模板",
+      "preview": "預覽",
+      "deleteTemplate": "刪除模板",
+      "deleteTitleThisActionCannotBeUndone": "要刪除「{title}」嗎？此操作無法復原。",
+      "editTemplate": "編輯模板",
+      "properties": "屬性",
+      "templateNameIsRequired": "模板名稱為必填項。",
+      "templateName": "模板名稱",
+      "files": "檔案",
+      "couldNotLoadUploadSettings": "無法載入上傳設定。",
+      "changesSavedButTheListCouldNotBeRefreshedStringCause": "變更已儲存，但無法重新整理清單：{stringCause}",
+      "reorderTitle": "調整{title}的順序",
+      "selectTitle": "選取{title}",
+      "publishTitle": "發布{title}",
+      "actionsForTitle": "{title}的操作",
+      "templatesMatchTheTagUnsortedNewTemplatesAppearBeforeManuallySortedTemplates": "顯示具有「{keyword}」標籤的模板。尚未經手動排序的新模板會排在前面。",
+      "bulkUpdateFailure": "有 {count} 個模板未能更新。請重試更新這些模板。"
+    },
+    "uploadTemplateDialog": {
+      "addTemplate": "新增模板",
+      "properties": "屬性",
+      "templateNameIsRequired": "模板名稱為必填項。",
+      "templateName": "模板名稱",
+      "templateType": "模板類型",
+      "video": "影片",
+      "photo": "照片",
+      "filesUploadWhenSelectedAddCreatesTheTemplateAfterUploadsFinish": "選取後上傳檔案；上傳完成後建立模板。",
+      "files": "檔案",
+      "couldNotLoadUploadSettings": "無法載入上傳設定。"
+    },
+    "useTemplateUploads": {
+      "uploadFailedPleaseTryAgain": "上傳失敗。請再試一次。"
+    },
+    "usePreviewDuration": {
+      "durationDetectedFromThePreviewVideoYouCanAdjustItIfNeeded": "已從預覽影片取得長度，您可以視需要調整。",
+      "couldNotReadPreviewDurationEnterItManually": "無法取得預覽影片的長度，請手動輸入。"
+    },
+    "logoPicker": {},
+    "imageCrop": {
+      "crop": "裁切",
+      "cropLabel": "裁切{label}",
+      "title": "裁切圖片",
+      "help": "拖曳圖片以調整裁切範圍，捲動可縮放，並可利用輔助線對齊。",
+      "aspectRatio": "長寬比",
+      "original": "原始比例",
+      "apply": "套用",
+      "loadFailed": "無法載入此圖片進行裁剪。請重新上傳。",
+      "exportFailed": "無法裁剪此圖片。請縮小選取範圍或上傳其他圖片。",
+      "bannerRatio": "封面 2:1",
+      "dragToMove": "拖曳移動",
+      "scrollToZoom": "捲動縮放"
+    },
+    "collections": {
+      "moveCollections": "Move Collections",
+      "searchCollections": "Search collections",
+      "targetCollection": "Target Collection",
+      "mixedMoveHint": "Select only Hot or only non-Hot collections to move them.",
+      "noMoveTargetHint": "Leave at least one collection in the same group unselected to move them.",
+      "hot": "Hot",
+      "notHot": "Non-Hot",
+      "collection": "Collection",
+      "hotName": "Mark {itemNameItem} as Hot",
+      "invalidHotOrder": "Hot collections must stay above non-Hot collections."
+    }
+  }
+}

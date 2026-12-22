@@ -1,0 +1,108 @@
+/* One TextInput contract for admin pages, auth, dialogs and EmojiPicker. */
+[data-app-theme='admin']
+  :where(
+    input:not([type='search']):not([type='checkbox']):not([type='radio']):not(
+        [type='file']
+      ),
+    textarea
+  ) {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: var(--sizing-button-medium);
+  padding: var(--space-4) var(--space-8);
+  border: 1px solid transparent;
+  border-radius: var(--radius-small);
+  background: var(--color-admin-input-bg);
+  color: var(--color-text-primary);
+  font-family: var(--font-family-default);
+  font-size: var(--font-size-medium);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--space-20);
+  outline: none;
+  box-shadow: none;
+}
+[data-app-theme='admin'] textarea {
+  height: auto;
+  min-height: var(--sizing-admin-textarea-min);
+  resize: vertical;
+}
+[data-app-theme='admin'] :where(input, textarea):focus,
+[data-app-theme='admin'] :where(input, textarea):focus-visible {
+  border-color: var(--color-admin-input-focus);
+  outline: none;
+  box-shadow: none;
+}
+[data-app-theme='admin'] :where(input, textarea)::placeholder {
+  color: var(--color-admin-input-placeholder);
+  opacity: 1;
+}
+[data-app-theme='admin'] :where(input, textarea):disabled,
+[data-app-theme='admin'] :where(input, textarea)[readonly] {
+  background: var(--color-admin-input-bg-disabled);
+  border-color: transparent;
+  cursor: default;
+}
+[data-app-theme='admin'] :where(input, textarea):disabled {
+  color: var(--color-text-disabled);
+}
+[data-app-theme='admin'] :where(input, textarea)[aria-invalid='true'],
+[data-app-theme='admin'] .admin-field[data-invalid] :where(input, textarea) {
+  border-color: var(--color-input-border-invalid);
+}
+/* Search uses one container, so its inner input never gets a second border. */
+[data-app-theme='admin'] .admin-search-input {
+  border-color: transparent;
+  outline: none;
+}
+[data-app-theme='admin'] .admin-search-input:hover,
+[data-app-theme='admin'] .admin-search-input[data-focus-within] {
+  background: var(--color-admin-input-bg-hover);
+}
+[data-app-theme='admin'] .admin-search-input[data-focus-within] {
+  border-color: var(--color-admin-input-focus);
+  outline: none;
+}
+[data-app-theme='admin'] .admin-search-input input,
+[data-app-theme='admin'] .admin-search-input input:focus {
+  border: 0;
+  background: transparent;
+  outline: none;
+  box-shadow: none;
+}
+[data-app-theme='admin'] .admin-search-input[data-disabled] {
+  background: var(--color-admin-input-bg-disabled);
+  border-color: transparent;
+}
+
+.content-counted-textarea {
+  position: relative;
+  width: 100%;
+}
+.content-counted-textarea textarea {
+  display: block;
+  width: 100%;
+  padding-bottom: var(--space-24);
+}
+.content-character-count {
+  position: absolute;
+  right: var(--space-16);
+  bottom: var(--space-4);
+  background:
+    linear-gradient(var(--color-admin-input-bg), var(--color-admin-input-bg)),
+    var(--color-bg-surface);
+  pointer-events: none;
+  font-size: var(--desktop-font-size-small);
+  color: var(--color-text-muted);
+}
+
+.content-counted-textarea:has(textarea:disabled) .content-character-count,
+.content-counted-textarea:has(textarea[readonly]) .content-character-count {
+  background:
+    linear-gradient(
+      var(--color-admin-input-bg-disabled),
+      var(--color-admin-input-bg-disabled)
+    ),
+    var(--color-bg-surface);
+}

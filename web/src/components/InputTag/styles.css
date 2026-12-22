@@ -1,0 +1,155 @@
+.admin-input-tag {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+  font: inherit;
+}
+.admin-input-tag-control {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+  min-width: 0;
+  min-height: var(--sizing-button-medium);
+  padding: var(--space-4) var(--space-8);
+  padding-inline-end: calc(var(--space-20) + var(--space-16));
+  box-sizing: border-box;
+  border: 1px solid transparent;
+  border-radius: var(--radius-small);
+  background: var(--color-interaction-hover);
+}
+.admin-input-tag-control:hover {
+  background: var(--color-interaction-active);
+}
+.admin-input-tag-control:focus-within {
+  border-color: var(--color-border-focus);
+}
+.admin-input-tag[data-invalid] .admin-input-tag-control {
+  border-color: var(--color-danger);
+}
+.admin-input-tag[data-disabled] .admin-input-tag-control {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+[data-app-theme='admin'] .admin-input-tag-control > input,
+[data-app-theme='admin'] .admin-input-tag-control > input:hover,
+[data-app-theme='admin'] .admin-input-tag-control > input:focus {
+  flex: 1;
+  text-overflow: ellipsis;
+  width: 0;
+  min-width: var(--sizing-button-medium);
+  height: var(--space-20);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  outline: none;
+}
+.admin-input-tag-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  max-width: 100%;
+  padding-left: var(--space-4);
+  border-radius: var(--radius-small);
+  background: var(--color-interaction-active);
+}
+.admin-input-tag-chip > span {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.admin-input-tag-control button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--space-20);
+  height: var(--space-20);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-small);
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+.admin-input-tag-control .admin-input-tag-clear {
+  position: absolute;
+  inset-inline-end: var(--space-8);
+  top: 50%;
+  transform: translateY(-50%);
+}
+.admin-input-tag-control button[data-hovered],
+.admin-input-tag-control button[data-pressed] {
+  background: var(--color-interaction-active);
+  color: var(--color-text-primary);
+}
+.admin-input-tag-control button[data-focus-visible] {
+  outline: var(--outline-focusvisible);
+}
+.admin-input-tag-control button[data-disabled] {
+  cursor: not-allowed;
+}
+.admin-input-tag-control svg {
+  width: var(--space-16);
+  height: var(--space-16);
+  fill: none;
+  stroke: currentColor;
+}
+.admin-input-tag-error {
+  color: var(--color-danger);
+  font-size: var(--font-size-small);
+}
+.category-panel-section .admin-input-tag {
+  display: grid;
+  grid-template-columns: var(--sizing-category-property-label) minmax(0, 1fr);
+  align-items: start;
+}
+.category-panel-section .admin-input-tag > label {
+  display: flex;
+  align-items: center;
+  min-height: var(--sizing-button-medium);
+  box-sizing: border-box;
+}
+.category-panel-section .admin-input-tag-error {
+  grid-column: 2;
+}
+
+.admin-input-tag-expanded .admin-input-tag-control {
+  min-height: var(--sizing-input-tag-expanded);
+  align-content: flex-start;
+  padding-block: var(--space-8);
+}
+.admin-input-tag-expanded .admin-input-tag-clear {
+  top: var(--space-8);
+  transform: none;
+}
+
+.admin-modal-body .admin-input-tag > label {
+  color: var(--color-admin-side-form-label);
+  font-size: var(--font-size-admin-side-form-label);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--space-20);
+}
+.admin-input-tag-expanded-anchor {
+  border: 1px solid transparent;
+  border-radius: var(--radius-small);
+  background: var(--color-interaction-hover);
+  overflow: hidden;
+}
+.admin-input-tag-expanded-anchor:focus-within {
+  border-color: var(--color-border-focus);
+}
+.admin-input-tag-expanded-anchor .admin-input-tag-scroll-frame {
+  height: var(--sizing-input-tag-expanded);
+}
+.admin-input-tag-scroll {
+  overflow-y: auto;
+}
+.admin-input-tag-expanded-anchor .admin-input-tag-control {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}

@@ -1,0 +1,111 @@
+.admin-toast-region {
+  position: fixed;
+  bottom: max(var(--space-24), env(safe-area-inset-bottom));
+  right: max(var(--space-24), env(safe-area-inset-right));
+  z-index: var(--z-index-admin-toast);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  width: min(var(--sizing-admin-toast), calc(100vw - var(--space-32)));
+  outline: none;
+}
+.admin-toast {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+  min-height: var(--sizing-admin-toast-min);
+  padding: var(--space-12) var(--space-16);
+  border: var(--border-divider);
+  border-radius: var(--radius-admin-toast);
+  background: var(--color-bg-raised);
+  color: var(--color-text-primary);
+  box-shadow: var(--shadow-dialog);
+  font-family: var(--font-family-default);
+  outline: none;
+}
+.admin-toast-icon {
+  display: flex;
+  flex-shrink: 0;
+  width: var(--sizing-icon-medium);
+  height: var(--sizing-icon-medium);
+  color: var(--color-brand);
+}
+.admin-toast-icon svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+}
+.admin-toast-error .admin-toast-icon {
+  color: var(--color-danger);
+}
+.admin-toast-success .admin-toast-icon {
+  color: var(--color-success);
+}
+.admin-toast-warning .admin-toast-icon {
+  color: var(--color-warning);
+}
+.admin-toast-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  gap: var(--space-2);
+  overflow-wrap: anywhere;
+}
+.admin-toast-title {
+  color: var(--color-text-primary);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--space-16);
+}
+.admin-toast-message {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--space-16);
+}
+.admin-toast-close {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: var(--sizing-button-xsmall);
+  height: var(--sizing-button-xsmall);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-small);
+  color: var(--color-text-muted);
+  background: transparent;
+  cursor: pointer;
+}
+.admin-toast-close svg {
+  width: var(--sizing-icon-small);
+  height: var(--sizing-icon-small);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+}
+.admin-toast-close:hover {
+  color: var(--color-text-primary);
+  background: var(--color-interaction-hover);
+}
+.admin-toast-close[data-pressed] {
+  background: var(--color-interaction-active);
+}
+.admin-toast-close:focus-visible,
+.admin-toast[data-focus-visible] {
+  outline: var(--outline-focusvisible);
+  outline-offset: var(--space-2);
+}
+@media (max-width: 600px) {
+  .admin-toast-region {
+    right: var(--space-16);
+    bottom: max(var(--space-16), env(safe-area-inset-bottom));
+  }
+}
+
+/* Keep save/retry actions reachable while a side editor is open. */
+:root:has(.admin-side-panel) .admin-toast-region {
+  top: calc(var(--space-48) + var(--space-16) + env(safe-area-inset-top));
+  bottom: auto;
+}

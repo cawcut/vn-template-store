@@ -1,0 +1,33 @@
+.api-access-url {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-16);
+  width: 100%;
+  min-width: 0;
+  padding: var(--space-8) var(--space-12);
+  border-radius: var(--radius-small);
+  background: var(--color-neutral-01);
+  color: var(--color-text-primary);
+}
+.api-access-url > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+.api-access-url > button {
+  flex-shrink: 0;
+}
+
+.copy-url-button {
+  position: relative;
+}
+.copy-url-size {
+  visibility: hidden;
+}
+.copy-url-feedback {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}

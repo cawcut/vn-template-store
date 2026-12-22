@@ -1,0 +1,204 @@
+.admin-selector {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+  max-width: 100%;
+  font-family: var(--font-family-default);
+  font-size: var(--font-size-medium);
+}
+.admin-selector-label {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-small);
+  line-height: var(--space-16);
+}
+.admin-selector-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+  min-width: var(--sizing-admin-selector-min);
+  max-width: 100%;
+  height: var(--sizing-button-medium);
+  padding: var(--space-4) var(--space-8);
+  border: 0;
+  border-radius: var(--radius-small);
+  background: var(--color-interaction-hover);
+  color: var(--color-text-secondary);
+  font: inherit;
+  line-height: var(--space-20);
+  text-align: left;
+  cursor: pointer;
+  outline: none;
+}
+.admin-selector-trigger:hover {
+  background: var(--color-interaction-active);
+}
+.admin-selector-trigger:focus-visible {
+  outline: var(--outline-focusvisible);
+}
+.admin-selector-trigger[data-pressed] {
+  outline: 1px solid var(--color-brand);
+}
+.admin-selector-value {
+  display: block;
+  line-height: var(--space-20);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.admin-selector-value[data-placeholder] {
+  color: var(--color-text-disabled);
+}
+.admin-selector-content {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-width: 0;
+}
+.admin-selector-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--space-20);
+  height: var(--space-20);
+}
+.admin-selector-text {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+}
+.admin-selector-value .admin-selector-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.admin-selector-trigger > svg {
+  flex-shrink: 0;
+  width: var(--space-20);
+  height: var(--space-20);
+  fill: none;
+  stroke: var(--color-text-muted);
+  stroke-width: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.admin-selector-trigger[data-pressed] > svg {
+  transform: rotate(180deg);
+}
+.admin-selector-trigger:disabled {
+  color: var(--color-text-disabled);
+  background: var(--color-interaction-neutral);
+  cursor: default;
+}
+.admin-selector-trigger:disabled > svg {
+  stroke: var(--color-text-disabled);
+}
+.admin-selector[data-invalid] .admin-selector-trigger {
+  outline: 1px solid var(--color-danger);
+}
+.admin-selector-popover {
+  min-width: var(--trigger-width);
+  max-width: min(
+    var(--sizing-admin-account-menu),
+    calc(100vw - var(--space-32))
+  );
+  padding: var(--space-4);
+  border: var(--border-divider);
+  border-radius: var(--radius-small);
+  background: var(--color-bg-raised);
+  box-shadow: var(--shadow-popover);
+  color: var(--color-text-secondary);
+  font-family: var(--font-family-default);
+  font-size: var(--font-size-medium);
+  line-height: var(--space-20);
+}
+.admin-selector-options {
+  max-height: var(--sizing-admin-selector-list);
+  overflow-y: auto;
+  outline: none;
+}
+.admin-selector-option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-height: var(--sizing-button-small);
+  padding: var(--space-4);
+  border-radius: var(--radius-small);
+  cursor: pointer;
+  outline: none;
+}
+.admin-selector-option > [slot='label'] {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+}
+.admin-selector-check {
+  flex-shrink: 0;
+  width: var(--sizing-icon-small);
+  height: var(--sizing-icon-small);
+  margin-block: var(--space-2);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  visibility: hidden;
+}
+.admin-selector-check[data-selected] {
+  visibility: visible;
+}
+.admin-selector-option[data-focused],
+.admin-selector-option[data-hovered] {
+  background: var(--color-list-bg-hover);
+}
+.admin-selector-option[data-focus-visible] {
+  outline: var(--outline-focusvisible);
+  outline-offset: calc(-1 * var(--space-2));
+}
+.admin-selector-option[data-pressed] {
+  background: var(--color-interaction-active);
+}
+.admin-selector-option[data-disabled] {
+  color: var(--color-text-disabled);
+  background: transparent;
+  cursor: default;
+}
+
+.admin-selector-loading {
+  display: flex;
+  justify-content: center;
+  padding: var(--space-16);
+  color: var(--color-text-muted);
+}
+
+.admin-selector[data-loading] .admin-selector-trigger {
+  position: relative;
+  background: transparent;
+}
+.admin-selector[data-loading] .admin-selector-trigger .admin-selector-value {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+  color: var(--color-text-muted);
+}
+.admin-selector[data-loading] .admin-selector-trigger > svg {
+  display: none;
+}
+.admin-selector-loading {
+  align-items: center;
+  width: 100%;
+  box-sizing: border-box;
+  background: transparent;
+}
+
+.admin-selector-trigger .admin-selector-trigger-skeleton {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}

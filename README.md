@@ -1,6 +1,6 @@
-<h1 align="center">Template Store</h1>
+# VN Template Store
 
-<p align="center">Host a storefront for your VN templates.</p>
+Host your own storefront to publish and share templates.
 
 <p align="center">
   <a href="https://vlognow.me/">VN Website</a> ·
@@ -21,9 +21,7 @@
 
 <a name="what-is-vn-template-store"></a>
 
-## About Template Store
-
-Template Store is a self-hosted website for sharing VN templates. Store owners can create and manage template categories and collections in the admin console.
+Store owners can create and manage template categories and collections in the admin console.
 
 Visitors can browse and preview templates. On a phone, tap **Open in VN**. On a computer, use the VN app on your phone to scan the QR code shown on the template page.
 
@@ -39,11 +37,9 @@ Visitors can browse and preview templates. On a phone, tap **Open in VN**. On a 
 
 Choose from two deployment options. Use **AWS CloudFormation** to deploy in your AWS account or **Docker Compose** to run the store on a machine you manage.
 
-[![Deploy on AWS][launch-badge]][deploy]
-
 | Option | Where it runs | Setup guide |
 | --- | --- | --- |
-| **AWS CloudFormation** | In your own AWS account | [AWS setup and maintenance][aws-guide] |
+| **AWS CloudFormation** | In your own AWS account | [![Deploy on AWS][launch-badge]][deploy]<br>[AWS setup and maintenance][aws-guide] |
 | **Docker Compose** | On a Docker host, such as a cloud VM, VPS, NAS, or local server | [Docker setup and HTTPS][docker-guide] |
 
 [Public Docker image][image] · [CloudFormation template][template]
@@ -93,7 +89,9 @@ On **Publish Template**, select **My template store** under **Upload to**, enter
   <a href="docs/assets/publish-from-vn.mp4"><img src="docs/assets/publish-from-vn-demo.webp" alt="VN publishing demo showing confirmation, upload progress, and the published template." width="360"></a>
 </p>
 
-#### Publish Templates from Admin
+<a name="publish-templates-from-admin"></a>
+
+#### Publish Templates from the Admin Console
 
 1. Open **Templates → Add Template** in Admin and choose a **Template Type**.
    - **Video** — [Export a `.vnt` template from the VN app](https://www.vlognow.me/help/templates/share-template/#share-vn-template-file) and upload it under **VNT File**. You can also upload a **Preview Video**.

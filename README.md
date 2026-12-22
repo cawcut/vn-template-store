@@ -36,7 +36,7 @@ Choose from two deployment options. Use **AWS CloudFormation** to deploy in your
 
 | Option | Where it runs | Setup and resources |
 | --- | --- | --- |
-| **AWS CloudFormation** | In your own AWS account | [![Deploy on AWS][launch-badge]][deploy]<br>[AWS setup and maintenance][aws-guide]<br>[CloudFormation template][template] |
+| **AWS CloudFormation** | In your own AWS account | [AWS deployment guide][aws-guide]<br>[Open in CloudFormation][deploy] |
 | **Docker Compose** | On a Docker host, such as a cloud VM, VPS, NAS, or local server | [Docker setup and HTTPS][docker-guide]<br>[Public Docker image][image] |
 
 ### 2. Sign in to Admin

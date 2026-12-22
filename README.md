@@ -2,6 +2,21 @@
 
 <p align="center">Host a storefront for your VN templates.</p>
 
+<p align="center">
+  <a href="https://vlognow.me/">VN Website</a> ·
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#publish-templates-from-the-vn-app">Publish from VN</a> ·
+  <a href="docs/admin.md">Admin guide</a> ·
+  <a href="#deploy">Deploy</a> ·
+  <a href="#faq">FAQ</a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/users/cawcut/packages/container/package/vn-template-store"><img alt="Release 0.7.10" src="https://img.shields.io/badge/release-0.7.10-blue.svg?style=flat"></a>
+  <a href="docs/deploy-docker.md"><img alt="Docker for amd64 and arm64" src="https://img.shields.io/badge/docker-amd64%20%7C%20arm64-2496ED.svg?style=flat"></a>
+  <a href="#deploy"><img alt="AWS CloudFormation" src="https://img.shields.io/badge/AWS-CloudFormation-FF9900.svg?style=flat"></a>
+</p>
+
 ---
 
 <a name="what-is-vn-template-store"></a>
@@ -87,15 +102,30 @@ On **Publish Template**, select **My template store** under **Upload to**, enter
 
 ## FAQ
 
-**Do I need an AWS account?** Only for CloudFormation. Use the [public Docker image][image] on a Docker host you manage.
+<details>
+<summary><strong>Do I need an AWS account?</strong></summary>
 
-**Can I try it without buying a domain?** Yes. The AWS stack can use its public IP, and Docker can use a LAN address your phone can reach. Use HTTPS for an internet-facing store. See the [AWS][aws-guide] and [Docker][docker-guide] guides.
+Only for CloudFormation. Use the [public Docker image][image] on a Docker host you manage.
 
-**Why does Verify fail in VN?** Open the **Host Address** in your phone’s browser. If the storefront doesn’t load, check the address, port, and network connection. If the storefront loads but **Verify** still fails, check that the address in VN matches the one in Admin and that you’re using the current **Store Key**.
+</details>
 
-## Contributing
+<details>
+<summary><strong>Can I try it without buying a domain?</strong></summary>
 
-[Open an issue][issues] to report a problem or suggest a feature.
+Yes. The AWS stack can use its public IP, and Docker can use a LAN address your phone can reach. Use HTTPS for an internet-facing store. See the [AWS][aws-guide] and [Docker][docker-guide] guides.
+
+</details>
+
+<details>
+<summary><strong>Why does Verify fail in VN?</strong></summary>
+
+Open the **Host Address** in your phone’s browser. If the storefront doesn’t load, check the address, port, and network connection. If the storefront loads but **Verify** still fails, check that the address in VN matches the one in Admin and that you’re using the current **Store Key**.
+
+</details>
+
+## License
+
+The documentation in this repository is licensed under the [Apache License 2.0](LICENSE). The Template Store application source code is currently private. VN trademarks and third-party media are subject to their respective terms.
 
 [deploy]: https://us-west-2.console.aws.amazon.com/cloudformation/home?region=us-west-2#/stacks/create/review?templateURL=https%3A%2F%2Fvn-template-store-deploy.s3.us-west-2.amazonaws.com%2Freleases%2Fmanaged%2Fe7242ba4db560da8b6cfa55da4e24754b4b75a4281763186e23b504502d34a76%2Ftemplate.yaml&stackName=vn-template-store-trial
 [launch-badge]: https://s3.amazonaws.com/cloudformation-examples/cloudformation-launch-stack.png
@@ -103,6 +133,5 @@ On **Publish Template**, select **My template store** under **Upload to**, enter
 [docker-guide]: docs/deploy-docker.md
 [image]: https://github.com/users/cawcut/packages/container/package/vn-template-store
 [template]: https://vn-template-store-deploy.s3.us-west-2.amazonaws.com/releases/managed/e7242ba4db560da8b6cfa55da4e24754b4b75a4281763186e23b504502d34a76/template.yaml
-[issues]: https://github.com/cawcut/vn-template-store/issues
 
 <!-- aws-template-release-run: 51 -->

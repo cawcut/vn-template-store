@@ -23,6 +23,7 @@ export function ShowcaseNotFound({
           ? 'showcase-load-error showcase-missing-template'
           : undefined
       }
+      action={{ label: tr('common.feedback.moreTemplates'), href: '/' }}
       headingTag={variant === 'page' ? 'h1' : 'h2'}
       icon={null}
       title={

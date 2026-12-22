@@ -78,3 +78,8 @@
   width: var(--space-16);
   height: var(--space-16);
 }
+
+.showcase-not-found .ui-empty-action-link,
+.showcase-missing-template .ui-empty-action-link {
+  margin-top: var(--space-24);
+}

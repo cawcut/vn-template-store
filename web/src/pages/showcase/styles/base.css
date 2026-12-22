@@ -183,7 +183,8 @@
   font-weight: 600;
 }
 
-:is(.showcase-empty, .showcase-load-error) :is(button, .ui-empty-action-link) {
+:is(.showcase-empty, .showcase-load-error, .showcase-not-found)
+  :is(button, .ui-empty-action-link) {
   margin-top: var(--space-8);
   background-color: var(--desktop-color-neutral-12);
   border-color: transparent;
@@ -193,7 +194,7 @@
   min-height: 36px;
 }
 
-:is(.showcase-empty, .showcase-load-error)
+:is(.showcase-empty, .showcase-load-error, .showcase-not-found)
   :is(button, .ui-empty-action-link)[data-hovered] {
   background-color: var(--desktop-color-neutral-12);
   /* background-color: var(--desktop-color-neutral-10); */

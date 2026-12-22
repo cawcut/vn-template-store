@@ -17,7 +17,7 @@ Visitors can browse and preview templates. On a phone, tap **Open in VN**. On a 
 </p>
 
 <p align="center">
-  <a href="https://github.com/users/cawcut/packages/container/package/vn-template-store"><img alt="Release 0.7.10" src="https://img.shields.io/badge/release-0.7.10-blue.svg?style=flat"></a>
+  <a href="https://github.com/users/cawcut/packages/container/package/vn-template-store"><img alt="Release 0.7.11" src="https://img.shields.io/badge/release-0.7.11-blue.svg?style=flat"></a>
   <a href="docs/deploy-docker.md"><img alt="Docker for amd64 and arm64" src="https://img.shields.io/badge/docker-amd64%20%7C%20arm64-2496ED.svg?style=flat"></a>
   <a href="#deploy"><img alt="AWS CloudFormation" src="https://img.shields.io/badge/AWS-CloudFormation-FF9900.svg?style=flat"></a>
 </p>
@@ -120,11 +120,9 @@ See the [development guide](DEVELOPMENT.md) to build and test the store from sou
 
 The source code and documentation are licensed under the [Apache License 2.0](LICENSE). VN trademarks and third-party media are subject to their respective terms.
 
-[deploy]: https://us-west-2.console.aws.amazon.com/cloudformation/home?region=us-west-2#/stacks/create/review?templateURL=https%3A%2F%2Fvn-template-store-deploy.s3.us-west-2.amazonaws.com%2Freleases%2Fmanaged%2Fe7242ba4db560da8b6cfa55da4e24754b4b75a4281763186e23b504502d34a76%2Ftemplate.yaml&stackName=vn-template-store-trial
+[deploy]: https://us-west-2.console.aws.amazon.com/cloudformation/home?region=us-west-2#/stacks/create/review?templateURL=https%3A%2F%2Fvn-template-store-deploy.s3.us-west-2.amazonaws.com%2Freleases%2Fmanaged%2Ff46c60c4be82922cd899cd879b336f2a6ac986a9fae02da79dc7cecef04fa143%2Ftemplate.yaml&stackName=vn-template-store-trial
 [launch-badge]: https://s3.amazonaws.com/cloudformation-examples/cloudformation-launch-stack.png
 [aws-guide]: docs/deploy-aws.md
 [docker-guide]: docs/deploy-docker.md
 [image]: https://github.com/users/cawcut/packages/container/package/vn-template-store
-[template]: https://vn-template-store-deploy.s3.us-west-2.amazonaws.com/releases/managed/e7242ba4db560da8b6cfa55da4e24754b4b75a4281763186e23b504502d34a76/template.yaml
-
-<!-- aws-template-release-run: 51 -->
+[template]: https://vn-template-store-deploy.s3.us-west-2.amazonaws.com/releases/managed/f46c60c4be82922cd899cd879b336f2a6ac986a9fae02da79dc7cecef04fa143/template.yaml

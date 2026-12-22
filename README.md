@@ -32,16 +32,12 @@ Visitors can browse and preview templates. On a phone, tap **Open in VN**. On a 
 
 Choose from two deployment options. Use **AWS CloudFormation** to deploy in your AWS account or **Docker Compose** to run the store on a machine you manage.
 
-| Option | Where it runs | Setup guide |
+<a name="run-with-docker"></a>
+
+| Option | Where it runs | Setup and resources |
 | --- | --- | --- |
-| **AWS CloudFormation** | In your own AWS account | [![Deploy on AWS][launch-badge]][deploy]<br>[AWS setup and maintenance][aws-guide] |
-| **Docker Compose** | On a Docker host, such as a cloud VM, VPS, NAS, or local server | [Docker setup and HTTPS][docker-guide] |
-
-[Public Docker image][image] · [CloudFormation template][template]
-
-#### Run with Docker
-
-[Follow the Docker Compose guide][docker-guide] to install or upgrade your store.
+| **AWS CloudFormation** | In your own AWS account | [![Deploy on AWS][launch-badge]][deploy]<br>[AWS setup and maintenance][aws-guide]<br>[CloudFormation template][template] |
+| **Docker Compose** | On a Docker host, such as a cloud VM, VPS, NAS, or local server | [Docker setup and HTTPS][docker-guide]<br>[Public Docker image][image] |
 
 ### 2. Sign in to Admin
 
@@ -69,7 +65,7 @@ In the VN app, find your project on **Home** and tap **… → Create Template**
 1. **In the admin console**
    - Open **Settings → VN App Connection**.
    - Copy the **Host Address**.
-   - To generate a **Store Key**, choose **Generate and replace key**, then click **Replace**. Copy the key when it appears. It’s shown only once. If you replace a key, update any VN apps that still use the old one.
+   - Generate a **Store Key** and copy it when it appears. It’s shown only once. If you replace a key, update any VN apps that still use the old one.
    - If someone else will publish templates, share the **Host Address** and **Store Key** privately with that person.
 2. **In the VN app**
    - Open **Publish Template**, set **Upload to** to **My template store**, then tap **Set Up**.

@@ -38,10 +38,20 @@ Use the **Publish** switch in the **Templates** list to hide or republish a temp
 
 Open **Settings → API & MCP**. Under **API Tokens**, choose **Create New**, enter a name, then click **Create**. Copy the full token when it appears. The console shows it only once.
 
-- **REST API** clients use the **API Base URL** and send `Authorization: Bearer <token>` with each request. Choose **View OpenAPI Document** for the available endpoints and request formats.
-- **MCP** clients use the **MCP Server URL**, **Streamable HTTP** transport, and the same bearer token. The token confirmation dialog provides setup examples for Claude Code and Cursor.
+### Connect an MCP client
 
-Choose **Revoke** next to a token to disconnect integrations that use it.
+Use an MCP client to publish templates, update template details, and manage categories and collections.
+
+1. In **Settings → API & MCP**, copy the **MCP Server URL**.
+2. In your MCP client, add the server using **Streamable HTTP** and enter your API token as the **Bearer token**. The token confirmation dialog shows setup examples for Claude Code and Cursor.
+
+### Connect a REST API client
+
+Use the REST API to manage templates, categories, and collections from your own scripts or integrations.
+
+Use the **API Base URL** and send `Authorization: Bearer <token>` with each request. Choose **View OpenAPI Document** for the available endpoints and request formats.
+
+To disconnect integrations that use a token, choose **Revoke** next to it under **API Tokens**.
 
 ## Check for updates
 

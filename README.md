@@ -1,13 +1,18 @@
 # VN Template Store
 
-Host your own storefront to publish and share templates.
+VN Template Store is a self-hosted storefront for publishing and sharing VN templates.
+
+<a name="what-is-vn-template-store"></a>
+
+Publish templates directly from the VN app or upload template files in the admin console, where you can also manage categories and collections.
+
+Visitors can browse and preview templates. On a phone, tap **Open in VN**. On a computer, use the VN app on your phone to scan the QR code shown on the template page.
+
+[![Storefront demo showing the homepage and a template preview.](docs/assets/storefront-demo.webp)](docs/assets/storefront-demo.mp4)
 
 <p align="center">
-  <a href="https://vlognow.me/">VN Website</a> ·
-  <a href="#quick-start">Quick start</a> ·
-  <a href="#publish-templates-from-the-vn-app">Publish from VN</a> ·
-  <a href="docs/admin.md">Admin guide</a> ·
-  <a href="#deploy">Deploy</a> ·
+  <a href="#deploy">Deploy a Store</a> ·
+  <a href="#upload-templates">Publish Templates</a> ·
   <a href="#faq">FAQ</a>
 </p>
 
@@ -16,16 +21,6 @@ Host your own storefront to publish and share templates.
   <a href="docs/deploy-docker.md"><img alt="Docker for amd64 and arm64" src="https://img.shields.io/badge/docker-amd64%20%7C%20arm64-2496ED.svg?style=flat"></a>
   <a href="#deploy"><img alt="AWS CloudFormation" src="https://img.shields.io/badge/AWS-CloudFormation-FF9900.svg?style=flat"></a>
 </p>
-
----
-
-<a name="what-is-vn-template-store"></a>
-
-Store owners can create and manage template categories and collections in the admin console.
-
-Visitors can browse and preview templates. On a phone, tap **Open in VN**. On a computer, use the VN app on your phone to scan the QR code shown on the template page.
-
-[![Storefront demo showing the homepage and a template preview.](docs/assets/storefront-demo.webp)](docs/assets/storefront-demo.mp4)
 
 <a name="quick-start"></a>
 

@@ -13,7 +13,7 @@ Change the initial password when prompted on your first sign-in. Use your new pa
 
 1. Open **Settings → VN App Connection** and copy the **Host Address**.
 2. Choose **Generate and replace key**, then click **Replace** in the confirmation dialog. Copy the new **Store key** when it appears because the console shows it only once. Replacing a key disconnects VN apps that still use the old one.
-3. Follow the [VN app publishing guide](publish-from-vn.md#publish-from-the-vn-app) to enter the address and key on your phone.
+3. Follow the [VN app setup steps](../README.md#vn-app-setup) to enter the address and key on your phone.
 
 ## Upload and publish a template
 

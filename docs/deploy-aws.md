@@ -27,7 +27,7 @@ If you set a custom hostname, create the DNS A record shown in **Outputs → Dom
 1. Open **StoreUrl** for the storefront. **HealthUrl** should return `"ok": true`. If you selected S3, it should also report `"storage": "s3"`.
 2. Open **AdminUrl** and follow the [Admin sign-in guide](admin.md#sign-in).
 
-The public IP option uses HTTP on port 3000. Use trial data and a password you do not use elsewhere. To publish from the VN app, see [Publish from the VN app](publish-from-vn.md).
+The public IP option uses HTTP on port 3000. Use trial data and a password you do not use elsewhere. To publish from the VN app, follow the [VN app publishing steps](../README.md#publish-templates-from-the-vn-app).
 
 ## Storage and AWS charges
 

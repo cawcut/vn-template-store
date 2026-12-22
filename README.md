@@ -2,18 +2,6 @@
 
 <p align="center">Host a storefront for your VN templates.</p>
 
-<p align="center">Deploy on AWS with CloudFormation or run the store with Docker Compose on your own machine or cloud server.</p>
-
-<p align="center">
-  <img src="docs/assets/publish-from-vn-story.webp" alt="Connect your store, publish a template in the VN app, and see it on the storefront." width="100%">
-</p>
-
-<p align="center">
-  <a href="https://github.com/users/cawcut/packages/container/package/vn-template-store"><img alt="Release 0.7.10" src="https://img.shields.io/badge/release-0.7.10-blue.svg?style=flat"></a>
-  <a href="docs/deploy-docker.md"><img alt="Docker for amd64 and arm64" src="https://img.shields.io/badge/docker-amd64%20%7C%20arm64-2496ED.svg?style=flat"></a>
-  <a href="#deploy"><img alt="AWS CloudFormation" src="https://img.shields.io/badge/AWS-CloudFormation-FF9900.svg?style=flat"></a>
-</p>
-
 ---
 
 <a name="what-is-vn-template-store"></a>
@@ -24,7 +12,7 @@ Template Store is a self-hosted website for sharing VN templates. Store owners c
 
 Visitors can browse and preview templates. On a phone, tap **Open in VN**. On a computer, use the VN app on your phone to scan the QR code shown on the template page.
 
-![Storefront homepage showing collections, category filters, and the template grid.](docs/assets/storefront-preview.png)
+[![Storefront demo showing the homepage and a template preview.](docs/assets/storefront-demo.webp)](docs/assets/storefront-demo.mp4)
 
 <a name="quick-start"></a>
 
@@ -68,12 +56,14 @@ Publish from the VN app or upload a template file from Admin. After publishing, 
 
 In the VN app, find your project on **Home** and tap **… → Create Template**. Choose what others can replace, tap **Next**, and wait for the export to finish. VN then opens **Publish Template**.
 
+<a name="vn-app-setup"></a>
+
 **Connect your store (first time only)**
 
 1. **In the admin console**
    - Open **Settings → VN App Connection**.
    - Copy the **Host Address**.
-   - To generate a **Store Key**, choose **Generate and replace key**, then click **Replace**. Copy the key when it appears. It’s shown only once.
+   - To generate a **Store Key**, choose **Generate and replace key**, then click **Replace**. Copy the key when it appears. It’s shown only once. If you replace a key, update any VN apps that still use the old one.
    - If someone else will publish templates, share the **Host Address** and **Store Key** privately with that person.
 2. **In the VN app**
    - Open **Publish Template**, set **Upload to** to **My template store**, then tap **Set Up**.
@@ -91,7 +81,7 @@ On **Publish Template**, select **My template store** under **Upload to**, enter
 #### Publish Templates from Admin
 
 1. Open **Templates → Add Template** in Admin and choose a **Template Type**.
-   - **Video** — Export a `.vnt` template from the VN app and upload it under **VNT File**. You can also upload a **Preview Video**.
+   - **Video** — [Export a `.vnt` template from the VN app](https://www.vlognow.me/help/templates/share-template/#share-vn-template-file) and upload it under **VNT File**. You can also upload a **Preview Video**.
    - **Photo** — Download a `.flow` template from the Flow app and upload it under **Flow File**.
 2. Add the required **Cover Image**, confirm the title, and wait for the uploads to finish. Click **Add** to publish.
 
@@ -101,7 +91,7 @@ On **Publish Template**, select **My template store** under **Upload to**, enter
 
 **Can I try it without buying a domain?** Yes. The AWS stack can use its public IP, and Docker can use a LAN address your phone can reach. Use HTTPS for an internet-facing store. See the [AWS][aws-guide] and [Docker][docker-guide] guides.
 
-**Why does Verify fail in VN?** Open the store address on your phone first, then check that the host address and Store key match the admin console. See [Troubleshoot Verify](docs/publish-from-vn.md#troubleshoot-verify).
+**Why does Verify fail in VN?** Open the **Host Address** in your phone’s browser. If the storefront doesn’t load, check the address, port, and network connection. If the storefront loads but **Verify** still fails, check that the address in VN matches the one in Admin and that you’re using the current **Store Key**.
 
 ## Contributing
 

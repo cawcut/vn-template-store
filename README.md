@@ -8,7 +8,7 @@ Publish templates directly from the VN app or upload template files in the admin
 
 Visitors can browse and preview templates. On a phone, tap **Open in VN**. On a computer, use the VN app on your phone to scan the QR code shown on the template page.
 
-![Sample template store with a template preview and its QR code panel.](docs/assets/storefront-template-preview.png)
+![Sample template store homepage showing featured collections and a grid of VN templates.](docs/assets/storefront-template-preview.png)
 
 <p align="center">
   <a href="#deploy">Deploy a Store</a> ·

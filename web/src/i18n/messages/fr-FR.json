@@ -320,7 +320,20 @@
       "title": "Boutique temporairement indisponible",
       "description": "La boutique est en cours de mise à jour. Veuillez actualiser la page dans un instant."
     },
-    "collectionAbout": "À propos de {name}"
+    "collectionAbout": "À propos de {name}",
+    "about": {
+      "title": "À propos de cette boutique",
+      "intro": "Découvrez des modèles vidéo pour VN et trouvez l’inspiration pour votre prochaine création. Prévisualisez un style qui vous plaît, ouvrez-le dans VN et personnalisez-le avec vos photos et vidéos.",
+      "how": "Comment utiliser les modèles",
+      "discoverTitle": "Trouvez votre style",
+      "discover": "Parcourez la boutique, prévisualisez les modèles et lisez leurs descriptions pour choisir celui qui convient à vos photos et vidéos.",
+      "openTitle": "Ouvrir dans VN",
+      "open": "Sur votre téléphone, appuyez sur le bouton d’utilisation de la page du modèle ou scannez son code QR avec VN.",
+      "createTitle": "Personnalisez votre création",
+      "create": "Ajoutez vos photos ou vidéos en suivant les instructions, ajustez votre vidéo dans VN et exportez votre création.",
+      "notesTitle": "Avant de commencer",
+      "notes": "Installez VN pour utiliser ces modèles. Les médias nécessaires et les conditions d’utilisation peuvent varier. Consultez les détails du modèle et les instructions du créateur. Vérifiez que les licences des musiques, polices et autres ressources autorisent l’usage prévu."
+    }
   },
   "admin": {
     "publication": {

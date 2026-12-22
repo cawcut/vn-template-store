@@ -21,6 +21,7 @@ import { CollectionListPage } from './pages/CollectionListPage'
 import { CollectionDetailPage } from './pages/CollectionDetailPage'
 import TemplateDetailPage from './pages/TemplateDetailPage'
 import HomePage from './pages/HomePage'
+import { AboutPage } from './pages/AboutPage'
 function LegacyTemplateRoute() {
   const { templateId } = useParams()
   const { search, hash } = useLocation()
@@ -96,6 +97,7 @@ export function ShowcaseRoutes() {
     <Routes>
       <Route element={<ShowcaseLayout />}>
         <Route index element={<PublicTemplateDetail />} />
+        <Route path="/about" element={<AboutPage />} />
         <Route path="/search" element={<PublicTemplateDetail />} />
         <Route path="/page/:pageNumber" element={<PublicTemplateDetail />} />
         <Route

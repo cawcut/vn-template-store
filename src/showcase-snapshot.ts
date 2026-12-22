@@ -79,6 +79,14 @@ export function* snapshotPages(
     // Legacy SEO overrides are retained in storage, but content is authoritative.
   });
   yield make(
+    "/about",
+    "About This Store",
+    {},
+    "about",
+    store.description,
+    store.logo,
+  );
+  yield make(
     "/collections",
     "Collections",
     {},

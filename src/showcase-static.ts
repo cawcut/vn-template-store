@@ -587,7 +587,7 @@ export async function registerShowcaseStatic(
     },
   );
   const routes = [
-    "/", "/search", "/collections", "/collections/*", "/category/*",
+    "/", "/search", "/about", "/collections", "/collections/*", "/category/*",
     "/collection/*", "/tag/*", "/detail/*", "/page/*", "/templates",
     "/templates/*", "/template/*", "/hot-key/*",
   ];

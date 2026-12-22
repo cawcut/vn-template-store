@@ -8,7 +8,7 @@ Publish templates directly from the VN app or upload template files in the admin
 
 Visitors can browse and preview templates. On a phone, tap **Open in VN**. On a computer, use the VN app on your phone to scan the QR code shown on the template page.
 
-[![Storefront demo showing the homepage and a template preview.](docs/assets/storefront-demo.webp)](docs/assets/storefront-demo.mp4)
+![Sample template store with a template preview and its QR code panel.](docs/assets/storefront-template-preview.png)
 
 <p align="center">
   <a href="#deploy">Deploy a Store</a> ·
@@ -77,7 +77,7 @@ In the VN app, find your project on **Home** and tap **… → Create Template**
 On **Publish Template**, select **My template store** under **Upload to**, enter a title, then tap **Publish**.
 
 <p align="center">
-  <a href="docs/assets/publish-from-vn.mp4"><img src="docs/assets/publish-from-vn-demo.webp" alt="VN publishing demo showing confirmation, upload progress, and the published template." width="360"></a>
+  <img src="docs/assets/vn-publish-template.png" alt="Publish Template screen in the VN app showing a connected template store and the Publish button." width="360">
 </p>
 
 <a name="publish-templates-from-admin"></a>

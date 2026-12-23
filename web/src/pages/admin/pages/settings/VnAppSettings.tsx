@@ -1,4 +1,4 @@
-import { copyText } from '../../../../utils/copyText'
+import { CodeBlock } from '../../../../components/CodeBlock'
 import { CopyUrl } from './CopyUrl'
 import { useQueryClient } from '@tanstack/react-query'
 import { useSettingsQuery } from '../../query/settingsQueries'
@@ -14,8 +14,6 @@ import { adminApi, json, type Settings } from '../../api/client'
 import { SettingsRow, SettingsSection } from '../../components/SettingsForm'
 import { Confirm } from '../../../../components/Confirm'
 import { ButtonInline } from '../../../../components/ButtonInline'
-import { Button as AdminButton } from '../../../../components/Button'
-import { showErrorToast } from '../../../../components/Toast/queue'
 import { ErrorToast } from '../../../../components/Toast/ErrorToast'
 export function VnAppSettings() {
   const tr = useT()
@@ -129,16 +127,7 @@ export function VnAppSettings() {
               'admin.settings.copyThisKeyNowItIsShownOnlyOnceUpdateThe'
             )}
           >
-            <code className="admin-settings-key">{storeKey}</code>
-
-            <AdminButton
-              tone="neutral"
-              onPress={() => {
-                void copyText(storeKey).catch(showErrorToast)
-              }}
-            >
-              {tr('admin.settings.copyKey')}
-            </AdminButton>
+            <CodeBlock value={storeKey} label={tr('admin.settings.copyKey')} />
           </SettingsRow>
         )}
       </SettingsSection>

@@ -24,7 +24,7 @@ import { Button as AdminButton } from '../../../../components/Button'
 import { ButtonInline } from '../../../../components/ButtonInline'
 import { Confirm } from '../../../../components/Confirm'
 import { CopyUrl } from './CopyUrl'
-import { TokenCodeBlock } from './TokenCodeBlock'
+import { CodeBlock } from '../../../../components/CodeBlock'
 import {
   adminApi,
   json,
@@ -344,7 +344,7 @@ function CreateTokenDialog({
           <p className="api-access-warning" role="status">
             {tr('admin.settings.copyThisTokenNowYouWonTBeAbleToSee')}
           </p>
-          <TokenCodeBlock
+          <CodeBlock
             value={created.token}
             label={tr('admin.settings.copyToken')}
           />
@@ -352,24 +352,21 @@ function CreateTokenDialog({
           <p className="admin-settings-description">
             {tr('admin.settings.sendTheTokenInTheAuthorizationHeader')}
           </p>
-          <TokenCodeBlock
-            value={curl}
-            label={tr('admin.settings.copyCommand')}
-          />
+          <CodeBlock value={curl} label={tr('admin.settings.copyCommand')} />
           {claudeCode && (
             <>
               <h3>{tr('admin.settings.mCP')}</h3>
               <p className="admin-settings-description">
                 {tr('admin.settings.addTheStoreToClaudeCode')}
               </p>
-              <TokenCodeBlock
+              <CodeBlock
                 value={claudeCode}
                 label={tr('admin.settings.copyCommand')}
               />
               <p className="admin-settings-description">
                 {tr('admin.settings.orAddItToCursorSCursorMcpJson')}
               </p>
-              <TokenCodeBlock
+              <CodeBlock
                 value={cursor}
                 label={tr('admin.settings.copyConfiguration')}
               />

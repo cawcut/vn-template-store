@@ -141,7 +141,7 @@ for (const fallback of [false, true]) {
       exact: true,
     });
     await expect(dialog).toBeVisible();
-    const blocks = dialog.locator(".token-code-block");
+    const blocks = dialog.locator(".code-block");
     await expect(blocks).toHaveCount(4);
     for (const block of await blocks.all()) {
       const box = (await block.boundingBox())!;
@@ -154,7 +154,7 @@ for (const fallback of [false, true]) {
       ).toBeLessThan(1);
       expect(box.x + box.width - button.x - button.width).toBeLessThan(12);
       expect(button.y - box.y).toBeLessThan(12);
-      const viewport = block.locator(".token-code-scroll");
+      const viewport = block.locator(".code-block-scroll");
       const sizes = await viewport.evaluate((node) => ({
         height: node.clientHeight,
         outer: node.offsetHeight,
@@ -277,4 +277,47 @@ test("API tokens use a table with last-used values and revoke actions", async ({
   await expect(
     page.getByRole("dialog", { name: "Revoke Token", exact: true }),
   ).toBeVisible();
+});
+
+test("new store key reuses code copy feedback without the Clipboard API", async ({
+  page,
+}) => {
+  await login(page);
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "clipboard", {
+      value: undefined,
+      configurable: true,
+    });
+    document.addEventListener("copy", (event) => {
+      const input = document.activeElement as HTMLTextAreaElement;
+      (window as any).__storeKeyCopy = input.value;
+      event.clipboardData?.setData("text/plain", input.value);
+      event.preventDefault();
+    });
+  });
+  await page.route("**/api/admin/store-key", (route) =>
+    route.fulfill({ json: { store_key: "test-store-key-for-copy" } }),
+  );
+  await page.goto("/admin/settings/vn-app");
+  await page
+    .getByRole("button", { name: "Generate and replace key", exact: true })
+    .click();
+  await page
+    .getByRole("dialog")
+    .getByRole("button", { name: "Replace", exact: true })
+    .click();
+  const block = page.locator(".code-block");
+  await expect(block.locator("code")).toHaveText("test-store-key-for-copy");
+  await block.getByRole("button", { name: "Copy key", exact: true }).click();
+  await expect
+    .poll(() => page.evaluate(() => (window as any).__storeKeyCopy))
+    .toBe("test-store-key-for-copy");
+  await expect(block.locator("svg").nth(1)).toHaveAttribute(
+    "data-visible",
+    "true",
+  );
+  await expect(block.locator("svg").first()).toHaveAttribute(
+    "data-visible",
+    "true",
+  );
 });

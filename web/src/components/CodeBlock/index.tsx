@@ -1,17 +1,12 @@
-import { OverlayScrollArea } from '../../../../components/OverlayScrollArea'
-import { copyText } from '../../../../utils/copyText'
+import './styles.css'
+import { OverlayScrollArea } from '../OverlayScrollArea'
+import { copyText } from '../../utils/copyText'
 import { useEffect, useRef, useState } from 'react'
 import { Button } from 'react-aria-components'
-import { useT } from '../../../../i18n/runtime'
-import { showErrorToast } from '../../../../components/Toast/queue'
+import { useT } from '../../i18n/runtime'
+import { showErrorToast } from '../Toast/queue'
 
-export function TokenCodeBlock({
-  value,
-  label,
-}: {
-  value: string
-  label: string
-}) {
+export function CodeBlock({ value, label }: { value: string; label: string }) {
   const tr = useT()
   const [copied, setCopied] = useState(false)
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
@@ -36,9 +31,9 @@ export function TokenCodeBlock({
     }
   }
   return (
-    <div className="token-code-block">
+    <div className="code-block">
       <Button
-        className="token-code-copy"
+        className="code-block-copy"
         aria-label={label}
         onPress={() => void copyCode()}
       >
@@ -48,7 +43,7 @@ export function TokenCodeBlock({
           height="16"
           viewBox="0 0 15 15"
           fill="none"
-          className="token-code-icon"
+          className="code-block-icon"
           data-visible={!copied}
         >
           <path d="M6.875 5.625H12.5C13.1904 5.625 13.75 6.18464 13.75 6.875V12.5C13.75 13.1904 13.1904 13.75 12.5 13.75H6.875C6.18464 13.75 5.625 13.1904 5.625 12.5V6.875C5.625 6.18464 6.18464 5.625 6.875 5.625Z" />
@@ -60,7 +55,7 @@ export function TokenCodeBlock({
           height="16"
           viewBox="0 0 16 16"
           fill="none"
-          className="token-code-icon"
+          className="code-block-icon"
           data-visible={copied}
         >
           <path d="m3.5 8.5 3 3 6-7" />
@@ -71,7 +66,7 @@ export function TokenCodeBlock({
       </Button>
       <OverlayScrollArea
         orientation="horizontal"
-        className="token-code-scroll"
+        className="code-block-scroll"
         label={label}
       >
         <pre>

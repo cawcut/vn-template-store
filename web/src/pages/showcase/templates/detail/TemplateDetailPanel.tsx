@@ -80,6 +80,9 @@ export function TemplateDetailPanel({
       )}
       {detail && (
         <>
+          {detail.description && (
+            <p className="showcase-description">{detail.description}</p>
+          )}
           <div className="showcase-meta">
             <span>
               <TemplateMetadataIcon kind="uses" />
@@ -116,9 +119,6 @@ export function TemplateDetailPanel({
                 </Button>
               ))}
             </div>
-          )}
-          {detail.description && (
-            <p className="showcase-description">{detail.description}</p>
           )}
           {(!admin || detail.status !== 'unlisted') && actions}
           {admin && detail.status === 'unlisted' && (

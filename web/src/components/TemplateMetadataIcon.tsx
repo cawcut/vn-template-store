@@ -1,6 +1,27 @@
-import { ChartColumn, Clock, Images } from 'lucide-react'
-import { Icon } from './Icon'
-const icons = { uses: ChartColumn, duration: Clock, footage: Images }
-export function TemplateMetadataIcon({ kind }: { kind: keyof typeof icons }) {
-  return <Icon icon={icons[kind]} color="currentColor" />
+import {
+  BarChartIcon,
+  ClockIcon,
+  FootageIcon,
+  PlaySquareIcon,
+} from './PortalTemplateIcons'
+
+export function TemplateMetadataIcon({
+  kind,
+}: {
+  kind: 'uses' | 'duration' | 'footage' | 'playDuration'
+}) {
+  if (kind === 'footage')
+    return (
+      <FootageIcon
+        fill="#50565E"
+        className="template-metadata-icon template-metadata-footage"
+      />
+    )
+  const Component =
+    kind === 'uses'
+      ? BarChartIcon
+      : kind === 'playDuration'
+        ? PlaySquareIcon
+        : ClockIcon
+  return <Component stroke="currentColor" className="template-metadata-icon" />
 }

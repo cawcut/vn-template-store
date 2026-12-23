@@ -136,7 +136,7 @@ export const TemplateCard = memo(function TemplateCard({
             </span>
             {template.duration && template.duration > 0 ? (
               <span>
-                <TemplateMetadataIcon kind="duration" />
+                <TemplateMetadataIcon kind="playDuration" />
                 <span className="showcase-sr-only">
                   {tr('showcase.text.duration')}
                 </span>

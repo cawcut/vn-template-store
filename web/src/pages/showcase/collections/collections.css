@@ -42,7 +42,7 @@
 .collection-card[data-hovered] .collection-card-title > :is(h2, h3),
 .collection-card[data-pressed] .collection-card-title > :is(h2, h3) {
   color: var(--font-color-primary);
-  text-decoration: underline;
+  text-decoration: none;
 }
 
 .collection-featured-badge {
@@ -475,3 +475,21 @@
 }
 
 /* Shared page gutters and breadcrumb rhythm for all Showcase detail pages. */
+
+/* Match vn-fe-portal collection cover hover. */
+.collection-cover {
+  border-radius: 24px;
+  transition: box-shadow 200ms;
+}
+.collection-card:is(:hover, [data-hovered], :focus-visible) .collection-cover {
+  box-shadow: 0 6px 16px rgba(33, 35, 39, 0.16);
+}
+
+.collection-cover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(33, 35, 39, 0.07);
+  border-radius: inherit;
+  pointer-events: none;
+}

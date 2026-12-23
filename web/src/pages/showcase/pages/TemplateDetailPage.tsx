@@ -8,8 +8,7 @@ import {
   Modal,
   ModalOverlay,
 } from 'react-aria-components'
-import { X } from 'lucide-react'
-import { Icon } from '../../../components/Icon'
+import { CloseIcon } from '../../../components/PortalTemplateIcons'
 import { Button as ActionButton } from '../../../components/Button'
 import { ShowcaseNotFound } from '../../../components/ShowcaseNotFound'
 import { useT } from '../../../i18n/runtime'
@@ -92,7 +91,7 @@ function TemplateDialog({
           aria-label={tr('showcase.text.closeTemplateDetails')}
           onPress={close}
         >
-          <Icon icon={X} />
+          <CloseIcon />
         </Button>
       )}
       {problem === 'missing' ? (

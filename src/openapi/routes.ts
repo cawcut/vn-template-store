@@ -386,7 +386,7 @@ export const API_ROUTES: ApiRoute[] = [
       sort_direction: z.enum(['asc', 'desc']).optional().describe('Defaults to desc when sorting a column'),
       status: templateStatus.optional(),
       category_id: z.string().optional().describe('A category id, or none for uncategorized'),
-      q: z.string().optional().describe('Text in the title, description or a tag, any case'),
+      q: z.string().optional().describe('Exact template ID, or text in the title, description or a tag, any case'),
       creation_type: creationTypeFilter,
       ...pagingQuery,
       page_size: z.string().optional().describe('1 to 200, default 24; invalid values fall back to the default'),

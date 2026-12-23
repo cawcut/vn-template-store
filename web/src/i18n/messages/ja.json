@@ -33,6 +33,7 @@
       "close": "閉じる"
     },
     "error": {
+      "copyFailed": "コピーできませんでした。テキストを選択して手動でコピーしてください。",
       "networkError": "ネットワークエラー",
       "couldnTLoad": "読み込めませんでした",
       "pageNotFound": "404 - ページが見つかりません",

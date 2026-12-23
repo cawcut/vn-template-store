@@ -33,6 +33,7 @@
       "close": "關閉"
     },
     "error": {
+      "copyFailed": "無法複製。請選取文字並手動複製。",
       "networkError": "網路錯誤",
       "couldnTLoad": "無法載入",
       "pageNotFound": "404 - 找不到頁面",

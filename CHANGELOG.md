@@ -9,6 +9,31 @@ minor version (0.2 → 0.3) may change the database: back up before moving to
 it, because going back needs that backup. A patch version (0.2.0 → 0.2.1)
 normally avoids database changes. Check the upgrade notes for exceptions.
 
+## [0.7.17]
+
+### Added
+
+- Template details include a Share action that copies a short link, preserving the storefront's market and language when applicable.
+- Mobile storefronts include a navigation menu with localized labels.
+
+### Changed
+
+- Template detail URLs now use `/template/:slug/:id`. Short links at `/template/:id` resolve to the current detail page, and older `/detail/` links redirect to the new path.
+- Software Updates shows clearer checking, upgrade progress, and failure states, and displays formatted release notes.
+- Improved the Admin API token table, code examples, and copy actions.
+- Refined localized header layouts and English interface text. The About link is hidden in the storefront footer.
+
+### Fixed
+
+- Prevented the store logo from briefly disappearing while loading.
+- Added localized copy-failure messages for all supported storefront languages.
+
+### Upgrade notes
+
+- This release adds no database migration or automatic CloudFormation stack update.
+- Existing stores can upgrade through **Admin → Settings → Software Updates**. Docker Compose deployments can follow the [Docker upgrade guide](docs/deploy-docker.md#upgrade-the-store).
+- Custom gateways that restrict storefront paths must forward `/template/` requests to the store. Existing `/detail/` links remain supported through redirects.
+
 ## [0.7.16]
 
 ### Added

@@ -3,7 +3,9 @@ import { ShowcasePage } from '../../../../components/ShowcasePage'
 import { ShowcaseSectionHeader } from '../../../../components/ShowcaseSectionHeader'
 import { useT } from '../../../../i18n/runtime'
 import type { TemplateDetail } from '../../../../api/showcase'
+import { collectionPath } from '../../../../../../src/showcase-routes'
 import { useRelatedTemplates } from '../../hooks/useRelatedTemplates'
+import { useShowcase } from '../../layout/ShowcaseContext'
 import { RelatedTemplateList } from './RelatedTemplateList'
 import './StandaloneDetailFrame.css'
 
@@ -18,19 +20,25 @@ export function StandaloneDetailFrame({
 }) {
   const tr = useT()
   const { category, related, items } = useRelatedTemplates(detail)
+  const { collection } = useShowcase()
+  const parent = collection.data
+    ? {
+        id: 'collection',
+        label: collection.data.name,
+        href: collectionPath(collection.data.slug ?? collection.data.id),
+      }
+    : category?.slug
+      ? {
+          id: 'category',
+          label: category.name,
+          href: `/category/${encodeURIComponent(category.slug)}`,
+        }
+      : undefined
   return (
     <ShowcasePage
       className="showcase-standalone"
       breadcrumbs={[
-        ...(category?.slug
-          ? [
-              {
-                id: 'category',
-                label: category.name,
-                href: `/category/${encodeURIComponent(category.slug)}`,
-              },
-            ]
-          : []),
+        ...(parent ? [parent] : []),
         {
           id: 'template',
           label:

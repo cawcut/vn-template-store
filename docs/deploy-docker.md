@@ -160,6 +160,7 @@ After editing `.env`, run `docker compose up -d` to apply the changes. `STORE_NA
 | `STORE_NAME` | empty | First start only: the store's name |
 | `DEPLOYMENT_TYPE` | `unknown` | Use `docker_compose` for Compose or `docker` for a standalone container. The Admin update check uses this to identify the installation method. |
 | `SITE_LANGUAGE` | `en` | First start only: default storefront language. Use `en`, `pt-BR`, `es-ES`, `fr-FR`, `ko`, `hi`, `ja`, `zh-CN`, or `zh-TW`. |
+| `GTM_CONTAINER_ID` | unset | Optional Google Tag Manager container ID (`GTM-…`) for the public storefront. Leave unset or use `disabled` to turn it off. |
 | `ADMIN_EMAIL`, `ADMIN_PASSWORD` | empty | Used to create the admin account. Change the initial password at first sign-in. |
 | `TRUST_PROXY` | `false` | Set to `true` when a reverse proxy or tunnel sits in front of the store |
 | `MAX_UPLOAD_MB` | `500` | Largest file the store accepts, in MB |

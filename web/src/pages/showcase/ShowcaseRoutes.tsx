@@ -8,11 +8,7 @@ import {
   useMatch,
 } from 'react-router-dom'
 import { legacyShowcasePath } from '../../../../src/showcase-routes'
-import {
-  collectionsPath,
-  templatePath,
-  tagPath,
-} from '../../../../src/showcase-routes'
+import { collectionsPath, tagPath } from '../../../../src/showcase-routes'
 import { ShowcaseLayout } from './layout/ShowcaseLayout'
 import { useShowcase } from './layout/ShowcaseContext'
 import { CategoryDetailPage } from './pages/CategoryDetailPage'
@@ -24,17 +20,6 @@ import HomePage from './pages/HomePage'
 import { TemplateShortLinkPage } from './pages/TemplateShortLinkPage'
 import { AboutPage } from './pages/AboutPage'
 import { HowToUsePage } from './pages/HowToUsePage'
-function LegacyTemplateRoute() {
-  const { templateId } = useParams()
-  const { search, hash } = useLocation()
-  return (
-    <Navigate
-      to={{ pathname: templatePath(templateId ?? ''), search, hash }}
-      replace
-    />
-  )
-}
-
 function LegacyPublicRoute() {
   const { pathname, search, hash } = useLocation()
   return <Navigate to={legacyShowcasePath(pathname) + search + hash} replace />
@@ -133,12 +118,13 @@ export function ShowcaseRoutes() {
           path="/template/:templateSlug/:templateId"
           element={<PublicTemplateDetail />}
         />
+        <Route path="/detail/:templateId" element={<LegacyPublicRoute />} />
       </Route>
       <Route
         path="/detail/:templateSlug/:templateId"
         element={<LegacyPublicRoute />}
       />
-      <Route path="/detail/:templateId" element={<LegacyTemplateRoute />} />
+
       <Route path="/templates/*" element={<LegacyPublicRoute />} />
       <Route
         path="/collections/:collectionId"

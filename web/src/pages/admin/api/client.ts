@@ -42,6 +42,7 @@ export type Template = {
   preview_file_url: string
   id: number
   title: string
+  slug: string | null
   description: string
   tags: string[]
   status: 'listed' | 'unlisted'

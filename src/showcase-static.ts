@@ -3,12 +3,22 @@ import {
   showcaseLocales,
   localePrefix,
 } from "./showcase-locales.js";
-import { isShowcasePath, legacyShowcasePath, showcasePagePath } from "./showcase-routes.js";
+import {
+  isShowcasePath,
+  legacyShowcasePath,
+  matchesTemplateDetailPath,
+  showcasePagePath,
+} from "./showcase-routes.js";
 import { getPresentation } from "./showcase-presentation.js";
 import { getSettings } from "./settings.js";
 import { randomUUID, timingSafeEqual } from "node:crypto";
 import { pruneSnapshots } from "./showcase-retention.js";
-import { showcaseBuildHash, withAssetBase, withStoreIcon } from "./showcase-build.js";
+import {
+  showcaseBuildHash,
+  withAssetBase,
+  withStoreAnalytics,
+  withStoreIcon,
+} from "./showcase-build.js";
 import { gunzipSync } from "node:zlib";
 import { fork, type ChildProcess } from "node:child_process";
 import { existsSync } from "node:fs";
@@ -39,26 +49,62 @@ export async function registerShowcaseStatic(
 ) {
   const { db, config } = context;
   const base = config.showcasePublicUrl ?? config.publicUrl;
-  const market = config.showcasePublicUrl ? new URL(base).pathname.replace(/\/$/, "") : "";
+  const market = config.showcasePublicUrl
+    ? new URL(base).pathname.replace(/\/$/, "")
+    : "";
   const storefrontShell = async () =>
-    withAssetBase(await readFile(path.join(webDir, "index.html"), "utf8"), market);
+    withStoreAnalytics(
+      withAssetBase(
+        await readFile(path.join(webDir, "index.html"), "utf8"),
+        market,
+      ),
+      config.gtmContainerId,
+    );
   async function unavailablePage(pagePath: string) {
     const { seo: _seo, ...presentation } = getPresentation(db);
     const settings = getSettings(db);
     const data = {
-      version: "", unavailable: true,
+      version: "",
+      unavailable: true,
       locale: explicitLocaleFromPath(pagePath) ?? settings.siteLanguage,
-      resources: { store: { ...presentation, store_name: settings.storeName, site_language: settings.siteLanguage } },
-      meta: { path: pagePath, title: settings.storeName, description: "", image: "", canonical: base + pagePath, indexable: false },
+      resources: {
+        store: {
+          ...presentation,
+          store_name: settings.storeName,
+          site_language: settings.siteLanguage,
+        },
+      },
+      meta: {
+        path: pagePath,
+        title: settings.storeName,
+        description: "",
+        image: "",
+        canonical: base + pagePath,
+        indexable: false,
+      },
     };
     const shell = withStoreIcon(await storefrontShell(), presentation.logo);
     let content = "";
     try {
-      const { render } = await import(pathToFileURL(path.join(webDir, "../dist-ssr/entry-server.js")).href + "?build=" + currentBuild);
+      const { render } = await import(
+        pathToFileURL(path.join(webDir, "../dist-ssr/entry-server.js")).href +
+          "?build=" +
+          currentBuild
+      );
       content = render(market + pagePath, data);
-    } catch (error) { app.log.error(error); }
-    return shell.replace(/<html\b[^>]*>/i, `<html lang="${data.locale}">`).replace("</head>", '<meta name="robots" content="noindex,follow"></head>')
-      .replace('<div id="root"></div>', `<div id="root">${content}</div><script id="showcase-data" type="application/json">${safeJson(data)}</script>`);
+    } catch (error) {
+      app.log.error(error);
+    }
+    return shell
+      .replace(/<html\b[^>]*>/i, `<html lang="${data.locale}">`)
+      .replace(
+        "</head>",
+        '<meta name="robots" content="noindex,follow"></head>',
+      )
+      .replace(
+        '<div id="root"></div>',
+        `<div id="root">${content}</div><script id="showcase-data" type="application/json">${safeJson(data)}</script>`,
+      );
   }
   const root = path.join(config.dataDir, "showcase");
   const available = existsSync(
@@ -519,7 +565,10 @@ export async function registerShowcaseStatic(
         (requireCurrentSiteLanguage && !usesCurrentSiteLanguage())
       )
         return reply.code(503).send({ error: "publish_pending" });
-      if (requestedPath.includes("/template/") || requestedPath.includes("/detail/")) {
+      if (
+        requestedPath.includes("/template/") ||
+        requestedPath.includes("/detail/")
+      ) {
         const id = Number(requestedPath.split("/").at(-1));
         if (!Number.isSafeInteger(id) || !getListedTemplateById(db, id))
           return reply
@@ -587,27 +636,40 @@ export async function registerShowcaseStatic(
     },
   );
   const routes = [
-    "/", "/search", "/about", "/how-to-use", "/collections", "/collections/*", "/category/*",
-    "/collection/*", "/tag/*", "/detail/*", "/page/*", "/templates",
-    "/templates/*", "/template/*", "/hot-key/*",
+    "/",
+    "/search",
+    "/about",
+    "/how-to-use",
+    "/collections",
+    "/collections/*",
+    "/category/*",
+    "/collection/*",
+    "/tag/*",
+    "/detail/*",
+    "/page/*",
+    "/templates",
+    "/templates/*",
+    "/template/*",
+    "/hot-key/*",
   ];
   for (const prefix of ["", ...showcaseLocales.map(localePrefix)]) {
-    if (prefix) app.get(prefix, (request, reply) => {
-      const url = new URL(request.url, "http://store.local");
-      return reply.redirect(prefix + "/" + url.search, 301);
-    });
-    for (const route of routes) app.get(prefix + route, async (request, reply) => {
-      const url = new URL(request.url, "http://store.local");
-      const original = url.pathname.slice(prefix.length);
-      const pathname = legacyShowcasePath(original).replace(/\/+$/, "") || "/";
-      if (!isShowcasePath(pathname)) return reply.code(404).send();
-      url.pathname = pathname;
-      const redirect = (target: string) => reply.redirect(prefix + target + url.search, 301);
+    if (prefix)
+      app.get(prefix, (request, reply) => {
+        const url = new URL(request.url, "http://store.local");
+        return reply.redirect(prefix + "/" + url.search, 301);
+      });
+    for (const route of routes)
+      app.get(prefix + route, async (request, reply) => {
+        const url = new URL(request.url, "http://store.local");
+        const original = url.pathname.slice(prefix.length);
+        const pathname =
+          legacyShowcasePath(original).replace(/\/+$/, "") || "/";
+        if (!isShowcasePath(pathname)) return reply.code(404).send();
+        url.pathname = pathname;
+        const redirect = (target: string) =>
+          reply.redirect(prefix + target + url.search, 301);
 
-      if (pathname.startsWith("/template/")) {
-        const id = Number(pathname.split("/").at(-1));
-        const row = Number.isSafeInteger(id) ? getListedTemplateById(db, id) : undefined;
-        if (!row)
+        async function missingTemplate() {
           return reply
             .code(404)
             .header("Cache-Control", "no-store")
@@ -618,193 +680,237 @@ export async function registerShowcaseStatic(
                 '<meta name="robots" content="noindex,follow"></head>',
               ),
             );
-        const canonical = detailPath(
-          row.id,
-          stableSlug(db, "template", row.id, row.title),
-        );
-        if (pathname !== canonical) return redirect(canonical);
-      }
-      if (url.searchParams.has("category_id")) {
-        const category = listPublicCategories(db).find(
-          (row) => String(row.id) === url.searchParams.get("category_id"),
-        );
-        if (category) {
-          url.searchParams.delete("category_id");
-          return redirect(
-            "/category/" +
-              encodeURIComponent(
-                stableSlug(db, "category", category.id, category.name),
-              ),
-          );
         }
-      }
-      const topic = url.pathname.match(
-        /^\/collection\/([^/]+)(\/page\/[^/]+)?$/,
-      );
-      if (topic) {
-        const segment = decodeURIComponent(topic[1]);
-        const registered = db
-          .prepare(
-            "SELECT 1 FROM showcase_slug WHERE kind='collection' AND slug=?",
-          )
-          .get(segment);
-        const row =
-          !registered &&
-          listCollectionsForAdmin(db)
-            .filter((row) => row.visible === 1)
-            .find((row) => String(row.id) === segment || row.name === segment);
-        if (row) {
-          const canonical =
-            "/collection/" +
-            encodeURIComponent(stableSlug(db, "collection", row.id, row.name)) +
-            (topic[2] || "");
-          if (canonical !== url.pathname) return redirect(canonical);
-        }
-      }
-      if (pathname.startsWith("/tag/")) {
-        const [, , segment] = pathname.split("/");
-        const tag = decodeURIComponent(segment);
-        if (tag.startsWith("#"))
-          return redirect("/tag/" + encodeTopicSegment(tag.replace(/^#+/, "")) + pathname.slice("/tag/".length + segment.length));
-      }
-      if (/\/page\/1$/.test(pathname))
-        return redirect(pathname.replace(/\/page\/1$/, "") || "/");
-      if (url.searchParams.has("tag")) {
-        const tag = url.searchParams.get("tag")!;
-        url.searchParams.delete("tag");
-        return redirect("/tag/" + encodeTopicSegment(tag.replace(/^#+/, "")));
-      }
-      if (url.searchParams.has("page")) {
-        const page = url.searchParams.get("page")!;
-        url.searchParams.delete("page");
-        if (!/^[1-9]\d*$/.test(page)) return reply.code(404).send();
-        return redirect(showcasePagePath(pathname, page));
-      }
-      if (pathname !== original) return redirect(pathname);
 
-      // Search is dynamic and does not generate an indexable snapshot.
-      if (url.searchParams.has("q") && pathname !== "/search" && available) await ensureAvailable();
-      if (
-        pathname === "/search" ||
-        (url.searchParams.has("q") && (!available || manifest?.pages[prefix + pathname]))
-      ) {
-        const shell = await storefrontShell();
-        return reply
-          .type("text/html")
-          .header("Cache-Control", "no-store")
-          .send(
-            shell.replace(
-              "</head>",
-              '<meta name="robots" content="noindex,follow"></head>',
-            ),
+        if (pathname.startsWith("/template/")) {
+          const id = Number(pathname.split("/").at(-1));
+          const row = Number.isSafeInteger(id)
+            ? getListedTemplateById(db, id)
+            : undefined;
+          if (!row) return missingTemplate();
+          const canonical = detailPath(
+            row.id,
+            stableSlug(db, "template", row.id, row.title),
           );
-      }
-      if (!available)
-        return reply
-          .header("Cache-Control", "no-store")
-          .type("text/html")
-          .send(await storefrontShell());
-      const requireCurrentSiteLanguage = prefix === "";
-      await ensureAvailable(requireCurrentSiteLanguage);
-      if (
-        !manifest ||
-        !safe(manifest) ||
-        (requireCurrentSiteLanguage && !usesCurrentSiteLanguage())
-      )
-        return reply
-          .code(503)
-          .header("Cache-Control", "no-store")
-          .header("Retry-After", "5")
-          .type("text/html")
-          .send(
-            await unavailablePage(prefix + url.pathname),
+          if (!matchesTemplateDetailPath(pathname, canonical)) {
+            // Keep the old ID-only entry points, but do not redirect changed slugs.
+            if (
+              /^\/(?:template|detail)\/\d+\/?$/.test(original) ||
+              /^\/templates\/(?:template\/)?\d+\/?$/.test(original)
+            )
+              return redirect(canonical);
+            return missingTemplate();
+          }
+          url.pathname = canonical;
+        }
+        if (url.searchParams.has("category_id")) {
+          const category = listPublicCategories(db).find(
+            (row) => String(row.id) === url.searchParams.get("category_id"),
           );
-      let page = manifest.pages[prefix + url.pathname];
-      if (!page && (running || manifest.cacheEpoch !== sharedCache().epoch)) {
-        await generate();
-        await loadManifest();
-        // A publication started before the latest edit may finish first.
-        // Publish that newer revision before deciding whether this route exists.
+          if (category) {
+            url.searchParams.delete("category_id");
+            return redirect(
+              "/category/" +
+                encodeURIComponent(
+                  stableSlug(db, "category", category.id, category.name),
+                ),
+            );
+          }
+        }
+        const topic = url.pathname.match(
+          /^\/collection\/([^/]+)(\/page\/[^/]+)?$/,
+        );
+        if (topic) {
+          const segment = decodeURIComponent(topic[1]);
+          const registered = db
+            .prepare(
+              "SELECT 1 FROM showcase_slug WHERE kind='collection' AND slug=?",
+            )
+            .get(segment);
+          const row =
+            !registered &&
+            listCollectionsForAdmin(db)
+              .filter((row) => row.visible === 1)
+              .find(
+                (row) => String(row.id) === segment || row.name === segment,
+              );
+          if (row) {
+            const canonical =
+              "/collection/" +
+              encodeURIComponent(
+                stableSlug(db, "collection", row.id, row.name),
+              ) +
+              (topic[2] || "");
+            if (canonical !== url.pathname) return redirect(canonical);
+          }
+        }
+        if (pathname.startsWith("/tag/")) {
+          const [, , segment] = pathname.split("/");
+          const tag = decodeURIComponent(segment);
+          if (tag.startsWith("#"))
+            return redirect(
+              "/tag/" +
+                encodeTopicSegment(tag.replace(/^#+/, "")) +
+                pathname.slice("/tag/".length + segment.length),
+            );
+        }
+        if (/\/page\/1$/.test(pathname))
+          return redirect(pathname.replace(/\/page\/1$/, "") || "/");
+        if (url.searchParams.has("tag")) {
+          const tag = url.searchParams.get("tag")!;
+          url.searchParams.delete("tag");
+          return redirect("/tag/" + encodeTopicSegment(tag.replace(/^#+/, "")));
+        }
+        if (url.searchParams.has("page")) {
+          const page = url.searchParams.get("page")!;
+          url.searchParams.delete("page");
+          if (!/^[1-9]\d*$/.test(page)) return reply.code(404).send();
+          return redirect(showcasePagePath(pathname, page));
+        }
+        if (pathname !== original) return redirect(pathname);
+
+        // Search is dynamic and does not generate an indexable snapshot.
+        if (url.searchParams.has("q") && pathname !== "/search" && available)
+          await ensureAvailable();
         if (
-          manifest &&
-          manifest.cacheEpoch !== sharedCache().epoch &&
-          !sharedCache().last_error
+          pathname === "/search" ||
+          (url.searchParams.has("q") &&
+            (!available || manifest?.pages[prefix + pathname]))
         ) {
+          const shell = await storefrontShell();
+          return reply
+            .type("text/html")
+            .header("Cache-Control", "no-store")
+            .send(
+              shell.replace(
+                "</head>",
+                '<meta name="robots" content="noindex,follow"></head>',
+              ),
+            );
+        }
+        if (!available)
+          return reply
+            .header("Cache-Control", "no-store")
+            .type("text/html")
+            .send(await storefrontShell());
+        const requireCurrentSiteLanguage = prefix === "";
+        await ensureAvailable(requireCurrentSiteLanguage);
+        if (
+          !manifest ||
+          !safe(manifest) ||
+          (requireCurrentSiteLanguage && !usesCurrentSiteLanguage())
+        )
+          return reply
+            .code(503)
+            .header("Cache-Control", "no-store")
+            .header("Retry-After", "5")
+            .type("text/html")
+            .send(await unavailablePage(prefix + url.pathname));
+        let page = manifest.pages[prefix + url.pathname];
+        if (!page && (running || manifest.cacheEpoch !== sharedCache().epoch)) {
           await generate();
           await loadManifest();
+          // A publication started before the latest edit may finish first.
+          // Publish that newer revision before deciding whether this route exists.
+          if (
+            manifest &&
+            manifest.cacheEpoch !== sharedCache().epoch &&
+            !sharedCache().last_error
+          ) {
+            await generate();
+            await loadManifest();
+          }
+          page = manifest?.pages[prefix + url.pathname];
         }
-        page = manifest?.pages[prefix + url.pathname];
-      }
-      if (!page && manifest?.cacheEpoch !== sharedCache().epoch)
+        if (!page && manifest?.cacheEpoch !== sharedCache().epoch)
+          return reply
+            .code(503)
+            .header("Cache-Control", "no-store")
+            .header("Retry-After", "1")
+            .type("text/html")
+            .send(await unavailablePage(prefix + url.pathname));
+        if (!page && /^\/(category|collection|tag)\//.test(url.pathname)) {
+          const { render, formatMessage } = await import(
+            pathToFileURL(path.join(webDir, "../dist-ssr/entry-server.js"))
+              .href +
+              "?build=" +
+              currentBuild
+          );
+          const home = manifest.pages[prefix + "/"] ?? manifest.pages["/"];
+          const source = JSON.parse(
+            (await artifact(manifest, home.file, "json")).toString(),
+          );
+          const data = {
+            version: manifest.version,
+            locale:
+              explicitLocaleFromPath(prefix) ?? getSettings(db).siteLanguage,
+            notFound: true,
+            resources: { store: source.resources.store },
+            meta: {
+              path: prefix + url.pathname,
+              title: "",
+              description: "",
+              image: "",
+              canonical: base + prefix + url.pathname,
+              indexable: false,
+            },
+          };
+          data.meta.title = formatMessage(
+            "showcase",
+            "common.error.pageNotFound",
+            undefined,
+            data.locale,
+          );
+          data.meta.description = formatMessage(
+            "showcase",
+            "common.error.pageNotFoundDescription",
+            undefined,
+            data.locale,
+          );
+          const shell = await storefrontShell();
+          return reply
+            .code(404)
+            .header("Cache-Control", "no-store")
+            .type("text/html")
+            .send(
+              withStoreIcon(shell, source.resources.store.logo)
+                .replace(/<html\b[^>]*>/i, `<html lang="${data.locale}">`)
+                .replace(
+                  /<title>.*?<\/title>/s,
+                  `<title>${escapeHtml(data.meta.title)}</title><meta name="robots" content="noindex,follow">`,
+                )
+                .replace(
+                  '<div id="root"></div>',
+                  `<div id="root">${render(market + prefix + url.pathname, data)}</div><script id="showcase-data" type="application/json">${safeJson(data)}</script>`,
+                ),
+            );
+        }
+        if (!page)
+          return reply
+            .code(404)
+            .type("text/html")
+            .send("<h1>Page not found</h1>");
+        const gzip =
+          manifest.encoding === "gzip" &&
+          /\bgzip\b/.test(request.headers["accept-encoding"] || "");
+        if (gzip) reply.header("Content-Encoding", "gzip");
         return reply
-          .code(503)
-          .header("Cache-Control", "no-store")
-          .header("Retry-After", "1")
-          .type("text/html")
-          .send(await unavailablePage(prefix + url.pathname));
-      if (!page && /^\/(category|collection|tag)\//.test(url.pathname)) {
-        const { render, formatMessage } = await import(
-          pathToFileURL(path.join(webDir, "../dist-ssr/entry-server.js")).href +
-            "?build=" + currentBuild
-        );
-        const home =
-          manifest.pages[prefix + "/"] ?? manifest.pages["/"];
-        const source = JSON.parse(
-          (await artifact(manifest, home.file, "json")).toString(),
-        );
-        const data = {
-          version: manifest.version,
-          locale: explicitLocaleFromPath(prefix) ?? getSettings(db).siteLanguage,
-          notFound: true,
-          resources: { store: source.resources.store },
-          meta: {
-            path: prefix + url.pathname,
-            title: "",
-            description: "",
-            image: "",
-            canonical: base + prefix + url.pathname,
-            indexable: false,
-          },
-        };
-        data.meta.title = formatMessage("showcase", "common.error.pageNotFound", undefined, data.locale);
-        data.meta.description = formatMessage("showcase", "common.error.pageNotFoundDescription", undefined, data.locale);
-        const shell = await storefrontShell();
-        return reply
-          .code(404)
+          .header("Vary", "Accept-Encoding")
+          .header("X-Showcase-Version", manifest.version)
           .header("Cache-Control", "no-store")
           .type("text/html")
           .send(
-            withStoreIcon(shell, source.resources.store.logo)
-              .replace(/<html\b[^>]*>/i, `<html lang="${data.locale}">`)
-              .replace(
-                /<title>.*?<\/title>/s,
-                `<title>${escapeHtml(data.meta.title)}</title><meta name="robots" content="noindex,follow">`,
-              )
-              .replace(
-                '<div id="root"></div>',
-                `<div id="root">${render(market + prefix + url.pathname, data)}</div><script id="showcase-data" type="application/json">${safeJson(data)}</script>`,
-              ),
+            await artifact(manifest, page.file, "html", gzip).catch(
+              async (error) => {
+                app.log.error(error);
+                reply
+                  .code(503)
+                  .removeHeader("Content-Encoding")
+                  .header("Retry-After", "5");
+                return unavailablePage(prefix + url.pathname);
+              },
+            ),
           );
-      }
-      if (!page)
-        return reply
-          .code(404)
-          .type("text/html")
-          .send("<h1>Page not found</h1>");
-      const gzip =
-        manifest.encoding === "gzip" &&
-        /\bgzip\b/.test(request.headers["accept-encoding"] || "");
-      if (gzip) reply.header("Content-Encoding", "gzip");
-      return reply
-        .header("Vary", "Accept-Encoding")
-        .header("X-Showcase-Version", manifest.version)
-        .header("Cache-Control", "no-store")
-        .type("text/html")
-        .send(await artifact(manifest, page.file, "html", gzip).catch(async (error) => {
-          app.log.error(error);
-          reply.code(503).removeHeader("Content-Encoding").header("Retry-After", "5");
-          return unavailablePage(prefix + url.pathname);
-        }));
-    });
+      });
   }
 }

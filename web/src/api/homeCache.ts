@@ -83,11 +83,13 @@ export async function getHomeResource<T>(
   path: string,
   config: AxiosRequestConfig,
   cacheKey?: string,
-  onCached?: (value: T) => void
+  onCached?: (value: T) => void,
+  { refreshPublished = false } = {}
 ): Promise<T> {
   const published = staticData()
   if (
     published &&
+    !refreshPublished &&
     !networkDebug(path).bypassCache &&
     !config.skipShowcaseDebug
   ) {

@@ -464,6 +464,7 @@ export function TemplatesPage({
     }
     if (panel.item && editing?.id !== panel.item.id) openEdit(panel.item)
   }, [panel.mode, panel.item])
+  const titleChanged = !!editing && title.trim() !== editing.title
   const hasTemplateChanges =
     !!editing &&
     (editPublished !== (editing.status === 'listed') ||
@@ -473,7 +474,7 @@ export function TemplatesPage({
         : Math.round(Number(metadata.duration) * 1000)) !== editing.duration ||
       (metadata.clips === '' ? null : Number(metadata.clips)) !==
         editing.clips ||
-      title.trim() !== editing.title ||
+      titleChanged ||
       description.trim() !== editing.description ||
       JSON.stringify(tags) !== JSON.stringify(editing.tags) ||
       categoryId !==
@@ -499,6 +500,7 @@ export function TemplatesPage({
               ? { preview_file_id: null }
               : {}),
           title,
+          ...(titleChanged ? { slug: null } : {}),
           description,
           tags,
           duration:

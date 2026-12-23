@@ -16,6 +16,7 @@ The AWS identity you use needs permission to create and delete the stack's EC2, 
 | `AdminPassword` | Your initial admin password. Enter 8–128 printable ASCII characters without spaces, or leave it blank to generate a password in AWS Secrets Manager. |
 | `DomainName` | Optional lowercase DNS hostname such as `templates.example.com`. Enter the hostname only. Leave it blank to use the stack's public IP. |
 | `SiteLanguage` | Choose the storefront language for unprefixed URLs such as `/`. On a new store, `preserve` (the default) starts in English. The admin console is always in English. |
+| `GtmContainerId` | Google Tag Manager container for the public storefront. Leave blank to load the VN Template Store container (`GTM-P7H454DM`), enter your own `GTM-…` ID, or enter `disabled` to turn it off. |
 | `FileStorage` | The default `s3` stores uploads in a private S3 bucket and delivers them through CloudFront. Choose `ebs` to keep uploads on the instance disk. S3 requires an image version with S3 storage support. |
 | `ImageTag` | Container image version. Keep the version selected by the deployment link. |
 | `AmazonLinuxAmi` | Amazon Linux image. Keep the default for this deployment. |
@@ -36,6 +37,8 @@ The stack creates a `t3.small` EC2 instance, a 20 GiB encrypted `gp3` EBS disk, 
 Choose the storage mode when you create the stack. Keep the existing mode when updating a stack. To change modes, export your store data and plan a migration before creating a new stack. Changing the parameter does not move existing files.
 
 ## Upgrade the store
+
+For an existing deployment, set `GTM_CONTAINER_ID` in `/opt/vn-template-store/store.env` on its EC2 instance before running **Upgrade on AWS** to a version that supports Google Tag Manager. You can set a different ID for each storefront. The upgrade reads this file when it creates the new container. Use `disabled` or leave the variable unset to turn it off. This setting does not require a stack update.
 
 The store keeps the storefront language saved in its database. If you update an existing CloudFormation stack and see the new `SiteLanguage` parameter, leave it at `preserve`. The parameter only sets the language when the store database is first initialized.
 
@@ -86,6 +89,6 @@ If deletion returns `DELETE_FAILED`, check **Events** for the resource that bloc
 
 [stacks]: https://us-west-2.console.aws.amazon.com/cloudformation/home?region=us-west-2#/stacks
 [delete-guide]: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cfn-console-delete-stack.html
-[deploy]: https://us-west-2.console.aws.amazon.com/cloudformation/home?region=us-west-2#/stacks/create/review?templateURL=https%3A%2F%2Fvn-template-store-deploy.s3.us-west-2.amazonaws.com%2Freleases%2Fmanaged%2Fdff0606cf0de78932c200f855d9d0fc0a6555489a397f421c6066ea192541067%2Ftemplate.yaml&stackName=vn-template-store-trial
-[template]: https://vn-template-store-deploy.s3.us-west-2.amazonaws.com/releases/managed/dff0606cf0de78932c200f855d9d0fc0a6555489a397f421c6066ea192541067/template.yaml
+[deploy]: https://us-west-2.console.aws.amazon.com/cloudformation/home?region=us-west-2#/stacks/create/review?templateURL=https%3A%2F%2Fvn-template-store-deploy.s3.us-west-2.amazonaws.com%2Freleases%2Fmanaged%2F11b4e93686552ef295e2a39f30c9aa2aa48aa47405f280a0e08c9d01f61c6156%2Ftemplate.yaml&stackName=vn-template-store-trial
+[template]: https://vn-template-store-deploy.s3.us-west-2.amazonaws.com/releases/managed/11b4e93686552ef295e2a39f30c9aa2aa48aa47405f280a0e08c9d01f61c6156/template.yaml
 [release-manifest]: https://vn-template-store-deploy.s3.us-west-2.amazonaws.com/releases/release.json

@@ -13,9 +13,9 @@ test("Showcase searches stay out of URLs and retain their page scope", async ({
   await expect(page).toHaveURL(
     (url) => url.pathname === "/" && !url.searchParams.has("q"),
   );
-  await page
-    .getByRole("button", { name: "Clear Filters", exact: true })
-    .click();
+  await page.getByRole("button", { name: "Clear Search", exact: true }).click();
+  await expect(search).toHaveValue("");
+  await expect(page.locator(".showcase-card").first()).toBeVisible();
   await search.fill("Journey 01");
   await search.press("Enter");
   await expect(page.locator(".showcase-title")).toHaveText(["Journey 01"]);
@@ -31,8 +31,7 @@ test("Showcase searches stay out of URLs and retain their page scope", async ({
   await search.press("Enter");
   await expect(page.locator(".collection-card")).toHaveCount(1);
   await expect(page).toHaveURL(
-    (url) =>
-      url.pathname === "/collections" && !url.searchParams.has("q"),
+    (url) => url.pathname === "/collections" && !url.searchParams.has("q"),
   );
   await search.fill("does-not-exist");
   await search.press("Enter");
@@ -123,14 +122,16 @@ test("Showcase shares the cached store name across pages", async ({
 }) => {
   const storeName = "Test Template Store";
   let requests = 0;
+  let storeUnavailable = false;
   await page.route("**/api/public/store", (route) => {
     requests++;
-    return requests === 1
-      ? route.fulfill({ json: { store_name: storeName } })
-      : route.fulfill({ status: 503 });
+    return storeUnavailable
+      ? route.fulfill({ status: 503 })
+      : route.fulfill({ json: { store_name: storeName, site_language: "en" } });
   });
   await page.goto("/");
   await expect(page).toHaveTitle(storeName);
+  const initialRequests = requests;
   await page.getByRole("link", { name: "View All", exact: true }).click();
   await expect(page).toHaveURL(/\/collections$/);
   await page
@@ -143,13 +144,15 @@ test("Showcase shares the cached store name across pages", async ({
   await expect(
     page.locator("header").getByText(storeName, { exact: true }),
   ).toBeVisible();
-  expect(requests).toBe(1);
+  expect(requests).toBe(initialRequests);
 
+  storeUnavailable = true;
   await page.reload();
   await expect(
     page.locator("header").getByText(storeName, { exact: true }),
   ).toBeVisible();
-  await expect.poll(() => requests).toBe(2);
+  await expect.poll(() => requests).toBeGreaterThan(initialRequests);
+  await expect(page).toHaveTitle(new RegExp(` - ${storeName}$`));
 });
 
 test("opening a collection keeps homepage templates out of its loading state", async ({
@@ -240,9 +243,7 @@ test("name-only collection entry uses one row of template skeletons", async ({
     await route.continue();
   });
   try {
-    await page.goto(
-      `/collection/${encodeURIComponent(data.travel.name)}`,
-    );
+    await page.goto(`/collection/${encodeURIComponent(data.travel.name)}`);
     await expect(
       page.getByRole("status", { name: "Loading templates", exact: true }),
     ).toBeVisible();
@@ -330,9 +331,20 @@ test("named collection shows its URL title during errors and survives template r
   await page.getByRole("button", { name: "Try Again" }).click();
   await page.locator(".showcase-card a").first().click();
   await expect(page).toHaveURL(/\/template\/[^/]+\/\d+$/);
+  const templateTitle = await page
+    .getByRole("dialog")
+    .getByRole("heading")
+    .first()
+    .innerText();
   await page.reload();
-  await expect(page.getByRole("dialog")).toBeVisible();
-  await page.getByRole("button", { name: "Close template details" }).click();
+  await expect(page.locator(".showcase-standalone h1")).toHaveText(
+    templateTitle,
+  );
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await page
+    .getByLabel("Breadcrumb")
+    .getByRole("link", { name, exact: true })
+    .click();
   await expect(page).toHaveURL(/\/collection\/[^/?]+$/);
   await expect(page.locator(".showcase-card").first()).toBeVisible();
 });
@@ -340,11 +352,11 @@ test("named collection shows its URL title during errors and survives template r
 test("legacy collection and template links preserve context through redirects and refresh", async ({
   page,
   data,
+  request,
 }) => {
   await page.goto("/collections?q=Daily");
   await expect(page).toHaveURL(
-    (url) =>
-      url.pathname === "/collections" && !url.searchParams.has("q"),
+    (url) => url.pathname === "/collections" && !url.searchParams.has("q"),
   );
   await expect(
     page.getByRole("searchbox", { name: "Search collections" }),
@@ -352,8 +364,7 @@ test("legacy collection and template links preserve context through redirects an
   await page.goto(`/collections/${data.daily.id}?q=Journey&category_id=1`);
   await expect(page).toHaveURL(
     (url) =>
-      url.pathname.startsWith("/collection/") &&
-      !url.searchParams.has("q"),
+      url.pathname.startsWith("/collection/") && !url.searchParams.has("q"),
   );
   await expect(page.locator(".showcase-card")).toHaveCount(6);
   await page.reload();
@@ -367,15 +378,24 @@ test("legacy collection and template links preserve context through redirects an
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await page.goForward();
   await expect(page.getByRole("dialog")).toBeVisible();
-  await page.goto(`/template/31?collection_id=${data.daily.id}&q=Journey`);
+  const legacyPath = `/template/31?collection_id=${data.daily.id}&q=Journey`;
+  const redirect = await request.get(apiURL + legacyPath, { maxRedirects: 0 });
+  expect(redirect.status()).toBe(301);
+  const target = new URL(redirect.headers().location, apiURL);
+  expect(target.pathname).toBe("/template/journey-31/31");
+  expect(target.searchParams.get("collection_id")).toBe(String(data.daily.id));
+  await page.goto(legacyPath);
   await expect(page).toHaveURL(/\/template\/journey-31\/31$/);
+  await expect(page.locator(".showcase-standalone h1")).toHaveText(
+    "Journey 31",
+  );
   await page
-    .getByRole("button", { name: "Close template details", exact: true })
+    .getByLabel("Breadcrumb")
+    .getByRole("link", { name: data.daily.name, exact: true })
     .click();
   await expect(page).toHaveURL(
     (url) =>
-      url.pathname.startsWith("/collection/") &&
-      !url.searchParams.has("q"),
+      url.pathname.startsWith("/collection/") && !url.searchParams.has("q"),
   );
 });
 
@@ -384,9 +404,7 @@ test("Fastify redirects legacy public entries and returns real missing statuses"
   data,
 }) => {
   expect(
-    (
-      await request.get(apiURL + "/collections", { maxRedirects: 0 })
-    ).status(),
+    (await request.get(apiURL + "/collections", { maxRedirects: 0 })).status(),
   ).toBe(200);
   for (const path of [
     "/templates/collections",

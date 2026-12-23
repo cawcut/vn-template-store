@@ -1,21 +1,24 @@
 import { useEffect } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
-import { isShowcasePath } from '../../../../../src/showcase-routes'
 import type { TemplateDetail } from '../../../api/showcase'
 import {
   collectionPath,
+  isShowcasePath,
+  matchesTemplateDetailPath,
   namedCollectionPath,
   tagPath,
 } from '../../../../../src/showcase-routes'
 
 export function useTemplateDetailNavigation(
   detail: TemplateDetail | undefined,
-  admin: boolean
+  admin: boolean,
+  legacyPath: boolean
 ) {
   const location = useLocation()
   const navigate = useNavigate()
   useEffect(() => {
     if (admin || !detail?.path) return
+    if (!legacyPath && !matchesTemplateDetailPath(location.pathname, detail.path)) return
     const params = new URLSearchParams(location.search)
     const legacyKeys = [
       'collection_name',
@@ -57,6 +60,7 @@ export function useTemplateDetailNavigation(
   }, [
     admin,
     detail?.path,
+    legacyPath,
     location.hash,
     location.pathname,
     location.search,

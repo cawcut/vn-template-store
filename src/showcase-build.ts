@@ -5,7 +5,7 @@ import type { Config } from "./config.js";
 export function showcaseBuildHash(
   shell: string | Buffer,
   renderer: Buffer,
-  config: Pick<Config, "publicUrl" | "fileBaseUrl" | "showcasePublicUrl">,
+  config: Pick<Config, "publicUrl" | "fileBaseUrl" | "showcasePublicUrl" | "gtmContainerId">,
 ) {
   return createHash("sha256")
     .update(shell)
@@ -15,6 +15,7 @@ export function showcaseBuildHash(
         publicUrl: config.publicUrl,
         fileBaseUrl: config.fileBaseUrl,
         showcasePublicUrl: config.showcasePublicUrl,
+        gtmContainerId: config.gtmContainerId,
       }),
     )
     .digest("hex");
@@ -25,6 +26,15 @@ export function withAssetBase(shell: string, market = "") {
   return /<base\b[^>]*>/i.test(shell)
     ? shell.replace(/<base\b[^>]*>/i, base)
     : shell.replace("<head>", "<head>" + base);
+}
+
+export function withStoreAnalytics(shell: string, containerId?: string) {
+  if (!containerId) return shell;
+  const script = `<script>window.dataLayer = window.dataLayer || [];
+function gtag(){window.dataLayer.push(arguments);}
+gtag('js', new Date());</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(containerId)}"></script>`;
+  return shell.replace("<head>", () => "<head>\n" + script + "\n");
 }
 
 /** Preserve the bundled fallback when no custom identity is configured. */

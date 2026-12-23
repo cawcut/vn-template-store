@@ -7,6 +7,8 @@ import path from "node:path";
 import { stableSlug, escapeHtml, safeJson } from "../src/showcase-paths.js";
 import { SearchCache } from "../src/search-cache.js";
 import { presentationSchema } from "../src/showcase-presentation.js";
+import { loadConfig } from "../src/config.js";
+import { existsSync } from "node:fs";
 
 test("stable slugs survive renaming and avoid collisions", () => {
   const folder = mkdtempSync(path.join(tmpdir(), "showcase-slugs-"));
@@ -33,6 +35,68 @@ test("HTML and embedded JSON escape script termination", () => {
   const serialized = safeJson(data);
   assert.ok(!serialized.includes("<"));
   assert.deepEqual(JSON.parse(serialized), data);
+});
+
+test("storefront analytics configuration accepts a GTM container ID or disables tracking", () => {
+  assert.equal(loadConfig({}).gtmContainerId, undefined);
+  assert.equal(loadConfig({ GTM_CONTAINER_ID: "disabled" }).gtmContainerId, undefined);
+  assert.equal(loadConfig({ GTM_CONTAINER_ID: " GTM-EXAMPLE " }).gtmContainerId, "GTM-EXAMPLE");
+  for (const invalid of ["G-EXAMPLE", "GTM-X&extra=1", "GTM-", "</script>"]) {
+    assert.throws(() => loadConfig({ GTM_CONTAINER_ID: invalid }), /GTM_CONTAINER_ID/);
+  }
+});
+
+test("changing the GTM setting regenerates storefront HTML and leaves Admin untagged", async (t) => {
+  if (!existsSync("web/dist-ssr/entry-server.js")) {
+    t.skip("Build the web SSR bundle before production artifact integration tests.");
+    return;
+  }
+  const { buildServer } = await import("../src/server.js");
+  const folder = mkdtempSync(path.join(tmpdir(), "showcase-analytics-"));
+  const env = {
+    DATA_DIR: folder,
+    PUBLIC_URL: "https://store.example.test",
+    SHOWCASE_PUBLIC_URL: "https://templates.example.test/kr",
+  };
+  const host = "https://www.googletagmanager.com/gtm.js";
+  const versions = new Set<string>();
+  try {
+    for (const containerId of ["GTM-EXAMPLE", "GTM-OTHER", "disabled"]) {
+      const app = await buildServer({
+        env: { ...env, GTM_CONTAINER_ID: containerId },
+        logger: false,
+      });
+      try {
+        const home = await app.inject("/kr/");
+        assert.equal(home.statusCode, 200);
+        const version = home.headers["x-showcase-version"];
+        assert.equal(typeof version, "string");
+        versions.add(String(version));
+        const search = await app.inject("/kr/search?q=example");
+        assert.equal(search.statusCode, 200);
+        for (const page of [home, search]) {
+          if (containerId === "disabled") {
+            assert.ok(!page.body.includes(host));
+          } else {
+            assert.equal(page.body.split(host).length, 2);
+            assert.ok(page.body.includes(`${host}?id=${containerId}`));
+            assert.ok(page.body.indexOf("window.dataLayer") < page.body.indexOf(host));
+          }
+        }
+        const login = await app.inject("/login");
+        assert.equal(login.statusCode, 200);
+        assert.ok(!login.body.includes(host));
+        const admin = await app.inject("/admin");
+        assert.equal(admin.statusCode, 200);
+        assert.ok(!admin.body.includes(host));
+      } finally {
+        await app.close();
+      }
+    }
+    assert.equal(versions.size, 3);
+  } finally {
+    rmSync(folder, { recursive: true, force: true });
+  }
 });
 test("search cache avoids repeat loads, expires and bounds entries", () => {
   let time = 0,

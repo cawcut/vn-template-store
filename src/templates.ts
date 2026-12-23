@@ -56,6 +56,7 @@ export interface TemplateRow {
   pixel_height: number | null;
   version: number;
   raw_param: string;
+  slug: string | null;
   status: 'listed' | 'unlisted';
   created_at: string;
   updated_at: string;
@@ -73,7 +74,8 @@ function selectTemplates(extra = '', joins = ''): string {
          t.duration, t.clips, t.pixel_width, t.pixel_height, t.version, t.raw_param, t.status,
          t.created_at, t.updated_at,
          vnt.path AS vnt_path, ai_zip.path AS ai_zip_path, cover.path AS cover_path, preview.path AS preview_path,
-         c.name AS category_name${extra}
+         c.name AS category_name,
+         (SELECT slug FROM showcase_slug WHERE kind = 'template' AND resource_key = CAST(t.id AS TEXT)) AS slug${extra}
   FROM template t
   LEFT JOIN category c ON c.id = t.category_id AND c.deleted_at IS NULL
   LEFT JOIN file vnt ON vnt.id = t.vnt_file_id

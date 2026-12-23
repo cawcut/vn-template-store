@@ -1,10 +1,6 @@
 import type Database from "better-sqlite3";
-export const slugify = (value: string) =>
-  value
-    .normalize("NFKC")
-    .toLowerCase()
-    .replace(/[^\p{L}\p{N}]+/gu, "-")
-    .replace(/^-|-$/g, "") || "template";
+import { slugify } from "./showcase-routes.js";
+
 export function stableSlug(
   db: Database.Database,
   kind: string,
@@ -22,17 +18,7 @@ export function stableSlug(
     .transaction(() => {
       const existing = read();
       if (existing) return existing.slug;
-      const base = slugify(title);
-      let candidate = base;
-      let attempt = 0;
-      while (
-        db
-          .prepare("SELECT 1 FROM showcase_slug WHERE kind=? AND slug=?")
-          .get(kind, candidate)
-      ) {
-        candidate = `${base}-${slugify(String(key))}${attempt ? `-${attempt}` : ""}`;
-        attempt++;
-      }
+      const candidate = availableSlug(db, kind, key, title);
       db.prepare(
         "INSERT INTO showcase_slug(kind,resource_key,slug) VALUES(?,?,?)",
       ).run(kind, String(key), candidate);
@@ -40,6 +26,21 @@ export function stableSlug(
     })
     .immediate();
 }
+export function slugInUse(db: Database.Database, kind: string, key: string | number, slug: string) {
+  return Boolean(db.prepare(
+    "SELECT 1 FROM showcase_slug WHERE kind=? AND slug=? AND resource_key<>?",
+  ).get(kind, slug, String(key)));
+}
+
+export function availableSlug(db: Database.Database, kind: string, key: string | number, title: string) {
+  const base = slugify(title);
+  let candidate = base;
+  for (let attempt = 0; slugInUse(db, kind, key, candidate); attempt++) {
+    candidate = `${base}-${slugify(String(key))}${attempt ? `-${attempt}` : ""}`;
+  }
+  return candidate;
+}
+
 export const detailPath = (id: number, slug: string) =>
   `/template/${encodeURIComponent(slug)}/${id}`;
 export const escapeHtml = (value: unknown) =>

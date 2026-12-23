@@ -2,8 +2,7 @@ import type { StoreProfile } from '../../../api/showcase'
 import { updateSiteLanguage } from '../../../api/siteLanguage'
 import { useEffect, useState } from 'react'
 import { staticResource } from '../../../api/staticData'
-import { getCachedHomeResource } from '../../../api/homeCache'
-import { publicApi } from '../../../api/showcase'
+import { getCachedHomeResource, getHomeResource } from '../../../api/homeCache'
 
 import { SHOWCASE_REQUEST_TIMEOUT_MS } from '../../../api/networkError'
 
@@ -16,16 +15,24 @@ export function useStoreProfile() {
   )
   useEffect(() => {
     const controller = new AbortController()
-    void publicApi
-      .get<StoreProfile>('store', {
+    const published = staticResource<StoreProfile>('store')
+    void getHomeResource<StoreProfile>(
+      'store',
+      {
         signal: controller.signal,
         timeout: SHOWCASE_REQUEST_TIMEOUT_MS,
         silentNetworkError: true,
-      })
-      .then((response) => {
+      },
+      'store',
+      (cached) => {
+        if (!published && !controller.signal.aborted) setData(cached)
+      },
+      { refreshPublished: true }
+    )
+      .then((profile) => {
         if (!controller.signal.aborted) {
-          setData(response.data)
-          updateSiteLanguage(response.data.site_language)
+          setData(profile)
+          updateSiteLanguage(profile.site_language)
         }
       })
       .catch(() => {

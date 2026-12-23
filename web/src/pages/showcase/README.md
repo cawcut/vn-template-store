@@ -32,3 +32,5 @@ Public template loading is the default. Admin preview injects its authenticated 
 - SSR, published snapshots and client initialization share route, cache-key and paging rules. Keep no-JavaScript rendering and real HTTP 404 responses when changing routes.
 - Keep the existing cover/video transition behavior, dialog focus restoration and mobile fixed Open in VN action. See `.vscode/docs/AGENT.md` and `.vscode/docs/showcase-static.md` for interaction requirements.
 - `styles/index.css` preserves the base/header/footer/list/preview cascade. Verify desktop, tablet and phone layouts when moving selectors between owners.
+
+Template detail URLs use `/template/:slug/:id`. Share links use `/template/:id` and retain explicit locale/market prefixes. The server redirects short links and legacy `/detail/...` URLs to the canonical detail URL; the client resolves short links before rendering standalone details. Snapshot paths and canonical metadata use the same route policy.

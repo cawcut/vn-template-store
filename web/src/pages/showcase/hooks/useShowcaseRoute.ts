@@ -128,7 +128,7 @@ export function useShowcaseRoute() {
     templates: '/',
     collections: collectionsPath,
   })
-  const detail = location.pathname.startsWith('/detail/')
+  const detail = location.pathname.startsWith('/template/')
   const scope = ['/about', '/how-to-use'].includes(location.pathname)
     ? location.pathname
     : directory

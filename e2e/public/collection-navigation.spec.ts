@@ -289,7 +289,7 @@ test("collection presentation and navigation follow the template hierarchy", asy
   ).toHaveAttribute("href", "/");
   await expect(page.locator(".showcase-card a").first()).toHaveAttribute(
     "href",
-    /^\/detail\/[^/]+\/\d+$/,
+    /^\/template\/[^/]+\/\d+$/,
   );
   await breadcrumb
     .getByRole("link", { name: "Templates", exact: true })
@@ -329,7 +329,7 @@ test("named collection shows its URL title during errors and survives template r
   await expect(page.getByRole("heading", { name, exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Try Again" }).click();
   await page.locator(".showcase-card a").first().click();
-  await expect(page).toHaveURL(/\/detail\/[^/]+\/\d+$/);
+  await expect(page).toHaveURL(/\/template\/[^/]+\/\d+$/);
   await page.reload();
   await expect(page.getByRole("dialog")).toBeVisible();
   await page.getByRole("button", { name: "Close template details" }).click();
@@ -361,14 +361,14 @@ test("legacy collection and template links preserve context through redirects an
     page.getByRole("heading", { name: data.daily.name, exact: true }),
   ).toBeVisible();
   await page.locator(".showcase-card a").first().click();
-  await expect(page).toHaveURL(/\/detail\/[^/]+\/\d+$/);
+  await expect(page).toHaveURL(/\/template\/[^/]+\/\d+$/);
   await expect(page.getByRole("dialog")).toBeVisible();
   await page.goBack();
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await page.goForward();
   await expect(page.getByRole("dialog")).toBeVisible();
   await page.goto(`/template/31?collection_id=${data.daily.id}&q=Journey`);
-  await expect(page).toHaveURL(/\/detail\/journey-31\/31$/);
+  await expect(page).toHaveURL(/\/template\/journey-31\/31$/);
   await page
     .getByRole("button", { name: "Close template details", exact: true })
     .click();
@@ -392,7 +392,7 @@ test("Fastify redirects legacy public entries and returns real missing statuses"
     "/templates/collections",
     `/templates/collection/${data.daily.id}`,
     "/templates/hot-key/journey",
-    "/templates/detail/1",
+    "/templates/template/1",
     `/collections/${data.daily.id}`,
     "/template/1",
   ]) {
@@ -405,7 +405,7 @@ test("Fastify redirects legacy public entries and returns real missing statuses"
   for (const path of [
     "/unknown-collection-page",
     "/collection/missing",
-    "/detail/missing/999999",
+    "/template/missing/999999",
   ]) {
     expect((await request.get(apiURL + path)).status(), path).toBe(404);
   }

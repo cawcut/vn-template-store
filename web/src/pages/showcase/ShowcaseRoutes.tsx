@@ -58,7 +58,7 @@ function PublicTemplateDetail() {
     context.collection.data ||
     params.has('collection_name') ||
     params.has('collection_id')
-  const detail = Boolean(useMatch('/detail/:templateSlug/:templateId'))
+  const detail = Boolean(useMatch('/template/:templateSlug/:templateId'))
   if (!detail && !collection && !tagName && params.get('tag')) {
     const next = new URLSearchParams(params)
     const tag = next.get('tag')!
@@ -130,10 +130,14 @@ export function ShowcaseRoutes() {
           element={<PublicTemplateDetail />}
         />
         <Route
-          path="/detail/:templateSlug/:templateId"
+          path="/template/:templateSlug/:templateId"
           element={<PublicTemplateDetail />}
         />
       </Route>
+      <Route
+        path="/detail/:templateSlug/:templateId"
+        element={<LegacyPublicRoute />}
+      />
       <Route path="/detail/:templateId" element={<LegacyTemplateRoute />} />
       <Route path="/templates/*" element={<LegacyPublicRoute />} />
       <Route

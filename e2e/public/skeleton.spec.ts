@@ -83,7 +83,7 @@ test("template detail preserves its tag, copy, and QR skeleton dimensions", asyn
     await route.continue();
   });
   try {
-    await page.goto("/detail/36");
+    await page.goto("/template/36");
     const skeleton = page.getByRole("status", {
       name: "Loading template details",
       exact: true,

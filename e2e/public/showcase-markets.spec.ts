@@ -126,7 +126,7 @@ test('a shared host keeps storefront content, routes and assets scoped to the ma
     await expect(page.locator('.showcase-card a').first()).toContainText('Korea Journey');
     await page.locator('.showcase-card a').first().click();
     await expect(page.getByRole('dialog')).toBeVisible();
-    await expect(page).toHaveURL(shared + '/kr/detail/korea-journey/1');
+    await expect(page).toHaveURL(shared + '/kr/template/korea-journey/1');
     await expect(page.getByRole('dialog').locator('a[href^="VN:"]')).toHaveAttribute(
       'href', /&host=kr\.origin\.test$/
     );
@@ -135,7 +135,7 @@ test('a shared host keeps storefront content, routes and assets scoped to the ma
     await page.locator('.showcase-locale-pill button').click();
     await page.getByRole('option', { name: '日本語', exact: true }).click();
     await page.locator('.showcase-card a').first().click();
-    await expect(page).toHaveURL(shared + '/kr/ja/detail/korea-journey/1');
+    await expect(page).toHaveURL(shared + '/kr/ja/template/korea-journey/1');
     await expect(page.getByRole('dialog')).toHaveAccessibleName('Korea Journey');
     await page.reload();
     await expect(page.getByRole('dialog')).toHaveAccessibleName('Korea Journey');
@@ -143,7 +143,7 @@ test('a shared host keeps storefront content, routes and assets scoped to the ma
     await page.locator('.showcase-locale-pill button').click();
     await page.getByRole('option', { name: /한국어/ }).click();
     await page.locator('.showcase-card a').first().click();
-    await expect(page).toHaveURL(shared + '/kr/detail/korea-journey/1');
+    await expect(page).toHaveURL(shared + '/kr/template/korea-journey/1');
 
     expect(requests.some((url) => url.startsWith('/jp/assets/'))).toBeTruthy();
     expect(requests.some((url) => url.startsWith('/kr/assets/'))).toBeTruthy();

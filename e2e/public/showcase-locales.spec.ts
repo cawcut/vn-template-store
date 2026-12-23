@@ -30,7 +30,7 @@ test("all locales publish translated static HTML and keep localized navigation",
     await page.locator(".showcase-card a").first().click();
     await expect(page.getByRole("dialog")).toBeVisible();
     expect(new URL(page.url()).pathname).toMatch(
-      new RegExp("^" + prefix + "/detail/"),
+      new RegExp("^" + prefix + "/template/"),
     );
     await page.reload();
     await expect(page.getByRole("dialog")).toBeVisible();

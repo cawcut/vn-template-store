@@ -519,7 +519,7 @@ export async function registerShowcaseStatic(
         (requireCurrentSiteLanguage && !usesCurrentSiteLanguage())
       )
         return reply.code(503).send({ error: "publish_pending" });
-      if (requestedPath.includes("/detail/")) {
+      if (requestedPath.includes("/template/") || requestedPath.includes("/detail/")) {
         const id = Number(requestedPath.split("/").at(-1));
         if (!Number.isSafeInteger(id) || !getListedTemplateById(db, id))
           return reply
@@ -604,7 +604,7 @@ export async function registerShowcaseStatic(
       url.pathname = pathname;
       const redirect = (target: string) => reply.redirect(prefix + target + url.search, 301);
 
-      if (pathname.startsWith("/detail/")) {
+      if (pathname.startsWith("/template/")) {
         const id = Number(pathname.split("/").at(-1));
         const row = Number.isSafeInteger(id) ? getListedTemplateById(db, id) : undefined;
         if (!row)

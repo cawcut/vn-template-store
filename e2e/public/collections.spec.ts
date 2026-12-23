@@ -238,7 +238,7 @@ test("numbered pagination and preview retain focus, page and collection context"
     .evaluate((element) => element.scrollTop);
   await card.click();
   await expect(page.getByRole("dialog")).toBeVisible();
-  await expect(page).toHaveURL(/\/detail\/[^/]+\/\d+$/);
+  await expect(page).toHaveURL(/\/template\/[^/]+\/\d+$/);
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await expect(page).toHaveURL(/\/collection\/[^/]+\/page\/2$/);

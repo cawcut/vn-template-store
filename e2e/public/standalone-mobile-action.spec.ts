@@ -5,7 +5,7 @@ for (const width of [390, 768]) {
     page,
   }) => {
     await page.setViewportSize({ width, height: 844 });
-    await page.goto("/detail/journey-01/1");
+    await page.goto("/template/journey-01/1");
     const panel = page.locator(".showcase-standalone-panel");
     const bar = page.locator(".showcase-standalone-mobile-action");
     const button = page.getByRole("link", { name: "Open in VN", exact: true });
@@ -55,7 +55,7 @@ for (const width of [390, 768]) {
 test("desktop detail retains its panel and hides the fixed action", async ({
   page,
 }) => {
-  await page.goto("/detail/journey-01/1");
+  await page.goto("/template/journey-01/1");
   await expect(page.locator(".showcase-standalone h1")).toBeVisible();
   await expect(page.locator(".showcase-standalone-panel")).toHaveCSS(
     "border-top-width",
@@ -73,7 +73,7 @@ test.describe("embedded mobile browser", () => {
     page,
   }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto("/detail/journey-01/1");
+    await page.goto("/template/journey-01/1");
     const button = page.getByRole("link", { name: "Open in VN", exact: true });
     await expect(button).toBeVisible();
     await page.locator(".showcase-scroll").evaluate((viewport) => {

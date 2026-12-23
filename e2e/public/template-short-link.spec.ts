@@ -13,10 +13,35 @@ for (const prefix of ["", "/zh-CN"]) {
     });
     expect(response.status()).toBe(301);
     expect(response.headers().location).toMatch(
-      new RegExp(`^${prefix}/detail/[^/]+/33$`),
+      new RegExp(`^${prefix}/template/[^/]+/33$`),
     );
+    const canonical = response.headers().location;
+    const legacy = await request.get(`${apiURL}${prefix}/detail/old-title/33`, {
+      maxRedirects: 0,
+    });
+    expect(legacy.status()).toBe(301);
+    expect(legacy.headers().location).toBe(canonical);
+    const html = await request.get(apiURL + canonical);
+    expect(html.status()).toBe(200);
+    expect(await html.text()).toContain("showcase-standalone-panel");
+    expect(await html.text()).toContain("showcase-data");
+    const plainContext = await page
+      .context()
+      .browser()!
+      .newContext({ javaScriptEnabled: false });
+    const plain = await plainContext.newPage();
+    try {
+      await plain.goto(apiURL + canonical, { waitUntil: "domcontentloaded" });
+      await expect(plain.locator(".showcase-standalone-panel")).toBeVisible();
+      await expect(plain.locator('link[rel="canonical"]')).toHaveAttribute(
+        "href",
+        new RegExp(`${prefix}/template/[^/]+/33$`),
+      );
+    } finally {
+      await plainContext.close();
+    }
     await page.goto(`${prefix}/template/33`);
-    await expect(page).toHaveURL(new RegExp(`${prefix}/detail/[^/]+/33$`));
+    await expect(page).toHaveURL(new RegExp(`${prefix}/template/[^/]+/33$`));
     await expect(page.locator(".showcase-standalone-panel")).toBeVisible();
     await expect(page.locator(".showcase-overlay")).toHaveCount(0);
     await page

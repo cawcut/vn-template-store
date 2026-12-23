@@ -71,7 +71,7 @@ for (const width of [1440, 390]) {
 test('published page types expose consistent metadata without JavaScript', async ({ browser, request, data }) => {
   const categories = await (await request.get(apiURL + '/api/public/categories')).json();
   const collection = await (await request.get(apiURL + `/api/public/collections/${data.travel.id}`)).json();
-  const routes = ['/', '/collections', `/category/${categories.items[0].slug}`, '/tag/capacity', '/tag/capacity/page/4', `/collection/${collection.slug}`, `/collection/${collection.slug}/page/2`, '/detail/journey-36/36'];
+  const routes = ['/', '/collections', `/category/${categories.items[0].slug}`, '/tag/capacity', '/tag/capacity/page/4', `/collection/${collection.slug}`, `/collection/${collection.slug}/page/2`, '/template/journey-36/36'];
   const context = await browser.newContext({ javaScriptEnabled: false });
   try {
     const page = await context.newPage();

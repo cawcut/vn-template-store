@@ -30,7 +30,7 @@ test("shared preview uses the authenticated loader for unlisted Admin templates"
       .click();
     await expect(dialog).toHaveCount(0);
     await expect(page).toHaveURL(/\/admin\/templates$/);
-    await page.goto("/detail/journey-33/33");
+    await page.goto("/template/journey-33/33");
     await expect(page.locator(".showcase-not-found h1")).toHaveText(
       "Template Not Found",
     );

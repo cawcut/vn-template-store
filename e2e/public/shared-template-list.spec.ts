@@ -33,7 +33,7 @@ for (const width of [1440, 390]) {
       });
     });
     try {
-      await page.goto("/detail/journey-33/33");
+      await page.goto("/template/journey-33/33");
       const related = page.locator(".showcase-related");
       await expect(
         related.getByRole("status", { name: "Loading templates", exact: true }),

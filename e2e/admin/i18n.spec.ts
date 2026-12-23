@@ -76,7 +76,7 @@ test("a Japanese storefront uses unprefixed routes for its default language and 
     await page.goto(origin + "/?source=market");
     await expect(page).toHaveURL(origin + "/?source=market");
     await expect(page.locator("html")).toHaveAttribute("lang", "ja");
-    const detailPath = `/detail/journey/${templateId}`;
+    const detailPath = `/template/journey/${templateId}`;
     const suffix = "?source=market#preview";
     for (const [route, menu] of [
       ["/", ".showcase-locale-pill"],

@@ -95,7 +95,7 @@ export function TemplateBrowser({
   const pageHref = (page: number) =>
     showcasePagePath(pageBase, page) + location.search
   const nextPage = useRef<HTMLButtonElement>(null)
-  const detailOpen = Boolean(useMatch('/detail/:templateSlug/:templateId'))
+  const detailOpen = Boolean(useMatch('/template/:templateSlug/:templateId'))
   const [params, setParams] = useSearchParams()
   const categoriesResource = useCategories(!topic)
   const categories = categoriesResource.data?.items ?? []

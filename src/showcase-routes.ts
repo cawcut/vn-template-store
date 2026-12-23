@@ -18,12 +18,12 @@ export function isShowcasePath(path: string): boolean {
 
 export function legacyShowcasePath(pathname: string): string {
   const numeric = pathname.match(/^\/templates\/(\d+)\/?$/);
-  if (numeric) return "/detail/" + numeric[1];
+  if (numeric) return "/template/" + numeric[1];
   const path = pathname.replace(/^\/templates(?=\/|$)/, "") || "/";
   return path
     .replace(/^\/collections\/(?=[^/])/, "/collection/")
     .replace(/^\/hot-key\//, "/tag/")
-    .replace(/^\/template\//, "/detail/");
+    .replace(/^\/detail\//, "/template/");
 }
 
 export function withoutLegacyShowcasePrefix(pathname: string): string {
@@ -85,7 +85,7 @@ export function templatePath(id: string | number, title = "template") {
       .toLowerCase()
       .replace(/[^\p{L}\p{N}]+/gu, "-")
       .replace(/^-|-$/g, "") || "template";
-  return `/detail/${encodeURIComponent(slug)}/${encodeURIComponent(id)}`;
+  return `/template/${encodeURIComponent(slug)}/${encodeURIComponent(id)}`;
 }
 
 export const tagPath = (tag: string) =>

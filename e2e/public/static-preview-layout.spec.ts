@@ -10,7 +10,7 @@ for (const width of [1440, 390]) {
   }) => {
     void data;
     test.setTimeout(90000);
-    const path = "/detail/journey-36/36";
+    const path = "/template/journey-36/36";
     const context = await browser.newContext({
       javaScriptEnabled: false,
       viewport: { width, height: 1000 },

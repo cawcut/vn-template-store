@@ -151,6 +151,12 @@ test('admin search matches all pages, respects status, and treats wildcard chara
     assert.equal(response.statusCode, 200);
     return response.json();
   });
+  const byId = await search(`q=${first.id}`);
+  assert.equal(byId.total, 1);
+  assert.deepEqual(byId.items.map((item: { id: number }) => item.id), [first.id]);
+  assert.equal((await search(`q=${first.id}&status=listed`)).total, 0);
+  assert.equal((await search(`q=%20${first.id}%20&status=unlisted`)).total, 1);
+  assert.equal((await search('q=999999999')).total, 0);
   const page = await search('q=ALPHA&page_size=1&page=2');
   assert.equal(page.total, 2);
   assert.deepEqual(page.items.map((item: { id: number }) => item.id), [first.id]);

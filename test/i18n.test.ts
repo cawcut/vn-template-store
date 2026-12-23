@@ -314,8 +314,7 @@ test("Showcase locale catalogs match English keys and parse ICU messages", async
   }
 });
 
-// Exact copy approved in reopened CAWP-30637, CAWP-30651 and CAWP-30653.
-test("reopened localization tickets retain approved copy", () => {
+test("localized messages retain expected copy", () => {
   const expected = {
     "pt-BR": {
       "common.empty.noTemplatesAvailableYet":
@@ -365,7 +364,7 @@ test("reopened localization tickets retain approved copy", () => {
   }
 });
 
-test("404 copy matches Portal and footer support matches ticket requirements", () => {
+test("404 and footer support messages retain expected copy", () => {
   const expected = {
     en: [
       "404 - Not Found",

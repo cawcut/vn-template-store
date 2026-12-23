@@ -14,6 +14,8 @@ export function useShowcaseLayout() {
   const [templateCache] = useState<TemplateResultCache>(() => new Map())
   const [categoryFilter, setCategoryFilter] = useState('')
   const route = useShowcaseRoute()
+  const guide = route.location.pathname === '/how-to-use'
+  const about = route.location.pathname === '/about' || guide
   const {
     location,
     collectionScope,
@@ -66,12 +68,12 @@ export function useShowcaseLayout() {
     scrollKey + (query ? `#search=${encodeURIComponent(query)}` : '')
   )
   useLayoutEffect(() => {
-    if (detail) return
+    if (detail || about) return
     if (!collectionScope)
       memories.current[collections ? 'collections' : 'templates'] =
         location.pathname + location.search
     document.title = store
-  }, [location.pathname, location.search, collections, detail, store])
+  }, [location.pathname, location.search, collections, detail, store, about])
   const context: ShowcaseContextValue = {
     store,
     templateCache,
@@ -97,13 +99,18 @@ export function useShowcaseLayout() {
     unavailable,
     metadata: {
       notFound: missing || unavailable,
-      searching: !detail && Boolean(query.trim()),
+      searching: !about && !detail && Boolean(query.trim()),
       title: unavailable
         ? tr('showcase.availability.title')
         : missing
           ? tr('common.error.pageNotFound')
           : store,
       topic:
+        (guide
+          ? tr('showcase.guide.title')
+          : about
+            ? tr('showcase.about.title')
+            : undefined) ||
         collection.data?.name ||
         tagName ||
         categoryName ||
@@ -111,11 +118,13 @@ export function useShowcaseLayout() {
       logo: storeResource.data?.logo,
     },
     header: {
+      about,
+      guide,
       store,
       logo: storeResource.data?.logo,
       siteLanguage: storeResource.data?.site_language,
       templatesHref:
-        !collections && !detail
+        !about && !collections && !detail
           ? location.pathname + location.search
           : memories.current.templates,
       collectionsHref:
@@ -124,7 +133,7 @@ export function useShowcaseLayout() {
           : memories.current.collections,
       collections,
       search: {
-        visible: !detail && !missing && !unavailable,
+        visible: !about && !detail && !missing && !unavailable,
         available: search.showSearch,
         directory,
         inputRef: search.inputRef,

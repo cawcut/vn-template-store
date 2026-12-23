@@ -1,4 +1,4 @@
-import { Link } from 'react-aria-components'
+import { ShowcaseButton } from '../../../../components/ShowcaseButton'
 import type { TemplateDetail } from '../../../../api/showcase'
 import { storefrontRequestPath } from '../../../../api/showcase'
 import { useT } from '../../../../i18n/runtime'
@@ -13,7 +13,9 @@ export function TemplateOpenButton({
 }) {
   const tr = useT()
   return detail ? (
-    <Link
+    <ShowcaseButton
+      size="lg"
+      fullWidth
       className={`showcase-app-open ${className}`}
       href={detail.app_link}
       onClick={onOpen}
@@ -30,6 +32,6 @@ export function TemplateOpenButton({
       }}
     >
       {tr('showcase.app.openInVN')}
-    </Link>
+    </ShowcaseButton>
   ) : null
 }

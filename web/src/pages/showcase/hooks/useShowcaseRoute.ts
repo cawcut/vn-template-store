@@ -129,17 +129,19 @@ export function useShowcaseRoute() {
     collections: collectionsPath,
   })
   const detail = location.pathname.startsWith('/detail/')
-  const scope = directory
-    ? 'collections'
-    : collectionName
-      ? `collection-name:${collectionName}`
-      : collectionId
-        ? `collection:${collectionId}`
-        : tagName
-          ? `tag:${tagName}`
-          : categorySlug
-            ? `category:${categorySlug}`
-            : 'templates'
+  const scope = ['/about', '/how-to-use'].includes(location.pathname)
+    ? location.pathname
+    : directory
+      ? 'collections'
+      : collectionName
+        ? `collection-name:${collectionName}`
+        : collectionId
+          ? `collection:${collectionId}`
+          : tagName
+            ? `tag:${tagName}`
+            : categorySlug
+              ? `category:${categorySlug}`
+              : 'templates'
   return {
     location,
     params,

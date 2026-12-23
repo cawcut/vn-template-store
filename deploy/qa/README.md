@@ -17,7 +17,7 @@ Keep the runner active on the QA host. It creates its own Compose project, binds
 
 ## Send a build to QA
 
-Run the packaging script from the checkout you want to test. It builds the current Git commit, so commit local changes before packaging. No push or release tag is needed. Use the architecture of the QA host:
+Run the packaging script from the checkout you want to test. It builds the current Git commit, so commit local changes before packaging. The commit must include the QA package feature so it still supports local updates after installation. No push or release tag is needed. Use the architecture of the QA host:
 
 ```sh
 python3 scripts/qa-update.py package --platform linux/amd64

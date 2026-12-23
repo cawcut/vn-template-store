@@ -50,6 +50,7 @@ def write_json(target, data):
 
 
 def pack(target, output_path):
+    command("git", "-C", REPO, "cat-file", "-e", "HEAD:src/qa-updates.ts")
     commit = output("git", "-C", REPO, "rev-parse", "--short=7", "HEAD")
     meta = json.loads(output("git", "-C", REPO, "show", "HEAD:package.json"))
     version = meta["version"]
@@ -120,7 +121,8 @@ def unpack(bundle, destination, expected_platform):
             raise ValueError("Invalid Docker archive manifest.")
         with closing(image.extractfile(member)) as stream:
             entries = json.load(stream)
-        if len(entries) != 1 or entries[0].get("RepoTags") != [expected_image]:
+        if (not isinstance(entries, list) or len(entries) != 1 or
+                not isinstance(entries[0], dict) or entries[0].get("RepoTags") != [expected_image]):
             raise ValueError("The archive must contain exactly the declared QA image tag.")
     return manifest
 
@@ -193,8 +195,11 @@ class Host:
     def install(self, job, image, manifest):
         command("docker", "load", "-i", image, timeout=180)
         inspected = json.loads(output("docker", "image", "inspect", manifest["image"]))[0]
+        labels = inspected["Config"].get("Labels") or {}
         if (inspected["Id"] != manifest["image_id"] or
-                f"{inspected['Os']}/{inspected['Architecture']}" != self.target):
+                f"{inspected['Os']}/{inspected['Architecture']}" != self.target or
+                labels.get("org.opencontainers.image.version") != manifest["version"] or
+                labels.get("org.opencontainers.image.revision") != manifest["commit"]):
             raise ValueError("Loaded image does not match the package.")
         health = self.health()
         container = output(*self.compose, "ps", "-q", "store")

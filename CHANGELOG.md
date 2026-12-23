@@ -14,7 +14,7 @@ normally avoids database changes. Check the upgrade notes for exceptions.
 ### Changed
 
 - Docker self-hosted stores can opt in to installing custom image ZIPs from **Admin → Settings → Software Updates**. The local runner verifies the package, replaces the store container and restores the previous image and data if installation fails.
-- The Docker deployment guide now covers packaging a customized build and installing it from Admin.
+- The Docker deployment guide now covers initial runner setup, packaging a customized build and installing it from Admin.
 - AWS CloudFormation deployments continue to use **Upgrade on AWS**. Local ZIP uploads are available only to Docker deployments with the runner enabled.
 
 ### Upgrade notes

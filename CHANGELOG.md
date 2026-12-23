@@ -9,6 +9,19 @@ minor version (0.2 → 0.3) may change the database: back up before moving to
 it, because going back needs that backup. A patch version (0.2.0 → 0.2.1)
 normally avoids database changes. Check the upgrade notes for exceptions.
 
+## [0.7.14]
+
+### Changed
+
+- Docker self-hosted stores can opt in to installing custom image ZIPs from **Admin → Settings → Software Updates**. The local runner verifies the package, replaces the store container and restores the previous image and data if installation fails.
+- The Docker deployment guide now covers runner setup, migration from an existing Docker installation, packaging a customized build and installing it from Admin.
+- AWS CloudFormation deployments continue to use **Upgrade on AWS**. Local ZIP uploads are available only to Docker deployments with the runner enabled.
+
+### Upgrade notes
+
+- Existing Docker stores need to configure the local runner once before the upload option appears. Previously configured runners and ZIP packages remain compatible.
+- This release adds no database migration or automatic CloudFormation stack update.
+
 ## [0.7.13]
 
 ### Added

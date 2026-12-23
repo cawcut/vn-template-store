@@ -15,7 +15,7 @@ import type { SoftwareUpdate } from './release-updates.js';
 import adminBannerRoutes from './admin-banner-routes.js';
 import adminCategoryRoutes from './admin-category-routes.js';
 import adminCollectionRoutes from './admin-collection-routes.js';
-import { qaUpdateRoutes } from './qa-updates.js';
+import { localUpdateRoutes } from './local-updates.js';
 import adminUploadRoutes from './admin-upload-routes.js';
 
 export interface AdminContext extends StoreContext {
@@ -24,7 +24,7 @@ export interface AdminContext extends StoreContext {
   service: AdminService;
   checkSoftwareUpdate: () => Promise<SoftwareUpdate>;
   awsUpgrade: AwsUpgrade | null;
-  qaUpdateDirectory?: string;
+  localUpdateDirectory?: string;
 }
 
 interface AdminUser {
@@ -72,7 +72,7 @@ function requestOrigin(request: FastifyRequest): string | undefined {
   }
 }
 
-const adminRoutes: FastifyPluginAsync<AdminContext> = async (app, { db, auth, config, storage, service, publication, checkSoftwareUpdate, awsUpgrade, qaUpdateDirectory }) => {
+const adminRoutes: FastifyPluginAsync<AdminContext> = async (app, { db, auth, config, storage, service, publication, checkSoftwareUpdate, awsUpgrade, localUpdateDirectory }) => {
   const allowedOrigins = new Set(trustedOrigins(config));
   const adminPrefixLength = config.adminGateway?.prefix.length ?? 0;
 
@@ -168,7 +168,7 @@ const adminRoutes: FastifyPluginAsync<AdminContext> = async (app, { db, auth, co
     };
   });
 
-  await app.register(qaUpdateRoutes, { directory: qaUpdateDirectory });
+  await app.register(localUpdateRoutes, { directory: localUpdateDirectory });
 
   app.get('/software-update', SESSION_ONLY, async () => checkSoftwareUpdate());
 

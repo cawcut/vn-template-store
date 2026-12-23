@@ -9,7 +9,7 @@ import { ButtonInline } from '../../../../components/ButtonInline'
 import { apiFetch } from '../../api/request'
 import { AdminModal } from '../../components/AdminModal'
 import { SettingsRow, SettingsSection } from '../../components/SettingsForm'
-import { QaPackageUpdate } from './QaPackageUpdate'
+import { LocalPackageUpdate } from './LocalPackageUpdate'
 import { useAwsUpgrade } from './useAwsUpgrade'
 import './software-updates.css'
 
@@ -93,7 +93,7 @@ export function SoftwareUpdatesSection() {
           </div>
         )}
       </SettingsRow>
-      <QaPackageUpdate onUpdated={query.refetch} />
+      <LocalPackageUpdate onUpdated={query.refetch} />
       {execution && upgradeStatus && (
         <SettingsRow label={tr('admin.settings.awsUpgradeStatus')}>
           <div className="admin-software-upgrade-progress">

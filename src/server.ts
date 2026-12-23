@@ -31,7 +31,7 @@ import { withAssetBase, withStoreIcon, withStoreTitle } from './showcase-build.j
 import { getPresentation } from './showcase-presentation.js';
 import { rewriteMarketRequest } from './showcase-market.js';
 import { isShowcasePath } from './showcase-routes.js';
-import { createUpdateChecker } from './release-updates.js';
+import { createUpdateChecker, getDeploymentType } from './release-updates.js';
 import { createAwsUpgrade, type AwsUpgrade } from './aws-upgrade.js';
 import { SWEEP_INTERVAL_MS, sweepExpiredUploads } from './upload-sweep.js';
 import { buildInfo } from './version.js';
@@ -71,6 +71,10 @@ export async function buildServer(options: BuildServerOptions = {}) {
   const env = options.env ?? process.env;
   const config = loadConfig(env);
   const build = buildInfo(env);
+  const deployment = getDeploymentType(env);
+  const localUpdateDirectory = deployment === 'docker' || deployment === 'docker_compose'
+    ? env.LOCAL_UPDATE_DIR ?? env.QA_UPDATE_DIR
+    : undefined;
   const market = config.showcasePublicUrl ? new URL(config.showcasePublicUrl).pathname.replace(/\/$/, '') : '';
   const adminGateway = config.adminGateway;
   const adminPrefix = adminGateway?.prefix ?? '';
@@ -242,7 +246,7 @@ export async function buildServer(options: BuildServerOptions = {}) {
     await admin.register(adminRoutes, {
       ...context, auth, service, checkSoftwareUpdate: createUpdateChecker(build.version, env),
       awsUpgrade: options.awsUpgrade ?? createAwsUpgrade(env),
-      qaUpdateDirectory: env.QA_UPDATE_DIR, prefix: '/api/admin',
+      localUpdateDirectory, prefix: '/api/admin',
     });
     await admin.register(mcpRoutes, { ...context, service, version: build.version, prefix: '/mcp' });
   }, { prefix: adminPrefix });

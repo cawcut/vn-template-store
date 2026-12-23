@@ -394,6 +394,6 @@ The audit checks key coverage, blank values, ICU placeholders, rich-text tags,
 fixed product terms, identical untranslated text, and known placeholder
 phrases. `--locale=<locale>` limits the check to one catalog.
 
-## QA builds
+## Local update packages
 
-See [QA package updates](deploy/qa/README.md) to build a local ZIP and install it from the QA Admin console.
+See the [Docker guide](docs/deploy-docker.md#local-zip-updates) to package a customized build and install it from the admin console.

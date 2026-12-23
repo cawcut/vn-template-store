@@ -22,7 +22,7 @@ const labels: Record<Job['status'], string> = {
   failed: 'Update failed.',
 }
 
-export function QaPackageUpdate({ onUpdated }: { onUpdated: () => void }) {
+export function LocalPackageUpdate({ onUpdated }: { onUpdated: () => void }) {
   const [state, setState] = useState<State | null>(null)
   const [file, setFile] = useState<File | null>(null)
   const [busy, setBusy] = useState(false)
@@ -38,7 +38,7 @@ export function QaPackageUpdate({ onUpdated }: { onUpdated: () => void }) {
         const next = await adminApi<State>('/qa-update', { signal: controller.signal }, { silent: true, timeoutMs: 5000 })
         if (!controller.signal.aborted) setState(next)
       } catch {
-        // The app is briefly unreachable while the QA host swaps containers.
+        // The app is briefly unreachable while the Docker host swaps containers.
       }
       if (!controller.signal.aborted) timer = setTimeout(poll, working ? 2000 : 8000)
     }
@@ -85,7 +85,7 @@ export function QaPackageUpdate({ onUpdated }: { onUpdated: () => void }) {
           <input
             key={job?.id}
             type="file"
-            aria-label="QA update ZIP"
+            aria-label="Local update ZIP"
             accept=".zip,application/zip"
             disabled={busy || working}
             onChange={(event) => setFile(event.currentTarget.files?.[0] ?? null)}
@@ -94,7 +94,7 @@ export function QaPackageUpdate({ onUpdated }: { onUpdated: () => void }) {
             Upload Update Package
           </Button>
         </div>
-      ) : <p role="status">The QA update runner is unavailable.</p>}
+      ) : <p role="status">The local update runner is unavailable.</p>}
       {job && (
         <div className="admin-software-upgrade-progress">
           <div role="status">{labels[job.status]} {job.message}</div>

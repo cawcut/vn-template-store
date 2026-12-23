@@ -55,12 +55,16 @@ export function awsUpgradeConsole(value: string | undefined): URL | null {
   }
 }
 
+export function getDeploymentType(env: Record<string, string | undefined>) {
+  // A valid stack-specific upgrade URL also identifies older CloudFormation installs.
+  if (awsUpgradeConsole(env.AWS_UPGRADE_URL)) return 'aws_cloudformation';
+  return deploymentType.safeParse(env.DEPLOYMENT_TYPE).data ?? 'unknown';
+}
+
 export function createUpdateChecker(currentVersion: string, env: Record<string, string | undefined>) {
   const manifestUrl = env.NODE_ENV === 'production' ? RELEASE_URL : (env.RELEASE_MANIFEST_URL ?? RELEASE_URL);
   const configuredAwsUpgrade = awsUpgradeConsole(env.AWS_UPGRADE_URL);
-  const configuredDeployment = deploymentType.safeParse(env.DEPLOYMENT_TYPE).data ?? 'unknown';
-  // A valid stack-specific upgrade URL also identifies older CloudFormation installs.
-  const deployment = configuredAwsUpgrade ? 'aws_cloudformation' : configuredDeployment;
+  const deployment = getDeploymentType(env);
   const base = {
     current_version: currentVersion,
     deployment_type: deployment,

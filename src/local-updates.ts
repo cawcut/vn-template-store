@@ -8,7 +8,7 @@ import { z } from 'zod';
 
 const maxPackageBytes = 1024 * 1024 * 1024;
 const session = { config: { sessionOnly: true } };
-export const qaJob = z.object({
+export const localUpdateJob = z.object({
   id: z.uuid(),
   status: z.enum(['checking', 'ready', 'queued', 'running', 'succeeded', 'failed']),
   version: z.string().optional(),
@@ -17,11 +17,11 @@ export const qaJob = z.object({
   sha256: z.string().optional(),
   message: z.string().optional(),
 });
-export const qaState = z.object({ enabled: z.boolean(), job: qaJob.nullable() });
-export const qaApply = z.strictObject({ id: z.uuid() });
-type Job = z.infer<typeof qaJob>;
+export const localUpdateState = z.object({ enabled: z.boolean(), job: localUpdateJob.nullable() });
+export const localUpdateApply = z.strictObject({ id: z.uuid() });
+type Job = z.infer<typeof localUpdateJob>;
 
-export const qaUpdateRoutes: FastifyPluginAsync<{ directory?: string }> = async (app, { directory }) => {
+export const localUpdateRoutes: FastifyPluginAsync<{ directory?: string }> = async (app, { directory }) => {
   const jobFile = path.join(directory ?? '.', 'job.json');
   let uploading = false;
   const available = async () => {
@@ -32,7 +32,7 @@ export const qaUpdateRoutes: FastifyPluginAsync<{ directory?: string }> = async 
   const current = async () => {
     if (!directory) return null;
     try {
-      return qaJob.parse(JSON.parse(await readFile(jobFile, 'utf8')));
+      return localUpdateJob.parse(JSON.parse(await readFile(jobFile, 'utf8')));
     } catch (error) {
       if ((error as NodeJS.ErrnoException).code === 'ENOENT') return null;
       throw error;
@@ -54,8 +54,8 @@ export const qaUpdateRoutes: FastifyPluginAsync<{ directory?: string }> = async 
   });
 
   app.post('/qa-update', session, async (request, reply) => {
-    if (!directory || !await available()) return reply.code(409).send({ error: 'qa_updater_unavailable', message: 'The QA update runner is unavailable.' });
-    if (uploading) return reply.code(409).send({ error: 'qa_update_busy', message: 'An update package is already uploading.' });
+    if (!directory || !await available()) return reply.code(409).send({ error: 'local_updater_unavailable', message: 'The local update runner is unavailable.' });
+    if (uploading) return reply.code(409).send({ error: 'local_update_busy', message: 'An update package is already uploading.' });
     uploading = true;
     const id = randomUUID();
     const archive = path.join(directory, id + '.zip');
@@ -63,7 +63,7 @@ export const qaUpdateRoutes: FastifyPluginAsync<{ directory?: string }> = async 
     try {
       const previous = await current();
       if (previous && ['checking', 'queued', 'running'].includes(previous.status)) {
-        return reply.code(409).send({ error: 'qa_update_busy', message: 'A QA update is already in progress.' });
+        return reply.code(409).send({ error: 'local_update_busy', message: 'A local update is already in progress.' });
       }
       if (!request.isMultipart()) return reply.code(400).send({ error: 'invalid_package', message: 'Select a ZIP update package.' });
       const part = await request.file({ limits: { fileSize: maxPackageBytes, files: 1, parts: 1 }, throwFileSizeLimit: false });
@@ -83,15 +83,15 @@ export const qaUpdateRoutes: FastifyPluginAsync<{ directory?: string }> = async 
 
   app.post('/qa-update/apply', session, async (request, reply) => {
     if (!directory || !await available() || uploading) {
-      return reply.code(409).send({ error: 'qa_updater_unavailable', message: 'The QA update runner is unavailable or busy.' });
+      return reply.code(409).send({ error: 'local_updater_unavailable', message: 'The local update runner is unavailable or busy.' });
     }
-    const input = qaApply.safeParse(request.body);
+    const input = localUpdateApply.safeParse(request.body);
     if (!input.success) return reply.code(400).send({ error: 'invalid_package', message: 'Select a verified update package.' });
     uploading = true;
     try {
       const job = await current();
       if (!job || job.id !== input.data.id || job.status !== 'ready') {
-        return reply.code(409).send({ error: 'qa_update_busy', message: 'The selected QA package is no longer ready.' });
+        return reply.code(409).send({ error: 'local_update_busy', message: 'The selected local package is no longer ready.' });
       }
       const queued = { ...job, status: 'queued' } as const;
       await save(queued);

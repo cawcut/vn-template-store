@@ -387,9 +387,9 @@
       "currentVersion": "Current Version",
       "updateCheckUnavailable": "Unable to check for updates right now.",
       "updateAvailable": "Version {version} is available.",
-      "upToDate": "You’re running the latest version.",
+      "upToDate": "You're up to date.",
       "checkingForUpdates": "Checking for updates…",
-      "viewReleaseNotes": "View release notes",
+      "viewReleaseNotes": "Release Notes",
       "upgradeOnAWS": "Upgrade on AWS",
       "confirmAwsUpgrade": "Upgrade to {version}?",
       "confirmAwsUpgradeBody": "The store backs up its data and briefly goes offline.",
@@ -506,7 +506,13 @@
         "terms": "e.g. https://example.com/terms",
         "privacy": "e.g. https://example.com/privacy"
       },
-      "invalidUrl": "Enter a valid URL starting with http:// or https://."
+      "invalidUrl": "Enter a valid URL starting with http:// or https://.",
+      "updateStatus": "Update Status",
+      "updateMethod": "Update Method",
+      "upgrade": "Upgrade",
+      "viewDockerUpdateGuide": "View Docker Update Guide",
+      "upgradingVersion": "Upgrading to {version}...",
+      "upgradeFailedVersion": "Upgrade to {version} failed."
     },
     "adminApplication": {
       "pageNotFound": "Page not found."

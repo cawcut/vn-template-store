@@ -1,7 +1,5 @@
 import { adminStorageKey } from '../../api/location'
 import { useEffect, useRef, useState } from 'react'
-import { Confirm } from '../../../../components/Confirm'
-import { useT } from '../../../../i18n/runtime'
 import { apiFetch } from '../../api/request'
 
 type UpgradeStatus = 'queued' | 'running' | 'succeeded' | 'failed'
@@ -18,7 +16,9 @@ const running = (status: UpgradeStatus) =>
 
 function readExecution(): Execution | null {
   try {
-    const value = JSON.parse(localStorage.getItem(adminStorageKey(storageKey)) ?? 'null')
+    const value = JSON.parse(
+      localStorage.getItem(adminStorageKey(storageKey)) ?? 'null'
+    )
     if (
       typeof value?.execution_id === 'string' &&
       /^[0-9a-f-]{36}$/i.test(value.execution_id) &&
@@ -58,7 +58,6 @@ function requestId(): string {
 }
 
 export function useAwsUpgrade() {
-  const tr = useT()
   const [execution, setExecution] = useState(readExecution)
   const [reconnecting, setReconnecting] = useState(false)
   const [confirming, setConfirming] = useState(false)
@@ -104,27 +103,15 @@ export function useAwsUpgrade() {
     setConfirming(true)
     try {
       const id = requestId()
-      await Confirm({
-        title: tr('admin.settings.confirmAwsUpgrade', { version }),
-        body: tr('admin.settings.confirmAwsUpgradeBody'),
-        confirmText: tr('admin.settings.startAwsUpgrade'),
-        tone: 'emphasis',
-        onConfirm: async () => {
-          const response = await apiFetch(
-            '/api/admin/software-upgrade',
-            {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ target_version: version, request_id: id }),
-            },
-            { silent: true }
-          )
-          const result = (await response.json()) as Execution
-          saveExecution(result)
-          setExecution(result)
-          setReconnecting(false)
-        },
+      const response = await apiFetch('/api/admin/software-upgrade', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ target_version: version, request_id: id }),
       })
+      const result = (await response.json()) as Execution
+      saveExecution(result)
+      setExecution(result)
+      setReconnecting(false)
     } finally {
       confirmation.current = false
       setConfirming(false)

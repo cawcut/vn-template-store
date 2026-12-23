@@ -22,8 +22,10 @@
     "react-aria-components": "1.21.0",
     "react-dom": "^19.3.1",
     "react-easy-crop": "^6.2.5",
+    "react-markdown": "^10.1.0",
     "react-router-dom": "^7.18.7",
     "react-use": "^17.6.1",
+    "remark-gfm": "^4.0.1",
     "styled-components": "6.1.19",
     "use-intl": "4.16.2",
     "yet-another-react-lightbox": "^3.33.1"

@@ -56,3 +56,19 @@
   outline: var(--outline-showcase-focus);
   outline-offset: calc(-1 * var(--space-2));
 }
+
+.overlay-scroll-frame[data-orientation='horizontal'] > .overlay-scroll-track {
+  inset-block: auto 0;
+  inset-inline: var(--sizing-showcase-scrollbar-inset);
+  width: auto;
+  height: var(--sizing-showcase-scrollbar-hit);
+}
+.overlay-scroll-frame[data-orientation='horizontal'] .overlay-scroll-thumb {
+  inset-inline: 0 auto;
+  height: 100%;
+}
+.overlay-scroll-frame[data-orientation='horizontal']
+  .overlay-scroll-thumb::before {
+  inset-inline: 0;
+  inset-block: var(--space-4);
+}

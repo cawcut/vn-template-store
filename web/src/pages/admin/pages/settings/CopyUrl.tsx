@@ -1,3 +1,4 @@
+import { copyText } from '../../../../utils/copyText'
 import { useEffect, useRef, useState } from 'react'
 import { translate as tr, useT } from '../../../../i18n/runtime'
 import { ButtonInline } from '../../../../components/ButtonInline'
@@ -5,8 +6,7 @@ import { showErrorToast, toastQueue } from '../../../../components/Toast/queue'
 import './copy-url.css'
 
 export function copy(text: string, what: string) {
-  void navigator.clipboard
-    .writeText(text)
+  void copyText(text)
     .then(() =>
       toastQueue.add(
         {
@@ -36,7 +36,7 @@ export function CopyUrl({ value, label }: { value: string; label: string }) {
   async function handleCopy() {
     const attempt = ++copyAttempt.current
     try {
-      await navigator.clipboard.writeText(value)
+      await copyText(value)
       if (attempt !== copyAttempt.current) return
       clearTimeout(resetTimer.current)
       setCopied(true)

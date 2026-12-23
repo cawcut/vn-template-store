@@ -1,3 +1,4 @@
+import { copyText } from '../../../../utils/copyText'
 import { useEffect, useRef, useState } from 'react'
 import { Share2, Check } from 'lucide-react'
 import { Button } from 'react-aria-components'
@@ -47,7 +48,7 @@ export function TemplateShareButton({
                 templateShortPath(detail.id)
             ).href
           : new URL(path, window.location.origin).href
-      await navigator.clipboard.writeText(url)
+      await copyText(url)
       if (current !== attempt.current) return
       setState('copied')
       timer.current = setTimeout(() => setState('idle'), 2000)

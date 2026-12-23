@@ -1,3 +1,4 @@
+import { copyText } from '../../../../utils/copyText'
 import { CopyUrl } from './CopyUrl'
 import { useQueryClient } from '@tanstack/react-query'
 import { useSettingsQuery } from '../../query/settingsQueries'
@@ -133,9 +134,7 @@ export function VnAppSettings() {
             <AdminButton
               tone="neutral"
               onPress={() => {
-                void navigator.clipboard
-                  .writeText(storeKey)
-                  .catch(showErrorToast)
+                void copyText(storeKey).catch(showErrorToast)
               }}
             >
               {tr('admin.settings.copyKey')}

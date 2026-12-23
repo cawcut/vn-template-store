@@ -33,6 +33,7 @@
       "close": "Close"
     },
     "error": {
+      "copyFailed": "Could not copy. Please select and copy the text manually.",
       "networkError": "Network Error",
       "couldnTLoad": "Couldn't Load",
       "pageNotFound": "404 - Not Found",
@@ -405,6 +406,7 @@
       "eGClaudeCodeLaptop": "e.g. Claude Code - laptop",
       "storeNameIsRequired": "Store name is required.",
       "neverUsed": "Never used",
+      "tokenLastUsed": "Last used",
       "revokeToken": "Revoke Token",
       "revoke": "Revoke",
       "aPIAccess": "API Access",

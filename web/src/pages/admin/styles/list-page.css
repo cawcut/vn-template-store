@@ -54,8 +54,8 @@
   overflow: auto;
   min-width: 0;
 }
-.admin-list-page .admin-table th,
-.admin-list-page .admin-table td {
+:is(.admin-list-page, .api-access-table-wrap) .admin-table th,
+:is(.admin-list-page, .api-access-table-wrap) .admin-table td {
   height: var(--sizing-density-small);
   padding: var(--space-4) var(--space-8);
   border-bottom: var(--border-divider);
@@ -63,14 +63,14 @@
   font-size: var(--font-size-medium);
   line-height: var(--space-24);
 }
-.admin-list-page .admin-table th {
+:is(.admin-list-page, .api-access-table-wrap) .admin-table th {
   color: var(--color-text-primary);
   font-weight: var(--font-weight-semibold);
 }
-.admin-list-page .admin-table td {
+:is(.admin-list-page, .api-access-table-wrap) .admin-table td {
   color: var(--color-text-secondary);
 }
-.admin-list-page .admin-table tbody tr:hover {
+:is(.admin-list-page, .api-access-table-wrap) .admin-table tbody tr:hover {
   background: var(--color-list-bg-hover);
 }
 .admin-list-page .admin-table strong,

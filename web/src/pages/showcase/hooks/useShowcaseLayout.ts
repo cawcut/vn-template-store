@@ -14,7 +14,8 @@ export function useShowcaseLayout() {
   const [templateCache] = useState<TemplateResultCache>(() => new Map())
   const [categoryFilter, setCategoryFilter] = useState('')
   const route = useShowcaseRoute()
-  const about = route.location.pathname === '/about'
+  const guide = route.location.pathname === '/how-to-use'
+  const about = route.location.pathname === '/about' || guide
   const {
     location,
     collectionScope,
@@ -105,7 +106,11 @@ export function useShowcaseLayout() {
           ? tr('common.error.pageNotFound')
           : store,
       topic:
-        (about ? tr('showcase.about.title') : undefined) ||
+        (guide
+          ? tr('showcase.guide.title')
+          : about
+            ? tr('showcase.about.title')
+            : undefined) ||
         collection.data?.name ||
         tagName ||
         categoryName ||
@@ -114,6 +119,7 @@ export function useShowcaseLayout() {
     },
     header: {
       about,
+      guide,
       store,
       logo: storeResource.data?.logo,
       siteLanguage: storeResource.data?.site_language,

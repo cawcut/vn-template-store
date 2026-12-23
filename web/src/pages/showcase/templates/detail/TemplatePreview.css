@@ -590,31 +590,6 @@
 .showcase-app-actions > .showcase-app {
   margin-top: 0;
 }
-.showcase-dialog a.showcase-app-open,
-.showcase-standalone-mobile-action a.showcase-app-open {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  box-sizing: border-box;
-  min-height: var(--space-48);
-  border-radius: var(--radius-pill);
-  background: var(--color-showcase-download-bg);
-  color: var(--color-locale-surface);
-  padding: var(--space-12) var(--space-24);
-  font-size: var(--font-size-large);
-  font-weight: 600;
-  text-decoration: none;
-}
-.showcase-dialog a.showcase-app-open[data-hovered],
-.showcase-standalone-mobile-action a.showcase-app-open[data-hovered] {
-  background: var(--color-locale-footer-hover);
-}
-.showcase-dialog a.showcase-app-open[data-pressed],
-.showcase-standalone-mobile-action a.showcase-app-open[data-pressed] {
-  opacity: 0.85;
-}
-
 @media (min-width: 601px) {
   .showcase-dialog a.showcase-app-open {
     display: none;

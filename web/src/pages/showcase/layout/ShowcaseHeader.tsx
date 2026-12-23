@@ -1,4 +1,5 @@
 import { Link } from 'react-aria-components'
+import { ShowcaseButton } from '../../../components/ShowcaseButton'
 import { Image } from '../../../components/Image'
 import vnLogo from '../../../assets/image/vn-logo.png'
 import { useT } from '../../../i18n/runtime'
@@ -35,15 +36,25 @@ export function ShowcaseHeader({ model }: { model: ShowcaseHeaderModel }) {
         </nav>
         <ShowcaseSearch model={model.search} />
         <div className="showcase-header-actions">
+          <ShowcaseButton
+            variant="secondary"
+            size="sm"
+            href="/how-to-use"
+            className="showcase-header-guide"
+            aria-current={model.guide ? 'page' : undefined}
+          >
+            {tr('showcase.guide.title')}
+          </ShowcaseButton>
           <LocaleSwitcher siteLanguage={model.siteLanguage} />
-          <Link
+          <ShowcaseButton
+            size="sm"
             className="showcase-header-download"
             href="https://vlognow.me/download"
             target="_blank"
             rel="noopener noreferrer"
           >
             {tr('showcase.footer.downloadVN')}
-          </Link>
+          </ShowcaseButton>
         </div>
       </div>
     </header>

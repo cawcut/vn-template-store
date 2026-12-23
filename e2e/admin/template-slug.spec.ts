@@ -14,13 +14,10 @@ test('the Admin editor updates the Korean detail URL and published sitemap', asy
   try {
     await adminPage.goto(`/admin/templates/${id}/edit`)
     const dialog = adminPage.getByRole('dialog', { name: 'Edit Template', exact: true })
-    const field = dialog.getByRole('textbox', { name: 'URL slug', exact: true })
-    await expect(field).toHaveValue(originalSlug)
+    await expect(dialog).toBeVisible()
+    await expect(dialog.getByRole('textbox', { name: 'URL slug', exact: true })).toHaveCount(0)
+    await expect(dialog.getByRole('button', { name: 'Use current title', exact: true })).toHaveCount(0)
     await dialog.getByRole('textbox', { name: 'Title', exact: true }).fill(title)
-    await expect(field).toHaveValue(slug)
-    await field.fill('manual-slug')
-    await dialog.getByRole('button', { name: 'Use current title', exact: true }).click()
-    await expect(field).toHaveValue(slug)
     await dialog.getByRole('button', { name: 'Save Changes', exact: true }).click()
     await expect(dialog).toBeHidden()
 
@@ -39,15 +36,23 @@ test('the Admin editor updates the Korean detail URL and published sitemap', asy
     await page.goto(previous.path)
     await expect(page.getByRole('heading', { name: 'Template Not Found', exact: true })).toBeVisible()
 
+    const customSlug = '나만의-슬러그'
+    const custom = await adminApi.patch(endpoint, { data: { slug: customSlug } })
+    expect(custom.ok()).toBe(true)
+    expect((await custom.json()).slug).toBe(customSlug)
+
     await adminPage.goto(`/admin/templates/${id}/edit`)
-    await field.fill('나만의-슬러그')
-    await dialog.getByRole('textbox', { name: 'Title', exact: true }).fill('다른 제목')
-    await expect(field).toHaveValue('나만의-슬러그')
+    const description = 'Description updated without changing the title.'
+    await dialog.getByRole('textbox', { name: 'Description', exact: true }).fill(description)
     await dialog.getByRole('button', { name: 'Save Changes', exact: true }).click()
     await expect(dialog).toBeHidden()
-    expect((await (await adminApi.get(endpoint)).json()).slug).toBe('나만의-슬러그')
+    const updated = await (await adminApi.get(endpoint)).json()
+    expect(updated.description).toBe(description)
+    expect(updated.slug).toBe(customSlug)
   } finally {
-    const restored = await adminApi.patch(endpoint, { data: { title: before.title, slug: originalSlug } })
+    const restored = await adminApi.patch(endpoint, {
+      data: { title: before.title, description: before.description, slug: originalSlug },
+    })
     expect(restored.ok()).toBe(true)
   }
 })

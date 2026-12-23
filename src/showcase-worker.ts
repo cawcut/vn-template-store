@@ -52,7 +52,7 @@ process.once(
     const target = path.join(root, version);
     try {
       await mkdir(target, { recursive: true });
-      const { render } = await import(
+      const { render, formatMessage } = await import(
         pathToFileURL(path.join(webDir, "../dist-ssr/entry-server.js")).href
       );
       const shell = await readFile(path.join(webDir, "index.html"), "utf8");
@@ -160,6 +160,11 @@ process.once(
             store: { store_name: string; description?: string; logo?: string };
           }
         ).store;
+        const informationScope = unprefixedPath === "/about" ? "about" : unprefixedPath === "/how-to-use" ? "guide" : undefined;
+        if (informationScope) {
+          page.title = formatMessage("showcase", `showcase.${informationScope}.heading`, undefined, locale);
+          page.description = formatMessage("showcase", `showcase.${informationScope}.seoDescription`, undefined, locale);
+        }
         const { description, image } = contentSeo({
           name: unprefixedPath === "/" ? "" : page.title,
           description: page.description,

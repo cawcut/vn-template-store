@@ -79,6 +79,14 @@ export function* snapshotPages(
     // Legacy SEO overrides are retained in storage, but content is authoritative.
   });
   yield make(
+    "/how-to-use",
+    "How to Use",
+    {},
+    "how-to-use",
+    "Learn how to open VN templates and find answers to common questions.",
+    store.logo,
+  );
+  yield make(
     "/about",
     "About This Store",
     {},

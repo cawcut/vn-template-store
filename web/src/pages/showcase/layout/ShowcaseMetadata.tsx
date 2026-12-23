@@ -9,7 +9,7 @@ import {
   marketPrefix,
   stripLocalePrefix,
 } from '../../../i18n/locales'
-import { useLanguage } from '../../../i18n/runtime'
+import { useT, useLanguage } from '../../../i18n/runtime'
 import {
   publishedPage,
   staticData,
@@ -29,6 +29,19 @@ export function ShowcaseMetadata({
   logo?: string
 }) {
   const location = useLocation()
+  const tr = useT()
+  const information =
+    location.pathname === '/about'
+      ? {
+          title: tr('showcase.about.heading'),
+          description: tr('showcase.about.seoDescription'),
+        }
+      : location.pathname === '/how-to-use'
+        ? {
+            title: tr('showcase.guide.heading'),
+            description: tr('showcase.guide.seoDescription'),
+          }
+        : undefined
   const { locale } = useLanguage()
   useStoreIcon(logo)
   useEffect(() => {
@@ -83,9 +96,21 @@ export function ShowcaseMetadata({
           : localizedPath(location.pathname, locale)
       canonical.href =
         meta?.canonical ?? window.location.origin + market + canonicalPath
-      const pageTitle = notFound ? title : showcaseTitle(template, topic, title)
+      const pageTitle = notFound
+        ? title
+        : showcaseTitle(template, information?.title ?? topic, title)
       document.title = pageTitle
-      if (meta) {
+      if (information) {
+        tag('meta[name="description"]', 'name', information.description)
+        tag('meta[property="og:title"]', 'property', pageTitle)
+        tag(
+          'meta[property="og:description"]',
+          'property',
+          information.description
+        )
+        tag('meta[property="og:url"]', 'property', canonical.href)
+      }
+      if (meta && !information) {
         tag('meta[name="description"]', 'name', meta.description)
         tag('meta[property="og:title"]', 'property', pageTitle)
         tag('meta[property="og:description"]', 'property', meta.description)
@@ -110,6 +135,15 @@ export function ShowcaseMetadata({
     return () => {
       active = false
     }
-  }, [location.pathname, locale, searching, title, topic, notFound])
+  }, [
+    location.pathname,
+    locale,
+    searching,
+    title,
+    topic,
+    notFound,
+    information?.title,
+    information?.description,
+  ])
   return null
 }

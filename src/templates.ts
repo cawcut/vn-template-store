@@ -224,7 +224,7 @@ export interface AdminTemplateFilter extends TemplateSort {
 
 const ADMIN_WHERE = `
   t.deleted_at IS NULL
-  AND (@q IS NULL OR unicode_lower(t.title) LIKE @q ESCAPE '\\' OR unicode_lower(t.description) LIKE @q ESCAPE '\\' OR EXISTS (SELECT 1 FROM json_each(t.tags) WHERE unicode_lower(json_each.value) LIKE @q ESCAPE '\\'))
+  AND (@q IS NULL OR t.id = @templateId OR unicode_lower(t.title) LIKE @q ESCAPE '\\' OR unicode_lower(t.description) LIKE @q ESCAPE '\\' OR EXISTS (SELECT 1 FROM json_each(t.tags) WHERE unicode_lower(json_each.value) LIKE @q ESCAPE '\\'))
   AND (@status IS NULL OR t.status = @status)
   AND (@category IS NULL OR (@category = 'none' AND t.category_id IS NULL) OR t.category_id = @category)
   AND (@creationType IS NULL OR t.creation_type = @creationType)`;
@@ -232,6 +232,7 @@ const ADMIN_WHERE = `
 function adminParams(filter: AdminTemplateFilter) {
   return {
     q: filter.q ? likePattern(filter.q) : null,
+    templateId: filter.q && /^[0-9]+$/.test(filter.q) && Number.isSafeInteger(Number(filter.q)) ? Number(filter.q) : null,
     status: filter.status ?? null,
     category: filter.category ?? null,
     creationType: filter.creationType ?? null,

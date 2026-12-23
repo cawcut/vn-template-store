@@ -9,6 +9,22 @@ minor version (0.2 → 0.3) may change the database: back up before moving to
 it, because going back needs that backup. A patch version (0.2.0 → 0.2.1)
 normally avoids database changes. Check the upgrade notes for exceptions.
 
+## [0.7.15]
+
+### Changed
+
+- Renaming a template in Admin updates its storefront URL and sitemap entry. Custom URL slugs are available through the Admin API.
+- After opening a template from a collection, you can return to that collection from the detail page breadcrumb, including after a refresh or a visit from a legacy collection link.
+
+### Fixed
+
+- The storefront keeps the last known store name when its settings API is temporarily unavailable.
+
+### Upgrade notes
+
+- Existing template URLs stay the same until their slugs change. After a slug changes, use the new URL in shared links.
+- This release adds no database migration or automatic CloudFormation stack update.
+
 ## [0.7.14]
 
 ### Changed

@@ -464,7 +464,7 @@ export const API_ROUTES: ApiRoute[] = [
     params: idParams,
     body: templateChanges,
     success: { status: 200, schema: adminTemplate },
-    errors: { 400: ['invalid_request', 'invalid_template', 'category_type_mismatch'], 404: ['not_found'] },
+    errors: { 400: ['invalid_request', 'invalid_template', 'category_type_mismatch'], 404: ['not_found'], 409: ['slug_taken'] },
   },
   {
     method: 'DELETE',

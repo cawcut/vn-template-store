@@ -6,6 +6,8 @@ import { getCategory, templatesOfOtherType, typeMismatchMessage } from '../categ
 import type { Config } from '../config.js';
 import { parseId } from '../ids.js';
 import { parsePaging } from '../paging.js';
+import { availableSlug, slugInUse } from '../showcase-paths.js';
+import { isTemplateSlug, normalizeTemplateSlug, TEMPLATE_SLUG_MAX_LENGTH } from '../showcase-routes.js';
 import { toAdminTemplate, toTemplateDetail } from '../showcase.js';
 import {
   CREATION_TYPES_TEXT,
@@ -158,7 +160,7 @@ export function createTemplateService(db: Database.Database, config: Config) {
       return ok({ ...toAdminTemplate(row, config), ...toTemplateDetail(row, config) });
     },
 
-    // Edits title, description, tags, category, duration and clips, and
+    // Edits title, slug, description, tags, category, duration and clips, and
     // lists or unlists the template.
     update(id: unknown, body: unknown): Result<ReturnType<typeof view>> {
       const templateId = toId(id);
@@ -190,8 +192,27 @@ export function createTemplateService(db: Database.Database, config: Config) {
         const problem = categoryProblem(changes.categoryId, [templateId]);
         if (problem) return problem;
       }
-      if (!updateTemplate(db, templateId, changes)) return NOT_FOUND;
-      return ok(view(templateId));
+      const slug = typeof body.slug === 'string' ? normalizeTemplateSlug(body.slug) : body.slug;
+      if (slug !== undefined && slug !== null && (typeof slug !== 'string' || !isTemplateSlug(slug))) {
+        return fail(400, 'invalid_template', `URL slug must contain letters, numbers or single hyphens, up to ${TEMPLATE_SLUG_MAX_LENGTH} characters`);
+      }
+
+      return db.transaction(() => {
+        const saved = getTemplateById(db, templateId);
+        if (!saved) return NOT_FOUND;
+        const nextSlug = slug === null ? availableSlug(db, 'template', templateId, changes.title ?? saved.title) : slug;
+        if (typeof nextSlug === 'string' && slugInUse(db, 'template', templateId, nextSlug)) {
+          return fail(409, 'slug_taken', 'That URL slug is already used by another template');
+        }
+        if (!updateTemplate(db, templateId, changes)) return NOT_FOUND;
+        if (typeof nextSlug === 'string' && nextSlug !== saved.slug) {
+          db.prepare(`
+            INSERT INTO showcase_slug(kind, resource_key, slug) VALUES ('template', ?, ?)
+            ON CONFLICT(kind, resource_key) DO UPDATE SET slug = excluded.slug
+          `).run(String(templateId), nextSlug);
+        }
+        return ok(view(templateId));
+      }).immediate();
     },
 
     // Changes status, category and tags of up to BATCH_LIMIT templates in one

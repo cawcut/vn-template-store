@@ -3,7 +3,7 @@ import {
   showcaseLocales,
   localePrefix,
 } from "./showcase-locales.js";
-import { isShowcasePath, legacyShowcasePath, showcasePagePath } from "./showcase-routes.js";
+import { isShowcasePath, legacyShowcasePath, matchesTemplateDetailPath, showcasePagePath } from "./showcase-routes.js";
 import { getPresentation } from "./showcase-presentation.js";
 import { getSettings } from "./settings.js";
 import { randomUUID, timingSafeEqual } from "node:crypto";
@@ -604,25 +604,23 @@ export async function registerShowcaseStatic(
       url.pathname = pathname;
       const redirect = (target: string) => reply.redirect(prefix + target + url.search, 301);
 
+      async function missingTemplate() {
+        return reply.code(404).header("Cache-Control", "no-store").type("text/html").send(
+          (await storefrontShell()).replace("</head>", '<meta name="robots" content="noindex,follow"></head>'),
+        );
+      }
+
       if (pathname.startsWith("/detail/")) {
         const id = Number(pathname.split("/").at(-1));
         const row = Number.isSafeInteger(id) ? getListedTemplateById(db, id) : undefined;
-        if (!row)
-          return reply
-            .code(404)
-            .header("Cache-Control", "no-store")
-            .type("text/html")
-            .send(
-              (await storefrontShell()).replace(
-                "</head>",
-                '<meta name="robots" content="noindex,follow"></head>',
-              ),
-            );
-        const canonical = detailPath(
-          row.id,
-          stableSlug(db, "template", row.id, row.title),
-        );
-        if (pathname !== canonical) return redirect(canonical);
+        if (!row) return missingTemplate();
+        const canonical = detailPath(row.id, stableSlug(db, "template", row.id, row.title));
+        if (!matchesTemplateDetailPath(pathname, canonical)) {
+          // Keep the old ID-only entry points, but do not redirect changed slugs.
+          if (!original.startsWith("/detail/") || /^\/detail\/\d+\/?$/.test(original)) return redirect(canonical);
+          return missingTemplate();
+        }
+        url.pathname = canonical;
       }
       if (url.searchParams.has("category_id")) {
         const category = listPublicCategories(db).find(

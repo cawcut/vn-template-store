@@ -89,6 +89,7 @@ export const adminTemplate = z
     description: z.string(),
     category_name: z.string().nullable(),
     status: templateStatus,
+    slug: z.string().nullable().describe('Saved URL slug; null until a slug is assigned'),
     updated_at: timestamp,
   })
   .register(apiSchemas, { id: 'AdminTemplate' });
@@ -106,6 +107,7 @@ export const templateChanges = z
     cover_file_id: z.string().nullable().optional().describe('Finished cover upload; null only if optional for the template type'),
     preview_file_id: z.string().nullable().optional().describe('Finished preview upload; null only if optional for the template type'),
     title: z.string().min(1).max(LIMITS.TITLE).optional(),
+    slug: z.string().nullable().optional().describe('URL slug; null generates one from the current title'),
     description: z.string().max(LIMITS.DESCRIPTION).optional(),
     tags: tags.optional(),
     status: templateStatus.optional(),

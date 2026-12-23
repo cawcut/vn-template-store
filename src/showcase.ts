@@ -60,6 +60,7 @@ export function toAdminTemplate(row: TemplateRow, urls: SiteUrls) {
     description: row.description,
     category_name: row.category_name,
     status: row.status,
+    slug: row.slug,
     updated_at: row.updated_at,
   };
 }

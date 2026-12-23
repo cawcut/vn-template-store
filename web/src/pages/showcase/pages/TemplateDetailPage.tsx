@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { matchesTemplateDetailPath } from '../../../../../src/showcase-routes'
 import { useLocation, useParams } from 'react-router-dom'
 import {
   Button,
@@ -55,14 +56,19 @@ function TemplateDialog({
 }) {
   const tr = useT()
   const location = useLocation()
+  const { templateSlug } = useParams()
+  const legacyPath = !admin && templateSlug === undefined
   const [interactive, setInteractive] = useState(false)
   useEffect(() => setInteractive(true), [])
-  const { detail, problem, loading, retry } = useTemplateDetailResource(
+  const { detail, problem: loadProblem, loading, retry } = useTemplateDetailResource(
     templateId,
     admin,
     loadTemplate
   )
-  const { close, selectTag } = useTemplateDetailNavigation(detail, admin)
+  const problem = !admin && !legacyPath && detail?.path && !matchesTemplateDetailPath(location.pathname, detail.path)
+    ? 'missing'
+    : loadProblem
+  const { close, selectTag } = useTemplateDetailNavigation(detail, admin, legacyPath)
   const { openApp, downloadUrl, embeddedHint, setEmbeddedHint, beforeSave } =
     useTemplateAppActions(detail)
   const seed = location.state?.template as Template | undefined

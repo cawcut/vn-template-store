@@ -10,7 +10,6 @@ import {
 import { legacyShowcasePath } from '../../../../src/showcase-routes'
 import {
   collectionsPath,
-  templatePath,
   tagPath,
 } from '../../../../src/showcase-routes'
 import { ShowcaseLayout } from './layout/ShowcaseLayout'
@@ -23,17 +22,6 @@ import TemplateDetailPage from './pages/TemplateDetailPage'
 import HomePage from './pages/HomePage'
 import { AboutPage } from './pages/AboutPage'
 import { HowToUsePage } from './pages/HowToUsePage'
-function LegacyTemplateRoute() {
-  const { templateId } = useParams()
-  const { search, hash } = useLocation()
-  return (
-    <Navigate
-      to={{ pathname: templatePath(templateId ?? ''), search, hash }}
-      replace
-    />
-  )
-}
-
 function LegacyPublicRoute() {
   const { pathname, search, hash } = useLocation()
   return <Navigate to={legacyShowcasePath(pathname) + search + hash} replace />
@@ -57,7 +45,9 @@ function PublicTemplateDetail() {
     context.collection.data ||
     params.has('collection_name') ||
     params.has('collection_id')
-  const detail = Boolean(useMatch('/detail/:templateSlug/:templateId'))
+  const qualifiedDetail = useMatch('/detail/:templateSlug/:templateId')
+  const legacyDetail = useMatch('/detail/:templateId')
+  const detail = Boolean(qualifiedDetail || legacyDetail)
   if (!detail && !collection && !tagName && params.get('tag')) {
     const next = new URLSearchParams(params)
     const tag = next.get('tag')!
@@ -128,8 +118,8 @@ export function ShowcaseRoutes() {
           path="/detail/:templateSlug/:templateId"
           element={<PublicTemplateDetail />}
         />
+        <Route path="/detail/:templateId" element={<PublicTemplateDetail />} />
       </Route>
-      <Route path="/detail/:templateId" element={<LegacyTemplateRoute />} />
       <Route path="/templates/*" element={<LegacyPublicRoute />} />
       <Route
         path="/collections/:collectionId"

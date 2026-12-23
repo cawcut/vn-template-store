@@ -1,3 +1,4 @@
+import { isTemplateSlug, normalizeTemplateSlug, slugify } from '../../../../../../src/showcase-routes'
 import { QueryFailure } from '../../query/QueryFailure'
 import { runAdminBatches } from '../../api/batch'
 import { CategoryIcon } from '../../components/CategoryIcon'
@@ -303,6 +304,10 @@ export function TemplatesPage({
   }, [editing?.id])
 
   const [title, setTitle] = useState('')
+  const [slug, setSlug] = useState('')
+  const [slugMode, setSlugMode] = useState<'unchanged' | 'title' | 'manual'>('unchanged')
+  const normalizedSlug = normalizeTemplateSlug(slug)
+  const slugIsValid = slugMode !== 'manual' || isTemplateSlug(normalizedSlug)
   const [description, setDescription] = useState('')
   const [tags, setTags] = useState<string[]>([])
   const [metadata, setMetadata] = useState<TemplateMetadata>({
@@ -453,6 +458,8 @@ export function TemplatesPage({
     setEditSnapshot(item)
     setEditPublished(item.status === 'listed')
     setTitle(item.title)
+    setSlug(item.slug ?? slugify(item.title))
+    setSlugMode('unchanged')
     setDescription(item.description)
     setTags(item.tags)
     setCategoryId(item.category_id === null ? 'none' : String(item.category_id))
@@ -474,13 +481,14 @@ export function TemplatesPage({
       (metadata.clips === '' ? null : Number(metadata.clips)) !==
         editing.clips ||
       title.trim() !== editing.title ||
+      (slugMode !== 'unchanged' && normalizedSlug !== (editing.slug ?? slugify(editing.title))) ||
       description.trim() !== editing.description ||
       JSON.stringify(tags) !== JSON.stringify(editing.tags) ||
       categoryId !==
         (editing.category_id === null ? 'none' : String(editing.category_id)))
   async function save(event: FormEvent) {
     event.preventDefault()
-    if (!editing || !hasTemplateChanges || busy || !mediaReady) return
+    if (!editing || !hasTemplateChanges || busy || !mediaReady || !slugIsValid) return
     const mediaIds = mediaUploads.getIds()
     if (!mediaIds) return
     await run(async () => {
@@ -499,6 +507,8 @@ export function TemplatesPage({
               ? { preview_file_id: null }
               : {}),
           title,
+          ...(slugMode === 'title' ? { slug: null } :
+            slugMode === 'manual' ? { slug: normalizedSlug } : {}),
           description,
           tags,
           duration:
@@ -1110,6 +1120,7 @@ export function TemplatesPage({
                   order.pending ||
                   !hasTemplateChanges ||
                   !title.trim() ||
+                  !slugIsValid ||
                   !mediaReady
                 }
                 isPending={busy}
@@ -1146,7 +1157,12 @@ export function TemplatesPage({
               }
               isDisabled={busy}
               value={title}
-              onChange={setTitle}
+              onChange={(value) => {
+                setTitle(value)
+                if (slugMode === 'manual') return
+                setSlug(value.trim() === editing?.title ? editing.slug ?? slugify(value) : slugify(value))
+                setSlugMode(value.trim() === editing?.title ? 'unchanged' : 'title')
+              }}
             >
               <Label>{tr('common.fields.title')}</Label>
               <Input maxLength={128} autoFocus />
@@ -1154,6 +1170,33 @@ export function TemplatesPage({
                 label={tr('admin.templatesPage.templateName')}
                 maxLength={128}
               />
+            </TextField>
+            <TextField
+              className="admin-field category-property-row"
+              isDisabled={busy}
+              isRequired
+              value={slug}
+              validate={() => slugIsValid ? null : tr('admin.templatesPage.invalidUrlSlug')}
+              onChange={(value) => {
+                setSlug(value)
+                setSlugMode('manual')
+              }}
+            >
+              <Label>{tr('admin.templatesPage.urlSlug')}</Label>
+              <div className="template-slug-controls">
+                <Input />
+                <ButtonInline
+                  type="button"
+                  isDisabled={!title.trim() || busy}
+                  onPress={() => {
+                    setSlug(slugify(title))
+                    setSlugMode('title')
+                  }}
+                >
+                  {tr('admin.templatesPage.useCurrentTitle')}
+                </ButtonInline>
+              </div>
+              <InputError label={tr('admin.templatesPage.urlSlug')} />
             </TextField>
             <TextField
               className="admin-field category-property-row"

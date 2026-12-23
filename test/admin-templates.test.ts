@@ -190,3 +190,31 @@ test('admin header sorting applies before pagination and retains filters', async
   assert.equal((await admin('GET', '/api/admin/templates?sort_by=title;DROP')).statusCode, 400);
   assert.equal((await admin('GET', '/api/admin/templates?sort_direction=invalid')).statusCode, 400);
 });
+
+test('Admin saves a Korean slug and preserves the template ID and mobile app link', async (t) => {
+  const { app, admin } = await setup(t);
+  const template = await publishTemplate(app, { title: '街头写真' }, { cover: true });
+  const edit = `/api/admin/templates/${template.id}`;
+  const detail = `/api/public/templates/${template.id}`;
+  const initial = (await app.inject(detail)).json();
+  assert.equal(initial.path, `/detail/${encodeURIComponent('街头写真')}/${template.id}`);
+  assert.equal((await admin('GET', edit)).json().slug, '街头写真');
+
+  const result = await admin('PATCH', edit, { title: '스트리트 스냅', slug: null });
+  assert.equal(result.statusCode, 200, result.body);
+  assert.equal(result.json().slug, '스트리트-스냅');
+  const updated = (await app.inject(detail)).json();
+  assert.equal(updated.path, `/detail/${encodeURIComponent('스트리트-스냅')}/${template.id}`);
+  assert.equal(updated.app_link, initial.app_link);
+  const old = await app.inject(initial.path);
+  assert.equal(old.statusCode, 404);
+  assert.equal(old.headers.location, undefined);
+
+  const other = await publishTemplate(app, { title: 'Another template' });
+  const otherEdit = `/api/admin/templates/${other.id}`;
+  assert.equal((await admin('PATCH', otherEdit, { title: 'Should not change', slug: '스트리트-스냅' })).statusCode, 409);
+  assert.equal((await admin('GET', otherEdit)).json().title, 'Another template');
+  assert.equal((await admin('PATCH', otherEdit, { slug: 'letters/slash' })).statusCode, 400);
+  const generated = await admin('PATCH', otherEdit, { title: '스트리트 스냅', slug: null });
+  assert.equal(generated.json().slug, `스트리트-스냅-${other.id}`);
+});

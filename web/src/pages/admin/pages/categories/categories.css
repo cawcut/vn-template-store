@@ -376,3 +376,16 @@
   margin: var(--space-4) 0;
   background: var(--color-template-bulk-border);
 }
+
+.template-slug-controls {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+  min-width: 0;
+}
+
+.template-slug-controls > input {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}

@@ -1,6 +1,7 @@
 import {
   explicitLocaleFromPath,
   stripLocalePrefix,
+  stripMarketPrefix,
 } from "./showcase-locales.js";
 
 export function isShowcasePath(path: string): boolean {
@@ -90,3 +91,26 @@ export function templatePath(id: string | number, title = "template") {
 
 export const tagPath = (tag: string) =>
   `/tag/${encodeTopicSegment(tag.trim().replace(/^#+/, ""))}`;
+
+export const slugify = (value: string) =>
+  value
+    .normalize("NFKC")
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, "-")
+    .replace(/^-|-$/g, "") || "template";
+
+export const TEMPLATE_SLUG_MAX_LENGTH = 160;
+
+export function normalizeTemplateSlug(value: string) {
+  return value.trim().normalize("NFKC").toLowerCase();
+}
+
+export function isTemplateSlug(value: string) {
+  return [...value].length <= TEMPLATE_SLUG_MAX_LENGTH &&
+    /^[\p{L}\p{N}]+(?:-[\p{L}\p{N}]+)*$/u.test(value);
+}
+
+export function matchesTemplateDetailPath(pathname: string, canonical: string) {
+  return stripLocalePrefix(stripMarketPrefix(pathname)).replace(/\/+$/, "")
+    .replace(/%[0-9a-f]{2}/gi, (escape) => escape.toUpperCase()) === canonical;
+}

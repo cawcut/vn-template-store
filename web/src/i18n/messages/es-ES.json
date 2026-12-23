@@ -371,6 +371,9 @@
       "heading": "Cómo usar plantillas y códigos QR de VN",
       "seoDescription": "Aprende a abrir plantillas de VN en el móvil, escanear códigos QR del ordenador, sustituir fotos y vídeos y exportar. Resuelve tus dudas.",
       "intro": "¿Has encontrado un estilo que te gusta? Ábrelo en VN y añade tus momentos para contar tu historia. Empieza en el móvil o explora en el ordenador y escanea el QR."
+    },
+    "navigation": {
+      "openMenu": "Abrir menú"
     }
   },
   "admin": {

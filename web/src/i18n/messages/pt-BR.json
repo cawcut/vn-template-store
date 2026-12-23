@@ -371,6 +371,9 @@
       "heading": "Como usar modelos e códigos QR no VN",
       "seoDescription": "Saiba como abrir modelos no VN pelo celular, escanear códigos QR no computador, substituir fotos e vídeos e exportar. Confira as dúvidas frequentes.",
       "intro": "Gostou de um estilo? Abra no VN, adicione seus momentos e transforme a edição na sua história. Comece pelo celular ou explore no computador e escaneie o QR."
+    },
+    "navigation": {
+      "openMenu": "Abrir menu"
     }
   },
   "admin": {

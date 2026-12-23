@@ -372,6 +372,9 @@
       "heading": "How to Use VN Templates And QR Codes",
       "seoDescription": "Learn how to open VN templates on your phone, scan QR codes from a computer, replace photos and videos, and export your edit. Find answers to common questions.",
       "intro": "Found a look you love? Open it in VN, add your own moments, and turn the edit into your story. Use your phone to get started, or browse on a computer and scan the QR code."
+    },
+    "navigation": {
+      "openMenu": "Open Menu"
     }
   },
   "admin": {

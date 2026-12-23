@@ -1,0 +1,91 @@
+.showcase-mobile-menu-trigger {
+  display: none;
+}
+.showcase-mobile-menu-trigger,
+.showcase-mobile-menu-close {
+  align-items: center;
+  justify-content: center;
+  width: var(--space-40);
+  height: var(--space-40);
+  flex: none;
+  padding: 0;
+  border: 0;
+  border-radius: var(--space-8);
+  background: transparent;
+  color: var(--font-color-primary);
+  cursor: pointer;
+}
+.showcase-mobile-menu-trigger[data-focus-visible],
+.showcase-mobile-menu-close[data-focus-visible] {
+  outline: var(--outline-showcase-focus);
+  outline-offset: var(--space-4);
+}
+.showcase-mobile-menu-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--z-locale-menu) - 1);
+  background: var(--color-surface);
+}
+.showcase-mobile-menu-modal {
+  height: 100%;
+  overflow: auto;
+}
+.showcase-mobile-menu-dialog {
+  min-height: 100%;
+  box-sizing: border-box;
+  padding: 0 var(--space-20) var(--space-24);
+  outline: none;
+}
+.showcase-mobile-menu-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-12);
+  min-height: var(--sizing-showcase-mobile-menu-header);
+}
+.showcase-mobile-menu-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+}
+.showcase-mobile-menu-close {
+  display: inline-flex;
+}
+.showcase-mobile-menu-links {
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--space-8);
+}
+.showcase-mobile-menu-links a {
+  display: flex;
+  align-items: center;
+  min-height: var(--sizing-showcase-mobile-menu-row);
+  padding-block: var(--space-16);
+  box-sizing: border-box;
+  border-bottom: 1px solid var(--color-divider);
+  font-size: var(--font-size-large);
+  line-height: 1.45;
+  color: var(--font-color-primary);
+  text-decoration: none;
+}
+.showcase-mobile-menu-links a[data-hovered] {
+  text-decoration: underline;
+  text-underline-offset: var(--space-4);
+}
+.showcase-mobile-menu-links a[data-focus-visible] {
+  outline: var(--outline-showcase-focus);
+  outline-offset: var(--space-2);
+}
+@media (max-width: 960px) {
+  .showcase-header-actions .showcase-header-guide,
+  .showcase-header-actions .showcase-header-download {
+    display: none;
+  }
+  .showcase-mobile-menu-trigger {
+    display: inline-flex;
+  }
+  .showcase-header-actions {
+    flex-wrap: nowrap;
+    gap: var(--space-12);
+  }
+}

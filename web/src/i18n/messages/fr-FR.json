@@ -371,6 +371,9 @@
       "heading": "Comment utiliser les modèles VN et les codes QR",
       "seoDescription": "Apprenez à ouvrir des modèles VN sur téléphone, scanner un QR sur ordinateur, remplacer les médias et exporter. Retrouvez les réponses aux questions fréquentes.",
       "intro": "Un style vous plaît ? Ouvrez-le dans VN, ajoutez vos moments et racontez votre histoire. Commencez sur téléphone ou explorez sur ordinateur puis scannez le QR."
+    },
+    "navigation": {
+      "openMenu": "Ouvrir le menu"
     }
   },
   "admin": {

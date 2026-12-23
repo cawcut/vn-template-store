@@ -1,6 +1,12 @@
 AWSTemplateFormatVersion: '2010-09-09'
 Description: Disposable VN Template Store trial on one EC2 instance. Deleting the stack deletes the instance and its disk; an S3 file bucket is kept.
 
+Metadata:
+  AWS::CloudFormation::Interface:
+    ParameterLabels:
+      GtmContainerId:
+        default: Google Tag Manager Container ID
+
 Parameters:
   AdminEmail:
     Type: String
@@ -31,6 +37,12 @@ Parameters:
     Default: preserve
     AllowedValues: [preserve, en, pt-BR, es-ES, fr-FR, ko, hi, ja, zh-CN, zh-TW]
     Description: Initial storefront language only. Use preserve for an existing stack, or to start a new store in English. The admin interface is always English.
+  GtmContainerId:
+    Type: String
+    Default: ''
+    AllowedPattern: '(?:GTM-[A-Z0-9]{1,60}|disabled)?'
+    ConstraintDescription: Enter a Google Tag Manager container ID (GTM-...), enter disabled, or leave blank.
+    Description: Google Tag Manager Container ID for the public storefront. Leave blank to load VN Template Store's container (GTM-P7H454DM) or enter disabled to turn it off.
   FileStorage:
     Type: String
     Default: s3
@@ -45,6 +57,7 @@ Conditions:
   HasCustomDomain: !Not [!Equals [!Ref DomainName, '']]
   UseS3: !Equals [!Ref FileStorage, s3]
   HasSiteLanguage: !Not [!Equals [!Ref SiteLanguage, preserve]]
+  HasGtmContainerId: !Not [!Equals [!Ref GtmContainerId, '']]
 
 Resources:
   TrialVpc:
@@ -478,6 +491,7 @@ Resources:
 
             printf '%s\n' "PUBLIC_URL=$public_url" 'ADMIN_EMAIL=${AdminEmail}' \
               "TRUST_PROXY=$trust_proxy" "AUTH_SECRET=$(openssl rand -hex 32)" \
+              'GTM_CONTAINER_ID=${StoreGtmContainerId}' \
               'DEPLOYMENT_TYPE=aws_cloudformation' 'AWS_IN_APP_UPGRADE=true' 'AWS_STACK_UPGRADE=true' \
               'AWS_UPGRADE_URL=https://console.aws.amazon.com/systems-manager/automation/execute/VNTemplateStoreUpgrade-${StackSuffix}?region=${AWS::Region}' \
               ${SiteLanguageArgument}> /opt/vn-template-store/store.env
@@ -543,6 +557,7 @@ Resources:
             echo 'VN Template Store did not become ready.' >&2
             exit 1
           - SiteLanguageArgument: !If [HasSiteLanguage, !Sub "'SITE_LANGUAGE=${SiteLanguage}' ", '']
+            StoreGtmContainerId: !If [HasGtmContainerId, !Ref GtmContainerId, GTM-P7H454DM]
             FileBucketName: !If [UseS3, !Ref FileBucket, '']
             FileCdnDomain: !If [UseS3, !GetAtt FileCdn.DomainName, '']
             StackSuffix: !Select [2, !Split ['/', !Ref AWS::StackId]]

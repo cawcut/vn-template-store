@@ -9,6 +9,18 @@ minor version (0.2 → 0.3) may change the database: back up before moving to
 it, because going back needs that backup. A patch version (0.2.0 → 0.2.1)
 normally avoids database changes. Check the upgrade notes for exceptions.
 
+## [0.7.16]
+
+### Added
+
+- Storefronts can load a Google Tag Manager container configured per deployment with `GTM_CONTAINER_ID`. Admin and sign-in pages remain untagged.
+- New AWS deployments can select a container ID, use the default VN Template Store container, or disable Google Tag Manager in CloudFormation.
+
+### Upgrade notes
+
+- Existing stores can set `GTM_CONTAINER_ID` in their deployment environment before upgrading. Tracking stays off if the setting is empty or set to `disabled`.
+- This release adds no database migration or automatic CloudFormation stack update.
+
 ## [0.7.15]
 
 ### Changed

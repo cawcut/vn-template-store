@@ -8,7 +8,7 @@ import { getPresentation } from "./showcase-presentation.js";
 import { getSettings } from "./settings.js";
 import { randomUUID, timingSafeEqual } from "node:crypto";
 import { pruneSnapshots } from "./showcase-retention.js";
-import { showcaseBuildHash, withAssetBase, withStoreIcon } from "./showcase-build.js";
+import { showcaseBuildHash, withAssetBase, withStoreAnalytics, withStoreIcon } from "./showcase-build.js";
 import { gunzipSync } from "node:zlib";
 import { fork, type ChildProcess } from "node:child_process";
 import { existsSync } from "node:fs";
@@ -41,7 +41,10 @@ export async function registerShowcaseStatic(
   const base = config.showcasePublicUrl ?? config.publicUrl;
   const market = config.showcasePublicUrl ? new URL(base).pathname.replace(/\/$/, "") : "";
   const storefrontShell = async () =>
-    withAssetBase(await readFile(path.join(webDir, "index.html"), "utf8"), market);
+    withStoreAnalytics(
+      withAssetBase(await readFile(path.join(webDir, "index.html"), "utf8"), market),
+      config.gtmContainerId,
+    );
   async function unavailablePage(pagePath: string) {
     const { seo: _seo, ...presentation } = getPresentation(db);
     const settings = getSettings(db);

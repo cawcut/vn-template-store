@@ -18,7 +18,7 @@ import { openDatabase } from "./db.js";
 import type { Config } from "./config.js";
 import { snapshotPages } from "./showcase-snapshot.js";
 import { escapeHtml, safeJson, stableSlug } from "./showcase-paths.js";
-import { showcaseBuildHash, withAssetBase, withStoreIcon } from "./showcase-build.js";
+import { showcaseBuildHash, withAssetBase, withStoreAnalytics, withStoreIcon } from "./showcase-build.js";
 
 export interface PublishedManifest {
   siteLanguage?: Locale;
@@ -75,7 +75,7 @@ process.once(
       };
       const base = config.showcasePublicUrl ?? config.publicUrl;
       const market = config.showcasePublicUrl ? new URL(base).pathname.replace(/\/$/, "") : "";
-      const storefrontShell = withAssetBase(shell, market);
+      const storefrontShell = withStoreAnalytics(withAssetBase(shell, market), config.gtmContainerId);
       let previous: PublishedManifest | undefined;
       try {
         previous = JSON.parse(

@@ -20,6 +20,8 @@ export interface Config {
   publicUrlDefaulted: boolean;
   // Optional shared storefront URL, including the market prefix.
   showcasePublicUrl?: string;
+  // Google Tag Manager container loaded on storefront pages.
+  gtmContainerId?: string;
   adminGateway?: { url: string; origin: string; prefix: string; token: string };
   dataDir: string;
   maxUploadBytes: number;
@@ -138,6 +140,10 @@ export function loadConfig(env: Record<string, string | undefined>): Config {
   const maxUploadMb = Number(setting(env.MAX_UPLOAD_MB) ?? DEFAULT_MAX_UPLOAD_MB);
   const publicUrl = setting(env.PUBLIC_URL);
   const showcasePublicUrl = httpUrl('SHOWCASE_PUBLIC_URL', setting(env.SHOWCASE_PUBLIC_URL));
+  const gtmContainerId = setting(env.GTM_CONTAINER_ID);
+  if (gtmContainerId && gtmContainerId !== 'disabled' && !/^GTM-[A-Z0-9]{1,60}$/.test(gtmContainerId)) {
+    throw new Error('GTM_CONTAINER_ID must be a GTM container ID (GTM-...) or disabled');
+  }
   const adminPublicUrl = httpUrl('ADMIN_PUBLIC_URL', setting(env.ADMIN_PUBLIC_URL));
   let adminGateway: Config['adminGateway'];
   if (adminPublicUrl) {
@@ -184,6 +190,7 @@ export function loadConfig(env: Record<string, string | undefined>): Config {
     publicUrl: resolvedPublicUrl,
     publicUrlDefaulted: publicUrl === undefined,
     showcasePublicUrl,
+    gtmContainerId: gtmContainerId === 'disabled' ? undefined : gtmContainerId,
     adminGateway,
     dataDir: path.resolve(env.DATA_DIR || 'data'),
     maxUploadBytes: Math.floor(maxUploadMb * 1024 * 1024),

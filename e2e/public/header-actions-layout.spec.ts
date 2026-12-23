@@ -1,6 +1,6 @@
 import { test, expect } from "../support/fixtures.js";
 
-for (const width of [1440, 1280, 1024, 768, 390]) {
+for (const width of [1440, 1280, 1024, 768, 681, 680, 390]) {
   test(`French header actions do not overlap search at ${width}`, async ({
     page,
     data,
@@ -8,10 +8,19 @@ for (const width of [1440, 1280, 1024, 768, 390]) {
     void data;
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/fr-FR/");
-    const mobile = width <= 960;
+    const mobile = width <= 680;
     if (mobile) {
       await expect(page.locator(".showcase-header-guide")).toBeHidden();
+      const originalLogo = await page
+        .locator(".showcase-brand .app-image")
+        .boundingBox();
       await page.locator(".showcase-mobile-menu-trigger").click();
+      const menuLogo = await page
+        .locator(".showcase-mobile-menu-logo")
+        .boundingBox();
+      expect(menuLogo!.x).toBeCloseTo(originalLogo!.x, 0);
+      expect(menuLogo!.y).toBeCloseTo(originalLogo!.y, 0);
+
       await expect(page.getByRole("dialog")).toBeVisible();
     }
     const guide = mobile

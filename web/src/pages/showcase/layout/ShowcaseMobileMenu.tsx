@@ -8,7 +8,7 @@ import {
   ModalOverlay,
 } from 'react-aria-components'
 import { Menu, X } from 'lucide-react'
-import { Image } from '../../../components/Image'
+import { imageSource } from '../../../components/Image/cache'
 import { useT } from '../../../i18n/runtime'
 import { LocaleSwitcher } from './LocaleSwitcher'
 import vnLogo from '../../../assets/image/vn-logo.png'
@@ -19,7 +19,7 @@ export function ShowcaseMobileMenu({ model }: { model: ShowcaseHeaderModel }) {
   const tr = useT()
   const [open, setOpen] = useState(false)
   useEffect(() => {
-    const query = window.matchMedia('(max-width: 960px)')
+    const query = window.matchMedia('(max-width: 680px)')
     const resize = () => {
       if (!query.matches) setOpen(false)
     }
@@ -44,8 +44,11 @@ export function ShowcaseMobileMenu({ model }: { model: ShowcaseHeaderModel }) {
               <>
                 <div className="showcase-mobile-menu-header">
                   <Link href="/" onPress={close}>
-                    <Image
-                      src={model.logo || vnLogo}
+                    <img
+                      className="showcase-mobile-menu-logo"
+                      src={imageSource(model.logo || vnLogo)}
+                      decoding="sync"
+                      loading="eager"
                       alt={model.store}
                       width={36}
                       height={36}

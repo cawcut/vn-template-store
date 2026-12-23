@@ -810,6 +810,6 @@
 }
 
 :root {
-  --sizing-showcase-mobile-menu-header: 72px;
+  --spacing-showcase-header-block: 14px;
   --sizing-showcase-mobile-menu-row: 56px;
 }

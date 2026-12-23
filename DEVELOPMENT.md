@@ -393,3 +393,7 @@ npm run i18n:sync -- --dry-run
 The audit checks key coverage, blank values, ICU placeholders, rich-text tags,
 fixed product terms, identical untranslated text, and known placeholder
 phrases. `--locale=<locale>` limits the check to one catalog.
+
+## QA builds
+
+See [QA package updates](deploy/qa/README.md) to build a local ZIP and install it from the QA Admin console.

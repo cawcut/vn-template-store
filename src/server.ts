@@ -241,7 +241,8 @@ export async function buildServer(options: BuildServerOptions = {}) {
     await admin.register(authRoutes, { auth, prefix: AUTH_BASE_PATH });
     await admin.register(adminRoutes, {
       ...context, auth, service, checkSoftwareUpdate: createUpdateChecker(build.version, env),
-      awsUpgrade: options.awsUpgrade ?? createAwsUpgrade(env), prefix: '/api/admin',
+      awsUpgrade: options.awsUpgrade ?? createAwsUpgrade(env),
+      qaUpdateDirectory: env.QA_UPDATE_DIR, prefix: '/api/admin',
     });
     await admin.register(mcpRoutes, { ...context, service, version: build.version, prefix: '/mcp' });
   }, { prefix: adminPrefix });

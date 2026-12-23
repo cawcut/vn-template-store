@@ -2,6 +2,7 @@ import { presentationSchema } from '../showcase-presentation.js';
 import { z } from 'zod';
 
 import { CREATION_TYPES_TEXT } from '../templates.js';
+import { qaApply, qaJob, qaState } from '../qa-updates.js';
 import { softwareUpdate } from '../release-updates.js';
 import { upgradeExecution, upgradeExecutionId, upgradeRequest } from '../aws-upgrade.js';
 
@@ -291,6 +292,23 @@ export const API_ROUTES: ApiRoute[] = [
     summary: 'Current version and available software update',
     access: 'session',
     success: { status: 200, schema: softwareUpdate },
+  },
+  {
+    method: 'GET', path: '/api/admin/qa-update', tag: 'Account',
+    summary: 'QA package availability and status', access: 'session',
+    success: { status: 200, schema: qaState },
+  },
+  {
+    method: 'POST', path: '/api/admin/qa-update', tag: 'Account',
+    summary: 'Upload a QA update package as multipart form data', access: 'session',
+    success: { status: 202, schema: qaJob },
+    errors: { 400: ['invalid_package'], 409: ['qa_updater_unavailable', 'qa_update_busy'], 413: ['package_too_large'] },
+  },
+  {
+    method: 'POST', path: '/api/admin/qa-update/apply', tag: 'Account',
+    summary: 'Apply a verified QA update package', access: 'session', body: qaApply,
+    success: { status: 202, schema: qaJob },
+    errors: { 400: ['invalid_package'], 409: ['qa_updater_unavailable', 'qa_update_busy'] },
   },
   {
     method: 'POST', path: '/api/admin/software-upgrade', tag: 'Account',

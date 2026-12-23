@@ -9,6 +9,17 @@ minor version (0.2 → 0.3) may change the database: back up before moving to
 it, because going back needs that backup. A patch version (0.2.0 → 0.2.1)
 normally avoids database changes. Check the upgrade notes for exceptions.
 
+## [0.7.13]
+
+### Added
+
+- Developers can build a local Docker ZIP for QA from the current commit. Stores configured with the QA Compose runner can upload, review and install that package from **Software Updates**.
+- The QA runner verifies the package and host architecture, then checks the new container and restores the previous image and data if installation fails.
+
+### Upgrade notes
+
+- Start the QA runner with this release before trying a local package. This release adds no database migration or automatic CloudFormation stack update.
+
 ## [0.7.12]
 
 ### Added

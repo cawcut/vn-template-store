@@ -11,7 +11,7 @@ for (const width of [1440, 390]) {
       "/category/missing-layout-category",
       "/collection/missing-layout-collection",
       "/tag/missing-layout-tag",
-      "/detail/missing/999999999",
+      "/template/missing/999999999",
     ]) {
       await page.goto(path);
       const main = page.locator("main.showcase-not-found");

@@ -266,7 +266,7 @@ test('Showcase keeps independent modes for lists, previews, and collection detai
     });
   });
 
-  await page.goto('/detail/36?q=Journey');
+  await page.goto('/template/36?q=Journey');
   const dialog = page.getByRole('dialog');
   await expect(dialog.getByText(/^Couldn't load$/i)).toBeVisible();
   await dialog.getByRole('button', { name: 'Try Again', exact: true }).click();
@@ -384,7 +384,7 @@ test('Showcase debug can target the homepage, collection detail, tag, and templa
   await page.evaluate(() =>
     window.showcaseDebug!('timeout', { path: 'templates/36', reload: false }),
   );
-  await page.goto('/detail/36');
+  await page.goto('/template/36');
   const dialog = page.getByRole('dialog');
   await expect(dialog.getByText(/^Couldn't load$/i)).toBeVisible();
   await page.evaluate(() => window.showcaseDebug!('off', { reload: false }));

@@ -12,7 +12,7 @@ export default function HomePage() {
   const tr = useT()
 
   const location = useLocation()
-  const Title = location.pathname.includes('/detail/') ? 'h2' : 'h1'
+  const Title = location.pathname.includes('/template/') ? 'h2' : 'h1'
   const [params] = useSearchParams()
   const { searchPending, searchQuery } = useShowcase()
   const discoveryVisible = !searchQuery && !params.has('tag')

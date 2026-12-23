@@ -33,6 +33,7 @@
       "close": "Close"
     },
     "error": {
+      "copyFailed": "Could not copy. Please select and copy the text manually.",
       "networkError": "Network Error",
       "couldnTLoad": "Couldn't Load",
       "pageNotFound": "404 - Not Found",
@@ -287,12 +288,16 @@
       "next": "Next {count, plural, one {collection} other {collections}}"
     },
     "preview": {
-      "findMore": "Find more inspiration",
+      "findMore": "Find More Inspiration",
       "unavailable": "Preview Unavailable",
       "loadFailed": "Preview Couldn't Load",
       "loadTimeout": "Preview Couldn't Load",
       "loadFailureDescription": "Please check your connection and try again.",
-      "duration": "Duration {value}"
+      "duration": "Duration {value}",
+      "share": "Share",
+      "linkCopied": "Link copied",
+      "copyLinkFailed": "Could not copy the link. Please try again.",
+      "copied": "Copied"
     },
     "templateDetailPage": {
       "vNTemplateStore": "VN Template Store",
@@ -367,6 +372,9 @@
       "heading": "How to Use VN Templates And QR Codes",
       "seoDescription": "Learn how to open VN templates on your phone, scan QR codes from a computer, replace photos and videos, and export your edit. Find answers to common questions.",
       "intro": "Found a look you love? Open it in VN, add your own moments, and turn the edit into your story. Use your phone to get started, or browse on a computer and scan the QR code."
+    },
+    "navigation": {
+      "openMenu": "Open Menu"
     }
   },
   "admin": {
@@ -382,9 +390,9 @@
       "currentVersion": "Current Version",
       "updateCheckUnavailable": "Unable to check for updates right now.",
       "updateAvailable": "Version {version} is available.",
-      "upToDate": "You’re running the latest version.",
+      "upToDate": "You're up to date.",
       "checkingForUpdates": "Checking for updates…",
-      "viewReleaseNotes": "View release notes",
+      "viewReleaseNotes": "Release Notes",
       "upgradeOnAWS": "Upgrade on AWS",
       "confirmAwsUpgrade": "Upgrade to {version}?",
       "confirmAwsUpgradeBody": "The store backs up its data and briefly goes offline.",
@@ -401,6 +409,7 @@
       "eGClaudeCodeLaptop": "e.g. Claude Code - laptop",
       "storeNameIsRequired": "Store name is required.",
       "neverUsed": "Never used",
+      "tokenLastUsed": "Last used",
       "revokeToken": "Revoke Token",
       "revoke": "Revoke",
       "aPIAccess": "API Access",
@@ -500,7 +509,13 @@
         "terms": "e.g. https://example.com/terms",
         "privacy": "e.g. https://example.com/privacy"
       },
-      "invalidUrl": "Enter a valid URL starting with http:// or https://."
+      "invalidUrl": "Enter a valid URL starting with http:// or https://.",
+      "updateStatus": "Update Status",
+      "updateMethod": "Update Method",
+      "upgrade": "Upgrade",
+      "viewDockerUpdateGuide": "View Docker Update Guide",
+      "upgradingVersion": "Upgrading to {version}...",
+      "upgradeFailedVersion": "Upgrade to {version} failed."
     },
     "adminApplication": {
       "pageNotFound": "Page not found."
@@ -605,7 +620,7 @@
       "couldNotLoadCategories": "Could not load categories",
       "noCategories": "No Categories",
       "tryAdjustingTheFiltersOrUsingADifferentSearchTerm": "Try adjusting the filters or using a different search term.",
-      "addACategoryToYourVnTemplatesStore": "Add a category to your vn templates store.",
+      "addACategoryToYourVnTemplatesStore": "Add a category to sort your templates.",
       "categoriesTable": "Categories table",
       "selectAllCategories": "Select all categories",
       "deleteCategory": "Delete Category",
@@ -741,7 +756,7 @@
     },
     "apiAccessSection": {
       "whatCopied": "{what} copied.",
-      "revokeNameAppsAndAssistantsUsingThisTokenWillStopWorking": "Revoke \"{name}\"? Apps and assistants using this token will stop working immediately.",
+      "revokeNameAppsAndAssistantsUsingThisTokenWillStopWorking": "Revoking \"{name}\" immediately blocks access to this store for MCP clients and API integrations using it. To reconnect, configure them with a new token.",
       "nameWasRevoked": "\"{name}\" was revoked.",
       "revokeName": "Revoke {name}",
       "youCanHaveUpToTokensRevokeOneToCreateAnother": "You can have up to {tOKENLIMIT} {tOKENLIMIT, plural, one {token} other {tokens}}. Revoke one to create another."
@@ -822,7 +837,7 @@
       "actions": "Actions",
       "couldNotLoadTemplates": "Could Not Load Templates",
       "noTemplates": "No Templates",
-      "addYourFirstTemplateToGetStarted": "Add your first template to get started.",
+      "addYourFirstTemplateToGetStarted": "Add a template to your store.",
       "tryAdjustingTheFiltersOrUsingADifferentSearchTerm": "Try adjusting the filters or using a different search term.",
       "templatesTable": "Templates table",
       "selectAllTemplatesOnThisPage": "Select all templates on this page",

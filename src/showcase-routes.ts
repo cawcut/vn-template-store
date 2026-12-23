@@ -19,12 +19,12 @@ export function isShowcasePath(path: string): boolean {
 
 export function legacyShowcasePath(pathname: string): string {
   const numeric = pathname.match(/^\/templates\/(\d+)\/?$/);
-  if (numeric) return "/detail/" + numeric[1];
+  if (numeric) return "/template/" + numeric[1];
   const path = pathname.replace(/^\/templates(?=\/|$)/, "") || "/";
   return path
     .replace(/^\/collections\/(?=[^/])/, "/collection/")
     .replace(/^\/hot-key\//, "/tag/")
-    .replace(/^\/template\//, "/detail/");
+    .replace(/^\/detail\//, "/template/");
 }
 
 export function withoutLegacyShowcasePrefix(pathname: string): string {
@@ -86,12 +86,14 @@ export function templatePath(id: string | number, title = "template") {
       .toLowerCase()
       .replace(/[^\p{L}\p{N}]+/gu, "-")
       .replace(/^-|-$/g, "") || "template";
-  return `/detail/${encodeURIComponent(slug)}/${encodeURIComponent(id)}`;
+  return `/template/${encodeURIComponent(slug)}/${encodeURIComponent(id)}`;
 }
 
 export const tagPath = (tag: string) =>
   `/tag/${encodeTopicSegment(tag.trim().replace(/^#+/, ""))}`;
 
+/** Compact, stable sharing URL; the server resolves its canonical detail page. */
+export const templateShortPath = (id: string | number) => `/template/${id}`;
 export const slugify = (value: string) =>
   value
     .normalize("NFKC")
@@ -106,11 +108,16 @@ export function normalizeTemplateSlug(value: string) {
 }
 
 export function isTemplateSlug(value: string) {
-  return [...value].length <= TEMPLATE_SLUG_MAX_LENGTH &&
-    /^[\p{L}\p{N}]+(?:-[\p{L}\p{N}]+)*$/u.test(value);
+  return (
+    [...value].length <= TEMPLATE_SLUG_MAX_LENGTH &&
+    /^[\p{L}\p{N}]+(?:-[\p{L}\p{N}]+)*$/u.test(value)
+  );
 }
 
 export function matchesTemplateDetailPath(pathname: string, canonical: string) {
-  return stripLocalePrefix(stripMarketPrefix(pathname)).replace(/\/+$/, "")
-    .replace(/%[0-9a-f]{2}/gi, (escape) => escape.toUpperCase()) === canonical;
+  return (
+    stripLocalePrefix(stripMarketPrefix(pathname))
+      .replace(/\/+$/, "")
+      .replace(/%[0-9a-f]{2}/gi, (escape) => escape.toUpperCase()) === canonical
+  );
 }

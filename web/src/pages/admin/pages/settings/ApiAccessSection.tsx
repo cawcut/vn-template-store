@@ -4,18 +4,27 @@ import { useAdminMutation } from '../../query/useAdminMutation'
 import { useAdminQueryScope } from '../../query/AdminQueryProvider'
 import { queryKeys } from '../../query/queryKeys'
 import { QueryFailure } from '../../query/QueryFailure'
-import { formatDate } from '../../../../utils/formatDate'
+import { SharedOverflowText } from '../../../../components/SharedOverflowText'
 import { LoadingSkeleton } from '../../../../components/LoadingSkeleton'
 import { translate as tr, useT } from '../../../../i18n/runtime'
 
 import { ErrorToast } from '../../../../components/Toast/ErrorToast'
 import { inlineErrorMessage } from '../../../../api/networkError'
 import { useState, type FormEvent } from 'react'
-import { Link } from 'react-aria-components'
+import {
+  Link,
+  Table,
+  TableHeader,
+  TableBody,
+  Column,
+  Row,
+  Cell,
+} from 'react-aria-components'
 import { Button as AdminButton } from '../../../../components/Button'
 import { ButtonInline } from '../../../../components/ButtonInline'
 import { Confirm } from '../../../../components/Confirm'
-import { CopyUrl, copy } from './CopyUrl'
+import { CopyUrl } from './CopyUrl'
+import { TokenCodeBlock } from './TokenCodeBlock'
 import {
   adminApi,
   json,
@@ -30,6 +39,12 @@ import {
   SettingsSection,
 } from '../../components/SettingsForm'
 import './api-access.css'
+
+const tokenDate = new Intl.DateTimeFormat('en-US', {
+  month: 'short',
+  day: 'numeric',
+  year: 'numeric',
+})
 
 const NAME_MAX_LENGTH = 64
 const TOKEN_LIMIT = 20
@@ -163,37 +178,58 @@ export function ApiAccessSection() {
       <SettingsRow label={tr('admin.settings.aPITokens')}>
         {!list && !error && <LoadingSkeleton rows={3} />}
         {list && list.items.length > 0 && (
-          <ul
-            className="api-access-tokens"
-            aria-label={tr('admin.settings.aPITokens')}
-          >
-            {list.items.map((token) => (
-              <li key={token.id} className="api-access-token">
-                <div className="api-access-token-text">
-                  <span className="api-access-token-name">{token.name}</span>
-                  <span className="admin-settings-description">
-                    <code>{token.token_prefix}…</code>
-                    {tr('admin.settings.created')}{' '}
-                    {formatDate(token.created_at)}
-                    {tr('admin.settings.lastUsed')}{' '}
-                    {token.last_used_at
-                      ? formatDate(token.last_used_at)
-                      : 'never'}
-                  </span>
-                </div>
-                <ButtonInline
-                  isPending={revoking === token.id}
-                  isDisabled={revoking !== null}
-                  aria-label={tr('admin.apiAccessSection.revokeName', {
-                    name: token.name,
-                  })}
-                  onPress={() => void revoke(token)}
-                >
-                  {tr('admin.settings.revoke')}
-                </ButtonInline>
-              </li>
-            ))}
-          </ul>
+          <div className="api-access-table-wrap">
+            <Table
+              className="admin-table api-access-table"
+              aria-label={tr('admin.settings.aPITokens')}
+            >
+              <TableHeader>
+                <Column isRowHeader>{tr('common.fields.name')}</Column>
+                <Column>{tr('admin.settings.tokenLastUsed')}</Column>
+                <Column aria-label={tr('common.feedback.actions')} />
+              </TableHeader>
+              <TableBody items={list.items} dependencies={[revoking]}>
+                {(token) => (
+                  <Row id={token.id}>
+                    <Cell>
+                      <span className="api-access-token-name">
+                        <span
+                          className="api-access-token-dot"
+                          aria-hidden="true"
+                        />
+                        <SharedOverflowText text={token.name} />
+                      </span>
+                    </Cell>
+                    <Cell>
+                      <span
+                        className={
+                          token.last_used_at
+                            ? undefined
+                            : 'api-access-never-used'
+                        }
+                      >
+                        {token.last_used_at
+                          ? tokenDate.format(new Date(token.last_used_at))
+                          : tr('admin.settings.neverUsed')}
+                      </span>
+                    </Cell>
+                    <Cell>
+                      <ButtonInline
+                        isPending={revoking === token.id}
+                        isDisabled={revoking !== null}
+                        aria-label={tr('admin.apiAccessSection.revokeName', {
+                          name: token.name,
+                        })}
+                        onPress={() => void revoke(token)}
+                      >
+                        {tr('admin.settings.revoke')}
+                      </ButtonInline>
+                    </Cell>
+                  </Row>
+                )}
+              </TableBody>
+            </Table>
+          </div>
         )}
         <ButtonInline
           isDisabled={!list || full}
@@ -308,46 +344,35 @@ function CreateTokenDialog({
           <p className="api-access-warning" role="status">
             {tr('admin.settings.copyThisTokenNowYouWonTBeAbleToSee')}
           </p>
-          <code className="admin-settings-key">{created.token}</code>
-          <AdminButton
-            tone="neutral"
-            onPress={() => copy(created.token, tr('admin.settings.token'))}
-          >
-            {tr('admin.settings.copyToken')}
-          </AdminButton>
+          <TokenCodeBlock
+            value={created.token}
+            label={tr('admin.settings.copyToken')}
+          />
           <h3>{tr('admin.settings.rESTAPI')}</h3>
           <p className="admin-settings-description">
             {tr('admin.settings.sendTheTokenInTheAuthorizationHeader')}
           </p>
-          <code className="admin-settings-key">{curl}</code>
-          <ButtonInline
-            onPress={() => copy(curl, tr('admin.settings.command'))}
-          >
-            {tr('admin.settings.copyCommand')}
-          </ButtonInline>
+          <TokenCodeBlock
+            value={curl}
+            label={tr('admin.settings.copyCommand')}
+          />
           {claudeCode && (
             <>
               <h3>{tr('admin.settings.mCP')}</h3>
               <p className="admin-settings-description">
                 {tr('admin.settings.addTheStoreToClaudeCode')}
               </p>
-              <code className="admin-settings-key">{claudeCode}</code>
-              <ButtonInline
-                onPress={() => copy(claudeCode, tr('admin.settings.command'))}
-              >
-                {tr('admin.settings.copyCommand')}
-              </ButtonInline>
+              <TokenCodeBlock
+                value={claudeCode}
+                label={tr('admin.settings.copyCommand')}
+              />
               <p className="admin-settings-description">
                 {tr('admin.settings.orAddItToCursorSCursorMcpJson')}
               </p>
-              <pre className="admin-settings-key api-access-config">
-                {cursor}
-              </pre>
-              <ButtonInline
-                onPress={() => copy(cursor, tr('admin.settings.configuration'))}
-              >
-                {tr('admin.settings.copyConfiguration')}
-              </ButtonInline>
+              <TokenCodeBlock
+                value={cursor}
+                label={tr('admin.settings.copyConfiguration')}
+              />
             </>
           )}
         </div>

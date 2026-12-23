@@ -33,8 +33,8 @@ for (const width of [1440, 768, 390]) {
       ["/category/travel", 35, true, false],
       ["/tag/daily", 36, false, false],
       [`/collection/${data.daily.name}`, 35, true, false],
-      ["/detail/journey-33/33", 35, true, true],
-      ["/detail/journey-34/34", 36, false, true],
+      ["/template/journey-33/33", 35, true, true],
+      ["/template/journey-34/34", 36, false, true],
     ] as const) {
       await page.goto(path);
       const expected = isWide ? wide : narrow;
@@ -49,7 +49,7 @@ for (const width of [1440, 768, 390]) {
           .evaluate((main) => main.scrollWidth <= main.clientWidth),
       ).toBe(true);
     }
-    await page.goto("/detail/journey-33/33");
+    await page.goto("/template/journey-33/33");
     await page
       .locator(".showcase-related-grid .showcase-card a")
       .first()

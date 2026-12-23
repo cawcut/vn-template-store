@@ -42,7 +42,7 @@ export function availableSlug(db: Database.Database, kind: string, key: string |
 }
 
 export const detailPath = (id: number, slug: string) =>
-  `/detail/${encodeURIComponent(slug)}/${id}`;
+  `/template/${encodeURIComponent(slug)}/${id}`;
 export const escapeHtml = (value: unknown) =>
   String(value ?? "").replace(
     /[&<>"']/g,

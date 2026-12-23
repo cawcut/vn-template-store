@@ -217,7 +217,7 @@ test("published pages reuse content and never expose a deleted detail", async (t
     );
     db.prepare("UPDATE template SET deleted_at='2026-12-11' WHERE id=1").run();
     assert.equal(
-      (await app.inject("/detail/static-template-1/1")).statusCode,
+      (await app.inject("/template/static-template-1/1")).statusCode,
       404,
     );
     const encoded = await app.inject({
@@ -346,16 +346,16 @@ test("restarting with a different public URL replaces incompatible snapshots", a
   let app: Awaited<ReturnType<typeof buildServer>> | undefined;
   try {
     app = await buildServer({ env: { DATA_DIR: folder, PUBLIC_URL: "https://old.example.test" }, logger: false });
-    const first = await app.inject("/detail/origin-fixture/1");
+    const first = await app.inject("/template/origin-fixture/1");
     assert.equal(first.statusCode, 200);
     const previous = first.headers["x-showcase-version"];
     await app.close();
     app = undefined;
     app = await buildServer({ env: { DATA_DIR: folder, PUBLIC_URL: "https://new.example.test" }, logger: false });
-    const next = await app.inject("/detail/origin-fixture/1");
+    const next = await app.inject("/template/origin-fixture/1");
     assert.equal(next.statusCode, 200);
     assert.notEqual(next.headers["x-showcase-version"], previous);
-    assert.match(next.body, /https:\/\/new\.example\.test\/detail\/origin-fixture\/1/);
+    assert.match(next.body, /https:\/\/new\.example\.test\/template\/origin-fixture\/1/);
     assert.match(next.body, /https:\/\/new\.example\.test\/files\/cover\.jpg/);
     assert.match(next.body, /host=new\.example\.test/);
     assert.ok(!next.body.includes("old.example.test"));

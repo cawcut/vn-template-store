@@ -24,12 +24,15 @@ export function OverlayScrollArea({
   children,
   className = '',
   label,
+  orientation = 'vertical',
   ref,
   ...props
 }: HTMLAttributes<HTMLDivElement> & {
+  orientation?: 'vertical' | 'horizontal'
   label: string
   ref?: Ref<HTMLDivElement>
 }) {
+  const horizontal = orientation === 'horizontal'
   const viewport = useRef<HTMLDivElement | null>(null)
   const drag = useRef<AbortController | null>(null)
   const generatedId = useId()
@@ -46,16 +49,27 @@ export function OverlayScrollArea({
     let frame = 0
     const update = () => {
       frame = 0
-      const height = Math.max(0, node.clientHeight - inset * 2)
-      const maximum = Math.max(0, node.scrollHeight - node.clientHeight)
+      const height = Math.max(
+        0,
+        (horizontal ? node.clientWidth : node.clientHeight) - inset * 2
+      )
+      const maximum = Math.max(
+        0,
+        (horizontal ? node.scrollWidth : node.scrollHeight) -
+          (horizontal ? node.clientWidth : node.clientHeight)
+      )
       const thumb = Math.min(
         height,
         Math.max(
           minimumThumb,
-          (height * node.clientHeight) / Math.max(1, node.scrollHeight)
+          (height * (horizontal ? node.clientWidth : node.clientHeight)) /
+            Math.max(1, horizontal ? node.scrollWidth : node.scrollHeight)
         )
       )
-      const value = Math.max(0, Math.min(maximum, node.scrollTop))
+      const value = Math.max(
+        0,
+        Math.min(maximum, node[horizontal ? 'scrollLeft' : 'scrollTop'])
+      )
       const next = {
         height,
         thumb,
@@ -92,9 +106,12 @@ export function OverlayScrollArea({
       cancelAnimationFrame(frame)
       drag.current?.abort()
     }
-  }, [])
+  }, [horizontal])
   return (
-    <div className={`overlay-scroll-frame ${className}-frame`}>
+    <div
+      className={`overlay-scroll-frame ${className}-frame`}
+      data-orientation={orientation}
+    >
       <div
         {...props}
         id={id}
@@ -119,13 +136,13 @@ export function OverlayScrollArea({
               role="scrollbar"
               aria-label={label}
               aria-controls={id}
-              aria-orientation="vertical"
+              aria-orientation={orientation}
               aria-valuemin={0}
               aria-valuemax={Math.round(metrics.maximum)}
               aria-valuenow={Math.round(metrics.value)}
               style={{
-                height: metrics.thumb,
-                transform: `translateY(${metrics.top}px)`,
+                [horizontal ? 'width' : 'height']: metrics.thumb,
+                transform: `translate${horizontal ? 'X' : 'Y'}(${metrics.top}px)`,
               }}
               onPointerDown={(event) => {
                 if (event.button !== 0) return
@@ -133,8 +150,8 @@ export function OverlayScrollArea({
                 event.currentTarget.focus({ preventScroll: true })
                 event.currentTarget.setPointerCapture(event.pointerId)
                 const node = viewport.current!
-                const start = event.clientY
-                const scroll = node.scrollTop
+                const start = horizontal ? event.clientX : event.clientY
+                const scroll = node[horizontal ? 'scrollLeft' : 'scrollTop']
                 const scale =
                   metrics.maximum / Math.max(1, metrics.height - metrics.thumb)
                 drag.current?.abort()
@@ -143,7 +160,10 @@ export function OverlayScrollArea({
                 window.addEventListener(
                   'pointermove',
                   (move) => {
-                    node.scrollTop = scroll + (move.clientY - start) * scale
+                    node[horizontal ? 'scrollLeft' : 'scrollTop'] =
+                      scroll +
+                      ((horizontal ? move.clientX : move.clientY) - start) *
+                        scale
                   },
                   { signal: controller.signal }
                 )
@@ -163,24 +183,31 @@ export function OverlayScrollArea({
                   event.deltaMode === 1
                     ? 16
                     : event.deltaMode === 2
-                      ? node.clientHeight
+                      ? horizontal
+                        ? node.clientWidth
+                        : node.clientHeight
                       : 1
-                node.scrollTop += event.deltaY * unit
+                node[horizontal ? 'scrollLeft' : 'scrollTop'] +=
+                  (horizontal ? event.deltaX || event.deltaY : event.deltaY) *
+                  unit
               }}
               onKeyDown={(event) => {
                 const node = viewport.current!
                 const keys: Record<string, number> = {
-                  ArrowDown: 40,
-                  ArrowUp: -40,
-                  PageDown: node.clientHeight * 0.9,
-                  PageUp: -node.clientHeight * 0.9,
-                  Home: -node.scrollHeight,
-                  End: node.scrollHeight,
+                  [horizontal ? 'ArrowRight' : 'ArrowDown']: 40,
+                  [horizontal ? 'ArrowLeft' : 'ArrowUp']: -40,
+                  PageDown:
+                    (horizontal ? node.clientWidth : node.clientHeight) * 0.9,
+                  PageUp:
+                    -(horizontal ? node.clientWidth : node.clientHeight) * 0.9,
+                  Home: -(horizontal ? node.scrollWidth : node.scrollHeight),
+                  End: horizontal ? node.scrollWidth : node.scrollHeight,
                 }
                 if (event.key in keys) {
                   event.preventDefault()
                   event.stopPropagation()
-                  node.scrollTop += keys[event.key]
+                  node[horizontal ? 'scrollLeft' : 'scrollTop'] +=
+                    keys[event.key]
                 }
               }}
             />

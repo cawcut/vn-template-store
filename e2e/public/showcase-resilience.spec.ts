@@ -47,7 +47,7 @@ test('refreshing a clean preview URL restores its scoped search draft', async ({
   await page.getByRole('searchbox').press('Enter');
   await expect(page.locator('.showcase-card')).toHaveCount(1);
   await page.locator('.showcase-card a').click();
-  await expect(page).toHaveURL(/\/detail\/[^/]+\/30$/);
+  await expect(page).toHaveURL(/\/template\/[^/]+\/30$/);
   await page.reload();
   await expect(page.getByRole('dialog')).toBeVisible();
   await page.getByRole('button', {name:'Close template details',exact:true}).click();

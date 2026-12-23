@@ -802,3 +802,14 @@
 :root {
   --duration-store-faq: 300ms;
 }
+
+:root {
+  --sizing-token-code-copy: 30px;
+  --radius-token-code-copy: 9px;
+  --duration-token-code-feedback: 200ms;
+}
+
+:root {
+  --spacing-showcase-header-block: 14px;
+  --sizing-showcase-mobile-menu-row: 56px;
+}

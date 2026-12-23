@@ -1,24 +1,18 @@
 import { useSoftwareUpdateQuery } from '../../query/settingsQueries'
 import { QueryFailure } from '../../query/QueryFailure'
 import { LoadingSkeleton } from '../../../../components/LoadingSkeleton'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
+import Markdown from 'react-markdown'
+import remarkGfm from 'remark-gfm'
 import { Link } from 'react-aria-components'
 import { useT } from '../../../../i18n/runtime'
 import { Button } from '../../../../components/Button'
 import { ButtonInline } from '../../../../components/ButtonInline'
-import { apiFetch } from '../../api/request'
 import { AdminModal } from '../../components/AdminModal'
 import { SettingsRow, SettingsSection } from '../../components/SettingsForm'
 import { LocalPackageUpdate } from './LocalPackageUpdate'
 import { useAwsUpgrade } from './useAwsUpgrade'
 import './software-updates.css'
-
-const progressMessages = {
-  queued: 'admin.settings.awsUpgradeQueued',
-  running: 'admin.settings.awsUpgradeRunning',
-  succeeded: 'admin.settings.awsUpgradeSucceeded',
-  failed: 'admin.settings.awsUpgradeFailed',
-} as const
 
 export function SoftwareUpdatesSection() {
   const tr = useT()
@@ -26,27 +20,25 @@ export function SoftwareUpdatesSection() {
   const update = query.data
   const checkFailed = query.isError
   const [notesOpen, setNotesOpen] = useState(false)
-  const { execution, reconnecting, busy, start } = useAwsUpgrade()
-  const upgradedVersion =
-    execution?.status === 'succeeded' ? execution.target_version : null
-
-  useEffect(() => {
-    if (upgradedVersion) void query.refetch()
-  }, [upgradedVersion])
-
+  const { execution, busy, start } = useAwsUpgrade()
   if (!update && query.error)
     return (
       <QueryFailure error={query.error} onRetry={() => void query.refetch()} />
     )
   if (!update) return <LoadingSkeleton layout="form" rows={2} />
   const release = update?.release
-  const upgradeStatus =
-    execution &&
-    (reconnecting
-      ? 'admin.settings.awsUpgradeReconnecting'
-      : execution.phase === 'stack' && execution.status === 'running'
-        ? 'admin.settings.awsUpgradeStack'
-        : progressMessages[execution.status])
+  const aws = update.deployment_type === 'aws_cloudformation'
+  const docker =
+    update.deployment_type === 'docker_compose' ||
+    update.deployment_type === 'docker'
+  const active = aws && busy
+  const failed =
+    aws &&
+    execution?.status === 'failed' &&
+    execution.target_version === release?.version
+  const runUpgrade = (version: string) => {
+    void start(version).catch(() => {})
+  }
 
   return (
     <SettingsSection title={tr('admin.settings.softwareUpdates')} hideHeading>
@@ -54,65 +46,109 @@ export function SoftwareUpdatesSection() {
         <span className="admin-settings-value">
           {update?.current_version ?? '—'}
         </span>
-        <div role="status" className="admin-settings-description">
-          {checkFailed || update?.status === 'unavailable'
-            ? tr('admin.settings.updateCheckUnavailable')
-            : release
-              ? tr('admin.settings.updateAvailable', {
-                  version: release.version,
-                })
-              : update?.status === 'up_to_date'
-                ? tr('admin.settings.upToDate')
-                : tr('admin.settings.checkingForUpdates')}
-        </div>
-        {release && (
-          <div className="admin-software-update-actions">
+      </SettingsRow>
+      <SettingsRow label={tr('admin.settings.updateStatus')}>
+        <div role="status" className="admin-software-update-status">
+          <div
+            className="admin-software-update-actions"
+            data-failed={failed || undefined}
+          >
+            {active ? (
+              <div className="admin-software-upgrade-progress">
+                <div
+                  className="admin-software-upgrade-spinner"
+                  role="progressbar"
+                  aria-label={tr('admin.settings.upgradingVersion', {
+                    version:
+                      execution?.target_version ?? release?.version ?? '',
+                  })}
+                />
+                <span>
+                  {tr('admin.settings.upgradingVersion', {
+                    version:
+                      execution?.target_version ?? release?.version ?? '',
+                  })}
+                </span>
+              </div>
+            ) : failed ? (
+              <>
+                {tr('admin.settings.upgradeFailedVersion', {
+                  version: execution.target_version,
+                })}
+                <ButtonInline
+                  onPress={() => runUpgrade(execution.target_version)}
+                >
+                  {tr('common.actions.retry')}
+                </ButtonInline>
+              </>
+            ) : (
+              <>
+                <span>
+                  {checkFailed || update.status === 'unavailable'
+                    ? tr('admin.settings.updateCheckUnavailable')
+                    : release
+                      ? tr('admin.settings.updateAvailable', {
+                          version: release.version,
+                        })
+                      : tr('admin.settings.upToDate')}
+                </span>
+                {release &&
+                  aws &&
+                  (update.in_app_upgrade ? (
+                    <ButtonInline onPress={() => runUpgrade(release.version)}>
+                      {tr('admin.settings.upgrade')}
+                    </ButtonInline>
+                  ) : (
+                    update.upgrade_url && (
+                      <Link
+                        className="admin-software-update-link"
+                        href={update.upgrade_url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {tr('admin.settings.upgrade')}
+                      </Link>
+                    )
+                  ))}
+                {release && !aws && (
+                  <ButtonInline onPress={() => setNotesOpen(true)}>
+                    {tr('admin.settings.viewReleaseNotes')}
+                  </ButtonInline>
+                )}
+              </>
+            )}
+          </div>
+          {release && aws && !active && !failed && (
             <ButtonInline onPress={() => setNotesOpen(true)}>
               {tr('admin.settings.viewReleaseNotes')}
             </ButtonInline>
-            {update.in_app_upgrade ? (
-              <Button
-                tone="neutral"
-                isDisabled={busy}
-                onPress={() => void start(release.version)}
-              >
-                {tr('admin.settings.upgradeOnAWS')}
-              </Button>
-            ) : (
-              update.upgrade_url && (
-                <Link
-                  className="ui-button"
-                  href={update.upgrade_url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {tr('admin.settings.upgradeOnAWS')}
-                </Link>
-              )
-            )}
-          </div>
-        )}
+          )}
+        </div>
+      </SettingsRow>
+      <SettingsRow label={tr('admin.settings.updateMethod')}>
+        <div className="admin-software-update-actions">
+          <span className="admin-settings-value">
+            {aws
+              ? 'AWS CloudFormation'
+              : docker
+                ? update.deployment_type === 'docker'
+                  ? 'Docker'
+                  : 'Docker Compose'
+                : '—'}
+          </span>
+          {docker && (
+            <Link
+              className="admin-software-update-link"
+              href="https://github.com/cawcut/vn-template-store/blob/main/docs/deploy-docker.md#upgrade-the-store"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {tr('admin.settings.viewDockerUpdateGuide')}
+            </Link>
+          )}
+        </div>
       </SettingsRow>
       <LocalPackageUpdate onUpdated={query.refetch} />
-      {execution && upgradeStatus && (
-        <SettingsRow label={tr('admin.settings.awsUpgradeStatus')}>
-          <div className="admin-software-upgrade-progress">
-            <div role="status" className="admin-settings-description">
-              {tr(upgradeStatus)}
-            </div>
-            {(execution.status === 'queued' ||
-              execution.status === 'running') && (
-              <div
-                className="admin-software-upgrade-bar"
-                role="progressbar"
-                aria-label={tr('admin.settings.awsUpgradeStatus')}
-              >
-                <div className="admin-software-upgrade-bar-fill" />
-              </div>
-            )}
-          </div>
-        </SettingsRow>
-      )}
       {notesOpen && release && (
         <AdminModal
           title={tr('admin.settings.releaseNotesTitle', {
@@ -122,12 +158,36 @@ export function SoftwareUpdatesSection() {
           onClose={() => setNotesOpen(false)}
           onSubmit={(event) => event.preventDefault()}
           footer={
-            <Button tone="neutral" onPress={() => setNotesOpen(false)}>
+            <Button tone="emphasis" onPress={() => setNotesOpen(false)}>
               {tr('admin.settings.closeReleaseNotes')}
             </Button>
           }
         >
-          <div className="admin-software-update-notes">{release.notes}</div>
+          <div className="admin-software-update-notes">
+            <Markdown
+              remarkPlugins={[remarkGfm]}
+              skipHtml
+              components={{
+                p: ({ children }) => (
+                  <p>
+                    {typeof children === 'string' &&
+                    /^(Changed|Fixed|Upgrade notes)$/i.test(children.trim()) ? (
+                      <strong>{children}</strong>
+                    ) : (
+                      children
+                    )}
+                  </p>
+                ),
+                a: ({ href, children }) => (
+                  <Link href={href} target="_blank" rel="noopener noreferrer">
+                    {children}
+                  </Link>
+                ),
+              }}
+            >
+              {release.notes}
+            </Markdown>
+          </div>
         </AdminModal>
       )}
     </SettingsSection>

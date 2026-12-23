@@ -18,6 +18,12 @@ import { queryKeys } from './queryKeys'
 import { useAdminQueryScope } from './AdminQueryProvider'
 
 export type SoftwareUpdate = {
+  deployment_type:
+    | 'aws_cloudformation'
+    | 'docker_compose'
+    | 'docker'
+    | 'unknown'
+  update_action: 'in_app' | 'aws_console' | 'manual' | 'unavailable'
   current_version: string
   status: 'unavailable' | 'up_to_date' | 'available'
   release: { version: string; notes: string; minimum_version: string } | null

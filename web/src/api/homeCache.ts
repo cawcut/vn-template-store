@@ -113,7 +113,7 @@ export async function getHomeResource<T>(
           stripLocalePrefix(
             stripMarketPrefix(window.location.pathname)
           ).replace(/\/page\/[^/]+$/, '') || '/'
-        if (base.includes('/detail/')) base = '/'
+        if (base.includes('/template/')) base = '/'
         if (query.get('collection_id')) {
           const catalog = staticResource<{
             items: { id: number; name: string; slug?: string }[]

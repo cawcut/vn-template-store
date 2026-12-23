@@ -59,6 +59,7 @@ export interface Template {
 }
 
 export interface TemplateDetail extends Template {
+  showcase_url?: string
   status?: 'listed' | 'unlisted'
   description: string
   category_id: number | null

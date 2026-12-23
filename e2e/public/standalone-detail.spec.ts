@@ -37,7 +37,7 @@ for (const width of [1440, 390]) {
 test("missing templates retain the standalone layout and localized empty state", async ({
   page,
 }) => {
-  await page.goto("/detail/missing/999999999");
+  await page.goto("/template/missing/999999999");
   await expect(page.locator(".showcase-not-found")).toBeVisible();
   await expect(
     page.getByRole("heading", { name: "Template Not Found", exact: true }),

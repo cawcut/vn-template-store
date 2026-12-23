@@ -18,7 +18,7 @@ async function preview(
     });
   });
   if (!fromList) {
-    await page.goto("/detail/journey-36/36");
+    await page.goto("/template/journey-36/36");
     await expect(page.getByRole("dialog")).toBeVisible();
     return;
   }

@@ -33,7 +33,7 @@ test("published HTML includes public content and hydrates without duplicate read
   });
   await page.locator(".showcase-card a").first().click();
   await expect(page.getByRole("dialog")).toBeVisible();
-  await expect(page).toHaveURL(/\/detail\/[^/]+\/\d+$/);
+  await expect(page).toHaveURL(/\/template\/[^/]+\/\d+$/);
   await page.getByRole("button", { name: "Close template details" }).click();
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
@@ -156,8 +156,8 @@ test('legacy HTTP routes redirect to published canonical pages',async({request,d
     [`/templates/collection/${data.daily.id}`,`/collection/${collection.slug}`],
     ['/templates/hot-key/journey','/tag/journey'],
     ['/templates?tag=journey&source=legacy','/tag/journey?source=legacy'],
-    ['/templates/detail/36','/detail/journey-36/36'],
-    ['/templates/36?source=legacy','/detail/journey-36/36?source=legacy'],
+    ['/templates/template/36','/template/journey-36/36'],
+    ['/templates/36?source=legacy','/template/journey-36/36?source=legacy'],
     ['/ja/templates/tag/journey/page/2','/ja/tag/journey/page/2'],
     ['/templates/search?q=Journey','/search?q=Journey'],
   ];
@@ -183,7 +183,7 @@ test('every published scope reuses embedded content after a refresh', async ({ p
     `/collection/${empty.slug}`,
     '/tag/journey',
     '/tag/journey/page/2',
-    '/detail/journey-36/36',
+    '/template/journey-36/36',
   ];
   const errors: string[] = [];
   const reads: string[] = [];

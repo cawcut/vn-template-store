@@ -1,7 +1,7 @@
 import { test, expect } from "../support/fixtures.js";
 import { apiURL } from "../support/environment.js";
 import { mkdirSync } from "node:fs";
-const path = "/detail/journey-36/36";
+const path = "/template/journey-36/36";
 const failure = "Preview Couldn't Load";
 const timeout = "Preview Couldn't Load";
 

@@ -24,7 +24,7 @@ for (const width of [1440, 390]) {
         ["/collection/unknown-missing-collection", 404, "404 - Not Found"],
         ["/tag/unknown-missing-tag", 404, "404 - Not Found"],
       ] as const) {
-        const response = await request.get(apiURL + path);
+        const response = await request.get(apiURL + path, { timeout: 20000 });
         expect(response.status()).toBe(status);
         expect(await response.text()).toContain(title);
         const document = await page.goto(apiURL + path, {

@@ -8,10 +8,7 @@ import {
   useMatch,
 } from 'react-router-dom'
 import { legacyShowcasePath } from '../../../../src/showcase-routes'
-import {
-  collectionsPath,
-  tagPath,
-} from '../../../../src/showcase-routes'
+import { collectionsPath, tagPath } from '../../../../src/showcase-routes'
 import { ShowcaseLayout } from './layout/ShowcaseLayout'
 import { useShowcase } from './layout/ShowcaseContext'
 import { CategoryDetailPage } from './pages/CategoryDetailPage'
@@ -20,6 +17,7 @@ import { CollectionListPage } from './pages/CollectionListPage'
 import { CollectionDetailPage } from './pages/CollectionDetailPage'
 import TemplateDetailPage from './pages/TemplateDetailPage'
 import HomePage from './pages/HomePage'
+import { TemplateShortLinkPage } from './pages/TemplateShortLinkPage'
 import { AboutPage } from './pages/AboutPage'
 import { HowToUsePage } from './pages/HowToUsePage'
 function LegacyPublicRoute() {
@@ -45,9 +43,7 @@ function PublicTemplateDetail() {
     context.collection.data ||
     params.has('collection_name') ||
     params.has('collection_id')
-  const qualifiedDetail = useMatch('/detail/:templateSlug/:templateId')
-  const legacyDetail = useMatch('/detail/:templateId')
-  const detail = Boolean(qualifiedDetail || legacyDetail)
+  const detail = Boolean(useMatch('/template/:templateSlug/:templateId'))
   if (!detail && !collection && !tagName && params.get('tag')) {
     const next = new URLSearchParams(params)
     const tag = next.get('tag')!
@@ -88,6 +84,10 @@ export function ShowcaseRoutes() {
     <Routes>
       <Route element={<ShowcaseLayout />}>
         <Route index element={<PublicTemplateDetail />} />
+        <Route
+          path="/template/:templateId"
+          element={<TemplateShortLinkPage />}
+        />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/how-to-use" element={<HowToUsePage />} />
         <Route path="/search" element={<PublicTemplateDetail />} />
@@ -115,17 +115,21 @@ export function ShowcaseRoutes() {
           element={<PublicTemplateDetail />}
         />
         <Route
-          path="/detail/:templateSlug/:templateId"
+          path="/template/:templateSlug/:templateId"
           element={<PublicTemplateDetail />}
         />
-        <Route path="/detail/:templateId" element={<PublicTemplateDetail />} />
+        <Route path="/detail/:templateId" element={<LegacyPublicRoute />} />
       </Route>
+      <Route
+        path="/detail/:templateSlug/:templateId"
+        element={<LegacyPublicRoute />}
+      />
+
       <Route path="/templates/*" element={<LegacyPublicRoute />} />
       <Route
         path="/collections/:collectionId"
         element={<LegacyPublicRoute />}
       />
-      <Route path="/template/:templateId" element={<LegacyPublicRoute />} />
       <Route path="/hot-key/:tagName" element={<LegacyPublicRoute />} />
     </Routes>
   )

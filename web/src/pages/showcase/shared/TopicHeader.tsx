@@ -26,7 +26,7 @@ export function TopicHeader({
   const tr = useT()
 
   const location = useLocation()
-  const Title = location.pathname.includes('/detail/') ? 'h2' : 'h1'
+  const Title = location.pathname.includes('/template/') ? 'h2' : 'h1'
   const bannerSource = seed.startsWith('tag:') ? undefined : banner
   return (
     <section className="collection-detail-header">

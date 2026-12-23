@@ -292,7 +292,11 @@
       "loadFailed": "Preview Couldn’t Load",
       "loadTimeout": "Preview Couldn’t Load",
       "loadFailureDescription": "Please check your connection and try again.",
-      "duration": "持续时间{value}"
+      "duration": "持续时间{value}",
+      "share": "分享",
+      "linkCopied": "链接已复制",
+      "copyLinkFailed": "无法复制链接，请重试。",
+      "copied": "已复制"
     },
     "templateDetailPage": {
       "vNTemplateStore": "VN 模板商店",
@@ -367,6 +371,9 @@
       "heading": "VN 模板与二维码使用指南",
       "seoDescription": "了解如何在手机上打开 VN 模板、扫描电脑上的二维码、替换照片和视频并导出作品，查找常见问题的解答。",
       "intro": "找到喜欢的风格了吗？在 VN 中打开，加入自己的精彩片段，让剪辑成为你的故事。手机上即可开始，也可以先用电脑浏览，再扫码继续。"
+    },
+    "navigation": {
+      "openMenu": "打开菜单"
     }
   },
   "admin": {

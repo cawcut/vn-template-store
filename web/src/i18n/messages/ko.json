@@ -292,7 +292,11 @@
       "loadFailed": "Preview Couldn’t Load",
       "loadTimeout": "Preview Couldn’t Load",
       "loadFailureDescription": "Please check your connection and try again.",
-      "duration": "재생 시간 {value}"
+      "duration": "재생 시간 {value}",
+      "share": "공유",
+      "linkCopied": "링크가 복사되었습니다",
+      "copyLinkFailed": "링크를 복사하지 못했습니다. 다시 시도해 주세요.",
+      "copied": "복사됨"
     },
     "templateDetailPage": {
       "vNTemplateStore": "VN 템플릿 스토어",
@@ -367,6 +371,9 @@
       "heading": "VN 템플릿 및 QR 코드 사용 방법",
       "seoDescription": "휴대폰에서 VN 템플릿 열기, 컴퓨터의 QR 코드 스캔, 사진과 영상 교체 및 내보내기 방법과 자주 묻는 질문을 확인하세요.",
       "intro": "마음에 드는 스타일을 찾으셨나요? VN에서 열고 나만의 순간을 더해 이야기를 만들어 보세요. 휴대폰에서 시작하거나 컴퓨터에서 둘러본 뒤 QR 코드를 스캔할 수 있습니다."
+    },
+    "navigation": {
+      "openMenu": "메뉴 열기"
     }
   },
   "admin": {

@@ -6,39 +6,135 @@
 }
 
 .admin-software-update-notes {
-  white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
 
-.admin-software-upgrade-progress {
+.admin-software-update-status {
+  color: var(--color-text-secondary);
   display: grid;
+  justify-items: start;
   gap: var(--space-8);
 }
 
-.admin-software-upgrade-bar {
-  height: var(--sizing-loader-bar-height);
-  overflow: hidden;
-  border-radius: var(--radius-loader-bar);
-  background: var(--color-loader-bar-track);
+.admin-software-update-actions[data-failed] {
+  color: var(--font-color-danger);
 }
 
-.admin-software-upgrade-bar-fill {
-  width: 35%;
-  height: 100%;
-  border-radius: inherit;
-  background: var(--color-primary-blue);
-  animation: admin-software-upgrade-slide var(--duration-loader-bar-shimmer)
-    ease-in-out infinite alternate;
+.admin-software-update-link {
+  color: var(--color-primary-blue);
 }
 
-@keyframes admin-software-upgrade-slide {
+.admin-software-update-link:hover {
+  text-decoration: underline;
+}
+
+.admin-software-update-notes {
+  line-height: 1.6;
+}
+
+.admin-software-update-notes > * + * {
+  margin-top: var(--space-16);
+}
+
+.admin-software-update-notes :is(h1, h2, h3, h4, h5, h6) {
+  color: var(--color-text-primary);
+  font-size: var(--font-size-large);
+  font-weight: var(--font-weight-semibold);
+}
+
+.admin-software-update-notes :is(ul, ol) {
+  padding-left: var(--space-24);
+}
+
+.admin-software-update-notes ul {
+  list-style: disc;
+}
+
+.admin-software-update-notes ol {
+  list-style: decimal;
+}
+
+.admin-software-update-notes li + li {
+  margin-top: var(--space-4);
+}
+
+.admin-software-update-notes li > p + p {
+  margin-top: var(--space-8);
+}
+
+.admin-software-update-notes :is(pre, blockquote) {
+  padding: var(--space-12);
+  background: var(--color-neutral-01);
+  border-radius: var(--radius-small);
+}
+
+.admin-software-update-notes blockquote {
+  border-left: var(--border-divider);
+}
+
+.admin-software-update-notes code {
+  font-family: monospace;
+  background: var(--color-neutral-01);
+}
+
+.admin-software-update-notes pre {
+  overflow-x: auto;
+}
+
+.admin-software-update-notes pre code {
+  white-space: pre;
+}
+
+.admin-software-update-notes table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+
+.admin-software-update-notes :is(th, td) {
+  padding: var(--space-8);
+  border: var(--border-divider);
+  text-align: left;
+}
+
+.admin-software-update-notes img {
+  max-width: 100%;
+  height: auto;
+}
+
+.admin-software-update-notes a[data-focus-visible] {
+  text-decoration: underline;
+}
+
+.admin-software-upgrade-progress {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  color: var(--color-text-secondary);
+}
+
+.admin-software-upgrade-spinner {
+  flex: 0 0 var(--space-16);
+  width: var(--space-16);
+  height: var(--space-16);
+  border: var(--space-2) solid var(--color-neutral-03);
+  border-top-color: var(--color-brand);
+  border-right-color: var(--color-brand);
+  border-bottom-color: var(--color-brand);
+  border-radius: 50%;
+  animation: admin-software-upgrade-spin var(--duration-preview-spin) linear
+    infinite;
+}
+
+@keyframes admin-software-upgrade-spin {
   to {
-    transform: translateX(185%);
+    transform: rotate(360deg);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .admin-software-upgrade-bar-fill {
+  .admin-software-upgrade-spinner {
     animation: none;
   }
 }

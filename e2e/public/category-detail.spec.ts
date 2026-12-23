@@ -62,12 +62,23 @@ for (const width of [1440, 768, 390]) {
       "Travel",
     );
     await page.goto(`/collection/${data.travel.name}`);
-    const topicBreadcrumb = await breadcrumbs.boundingBox();
-    const hero = await page.locator(".collection-detail-hero").boundingBox();
-    expect(hero!.y - topicBreadcrumb!.y - topicBreadcrumb!.height).toBeCloseTo(
-      24,
-      0,
+    await expect(page.locator(".collection-detail-hero h1")).toHaveText(
+      data.travel.name,
     );
+    await expect
+      .poll(() =>
+        page.evaluate(() => {
+          const breadcrumb = document
+            .querySelector(".showcase-breadcrumbs")!
+            .getBoundingClientRect();
+          const hero = document
+            .querySelector(".collection-detail-hero")!
+            .getBoundingClientRect();
+          return Math.round(hero.top - breadcrumb.bottom);
+        }),
+      )
+      .toBe(24);
+    const topicBreadcrumb = await breadcrumbs.boundingBox();
     expect(topicBreadcrumb!.x).toBeCloseTo(breadcrumbBox!.x, 0);
     const catalog = await (
       await page.request.get(apiURL + "/api/public/categories")

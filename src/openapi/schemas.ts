@@ -1,11 +1,11 @@
-import { z } from 'zod';
+import { z } from "zod";
 
-import { API_TOKEN_LIMITS } from '../api-tokens.js';
-import { CATEGORY_LIMITS } from '../categories.js';
-import { COLLECTION_LIMITS } from '../collections.js';
-import { showcaseLocales } from '../showcase-locales.js';
-import { STORE_NAME_MAX_LENGTH } from '../settings.js';
-import { CREATION_TYPES, LIMITS, TEMPLATE_STATUSES } from '../templates.js';
+import { API_TOKEN_LIMITS } from "../api-tokens.js";
+import { CATEGORY_LIMITS } from "../categories.js";
+import { COLLECTION_LIMITS } from "../collections.js";
+import { showcaseLocales } from "../showcase-locales.js";
+import { STORE_NAME_MAX_LENGTH } from "../settings.js";
+import { CREATION_TYPES, LIMITS, TEMPLATE_STATUSES } from "../templates.js";
 
 // The shapes of the admin and public REST APIs, written once with zod.
 // They feed the OpenAPI document and the response checks in tests, and are
@@ -18,19 +18,25 @@ import { CREATION_TYPES, LIMITS, TEMPLATE_STATUSES } from '../templates.js';
 export const apiSchemas = z.registry<{ id: string }>();
 
 const id = z.int().positive();
-const timestamp = z.string().describe('ISO 8601 time');
-const url = z.string().describe('Absolute URL, or empty when there is no file');
-export const templateStatus = z.enum(TEMPLATE_STATUSES as [string, ...string[]]);
+const timestamp = z.string().describe("ISO 8601 time");
+const url = z.string().describe("Absolute URL, or empty when there is no file");
+export const templateStatus = z.enum(
+  TEMPLATE_STATUSES as [string, ...string[]],
+);
 
 // Loose: the 429 from the rate limiter also carries statusCode.
 export const errorBody = z
   .looseObject({
-    error: z.string().describe('Stable error code, such as not_found or invalid_template'),
-    message: z.string().describe('Human-readable explanation'),
+    error: z
+      .string()
+      .describe("Stable error code, such as not_found or invalid_template"),
+    message: z.string().describe("Human-readable explanation"),
   })
-  .register(apiSchemas, { id: 'Error' });
+  .register(apiSchemas, { id: "Error" });
 
-export const idParams = z.strictObject({ id: z.string().describe('A positive integer id') });
+export const idParams = z.strictObject({
+  id: z.string().describe("A positive integer id"),
+});
 
 export function page<T extends z.ZodType>(item: T, maxPageSize = 100) {
   return z.strictObject({
@@ -42,8 +48,14 @@ export function page<T extends z.ZodType>(item: T, maxPageSize = 100) {
 }
 
 export const pagingQuery = {
-  page: z.string().optional().describe('1-based page; invalid values fall back to 1'),
-  page_size: z.string().optional().describe('1 to 100, default 24; invalid values fall back to the default'),
+  page: z
+    .string()
+    .optional()
+    .describe("1-based page; invalid values fall back to 1"),
+  page_size: z
+    .string()
+    .optional()
+    .describe("1 to 100, default 24; invalid values fall back to the default"),
 };
 
 // Templates
@@ -58,75 +70,118 @@ const templateSummaryFields = {
   creation_type: z
     .int()
     .nullable()
-    .describe('1 Video, 2 Music, 3 Video VNT, 4 Photo VNT, 5 AIKit'),
+    .describe("1 Video, 2 Music, 3 Video VNT, 4 Photo VNT, 5 AIKit"),
   cover_url: url,
   preview_url: url,
   apply_num: z.int().min(0),
-  duration: z.int().min(0).nullable().describe('Milliseconds'),
+  duration: z.int().min(0).nullable().describe("Milliseconds"),
   created_at: timestamp,
 };
 
-export const templateSummary = z.strictObject(templateSummaryFields).register(apiSchemas, { id: 'TemplateSummary' });
+export const templateSummary = z
+  .strictObject(templateSummaryFields)
+  .register(apiSchemas, { id: "TemplateSummary" });
 
 const templateDetailFields = {
+  showcase_url: url,
   ...templateSummaryFields,
   description: z.string(),
   category_name: z.string().nullable(),
   clips: z.int().min(0).nullable(),
   pixel_width: z.int().min(0).nullable(),
   pixel_height: z.int().min(0).nullable(),
-  app_link: z.string().describe('VN://template link the QR code carries'),
+  app_link: z.string().describe("VN://template link the QR code carries"),
 };
 
-export const templateDetail = z.strictObject(templateDetailFields).register(apiSchemas, { id: 'TemplateDetail' });
+export const templateDetail = z
+  .strictObject(templateDetailFields)
+  .register(apiSchemas, { id: "TemplateDetail" });
 
 export const adminTemplate = z
   .strictObject({
-    cover_file_url: url.describe('Cover URL without preview fallback'),
-    preview_file_url: url.describe('Preview URL without cover fallback'),
+    cover_file_url: url.describe("Cover URL without preview fallback"),
+    preview_file_url: url.describe("Preview URL without cover fallback"),
     ...templateSummaryFields,
     clips: z.int().min(0).nullable(),
     description: z.string(),
     category_name: z.string().nullable(),
     status: templateStatus,
-    slug: z.string().nullable().describe('Saved URL slug; null until a slug is assigned'),
+    slug: z
+      .string()
+      .nullable()
+      .describe("Saved URL slug; null until a slug is assigned"),
     updated_at: timestamp,
   })
-  .register(apiSchemas, { id: 'AdminTemplate' });
+  .register(apiSchemas, { id: "AdminTemplate" });
 
-export const adminTemplateDetail = adminTemplate.extend(templateDetailFields).register(apiSchemas, { id: 'AdminTemplateDetail' });
+export const adminTemplateDetail = adminTemplate
+  .extend(templateDetailFields)
+  .register(apiSchemas, { id: "AdminTemplateDetail" });
 
 export const collectionTemplate = adminTemplate
-  .extend({ sorted: z.boolean().describe('Whether the admin has placed it in the manual order') })
-  .register(apiSchemas, { id: 'CollectionTemplate' });
+  .extend({
+    sorted: z
+      .boolean()
+      .describe("Whether the admin has placed it in the manual order"),
+  })
+  .register(apiSchemas, { id: "CollectionTemplate" });
 
 const tags = z.array(z.string().max(LIMITS.TAG_LENGTH)).max(LIMITS.TAG_COUNT);
 
 export const templateChanges = z
   .strictObject({
-    cover_file_id: z.string().nullable().optional().describe('Finished cover upload; null only if optional for the template type'),
-    preview_file_id: z.string().nullable().optional().describe('Finished preview upload; null only if optional for the template type'),
+    cover_file_id: z
+      .string()
+      .nullable()
+      .optional()
+      .describe(
+        "Finished cover upload; null only if optional for the template type",
+      ),
+    preview_file_id: z
+      .string()
+      .nullable()
+      .optional()
+      .describe(
+        "Finished preview upload; null only if optional for the template type",
+      ),
     title: z.string().min(1).max(LIMITS.TITLE).optional(),
-    slug: z.string().nullable().optional().describe('URL slug; null generates one from the current title'),
+    slug: z
+      .string()
+      .nullable()
+      .optional()
+      .describe("URL slug; null generates one from the current title"),
     description: z.string().max(LIMITS.DESCRIPTION).optional(),
     tags: tags.optional(),
     status: templateStatus.optional(),
-    category_id: id.nullable().optional().describe('null moves the template to uncategorized'),
+    category_id: id
+      .nullable()
+      .optional()
+      .describe("null moves the template to uncategorized"),
     duration: z.int().min(0).nullable().optional(),
     clips: z.int().min(0).nullable().optional(),
   })
-  .register(apiSchemas, { id: 'TemplateChanges' });
+  .register(apiSchemas, { id: "TemplateChanges" });
 
 export const templateBatch = z
   .strictObject({
-    ids: z.array(id).min(1).max(50).describe('1 to 50 template ids, each once'),
+    ids: z.array(id).min(1).max(50).describe("1 to 50 template ids, each once"),
     status: templateStatus.optional(),
     category_id: id.nullable().optional(),
-    tags: tags.optional().describe('Replaces all tags; cannot combine with add_tags or remove_tags'),
-    add_tags: z.array(z.string()).optional().describe('Added where missing; case is ignored'),
-    remove_tags: z.array(z.string()).optional().describe('Removed where present; case is ignored'),
+    tags: tags
+      .optional()
+      .describe(
+        "Replaces all tags; cannot combine with add_tags or remove_tags",
+      ),
+    add_tags: z
+      .array(z.string())
+      .optional()
+      .describe("Added where missing; case is ignored"),
+    remove_tags: z
+      .array(z.string())
+      .optional()
+      .describe("Removed where present; case is ignored"),
   })
-  .register(apiSchemas, { id: 'TemplateBatch' });
+  .register(apiSchemas, { id: "TemplateBatch" });
 
 export const newTemplate = z
   .strictObject({
@@ -134,19 +189,23 @@ export const newTemplate = z
     description: z.string().max(LIMITS.DESCRIPTION).optional(),
     tags: tags.optional(),
     category_id: id.nullable().optional(),
-    vnt_file_id: z.string().describe('file_id of a finished vnt or graphic_vnt upload'),
-    cover_file_id: z.string().describe('file_id of a finished cover upload'),
+    vnt_file_id: z
+      .string()
+      .describe("file_id of a finished vnt or graphic_vnt upload"),
+    cover_file_id: z.string().describe("file_id of a finished cover upload"),
     preview_file_id: z
       .string()
       .nullable()
       .optional()
-      .describe('Optional file_id of a finished preview upload; when omitted the cover stands in'),
+      .describe(
+        "Optional file_id of a finished preview upload; when omitted the cover stands in",
+      ),
     duration: z.int().min(0).optional(),
     clips: z.int().min(0).optional(),
     pixel_width: z.int().min(0).optional(),
     pixel_height: z.int().min(0).optional(),
   })
-  .register(apiSchemas, { id: 'NewTemplate' });
+  .register(apiSchemas, { id: "NewTemplate" });
 
 // Categories
 
@@ -169,26 +228,46 @@ export const category = z
     created_at: timestamp,
     template_count: z.int().min(0),
   })
-  .register(apiSchemas, { id: 'Category' });
+  .register(apiSchemas, { id: "Category" });
 
 export const publicCategory = z
-  .strictObject({ id, slug: z.string().optional(), name: z.string(), icon: z.string(), creation_type: categoryCreationType, template_count: z.int().min(0) })
-  .register(apiSchemas, { id: 'PublicCategory' });
+  .strictObject({
+    id,
+    slug: z.string().optional(),
+    name: z.string(),
+    icon: z.string(),
+    creation_type: categoryCreationType,
+    template_count: z.int().min(0),
+  })
+  .register(apiSchemas, { id: "PublicCategory" });
 
 const categoryFields = {
   creation_type: categoryCreationType.optional(),
-  icon: z.string().max(CATEGORY_LIMITS.ICON).optional().describe('An emoji'),
+  icon: z.string().max(CATEGORY_LIMITS.ICON).optional().describe("An emoji"),
   visible: z.boolean().optional(),
-  template_ids: z.array(id).optional().describe("Replaces the category's templates"),
+  template_ids: z
+    .array(id)
+    .optional()
+    .describe("Replaces the category's templates"),
 };
 export const newCategory = z
-  .strictObject({ name: z.string().min(1).max(CATEGORY_LIMITS.NAME), ...categoryFields })
-  .register(apiSchemas, { id: 'NewCategory' });
+  .strictObject({
+    name: z.string().min(1).max(CATEGORY_LIMITS.NAME),
+    ...categoryFields,
+  })
+  .register(apiSchemas, { id: "NewCategory" });
 export const categoryChanges = z
-  .strictObject({ name: z.string().min(1).max(CATEGORY_LIMITS.NAME).optional(), ...categoryFields })
-  .register(apiSchemas, { id: 'CategoryChanges' });
+  .strictObject({
+    name: z.string().min(1).max(CATEGORY_LIMITS.NAME).optional(),
+    ...categoryFields,
+  })
+  .register(apiSchemas, { id: "CategoryChanges" });
 
-export const order = z.strictObject({ ids: z.array(id).describe('Every item, each once, in the new order') }).register(apiSchemas, { id: 'Order' });
+export const order = z
+  .strictObject({
+    ids: z.array(id).describe("Every item, each once, in the new order"),
+  })
+  .register(apiSchemas, { id: "Order" });
 
 // Collections
 
@@ -197,7 +276,11 @@ export const adminCollection = z
     id,
     uuid: z.string(),
     name: z.string(),
-    keyword: z.string().describe('Templates with a tag equal to this keyword belong to the collection'),
+    keyword: z
+      .string()
+      .describe(
+        "Templates with a tag equal to this keyword belong to the collection",
+      ),
     description: z.string(),
     long_description: z.string(),
     cover_file_id: z.string().nullable(),
@@ -211,7 +294,7 @@ export const adminCollection = z
     created_at: timestamp,
     updated_at: timestamp,
   })
-  .register(apiSchemas, { id: 'AdminCollection' });
+  .register(apiSchemas, { id: "AdminCollection" });
 
 export const publicCollection = z
   .strictObject({
@@ -226,44 +309,87 @@ export const publicCollection = z
     featured: z.boolean(),
     template_count: z.int().min(0),
   })
-  .register(apiSchemas, { id: 'PublicCollection' });
+  .register(apiSchemas, { id: "PublicCollection" });
 
 const collectionFields = {
-  long_description: z.string().max(COLLECTION_LIMITS.LONG_DESCRIPTION).optional(),
+  long_description: z
+    .string()
+    .max(COLLECTION_LIMITS.LONG_DESCRIPTION)
+    .optional(),
   description: z.string().max(COLLECTION_LIMITS.DESCRIPTION).optional(),
   visible: z.boolean().optional(),
   featured: z.boolean().optional(),
-  cover_file_id: z.string().nullable().optional().describe('file_id of a finished cover upload, or null to remove'),
-  banner_file_id: z.string().nullable().optional().describe('file_id of a finished cover upload, or null to remove'),
+  cover_file_id: z
+    .string()
+    .nullable()
+    .optional()
+    .describe("file_id of a finished cover upload, or null to remove"),
+  banner_file_id: z
+    .string()
+    .nullable()
+    .optional()
+    .describe("file_id of a finished cover upload, or null to remove"),
 };
 const collectionName = z.string().min(1).max(COLLECTION_LIMITS.NAME);
-const collectionKeyword = z.string().min(1).max(COLLECTION_LIMITS.KEYWORD).describe('No commas');
+const collectionKeyword = z
+  .string()
+  .min(1)
+  .max(COLLECTION_LIMITS.KEYWORD)
+  .describe("No commas");
 export const newCollection = z
-  .strictObject({ name: collectionName, keyword: collectionKeyword, ...collectionFields })
-  .register(apiSchemas, { id: 'NewCollection' });
+  .strictObject({
+    name: collectionName,
+    keyword: collectionKeyword,
+    ...collectionFields,
+  })
+  .register(apiSchemas, { id: "NewCollection" });
 export const collectionChanges = z
-  .strictObject({ name: collectionName.optional(), keyword: collectionKeyword.optional(), ...collectionFields })
-  .register(apiSchemas, { id: 'CollectionChanges' });
+  .strictObject({
+    name: collectionName.optional(),
+    keyword: collectionKeyword.optional(),
+    ...collectionFields,
+  })
+  .register(apiSchemas, { id: "CollectionChanges" });
 export const collectionSort = z
-  .strictObject({ template_ids: z.array(id).describe("Templates of this collection, each at most once; the rest become unsorted") })
-  .register(apiSchemas, { id: 'CollectionSort' });
+  .strictObject({
+    template_ids: z
+      .array(id)
+      .describe(
+        "Templates of this collection, each at most once; the rest become unsorted",
+      ),
+  })
+  .register(apiSchemas, { id: "CollectionSort" });
 
 // Bulk changes to collections and banners
 
-const batchIds = z.array(id).min(1).max(1000).describe('Unique ids, up to 1000; all change or none');
-export const batchIdsBody = z.strictObject({ ids: batchIds }).register(apiSchemas, { id: 'BatchIds' });
+const batchIds = z
+  .array(id)
+  .min(1)
+  .max(1000)
+  .describe("Unique ids, up to 1000; all change or none");
+export const batchIdsBody = z
+  .strictObject({ ids: batchIds })
+  .register(apiSchemas, { id: "BatchIds" });
 export const collectionBulkChanges = z
-  .strictObject({ ids: batchIds, visible: z.boolean().optional(), featured: z.boolean().optional() })
-  .describe('At least one of visible and featured')
-  .register(apiSchemas, { id: 'CollectionBulkChanges' });
-export const categoryBulkChanges = z.strictObject({ ids: batchIds, visible: z.boolean() }).register(apiSchemas, { id: 'CategoryBulkChanges' });
+  .strictObject({
+    ids: batchIds,
+    visible: z.boolean().optional(),
+    featured: z.boolean().optional(),
+  })
+  .describe("At least one of visible and featured")
+  .register(apiSchemas, { id: "CollectionBulkChanges" });
+export const categoryBulkChanges = z
+  .strictObject({ ids: batchIds, visible: z.boolean() })
+  .register(apiSchemas, { id: "CategoryBulkChanges" });
 export const bannerBulkChanges = z
   .strictObject({ ids: batchIds, visible: z.boolean() })
-  .register(apiSchemas, { id: 'BannerBulkChanges' });
+  .register(apiSchemas, { id: "BannerBulkChanges" });
 
 // Banners
 
-const bannerTarget = z.enum(['collection', 'template']).describe('What the banner links to');
+const bannerTarget = z
+  .enum(["collection", "template"])
+  .describe("What the banner links to");
 export const adminBanner = z
   .strictObject({
     id,
@@ -274,15 +400,24 @@ export const adminBanner = z
     image_url: url,
     target_type: bannerTarget,
     target_id: id,
-    target_name: z.string().describe('The target collection name or template title; Unavailable once it is deleted'),
+    target_name: z
+      .string()
+      .describe(
+        "The target collection name or template title; Unavailable once it is deleted",
+      ),
     visible: z.boolean(),
     created_at: timestamp,
     updated_at: timestamp,
   })
-  .register(apiSchemas, { id: 'AdminBanner' });
+  .register(apiSchemas, { id: "AdminBanner" });
 export const publicBanner = adminBanner
-  .omit({ image_file_id: true, visible: true, created_at: true, updated_at: true })
-  .register(apiSchemas, { id: 'PublicBanner' });
+  .omit({
+    image_file_id: true,
+    visible: true,
+    created_at: true,
+    updated_at: true,
+  })
+  .register(apiSchemas, { id: "PublicBanner" });
 const bannerFields = {
   description: z.string().max(512).optional(),
   button_text: z.string().max(64).optional(),
@@ -291,52 +426,75 @@ const bannerFields = {
 export const newBanner = z
   .strictObject({
     title: z.string().min(1).max(128),
-    image_file_id: z.string().describe('file_id of a finished cover upload'),
+    image_file_id: z.string().describe("file_id of a finished cover upload"),
     target_type: bannerTarget,
     target_id: id,
     ...bannerFields,
   })
-  .register(apiSchemas, { id: 'NewBanner' });
+  .register(apiSchemas, { id: "NewBanner" });
 export const bannerChanges = z
   .strictObject({
     title: z.string().min(1).max(128).optional(),
-    image_file_id: z.string().optional().describe('file_id of a finished cover upload'),
+    image_file_id: z
+      .string()
+      .optional()
+      .describe("file_id of a finished cover upload"),
     target_type: bannerTarget.optional(),
     target_id: id.optional(),
     ...bannerFields,
   })
-  .register(apiSchemas, { id: 'BannerChanges' });
+  .register(apiSchemas, { id: "BannerChanges" });
 
 // Uploads
 
-export const uploadKind = z.enum(['vnt', 'graphic_vnt', 'cover', 'preview']);
+export const uploadKind = z.enum(["vnt", "graphic_vnt", "cover", "preview"]);
 export const newUpload = z
   .strictObject({
     kind: uploadKind,
-    file_size: z.int().positive().describe('Bytes'),
-    file_name: z.string().optional().describe('Required for vnt and graphic_vnt: a vnt must end in .vnt, a graphic_vnt in .vnt or .flow'),
+    file_size: z.int().positive().describe("Bytes"),
+    file_name: z
+      .string()
+      .optional()
+      .describe(
+        "Required for vnt and graphic_vnt: a vnt must end in .vnt, a graphic_vnt in .vnt or .flow",
+      ),
   })
-  .register(apiSchemas, { id: 'NewUpload' });
+  .register(apiSchemas, { id: "NewUpload" });
 export const upload = z
-  .strictObject({ upload_id: z.string(), part_size: z.int().positive(), part_count: z.int().positive() })
-  .register(apiSchemas, { id: 'Upload' });
+  .strictObject({
+    upload_id: z.string(),
+    part_size: z.int().positive(),
+    part_count: z.int().positive(),
+  })
+  .register(apiSchemas, { id: "Upload" });
 
 // Settings, account and tokens
 
 export const siteLanguage = z.enum(showcaseLocales);
-export const settings = z.strictObject({ store_name: z.string(), site_language: siteLanguage, has_store_key: z.boolean(), vn_app_url: z.string().optional() }).register(apiSchemas, { id: 'Settings' });
+export const settings = z
+  .strictObject({
+    store_name: z.string(),
+    site_language: siteLanguage,
+    has_store_key: z.boolean(),
+    vn_app_url: z.string().optional(),
+  })
+  .register(apiSchemas, { id: "Settings" });
 export const settingsChanges = z
   .strictObject({ store_name: z.string().min(1).max(STORE_NAME_MAX_LENGTH) })
-  .register(apiSchemas, { id: 'SettingsChanges' });
+  .register(apiSchemas, { id: "SettingsChanges" });
 
 const apiTokenFields = {
   id,
   name: z.string(),
-  token_prefix: z.string().describe('The first characters of the token, to tell tokens apart'),
+  token_prefix: z
+    .string()
+    .describe("The first characters of the token, to tell tokens apart"),
   created_at: timestamp,
   last_used_at: timestamp.nullable(),
 };
-export const apiToken = z.strictObject(apiTokenFields).register(apiSchemas, { id: 'ApiToken' });
+export const apiToken = z
+  .strictObject(apiTokenFields)
+  .register(apiSchemas, { id: "ApiToken" });
 export const apiTokenList = z
   .strictObject({
     items: z.array(apiToken),
@@ -344,11 +502,16 @@ export const apiTokenList = z
       api_base_url: z.string(),
       mcp_url: z.string(),
       openapi_url: z.string(),
-      docs_ui_url: z.string().optional().describe('Only when Swagger UI is on'),
+      docs_ui_url: z.string().optional().describe("Only when Swagger UI is on"),
     }),
   })
-  .register(apiSchemas, { id: 'ApiTokenList' });
+  .register(apiSchemas, { id: "ApiTokenList" });
 export const createdApiToken = z
-  .strictObject({ ...apiTokenFields, token: z.string().describe('The token itself; shown this once only') })
-  .register(apiSchemas, { id: 'CreatedApiToken' });
-export const newApiToken = z.strictObject({ name: z.string().min(1).max(API_TOKEN_LIMITS.NAME) }).register(apiSchemas, { id: 'NewApiToken' });
+  .strictObject({
+    ...apiTokenFields,
+    token: z.string().describe("The token itself; shown this once only"),
+  })
+  .register(apiSchemas, { id: "CreatedApiToken" });
+export const newApiToken = z
+  .strictObject({ name: z.string().min(1).max(API_TOKEN_LIMITS.NAME) })
+  .register(apiSchemas, { id: "NewApiToken" });

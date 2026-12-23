@@ -1,3 +1,4 @@
+import { TemplateShareButton } from './TemplateShareButton'
 import type { ReactNode } from 'react'
 import { Button, Heading } from 'react-aria-components'
 import { useT } from '../../../../i18n/runtime'
@@ -44,9 +45,14 @@ export function TemplateDetailPanel({
       aria-label={tr('showcase.text.templateInformation')}
       tabIndex={0}
     >
-      <Heading slot="title" level={1}>
-        {summary?.title ?? tr('showcase.templateDetailPage.templateDetails')}
-      </Heading>
+      <div className="showcase-detail-title">
+        <Heading slot="title" level={1}>
+          {summary?.title ?? tr('showcase.templateDetailPage.templateDetails')}
+        </Heading>
+        {detail && !problem && detail.status !== 'unlisted' && (
+          <TemplateShareButton key={detail.id} detail={detail} admin={admin} />
+        )}
+      </div>
       {problem && (
         <ShowcaseLoadError
           failure={problem}

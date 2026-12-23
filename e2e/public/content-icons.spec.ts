@@ -38,7 +38,7 @@ test("missing template preview uses the shared template icon", async ({
   data,
 }) => {
   void data;
-  await page.goto("/detail/missing/99999999");
+  await page.goto("/template/missing/99999999");
   await expect(
     page.locator(
       ".showcase-missing-template .ui-empty-icon .lucide-layout-panel-top",

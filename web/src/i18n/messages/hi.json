@@ -292,7 +292,11 @@
       "loadFailed": "Preview Couldn’t Load",
       "loadTimeout": "Preview Couldn’t Load",
       "loadFailureDescription": "Please check your connection and try again.",
-      "duration": "अवधि {value}"
+      "duration": "अवधि {value}",
+      "share": "साझा करें",
+      "linkCopied": "लिंक कॉपी हो गया",
+      "copyLinkFailed": "लिंक कॉपी नहीं हो सका। फिर से कोशिश करें।",
+      "copied": "कॉपी हो गया"
     },
     "templateDetailPage": {
       "vNTemplateStore": "VN टेम्प्लेट स्टोर",

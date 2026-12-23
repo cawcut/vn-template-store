@@ -292,7 +292,11 @@
       "loadFailed": "Preview Couldn't Load",
       "loadTimeout": "Preview Couldn't Load",
       "loadFailureDescription": "Please check your connection and try again.",
-      "duration": "Duration {value}"
+      "duration": "Duration {value}",
+      "share": "Share",
+      "linkCopied": "Link copied",
+      "copyLinkFailed": "Could not copy the link. Please try again.",
+      "copied": "Copied"
     },
     "templateDetailPage": {
       "vNTemplateStore": "VN Template Store",

@@ -292,7 +292,11 @@
       "loadFailed": "Preview Couldn’t Load",
       "loadTimeout": "Preview Couldn’t Load",
       "loadFailureDescription": "Please check your connection and try again.",
-      "duration": "재생 시간 {value}"
+      "duration": "재생 시간 {value}",
+      "share": "공유",
+      "linkCopied": "링크가 복사되었습니다",
+      "copyLinkFailed": "링크를 복사하지 못했습니다. 다시 시도해 주세요.",
+      "copied": "복사됨"
     },
     "templateDetailPage": {
       "vNTemplateStore": "VN 템플릿 스토어",

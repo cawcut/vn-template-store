@@ -292,7 +292,11 @@
       "loadFailed": "Preview Couldn’t Load",
       "loadTimeout": "Preview Couldn’t Load",
       "loadFailureDescription": "Please check your connection and try again.",
-      "duration": "持续时间{value}"
+      "duration": "持续时间{value}",
+      "share": "分享",
+      "linkCopied": "链接已复制",
+      "copyLinkFailed": "无法复制链接，请重试。",
+      "copied": "已复制"
     },
     "templateDetailPage": {
       "vNTemplateStore": "VN 模板商店",

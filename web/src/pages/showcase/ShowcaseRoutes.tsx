@@ -21,6 +21,7 @@ import { CollectionListPage } from './pages/CollectionListPage'
 import { CollectionDetailPage } from './pages/CollectionDetailPage'
 import TemplateDetailPage from './pages/TemplateDetailPage'
 import HomePage from './pages/HomePage'
+import { TemplateShortLinkPage } from './pages/TemplateShortLinkPage'
 import { AboutPage } from './pages/AboutPage'
 import { HowToUsePage } from './pages/HowToUsePage'
 function LegacyTemplateRoute() {
@@ -98,6 +99,10 @@ export function ShowcaseRoutes() {
     <Routes>
       <Route element={<ShowcaseLayout />}>
         <Route index element={<PublicTemplateDetail />} />
+        <Route
+          path="/template/:templateId"
+          element={<TemplateShortLinkPage />}
+        />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/how-to-use" element={<HowToUsePage />} />
         <Route path="/search" element={<PublicTemplateDetail />} />
@@ -135,7 +140,6 @@ export function ShowcaseRoutes() {
         path="/collections/:collectionId"
         element={<LegacyPublicRoute />}
       />
-      <Route path="/template/:templateId" element={<LegacyPublicRoute />} />
       <Route path="/hot-key/:tagName" element={<LegacyPublicRoute />} />
     </Routes>
   )

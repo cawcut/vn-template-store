@@ -38,7 +38,7 @@ export function toTemplateSummary(row: TemplateRow, urls: SiteUrls) {
   };
 }
 
-export function toTemplateDetail(row: TemplateRow, urls: SiteUrls) {
+export function toTemplateDetail(row: TemplateRow, urls: SiteUrls & { showcasePublicUrl?: string }) {
   return {
     ...toTemplateSummary(row, urls),
     description: row.description,
@@ -48,6 +48,7 @@ export function toTemplateDetail(row: TemplateRow, urls: SiteUrls) {
     pixel_width: row.pixel_width,
     pixel_height: row.pixel_height,
     app_link: appLink(urls.publicUrl, row.uuid),
+    showcase_url: urls.showcasePublicUrl ?? urls.publicUrl,
   };
 }
 

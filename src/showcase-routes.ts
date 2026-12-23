@@ -90,3 +90,6 @@ export function templatePath(id: string | number, title = "template") {
 
 export const tagPath = (tag: string) =>
   `/tag/${encodeTopicSegment(tag.trim().replace(/^#+/, ""))}`;
+
+/** Compact, stable sharing URL; the server resolves its canonical detail page. */
+export const templateShortPath = (id: string | number) => `/template/${id}`;

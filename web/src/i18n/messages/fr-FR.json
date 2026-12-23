@@ -292,7 +292,11 @@
       "loadFailed": "Preview Couldn’t Load",
       "loadTimeout": "Preview Couldn’t Load",
       "loadFailureDescription": "Please check your connection and try again.",
-      "duration": "Durée {value}"
+      "duration": "Durée {value}",
+      "share": "Partager",
+      "linkCopied": "Lien copié",
+      "copyLinkFailed": "Impossible de copier le lien. Réessayez.",
+      "copied": "Copié"
     },
     "templateDetailPage": {
       "vNTemplateStore": "Boutique de modèles VN",

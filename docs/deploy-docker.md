@@ -121,22 +121,6 @@ Run these steps from the directory containing `compose.yml`. The store is briefl
 
 A Docker self-hosted store can optionally install a customized Docker image from **Admin → Settings → Software Updates**. Set up the local update runner on the Docker host once. The runner installs verified packages, checks the new container and restores the previous image and data if installation fails. AWS CloudFormation stores use their [AWS update workflow](deploy-aws.md#upgrade-the-store).
 
-### Set up the runner once
-
-Use Docker with Compose and Python 3.12 or newer. Check out the source on the Docker host and create a dedicated store directory with a `.env` file. Use the same settings described in [Start the store](#start-the-store).
-
-For an existing Docker store, stop the old container and back up your data, then copy the contents of its mounted `/app/data` folder into `data/` in the dedicated directory. Copy over the existing environment settings and keep the same `PUBLIC_URL` and `AUTH_SECRET`. The runner starts its own Compose project, so keep the old container stopped. For a store already managed by the package runner, reuse its existing directory and port.
-
-Use an initial image that supports local ZIP updates. To use a locally built image, run these commands from the source checkout:
-
-```bash
-docker build -t vn-template-store-local:initial .
-python3 scripts/local-update.py serve --directory /path/to/store --port 3000 \
-  --image vn-template-store-local:initial
-```
-
-Keep the runner running on the Docker host. It binds the store to `127.0.0.1` on the chosen port. If other devices need access, point your HTTPS proxy at that port and allow requests large enough for a ZIP of up to 1 GiB plus multipart overhead. The runner preserves the selected image across restarts. The store data, staged uploads and rollback backups are kept in the dedicated directory.
-
 ### Build and install a package
 
 From the customized source checkout, commit the changes you want to package and run:

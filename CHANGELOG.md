@@ -9,6 +9,25 @@ minor version (0.2 → 0.3) may change the database: back up before moving to
 it, because going back needs that backup. A patch version (0.2.0 → 0.2.1)
 normally avoids database changes. Check the upgrade notes for exceptions.
 
+## [0.7.12]
+
+### Added
+
+- Added an About page with store information and license details.
+- Added a How to Use page with instructions for opening templates on mobile and desktop, editing, exporting, and frequently asked questions.
+- Administrators can find templates by ID in the template list search.
+
+### Changed
+
+- Refined storefront branding, store information, navigation, and shared action buttons.
+- Updated template cards, metadata icons, detail previews, and collection layouts to align with the VN portal.
+- Fonts are served locally, removing the storefront's dependency on external font requests.
+
+### Upgrade notes
+
+- This release adds no database migration or automatic CloudFormation stack update.
+- Existing stores can upgrade through **Admin → Settings → Software Updates**. Docker Compose deployments can follow the [Docker upgrade guide](docs/deploy-docker.md#upgrade-the-store).
+
 ## [0.7.11]
 
 ### Added

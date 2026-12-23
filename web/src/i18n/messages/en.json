@@ -288,7 +288,7 @@
       "next": "Next {count, plural, one {collection} other {collections}}"
     },
     "preview": {
-      "findMore": "Find more inspiration",
+      "findMore": "Find More Inspiration",
       "unavailable": "Preview Unavailable",
       "loadFailed": "Preview Couldn't Load",
       "loadTimeout": "Preview Couldn't Load",
@@ -620,7 +620,7 @@
       "couldNotLoadCategories": "Could not load categories",
       "noCategories": "No Categories",
       "tryAdjustingTheFiltersOrUsingADifferentSearchTerm": "Try adjusting the filters or using a different search term.",
-      "addACategoryToYourVnTemplatesStore": "Add a category to your vn templates store.",
+      "addACategoryToYourVnTemplatesStore": "Add a category to sort your templates.",
       "categoriesTable": "Categories table",
       "selectAllCategories": "Select all categories",
       "deleteCategory": "Delete Category",
@@ -756,7 +756,7 @@
     },
     "apiAccessSection": {
       "whatCopied": "{what} copied.",
-      "revokeNameAppsAndAssistantsUsingThisTokenWillStopWorking": "Revoke \"{name}\"? Apps and assistants using this token will stop working immediately.",
+      "revokeNameAppsAndAssistantsUsingThisTokenWillStopWorking": "Revoking \"{name}\" immediately blocks access to this store for MCP clients and API integrations using it. To reconnect, configure them with a new token.",
       "nameWasRevoked": "\"{name}\" was revoked.",
       "revokeName": "Revoke {name}",
       "youCanHaveUpToTokensRevokeOneToCreateAnother": "You can have up to {tOKENLIMIT} {tOKENLIMIT, plural, one {token} other {tokens}}. Revoke one to create another."
@@ -837,7 +837,7 @@
       "actions": "Actions",
       "couldNotLoadTemplates": "Could Not Load Templates",
       "noTemplates": "No Templates",
-      "addYourFirstTemplateToGetStarted": "Add your first template to get started.",
+      "addYourFirstTemplateToGetStarted": "Add a template to your store.",
       "tryAdjustingTheFiltersOrUsingADifferentSearchTerm": "Try adjusting the filters or using a different search term.",
       "templatesTable": "Templates table",
       "selectAllTemplatesOnThisPage": "Select all templates on this page",

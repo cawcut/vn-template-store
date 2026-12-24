@@ -1,8 +1,9 @@
+import { trackEvent } from '../../../analytics/events'
 import { useT } from '../../../i18n/runtime'
 
 import { SkeletonBlock, SkeletonLoader } from '../../../components/Skeleton'
 import { ShowcaseLoadError } from '../shared/ShowcaseLoadError'
-import { useLayoutEffect } from 'react'
+import { useEffect, useRef, useLayoutEffect } from 'react'
 import { Search } from 'lucide-react'
 import type { Collection } from '../../../api/showcase'
 import { ShowcasePage } from '../../../components/ShowcasePage'
@@ -31,6 +32,27 @@ export function CollectionListPage() {
     resource.data?.items.filter((item) =>
       `${item.name} ${item.description}`.toLocaleLowerCase().includes(q)
     ) ?? []
+  const trackedSearch = useRef('')
+  useEffect(() => {
+    const term = searchQuery.trim()
+    if (!term) {
+      trackedSearch.current = ''
+      return
+    }
+    if (
+      searchPending ||
+      !resource.data ||
+      resource.error ||
+      trackedSearch.current === term
+    )
+      return
+    trackedSearch.current = term
+    trackEvent('search', {
+      search_term: term.slice(0, 100),
+      result_count: items.length,
+      search_scope: 'collections',
+    })
+  }, [searchQuery, searchPending, resource.data, resource.error, items.length])
   const featured = items.filter((item) => item.featured)
   const unfeatured = items.filter((item) => !item.featured)
   return (

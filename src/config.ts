@@ -22,6 +22,7 @@ export interface Config {
   showcasePublicUrl?: string;
   // Google Tag Manager container loaded on storefront pages.
   gtmContainerId?: string;
+  gaMeasurementId?: string;
   adminGateway?: { url: string; origin: string; prefix: string; token: string };
   dataDir: string;
   maxUploadBytes: number;
@@ -140,6 +141,10 @@ export function loadConfig(env: Record<string, string | undefined>): Config {
   const maxUploadMb = Number(setting(env.MAX_UPLOAD_MB) ?? DEFAULT_MAX_UPLOAD_MB);
   const publicUrl = setting(env.PUBLIC_URL);
   const showcasePublicUrl = httpUrl('SHOWCASE_PUBLIC_URL', setting(env.SHOWCASE_PUBLIC_URL));
+  const gaMeasurementId = setting(env.GA_MEASUREMENT_ID) ?? 'G-JE0F3EG7EJ';
+  if (gaMeasurementId && gaMeasurementId !== 'disabled' && !/^G-[A-Z0-9]{1,60}$/.test(gaMeasurementId)) {
+    throw new Error('GA_MEASUREMENT_ID must be a GA4 measurement ID (G-...) or disabled');
+  }
   const gtmContainerId = setting(env.GTM_CONTAINER_ID);
   if (gtmContainerId && gtmContainerId !== 'disabled' && !/^GTM-[A-Z0-9]{1,60}$/.test(gtmContainerId)) {
     throw new Error('GTM_CONTAINER_ID must be a GTM container ID (GTM-...) or disabled');
@@ -191,6 +196,7 @@ export function loadConfig(env: Record<string, string | undefined>): Config {
     publicUrlDefaulted: publicUrl === undefined,
     showcasePublicUrl,
     gtmContainerId: gtmContainerId === 'disabled' ? undefined : gtmContainerId,
+    gaMeasurementId: gaMeasurementId === 'disabled' ? undefined : gaMeasurementId,
     adminGateway,
     dataDir: path.resolve(env.DATA_DIR || 'data'),
     maxUploadBytes: Math.floor(maxUploadMb * 1024 * 1024),

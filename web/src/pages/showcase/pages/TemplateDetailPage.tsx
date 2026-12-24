@@ -1,3 +1,5 @@
+import { trackEvent, cleanPath, pageType } from '../../../analytics/events'
+import { useRef } from 'react'
 import { useEffect, useState } from 'react'
 import { matchesTemplateDetailPath } from '../../../../../src/showcase-routes'
 import { useLocation, useParams } from 'react-router-dom'
@@ -60,15 +62,24 @@ function TemplateDialog({
   const legacyPath = !admin && templateSlug === undefined
   const [interactive, setInteractive] = useState(false)
   useEffect(() => setInteractive(true), [])
-  const { detail, problem: loadProblem, loading, retry } = useTemplateDetailResource(
-    templateId,
+  const {
+    detail,
+    problem: loadProblem,
+    loading,
+    retry,
+  } = useTemplateDetailResource(templateId, admin, loadTemplate)
+  const problem =
+    !admin &&
+    !legacyPath &&
+    detail?.path &&
+    !matchesTemplateDetailPath(location.pathname, detail.path)
+      ? 'missing'
+      : loadProblem
+  const { close, selectTag } = useTemplateDetailNavigation(
+    detail,
     admin,
-    loadTemplate
+    legacyPath
   )
-  const problem = !admin && !legacyPath && detail?.path && !matchesTemplateDetailPath(location.pathname, detail.path)
-    ? 'missing'
-    : loadProblem
-  const { close, selectTag } = useTemplateDetailNavigation(detail, admin, legacyPath)
   const { openApp, downloadUrl, embeddedHint, setEmbeddedHint, beforeSave } =
     useTemplateAppActions(detail)
   const seed = location.state?.template as Template | undefined
@@ -81,6 +92,37 @@ function TemplateDialog({
       onOpen={openApp}
     />
   )
+  const trackedView = useRef('')
+  useEffect(() => {
+    if (admin || !detail || problem) return
+    const key = location.key + ':' + location.pathname
+    if (trackedView.current === key) return
+    trackedView.current = key
+    const source =
+      typeof location.state?.analyticsSource === 'string'
+        ? cleanPath(location.state.analyticsSource)
+        : typeof location.state?.returnTo === 'string'
+          ? cleanPath(location.state.returnTo)
+          : ''
+    const params = {
+      template_id: detail.id,
+      template_name: detail.title,
+      display_mode: standalone ? 'standalone' : 'modal',
+      source_page: source,
+      source_type: source ? pageType(source) : 'direct',
+      card_position: location.state?.cardPosition as number | undefined,
+    }
+    trackEvent('page_view', { ...params, page_type: 'template' })
+    trackEvent('Template_Preview_Open', params)
+  }, [
+    admin,
+    detail,
+    problem,
+    standalone,
+    location.key,
+    location.pathname,
+    location.state,
+  ])
   const content = (
     <DialogContent
       className="showcase-dialog"

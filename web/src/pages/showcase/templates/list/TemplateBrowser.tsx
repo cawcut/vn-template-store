@@ -1,3 +1,4 @@
+import { trackEvent } from '../../../../analytics/events'
 import { useCategories } from '../../hooks/useCategories'
 import { ShowcasePage } from '../../../../components/ShowcasePage'
 import { TemplateList } from './TemplateList'
@@ -155,6 +156,44 @@ export function TemplateBrowser({
     searchPending,
     attempt: request.retry,
   })
+  const trackedSearch = useRef('')
+  useEffect(() => {
+    if (!q.trim()) {
+      trackedSearch.current = ''
+      return
+    }
+    if (
+      detailOpen ||
+      searchPending ||
+      pending ||
+      failed ||
+      listBlocked ||
+      result.key !== filterKey ||
+      result.page < 1
+    )
+      return
+    const key =
+      q.trim() + ':' + category + ':' + tag + ':' + (collectionId ?? '')
+    if (trackedSearch.current === key) return
+    trackedSearch.current = key
+    trackEvent('search', {
+      search_scope: 'templates',
+      search_term: q.trim().slice(0, 100),
+      result_count: result.total,
+    })
+  }, [
+    q,
+    category,
+    tag,
+    collectionId,
+    detailOpen,
+    searchPending,
+    pending,
+    failed,
+    listBlocked,
+    result,
+    filterKey,
+  ])
   const hasDisplay = result.page > 0
   const current = result.key === filterKey && hasDisplay
   const hasTemplates = result.items.length > 0

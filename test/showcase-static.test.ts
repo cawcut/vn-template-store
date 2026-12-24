@@ -1,3 +1,4 @@
+import { withStoreAnalytics, showcaseBuildHash } from '../src/showcase-build.js';
 import assert from "node:assert/strict";
 import test from "node:test";
 import { openDatabase } from "../src/db.js";
@@ -431,4 +432,20 @@ test('retired collection and tag snapshots preserve headers with empty lists', a
     db.close();
     rmSync(folder, { recursive: true, force: true });
   }
+});
+
+
+test('GA4 defaults to the store destination, supports overrides and changes snapshot versions', () => {
+  assert.equal(loadConfig({}).gaMeasurementId, 'G-JE0F3EG7EJ');
+  assert.equal(loadConfig({ GA_MEASUREMENT_ID: '' }).gaMeasurementId, 'G-JE0F3EG7EJ');
+  assert.equal(loadConfig({ GA_MEASUREMENT_ID: 'disabled' }).gaMeasurementId, undefined);
+  assert.equal(loadConfig({ GA_MEASUREMENT_ID: ' G-TEST123 ' }).gaMeasurementId, 'G-TEST123');
+  for (const id of ['GTM-TEST', 'G-X&other=1', '</script>']) {
+    assert.throws(() => loadConfig({ GA_MEASUREMENT_ID: id }), /GA_MEASUREMENT_ID/);
+  }
+  const shell = '<html><head></head><body></body></html>';
+  assert.equal(withStoreAnalytics(shell), shell);
+  assert.ok(withStoreAnalytics(shell, undefined, 'G-TEST123').includes('window.__GA_MEASUREMENT_ID__="G-TEST123"'));
+  const config = loadConfig({ GA_MEASUREMENT_ID: 'G-TEST123' });
+  assert.notEqual(showcaseBuildHash(shell, Buffer.from('renderer'), config), showcaseBuildHash(shell, Buffer.from('renderer'), { ...config, gaMeasurementId: 'G-OTHER' }));
 });

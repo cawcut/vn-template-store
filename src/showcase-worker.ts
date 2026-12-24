@@ -75,7 +75,7 @@ process.once(
       };
       const base = config.showcasePublicUrl ?? config.publicUrl;
       const market = config.showcasePublicUrl ? new URL(base).pathname.replace(/\/$/, "") : "";
-      const storefrontShell = withStoreAnalytics(withAssetBase(shell, market), config.gtmContainerId);
+      const storefrontShell = withStoreAnalytics(withAssetBase(shell, market), config.gtmContainerId, config.gaMeasurementId);
       let previous: PublishedManifest | undefined;
       try {
         previous = JSON.parse(

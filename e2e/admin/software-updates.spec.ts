@@ -184,7 +184,7 @@ test("upgrade submission survives settings navigation before the request complet
     .getByRole("link", { name: "Software Updates", exact: true })
     .click();
   await expect(
-    page.getByText("Update complete", { exact: true }),
+    page.getByText("You're up to date.", { exact: true }),
   ).toBeVisible();
   await expect(
     page.getByRole("button", { name: "Upgrade", exact: true }),
@@ -202,23 +202,28 @@ test("upgrade completion remains visible without leaving the page", async ({
     target_version: "0.7.2",
     status: "running",
   };
-  await page.route("**/api/admin/software-update", (route) =>
-    route.fulfill({
+  let updateRequests = 0;
+  await page.route("**/api/admin/software-update", (route) => {
+    updateRequests++;
+    return route.fulfill({
       json: {
-        current_version: "0.7.1",
-        status: "available",
+        current_version: execution.status === "succeeded" ? "0.7.2" : "0.7.1",
+        status: execution.status === "succeeded" ? "up_to_date" : "available",
         deployment_type: "aws_cloudformation",
         update_action: "in_app",
         in_app_upgrade: true,
         upgrade_url: null,
-        release: {
-          version: "0.7.2",
-          notes: "Fixture notes",
-          minimum_version: "0.7.0",
-        },
+        release:
+          execution.status === "succeeded"
+            ? null
+            : {
+                version: "0.7.2",
+                notes: "Fixture notes",
+                minimum_version: "0.7.0",
+              },
       },
-    }),
-  );
+    });
+  });
   await page.route("**/api/admin/software-upgrade", (route) =>
     route.fulfill({ json: execution }),
   );
@@ -228,10 +233,20 @@ test("upgrade completion remains visible without leaving the page", async ({
   await page.goto("/admin/settings/software-updates");
   await page.getByRole("button", { name: "Upgrade", exact: true }).click();
   await expect(page.getByRole("progressbar")).toBeVisible();
+  const requestsBeforeSuccess = updateRequests;
   execution.status = "succeeded";
-  await expect(page.getByText("Update complete", { exact: true })).toBeVisible({
+  await expect(
+    page.getByText("You're up to date.", { exact: true }),
+  ).toBeVisible({
     timeout: 10000,
   });
+  await expect
+    .poll(() => updateRequests)
+    .toBeGreaterThan(requestsBeforeSuccess);
+  await expect(page.getByText("0.7.2", { exact: true })).toBeVisible();
+  await expect(page.getByText("Update complete", { exact: true })).toHaveCount(
+    0,
+  );
   await expect(
     page.getByRole("button", { name: "Upgrade", exact: true }),
   ).toHaveCount(0);

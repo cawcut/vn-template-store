@@ -1,7 +1,7 @@
 import { useSoftwareUpdateQuery } from '../../query/settingsQueries'
 import { QueryFailure } from '../../query/QueryFailure'
 import { LoadingSkeleton } from '../../../../components/LoadingSkeleton'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Markdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { Link } from 'react-aria-components'
@@ -21,6 +21,17 @@ export function SoftwareUpdatesSection() {
   const checkFailed = query.isError
   const [notesOpen, setNotesOpen] = useState(false)
   const { execution, busy, start } = useAwsUpgrade()
+  const refreshedExecution = useRef<string | null>(null)
+  const { refetch } = query
+  useEffect(() => {
+    if (
+      execution?.status !== 'succeeded' ||
+      refreshedExecution.current === execution.execution_id
+    )
+      return
+    refreshedExecution.current = execution.execution_id
+    void refetch()
+  }, [execution?.status, execution?.execution_id, refetch])
   if (!update && query.error)
     return (
       <QueryFailure error={query.error} onRetry={() => void query.refetch()} />
@@ -75,7 +86,7 @@ export function SoftwareUpdatesSection() {
                 </span>
               </div>
             ) : completed ? (
-              <span>{tr('admin.settings.awsUpgradeSucceeded')}</span>
+              <span>{tr('admin.settings.upToDate')}</span>
             ) : failed ? (
               <>
                 {tr('admin.settings.upgradeFailedVersion', {

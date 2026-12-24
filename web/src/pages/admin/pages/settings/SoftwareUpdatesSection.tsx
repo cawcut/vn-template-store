@@ -100,14 +100,13 @@ export function SoftwareUpdatesSection() {
                     </ButtonInline>
                   ) : (
                     update.upgrade_url && (
-                      <Link
-                        className="admin-software-update-link"
+                      <ButtonInline
                         href={update.upgrade_url}
                         target="_blank"
                         rel="noopener noreferrer"
                       >
                         {tr('admin.settings.upgrade')}
-                      </Link>
+                      </ButtonInline>
                     )
                   ))}
                 {release && !aws && (
@@ -137,14 +136,13 @@ export function SoftwareUpdatesSection() {
                 : '—'}
           </span>
           {docker && (
-            <Link
-              className="admin-software-update-link"
+            <ButtonInline
               href="https://github.com/cawcut/vn-template-store/blob/main/docs/deploy-docker.md#upgrade-the-store"
               target="_blank"
               rel="noopener noreferrer"
             >
               {tr('admin.settings.viewDockerUpdateGuide')}
-            </Link>
+            </ButtonInline>
           )}
         </div>
       </SettingsRow>
@@ -168,16 +166,6 @@ export function SoftwareUpdatesSection() {
               remarkPlugins={[remarkGfm]}
               skipHtml
               components={{
-                p: ({ children }) => (
-                  <p>
-                    {typeof children === 'string' &&
-                    /^(Changed|Fixed|Upgrade notes)$/i.test(children.trim()) ? (
-                      <strong>{children}</strong>
-                    ) : (
-                      children
-                    )}
-                  </p>
-                ),
                 a: ({ href, children }) => (
                   <Link href={href} target="_blank" rel="noopener noreferrer">
                     {children}

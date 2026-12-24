@@ -162,14 +162,13 @@ export function ApiAccessSection() {
           </SettingsRow>
           {list.usage.openapi_url && (
             <SettingsRow label={tr('admin.settings.openAPIDocument')}>
-              <Link
-                className="api-access-link"
+              <ButtonInline
                 href={list.usage.openapi_url}
                 target="_blank"
                 rel="noreferrer"
               >
                 {tr('admin.settings.viewOpenApiDocument')}
-              </Link>
+              </ButtonInline>
             </SettingsRow>
           )}
         </>

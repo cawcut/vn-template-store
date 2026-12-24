@@ -1,3 +1,4 @@
+import { FieldLabel } from '../../../../components/FieldLabel'
 import { useSynchronizedDraft } from '../../hooks/useSynchronizedDraft'
 import { translate as tr, useT } from '../../../../i18n/runtime'
 import { TableSwitch } from '../../components/TableSwitch'
@@ -230,14 +231,20 @@ export function CollectionPanel({
             disabled={busy}
           />
           <ContentSwitch
-            label={tr('common.fields.published')}
+            label={tr('admin.bulkContentActions.publish')}
+            description={tr('admin.collectionPanel.publishHelp')}
             value={visible}
             onChange={setVisible}
             disabled={busy}
           />
           {collection ? (
             <div className="category-property-row collection-hot-field">
-              <span>{tr('admin.collections.hot')}</span>
+              <FieldLabel
+                isStatic
+                description={tr('admin.collectionPanel.hotHelp')}
+              >
+                {tr('admin.collections.hot')}
+              </FieldLabel>
               <TableSwitch
                 aria-label={tr('admin.collections.hot')}
                 onPendingChange={(pending, action) =>
@@ -265,6 +272,7 @@ export function CollectionPanel({
           ) : (
             <ContentSwitch
               label={tr('admin.collections.hot')}
+              description={tr('admin.collectionPanel.hotHelp')}
               value={featured}
               onChange={setFeatured}
               disabled={busy}
@@ -278,6 +286,7 @@ export function CollectionPanel({
           <ContentImageField
             label={tr('admin.collectionPanel.coverImage')}
             description={tr('admin.collectionPanel.coverImageDescription')}
+            showUploadHelp={false}
             preview="wide"
             cropPreset="collection-banner"
             value={cover}
@@ -292,6 +301,7 @@ export function CollectionPanel({
           <ContentImageField
             label={tr('admin.collectionPanel.bannerImage')}
             description={tr('admin.collectionPanel.bannerImageDescription')}
+            showUploadHelp={false}
             preview="wide"
             cropPreset="collection-detail-banner"
             value={banner}

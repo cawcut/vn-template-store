@@ -638,6 +638,7 @@
       "changesProcessedButCategoriesCouldNotBeRefreshedPleaseRetryLoadingThe": "Los cambios se procesaron, pero las categorías no se pudieron actualizar. Inténtalo de nuevo cargar la lista."
     },
     "categoryPanel": {
+      "visibilityHelp": "Mostrar esta categoría en la tienda.",
       "editCategory": "Editar categoría",
       "addCategory": "Añadir categoría",
       "properties": "Propiedades",
@@ -657,6 +658,8 @@
       "untitledTemplate": "Plantilla sin título"
     },
     "collectionPanel": {
+      "publishHelp": "Mostrar esta colección en la tienda.",
+      "hotHelp": "Destacar esta colección con una insignia HOT.",
       "nameAndKeywordAreRequiredTheKeywordCannotContainAComma": "El nombre y la palabra clave son obligatorios. La palabra clave no puedes contener una coma.",
       "editCollection": "Editar colección",
       "addCollection": "Añadir colección",
@@ -664,9 +667,9 @@
       "templatesBelongToThisCollectionWhenOneOfTheirTagsMatches": "Las plantillas pertenecen a esta colección cuando una de sus etiquetas coincide con esta palabra clave.",
       "files": "Archivos",
       "coverImage": "Imagen de portada",
-      "coverImageDescription": "Se muestra en las tarjetas de colección de la lista de plantillas y la página de colecciones. Las tarjetas usan un marco 2:1 y recortan la imagen.",
+      "coverImageDescription": "Se muestra en las tarjetas de colección de la lista de plantillas y la página de colecciones.",
       "bannerImage": "Imagen del banner",
-      "bannerImageDescription": "Se muestra en la cabecera de la colección. Proporción recomendada: 9:2. Puede recortarse más en pantallas pequeñas.",
+      "bannerImageDescription": "Se muestra en la parte superior de la página de la colección.",
       "longDescription": "Long Description"
     },
     "collectionTemplatesPage": {
@@ -811,6 +814,7 @@
       "clipsMustBeAWholeNumberOf0OrGreater": "Los clips deben ser un número entero de 0 o mayor."
     },
     "templatesPage": {
+      "publishHelp": "Mostrar esta plantilla en la tienda.",
       "template": "Plantilla",
       "publish": "Publicar",
       "deleteCountPluralOneTemplateOtherTemplates": "{count, plural, one {Eliminar plantilla} other {Eliminar plantillas}}",
@@ -867,7 +871,6 @@
       "uploadFailedPleaseTryAgain": "La carga falló. Por favor inténtalo de nuevo."
     },
     "usePreviewDuration": {
-      "durationDetectedFromThePreviewVideoYouCanAdjustItIfNeeded": "Duración detectada en el vídeo de vista previa. Puedes ajustarlo si es necesario.",
       "couldNotReadPreviewDurationEnterItManually": "No se pudo leer la duración de la vista previa. Ingreselo manualmente."
     },
     "logoPicker": {},

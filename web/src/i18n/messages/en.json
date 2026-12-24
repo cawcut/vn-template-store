@@ -651,6 +651,7 @@
       "changesProcessedButCategoriesCouldNotBeRefreshedPleaseRetryLoadingThe": "Changes processed, but categories could not be refreshed."
     },
     "categoryPanel": {
+      "visibilityHelp": "Show this category in the store.",
       "editCategory": "Edit Category",
       "addCategory": "Add Category",
       "properties": "Properties",
@@ -670,6 +671,8 @@
       "untitledTemplate": "Untitled template"
     },
     "collectionPanel": {
+      "publishHelp": "Show this collection in the store.",
+      "hotHelp": "Highlight this collection with a HOT badge.",
       "nameAndKeywordAreRequiredTheKeywordCannotContainAComma": "Name and keyword are required. The keyword cannot contain a comma.",
       "editCollection": "Edit Collection",
       "addCollection": "Add Collection",
@@ -677,9 +680,9 @@
       "templatesBelongToThisCollectionWhenOneOfTheirTagsMatches": "Templates belong to this collection when one of their tags matches this keyword.",
       "files": "Files",
       "coverImage": "Cover Image",
-      "coverImageDescription": "Shown on collection cards in the template list and the collections page. Cards use a 2:1 frame; images are cropped to fit.",
+      "coverImageDescription": "Shown on collection cards in the template list and the collections page.",
       "bannerImage": "Banner Image",
-      "bannerImageDescription": "Shown at the top of the collection detail page. Recommended aspect ratio: 9:2. Images may be cropped further on smaller screens.",
+      "bannerImageDescription": "Shown at the top of the collection detail page.",
       "longDescription": "Long Description"
     },
     "collectionTemplatesPage": {
@@ -824,6 +827,7 @@
       "clipsMustBeAWholeNumberOf0OrGreater": "Footages must be a whole number of 0 or greater."
     },
     "templatesPage": {
+      "publishHelp": "Show this template in the store.",
       "template": "Template",
       "publish": "Publish",
       "deleteCountPluralOneTemplateOtherTemplates": "Delete {count, plural, one {Template} other {Templates}}",
@@ -880,7 +884,6 @@
       "uploadFailedPleaseTryAgain": "Upload failed."
     },
     "usePreviewDuration": {
-      "durationDetectedFromThePreviewVideoYouCanAdjustItIfNeeded": "Duration detected from the preview video. You can adjust it if needed.",
       "couldNotReadPreviewDurationEnterItManually": "Could not read preview duration. Enter it manually."
     },
     "logoPicker": {},

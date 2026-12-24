@@ -29,11 +29,6 @@ export function usePreviewDuration(
       setIsReading(false)
       if (success) {
         callback.current(String(Math.round(video.duration * 1000) / 1000))
-        setStatus(
-          tr(
-            'admin.usePreviewDuration.durationDetectedFromThePreviewVideoYouCanAdjustItIfNeeded'
-          )
-        )
       } else
         setStatus(
           tr(

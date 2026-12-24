@@ -53,16 +53,18 @@ for (const published of [true, false]) {
       await dialog
         .getByRole("button", { name: "About Files", exact: true })
         .click();
-      const help = page.getByRole("dialog", { name: "Files", exact: true });
+      const help = page.getByRole("tooltip");
       await expect(help).toHaveText(
         "Select files to upload automatically. When uploads finish, click Add.",
       );
-      const add = help.getByRole("button", { name: "Add", exact: true });
-      await expect(add).toHaveClass(/ui-button-inline/);
-      await add.click();
-    } else {
-      await dialog.getByRole("button", { name: "Add", exact: true }).click();
+      await expect(help.locator("strong")).toHaveText("Add");
+      await expect(help.getByRole("button")).toHaveCount(0);
+      await expect(help.getByRole("link")).toHaveCount(0);
+      await dialog
+        .getByRole("heading", { name: "Add Template", exact: true })
+        .hover();
     }
+    await dialog.getByRole("button", { name: "Add", exact: true }).click();
     const response = await created;
     expect(response.status()).toBe(201);
     expect(response.request().postDataJSON().status).toBe(

@@ -96,7 +96,7 @@ export function ContentTable({
         : tr('admin.contentTable.target'),
       value: (item) => ('template_count' in item ? item.template_count : ''),
     },
-    { id: 'visible', label: tr('common.fields.published') },
+    { id: 'visible', label: tr('admin.bulkContentActions.publish') },
     ...(collections
       ? [
           { id: 'featured', label: tr('admin.collections.hot') },

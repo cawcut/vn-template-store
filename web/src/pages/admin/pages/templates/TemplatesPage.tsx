@@ -1191,12 +1191,6 @@ export function TemplatesPage({
               isDisabled={busy}
             />
           </div>
-          <ContentSwitch
-            label={tr('admin.templatesPage.publish')}
-            value={editPublished}
-            onChange={setEditPublished}
-            disabled={busy}
-          />
           <TemplateMetadataFields
             hideDuration={editing?.creation_type === 4}
             value={metadata}
@@ -1204,6 +1198,13 @@ export function TemplatesPage({
             onChange={(patch) =>
               setMetadata((previous) => ({ ...previous, ...patch }))
             }
+          />
+          <ContentSwitch
+            label={tr('admin.templatesPage.publish')}
+            description={tr('admin.templatesPage.publishHelp')}
+            value={editPublished}
+            onChange={setEditPublished}
+            disabled={busy}
           />
         </section>
         {editing && (

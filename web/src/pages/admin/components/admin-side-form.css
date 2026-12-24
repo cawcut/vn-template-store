@@ -105,3 +105,21 @@
   > :is(.admin-input-error, .admin-input-tag-error) {
   grid-column: 1 / -1;
 }
+
+/* Switch rows keep the label and control on opposite sides of the panel. */
+.admin-modal-side
+  .admin-modal-body
+  .category-panel-section
+  .category-property-row:has(.category-switch-track) {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-16);
+}
+.admin-modal-side
+  .category-property-row:has(.category-switch-track)
+  > :is(.category-property-value, .category-switch) {
+  flex: 0 0 auto;
+  justify-content: flex-end;
+}

@@ -69,6 +69,7 @@ export function useImageUploads() {
 export function ContentImageField({
   label,
   description,
+  showUploadHelp = true,
   value,
   onChange,
   busy,
@@ -80,6 +81,7 @@ export function ContentImageField({
 }: {
   label: string
   description?: string
+  showUploadHelp?: boolean
   preview?: 'square' | 'wide'
   cropPreset?: 'collection-banner' | 'collection-detail-banner'
   value: ImageDraft
@@ -138,10 +140,11 @@ export function ContentImageField({
         description={
           <>
             {description && <>{description} </>}
-            {tr('common.files.imageHelp', {
-              hasLimit: maxBytes ? 'yes' : 'no',
-              limit: maxBytes ? formatUploadLimit(maxBytes) : '',
-            })}
+            {showUploadHelp &&
+              tr('common.files.imageHelp', {
+                hasLimit: maxBytes ? 'yes' : 'no',
+                limit: maxBytes ? formatUploadLimit(maxBytes) : '',
+              })}
           </>
         }
       >

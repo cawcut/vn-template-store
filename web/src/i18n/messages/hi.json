@@ -638,6 +638,7 @@
       "changesProcessedButCategoriesCouldNotBeRefreshedPleaseRetryLoadingThe": "बदलाव लागू हो गए, लेकिन श्रेणियों की सूची रीफ़्रेश नहीं हो सकी। फिर से लोड करें।"
     },
     "categoryPanel": {
+      "visibilityHelp": "इस श्रेणी को स्टोर में दिखाएँ।",
       "editCategory": "श्रेणी संपादित करें",
       "addCategory": "श्रेणी जोड़ें",
       "properties": "गुण",
@@ -657,6 +658,8 @@
       "untitledTemplate": "शीर्षकहीन टेम्पलेट"
     },
     "collectionPanel": {
+      "publishHelp": "इस कलेक्शन को स्टोर में दिखाएँ।",
+      "hotHelp": "इस कलेक्शन पर HOT बैज दिखाएँ।",
       "nameAndKeywordAreRequiredTheKeywordCannotContainAComma": "नाम और कीवर्ड दर्ज करें। कीवर्ड में अल्पविराम नहीं हो सकता।",
       "editCollection": "संग्रह संपादित करें",
       "addCollection": "संग्रह जोड़ें",
@@ -664,9 +667,9 @@
       "templatesBelongToThisCollectionWhenOneOfTheirTagsMatches": "जिन टेम्प्लेट का कोई टैग इस कीवर्ड से मेल खाता है, वे इस संग्रह में शामिल होते हैं।",
       "files": "फ़ाइलें",
       "coverImage": "कवर इमेज",
-      "coverImageDescription": "टेम्प्लेट सूची और कलेक्शन पेज के कलेक्शन कार्ड पर दिखाई जाती है। कार्ड का अनुपात 2:1 है; चित्र फ़्रेम में फ़िट होने के लिए काटा जाता है।",
+      "coverImageDescription": "टेम्प्लेट सूची और कलेक्शन पेज के कलेक्शन कार्ड पर दिखाई देती है।",
       "bannerImage": "बैनर चित्र",
-      "bannerImageDescription": "कलेक्शन विवरण के शीर्ष पर दिखाई देता है। सुझाया आस्पेक्ट रेशियो: 9:2। छोटी स्क्रीन पर और कट सकता है।",
+      "bannerImageDescription": "कलेक्शन विवरण पेज के शीर्ष पर दिखाई देती है।",
       "longDescription": "Long Description"
     },
     "collectionTemplatesPage": {
@@ -811,6 +814,7 @@
       "clipsMustBeAWholeNumberOf0OrGreater": "क्लिप की संख्या 0 या उससे बड़ी पूर्ण संख्या होनी चाहिए।"
     },
     "templatesPage": {
+      "publishHelp": "इस टेम्प्लेट को स्टोर में दिखाएँ।",
       "template": "टेम्पलेट",
       "publish": "प्रकाशित करें",
       "deleteCountPluralOneTemplateOtherTemplates": "{count, plural, other {टेम्प्लेट हटाएँ}}",
@@ -867,7 +871,6 @@
       "uploadFailedPleaseTryAgain": "अपलोड विफल. कृपया कोशिश करें फिर."
     },
     "usePreviewDuration": {
-      "durationDetectedFromThePreviewVideoYouCanAdjustItIfNeeded": "झलक वाले वीडियो से अवधि मिली। ज़रूरत हो तो इसे बदलें।",
       "couldNotReadPreviewDurationEnterItManually": "झलक वाले वीडियो की अवधि नहीं मिली। इसे हाथ से दर्ज करें।"
     },
     "logoPicker": {},

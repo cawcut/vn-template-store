@@ -1,4 +1,3 @@
-import { ButtonInline } from '../../../../components/ButtonInline'
 import { LoadingDots } from '../../../../components/LoadingDots'
 import { translate as tr, useT, useRichT } from '../../../../i18n/runtime'
 import { useUploadLimits } from './useUploadLimits'
@@ -41,7 +40,6 @@ export function UploadTemplateDialog({
 }) {
   const tr = useT()
   const richT = useRichT()
-  const addButtonRef = useRef<HTMLButtonElement>(null)
 
   const { maxBytes } = useUploadLimits()
   const [title, setTitle] = useState('')
@@ -174,7 +172,6 @@ export function UploadTemplateDialog({
               {tr('common.actions.cancel')}{' '}
             </AdminButton>
             <AdminButton
-              ref={addButtonRef}
               type="submit"
               isDisabled={busy || !canSubmit}
               isPending={busy}
@@ -295,16 +292,8 @@ export function UploadTemplateDialog({
             fontSize="inherit"
             color="inherit"
             isStatic
-            interactiveDescription
             description={richT('admin.uploadTemplateDialog.filesUploadHelp', {
-              add: () => (
-                <ButtonInline
-                  isDisabled={busy || !canSubmit}
-                  onPress={() => addButtonRef.current?.click()}
-                >
-                  {tr('common.actions.add')}
-                </ButtonInline>
-              ),
+              add: (chunks) => <strong>{chunks}</strong>,
             })}
           >
             {tr('admin.uploadTemplateDialog.files')}

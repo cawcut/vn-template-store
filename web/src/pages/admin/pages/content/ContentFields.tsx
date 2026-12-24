@@ -1,3 +1,4 @@
+import { useId } from 'react'
 import { translate as tr, useT } from '../../../../i18n/runtime'
 import { FieldLabel } from '../../../../components/FieldLabel'
 import type { RefObject, ReactNode } from 'react'
@@ -78,28 +79,42 @@ export function ContentTextField({
 }
 export function ContentSwitch({
   label,
+  description,
   value,
   onChange,
   disabled,
 }: {
   label: string
+  description?: ReactNode
   value: boolean
   onChange: (value: boolean) => void
   disabled: boolean
 }) {
-  return (
+  const labelId = useId()
+  const control = (
     <Switch
-      className="category-switch category-property-row"
+      className={`category-switch ${description ? 'category-property-value' : 'category-property-row'}`}
+      aria-labelledby={description ? labelId : undefined}
       isSelected={value}
       onChange={onChange}
       isDisabled={disabled}
     >
-      <span>{label}</span>
+      {!description && <span>{label}</span>}
       <span className="category-property-value">
         <span className="category-switch-track">
           <span />
         </span>
       </span>
     </Switch>
+  )
+  return description ? (
+    <div className="category-property-row">
+      <FieldLabel id={labelId} isStatic description={description}>
+        {label}
+      </FieldLabel>
+      {control}
+    </div>
+  ) : (
+    control
   )
 }

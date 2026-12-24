@@ -638,6 +638,7 @@
       "changesProcessedButCategoriesCouldNotBeRefreshedPleaseRetryLoadingThe": "変更は処理されましたが、カテゴリー一覧を更新できませんでした。もう一度読み込んでください。"
     },
     "categoryPanel": {
+      "visibilityHelp": "このカテゴリをストアに表示します。",
       "editCategory": "カテゴリーを編集",
       "addCategory": "カテゴリーを追加",
       "properties": "プロパティ",
@@ -657,6 +658,8 @@
       "untitledTemplate": "タイトルのないテンプレート"
     },
     "collectionPanel": {
+      "publishHelp": "このコレクションをストアに表示します。",
+      "hotHelp": "このコレクションにHOTバッジを表示します。",
       "nameAndKeywordAreRequiredTheKeywordCannotContainAComma": "名前とキーワードを入力してください。キーワードにコンマは使用できません。",
       "editCollection": "コレクションを編集",
       "addCollection": "コレクションを追加",
@@ -664,9 +667,9 @@
       "templatesBelongToThisCollectionWhenOneOfTheirTagsMatches": "タグのいずれかがこのキーワードに一致するテンプレートが、このコレクションに含まれます。",
       "files": "ファイル",
       "coverImage": "カバー画像",
-      "coverImageDescription": "テンプレート一覧内とコレクション一覧のカードに表示されます。カードは2:1で、画像は枠に合わせて切り抜かれます。",
+      "coverImageDescription": "テンプレート一覧内とコレクション一覧のカードに表示されます。",
       "bannerImage": "バナー画像",
-      "bannerImageDescription": "コレクション詳細ページの上部に表示されます。推奨の縦横比は9:2です。小さい画面ではさらに切り抜かれる場合があります。",
+      "bannerImageDescription": "コレクション詳細ページの上部に表示されます。",
       "longDescription": "Long Description"
     },
     "collectionTemplatesPage": {
@@ -811,6 +814,7 @@
       "clipsMustBeAWholeNumberOf0OrGreater": "クリップ数は 0 以上の整数で入力してください。"
     },
     "templatesPage": {
+      "publishHelp": "このテンプレートをストアに表示します。",
       "template": "テンプレート",
       "publish": "公開",
       "deleteCountPluralOneTemplateOtherTemplates": "{count, plural, other {テンプレートを削除}}",
@@ -867,7 +871,6 @@
       "uploadFailedPleaseTryAgain": "失敗しました"
     },
     "usePreviewDuration": {
-      "durationDetectedFromThePreviewVideoYouCanAdjustItIfNeeded": "プレビュー動画から長さを取得しました。必要に応じて調整できます。",
       "couldNotReadPreviewDurationEnterItManually": "プレビュー動画の長さを取得できませんでした。手動で入力してください。"
     },
     "logoPicker": {},

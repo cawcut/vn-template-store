@@ -159,7 +159,7 @@ export function BannerPanel({
             disabled={busy}
           />
           <ContentSwitch
-            label={tr('common.fields.published')}
+            label={tr('admin.bulkContentActions.publish')}
             value={visible}
             onChange={setVisible}
             disabled={busy}

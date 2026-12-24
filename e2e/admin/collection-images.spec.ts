@@ -18,12 +18,14 @@ test("collection cover and banner save independently and appear in their own pub
   await cover
     .getByRole("button", { name: "About Cover Image", exact: true })
     .hover();
-  await expect(page.getByRole("tooltip")).toContainText("collection cards");
+  await expect(page.getByRole("tooltip")).toHaveText(
+    "Shown on collection cards in the template list and the collections page.",
+  );
   await banner
     .getByRole("button", { name: "About Banner Image", exact: true })
     .hover();
-  await expect(page.getByRole("tooltip")).toContainText(
-    "collection detail page",
+  await expect(page.getByRole("tooltip")).toHaveText(
+    "Shown at the top of the collection detail page.",
   );
   await cover
     .locator("input[type=file]")
@@ -32,24 +34,7 @@ test("collection cover and banner save independently and appear in their own pub
     .locator("input[type=file]")
     .setInputFiles(await imageFile(page, "collection-banner.png"));
   await banner.locator(".uploaded-file-thumbnail").hover();
-  await expect(
-    banner.getByRole("button", { name: "Crop Banner Image", exact: true }),
-  ).toHaveCSS("opacity", "1");
-  await banner
-    .getByRole("button", { name: "Crop Banner Image", exact: true })
-    .click();
-  const crop = page.getByRole("dialog", { name: "Edit", exact: true });
-  await expect(
-    crop.getByText("Banner 9:2", { exact: true }),
-  ).toBeVisible();
-  await expect(crop.getByRole("radiogroup")).toHaveCount(0);
-  await expect(
-    crop.getByRole("button", { name: "Apply", exact: true }),
-  ).toBeEnabled();
-  const frame = await crop.locator(".reactEasyCrop_CropArea").boundingBox();
-  expect(frame!.width / frame!.height).toBeCloseTo(9 / 2, 1);
-  await crop.getByRole("button", { name: "Apply", exact: true }).click();
-  await expect(crop).toHaveCount(0);
+  await expect(banner.getByRole("button", { name: /^Crop / })).toHaveCount(0);
   const savedResponse = page.waitForResponse(
     (response) =>
       response.url().endsWith(`/api/admin/collections/${data.travel.id}`) &&

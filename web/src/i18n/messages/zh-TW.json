@@ -638,6 +638,7 @@
       "changesProcessedButCategoriesCouldNotBeRefreshedPleaseRetryLoadingThe": "已處理變更，但無法重新載入類別。請重試。"
     },
     "categoryPanel": {
+      "visibilityHelp": "在商店中顯示此分類。",
       "editCategory": "編輯類別",
       "addCategory": "新增類別",
       "properties": "屬性",
@@ -657,6 +658,8 @@
       "untitledTemplate": "無標題模板"
     },
     "collectionPanel": {
+      "publishHelp": "在商店中顯示此合集。",
+      "hotHelp": "為此合集顯示 HOT 標記。",
       "nameAndKeywordAreRequiredTheKeywordCannotContainAComma": "名稱和關鍵字是必需的。關鍵字不能包含逗號。",
       "editCollection": "編輯合輯",
       "addCollection": "新增合輯",
@@ -664,9 +667,9 @@
       "templatesBelongToThisCollectionWhenOneOfTheirTagsMatches": "模板的標籤與此關鍵字相符時，就會加入這個合輯。",
       "files": "檔案",
       "coverImage": "封面圖片",
-      "coverImageDescription": "用於模板列表中的合集卡片及合集列表。卡片比例為 2:1，圖片會裁切以符合版面。",
+      "coverImageDescription": "顯示於模板列表中的合集卡片及合集列表。",
       "bannerImage": "橫幅圖片",
-      "bannerImageDescription": "用於合集詳情頁頂部。建議長寬比為 9:2，小螢幕可能進一步裁切。",
+      "bannerImageDescription": "顯示於合集詳情頁頂部。",
       "longDescription": "Long Description"
     },
     "collectionTemplatesPage": {
@@ -811,6 +814,7 @@
       "clipsMustBeAWholeNumberOf0OrGreater": "片段數量必須是大於或等於 0 的整數。"
     },
     "templatesPage": {
+      "publishHelp": "在商店中顯示此模板。",
       "template": "模板",
       "publish": "發布",
       "deleteCountPluralOneTemplateOtherTemplates": "{count, plural, other {刪除模板}}",
@@ -867,7 +871,6 @@
       "uploadFailedPleaseTryAgain": "上傳失敗。請再試一次。"
     },
     "usePreviewDuration": {
-      "durationDetectedFromThePreviewVideoYouCanAdjustItIfNeeded": "已從預覽影片取得長度，您可以視需要調整。",
       "couldNotReadPreviewDurationEnterItManually": "無法取得預覽影片的長度，請手動輸入。"
     },
     "logoPicker": {},

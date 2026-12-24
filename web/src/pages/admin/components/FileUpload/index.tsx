@@ -7,6 +7,9 @@ import { UploadedFileCard } from './UploadedFileCard'
 import { ImageCropDialog } from '../ImageCropDialog'
 import './styles.css'
 
+// Keep cropping unavailable across all upload fields until it is re-enabled.
+const imageCroppingEnabled = false
+
 type CardProps = ComponentProps<typeof UploadedFileCard>
 export function FileUpload({
   label,
@@ -65,7 +68,11 @@ export function FileUpload({
           error={error}
           onFiles={onFiles}
           onRemove={onRemove}
-          onCrop={kind === 'image' ? () => setCropping(true) : undefined}
+          onCrop={
+            imageCroppingEnabled && kind === 'image'
+              ? () => setCropping(true)
+              : undefined
+          }
           className={cardClassName}
           allowsMultiple={allowsMultiple}
         />

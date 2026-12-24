@@ -9,6 +9,16 @@ minor version (0.2 → 0.3) may change the database: back up before moving to
 it, because going back needs that backup. A patch version (0.2.0 → 0.2.1)
 normally avoids database changes. Check the upgrade notes for exceptions.
 
+## [0.7.25]
+
+### Changed
+
+- Removed the How to Use link from the storefront footer.
+
+### Fixed
+
+- Show the installed version immediately after a successful AWS upgrade.
+
 ## [0.7.24]
 
 ### Fixed

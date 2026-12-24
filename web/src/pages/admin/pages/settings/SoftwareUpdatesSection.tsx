@@ -14,6 +14,16 @@ import { LocalPackageUpdate } from './LocalPackageUpdate'
 import { useAwsUpgrade } from './useAwsUpgrade'
 import './software-updates.css'
 
+function compareVersions(left: string, right: string) {
+  const a = left.split('.').map(Number)
+  const b = right.split('.').map(Number)
+  for (let index = 0; index < 3; index++) {
+    const difference = (a[index] ?? 0) - (b[index] ?? 0)
+    if (difference) return difference
+  }
+  return 0
+}
+
 export function SoftwareUpdatesSection() {
   const tr = useT()
   const query = useSoftwareUpdateQuery()
@@ -43,10 +53,16 @@ export function SoftwareUpdatesSection() {
     update.deployment_type === 'docker_compose' ||
     update.deployment_type === 'docker'
   const active = aws && busy
+  const succeeded = aws && execution?.status === 'succeeded'
   const completed =
-    aws &&
-    execution?.status === 'succeeded' &&
-    execution.target_version === release?.version
+    succeeded &&
+    (!release ||
+      compareVersions(release.version, execution.target_version) <= 0)
+  const currentVersion =
+    succeeded &&
+    compareVersions(update.current_version, execution.target_version) < 0
+      ? execution.target_version
+      : update.current_version
   const failed =
     aws &&
     execution?.status === 'failed' &&
@@ -58,9 +74,7 @@ export function SoftwareUpdatesSection() {
   return (
     <SettingsSection title={tr('admin.settings.softwareUpdates')} hideHeading>
       <SettingsRow label={tr('admin.settings.currentVersion')}>
-        <span className="admin-settings-value">
-          {update?.current_version ?? '—'}
-        </span>
+        <span className="admin-settings-value">{currentVersion ?? '—'}</span>
       </SettingsRow>
       <SettingsRow label={tr('admin.settings.updateStatus')}>
         <div role="status" className="admin-software-update-status">

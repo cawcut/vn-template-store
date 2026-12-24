@@ -690,7 +690,7 @@
       "templatesBelongToThisCollectionWhenOneOfTheirTagsMatches": "태그 중 하나가 이 키워드와 일치하는 템플릿이 이 컬렉션에 포함됩니다.",
       "files": "파일",
       "coverImage": "커버 이미지",
-      "coverImageDescription": "템플릿 목록과 컬렉션 페이지의 컬렉션 카드에 표시됩니다.",
+      "coverImageDescription": "스토어 홈과 컬렉션 페이지의 컬렉션 카드에 표시됩니다.",
       "bannerImage": "배너 이미지",
       "bannerImageDescription": "컬렉션 상세 페이지 상단에 표시됩니다.",
       "longDescription": "Long Description"

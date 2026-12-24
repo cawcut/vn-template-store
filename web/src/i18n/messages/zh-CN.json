@@ -690,7 +690,7 @@
       "templatesBelongToThisCollectionWhenOneOfTheirTagsMatches": "当模板的标签之一与此关键字匹配时，模板就属于此集合。",
       "files": "文件",
       "coverImage": "封面图片",
-      "coverImageDescription": "显示在模板列表中的合集卡片及合集列表中。",
+      "coverImageDescription": "显示在商店首页和合集页面的合集卡片上。",
       "bannerImage": "横幅图片",
       "bannerImageDescription": "显示在合集详情页顶部。",
       "longDescription": "Long Description"

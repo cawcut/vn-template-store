@@ -67,7 +67,6 @@ test('an assistant with an API token lists the store tools', async (t) => {
       'create_category',
       'create_collection',
       'create_upload',
-      'create_workflow_template',
       'delete_category',
       'delete_collection',
       'delete_template',

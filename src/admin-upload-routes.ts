@@ -34,7 +34,6 @@ const adminUploadRoutes: FastifyPluginAsync<{ service: AdminService }> = async (
 
   // Workflow templates: created from uploads, or imported from VN by the
   // link a CawCut QR code carries.
-  app.post('/templates/workflow', async (request, reply) => sendResult(reply, await service.workflow.create(request.body), 201));
   app.post('/templates/import/preview', async (request, reply) => sendResult(reply, await service.workflow.preview(request.body)));
   app.post('/templates/import', async (request, reply) => sendResult(reply, await service.workflow.importTemplate(request.body), 201));
 };

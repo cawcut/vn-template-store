@@ -26,7 +26,6 @@ import {
   newCollection,
   newTemplate,
   newUpload,
-  newWorkflowTemplate,
   workflowImport,
   workflowImportPreview,
   workflowImportRequest,
@@ -81,8 +80,8 @@ export function createMcpServer(service: AdminService, token: ApiTokenRow, log: 
         'Manage a self-hosted VN Template Store: templates, categories, collections and the store name. ' +
         'To publish a template, upload a VNT, a cover image and a preview video (create_upload, run its curl_command, complete_upload), then call publish_template; ' +
         'a graphic_vnt template needs no preview video. ' +
-        'A Workflow template (creation_type 7) is imported from the VN://template link of a CawCut QR code (preview_workflow_import, then import_workflow_template), ' +
-        'or created from uploads with create_workflow_template; the VN app runs it on VN\'s workflow service. ' +
+        'A Workflow template (creation_type 7) is imported from the VN://template link of a CawCut QR code (preview_workflow_import, then import_workflow_template); ' +
+        'the VN app runs it on VN\'s workflow service. ' +
         'Deletes cannot be undone.',
     },
   );
@@ -254,7 +253,7 @@ export function createMcpServer(service: AdminService, token: ApiTokenRow, log: 
     'create_upload',
     {
       description:
-        'Start uploading a file for publish_template or create_workflow_template: kind vnt (a .vnt project) or graphic_vnt (a .flow or .vnt project), cover (an image), preview (a video) or workflow_inputs (a Workflow template\'s inputs definition, .json). ' +
+        'Start uploading a file for publish_template or a template edit: kind vnt (a .vnt project) or graphic_vnt (a .flow or .vnt project), cover (an image), preview (a video) or workflow_inputs (a Workflow template\'s inputs definition, .json). ' +
         'Then run curl_command with the local file path, and call complete_upload. Needs a client that can run commands. The file goes in one request, so a proxy in front of the store (such as Cloudflare, 100 MB) may refuse large files.',
       input: newUpload,
       output: mcpUpload,
@@ -290,20 +289,6 @@ export function createMcpServer(service: AdminService, token: ApiTokenRow, log: 
   );
 
   tool(
-    'create_workflow_template',
-    {
-      description:
-        'Create a Workflow template (creation_type 7) from finished uploads: a cover, optional intro images and videos, and an optional inputs definition (workflow_inputs). ' +
-        "public_workflow_id names the public workflow the VN app runs on VN's workflow service. It is listed at once unless status is unlisted.",
-      input: newWorkflowTemplate,
-      output: adminTemplate,
-      annotations: WRITE,
-    },
-    (args) => service.workflow.create(args),
-    (value) => `Created Workflow template ${value.id}: ${value.title}`,
-  );
-
-  tool(
     'preview_workflow_import',
     {
       description: 'Look up the Workflow template a CawCut QR code points at (its VN://template link or uuid) on VN, without importing it.',
@@ -320,13 +305,13 @@ export function createMcpServer(service: AdminService, token: ApiTokenRow, log: 
     {
       description:
         'Import the Workflow template a CawCut QR code points at: its fields, cover, intro files and inputs definition are copied into the store. ' +
-        'It starts unlisted; each template can be imported once.',
+        'Title, description and status may replace VN\'s; it starts unlisted unless status is listed. Each template can be imported once.',
       input: workflowImport,
       output: adminTemplate,
       annotations: WRITE,
     },
     (args) => service.workflow.importTemplate(args),
-    (value) => `Imported template ${value.id}: ${value.title} (unlisted)`,
+    (value) => `Imported template ${value.id}: ${value.title} (${value.status})`,
   );
 
   // Categories

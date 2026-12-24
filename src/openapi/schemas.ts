@@ -280,37 +280,6 @@ export const newTemplate = z
   })
   .register(apiSchemas, { id: "NewTemplate" });
 
-export const newWorkflowTemplate = z
-  .strictObject({
-    title: z.string().min(1).max(LIMITS.TITLE),
-    description: z.string().max(LIMITS.DESCRIPTION).optional(),
-    tags: tags.optional(),
-    category_id: id.nullable().optional(),
-    status: templateStatus.optional().describe("Defaults to listed"),
-    public_workflow_id: publicWorkflowId,
-    cover_file_id: z.string().describe("file_id of a finished cover upload"),
-    intro_file_ids: z
-      .array(z.string())
-      .max(9)
-      .optional()
-      .describe("Intro images and videos the app shows after the cover: finished cover or preview uploads, in order"),
-    workflow_inputs_file_id: z
-      .string()
-      .nullable()
-      .optional()
-      .describe("file_id of a finished workflow_inputs upload; its inputs set the input counts"),
-    inputs: workflowCountsInput
-      .optional()
-      .describe("Input counts when there is no workflow inputs file"),
-    outputs: workflowCountsInput.optional(),
-    price: z.number().min(0).optional().describe("Credits VN charges per run; 0 (the default) is free"),
-    used_ai_kits: z.array(usedAiKitInput).max(10).optional(),
-    skip_background: z.boolean().optional(),
-    pixel_width: z.int().min(0).optional(),
-    pixel_height: z.int().min(0).optional(),
-  })
-  .register(apiSchemas, { id: "NewWorkflowTemplate" });
-
 const workflowLink = z
   .string()
   .describe("The VN://template link a CawCut template QR code carries, or the template uuid");
@@ -324,6 +293,9 @@ export const workflowImport = z
     link: workflowLink,
     category_id: id.nullable().optional(),
     tags: tags.optional().describe("Replaces the tags the template has on VN"),
+    title: z.string().min(1).max(LIMITS.TITLE).optional().describe("Replaces the title the template has on VN"),
+    description: z.string().max(LIMITS.DESCRIPTION).optional().describe("Replaces the description the template has on VN"),
+    status: templateStatus.optional().describe("Defaults to unlisted"),
   })
   .register(apiSchemas, { id: "WorkflowImport" });
 

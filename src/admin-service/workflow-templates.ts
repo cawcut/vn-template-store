@@ -476,6 +476,28 @@ export function createWorkflowService(db: Database.Database, storage: FileStorag
     return id;
   }
 
+  // The title, description and status an import may set instead of VN's.
+  function importOverrides(body: Record<string, unknown>): { title?: string; description?: string; status?: 'listed' | 'unlisted' } | Failure {
+    const invalid = (message: string) => fail(400, 'invalid_template', message);
+    const result: { title?: string; description?: string; status?: 'listed' | 'unlisted' } = {};
+    if (body.title !== undefined) {
+      const title = typeof body.title === 'string' ? body.title.trim() : '';
+      if (!title || [...title].length > LIMITS.TITLE) return invalid(`title must be 1 to ${LIMITS.TITLE} characters`);
+      result.title = title;
+    }
+    if (body.description !== undefined) {
+      if (typeof body.description !== 'string') return invalid('description must be a string');
+      const description = body.description.trim();
+      if ([...description].length > LIMITS.DESCRIPTION) return invalid(`description must be at most ${LIMITS.DESCRIPTION} characters`);
+      result.description = description;
+    }
+    if (body.status !== undefined) {
+      if (body.status !== 'listed' && body.status !== 'unlisted') return invalid('status must be listed or unlisted');
+      result.status = body.status;
+    }
+    return result;
+  }
+
   return {
     // What a CawCut QR code would import, without importing it.
     async preview(body: unknown) {
@@ -504,7 +526,8 @@ export function createWorkflowService(db: Database.Database, storage: FileStorag
 
     // Imports the Workflow template a CawCut QR code points at: its fields,
     // and copies of its cover, intro files and inputs definition. It keeps
-    // VN's uuid, so a template is imported once; it starts unlisted.
+    // VN's uuid, so a template is imported once. The title, description and
+    // status may be given; by default they are VN's, and unlisted.
     async importTemplate(body: unknown) {
       if (!isObject(body)) return fail(400, 'invalid_request', 'Send a JSON object');
       const link = parseWorkflowLink(body.link);
@@ -513,6 +536,8 @@ export function createWorkflowService(db: Database.Database, storage: FileStorag
       if (isFailure(picked)) return picked;
       const tags = tagList(body.tags);
       if (isFailure(tags)) return tags;
+      const overrides = importOverrides(body);
+      if (isFailure(overrides)) return overrides;
 
       return lock.run(link.uuid, async () => {
         if (templateUuidTaken(db, link.uuid)) return alreadyImported(link.uuid);
@@ -536,9 +561,9 @@ export function createWorkflowService(db: Database.Database, storage: FileStorag
         if (templateUuidTaken(db, link.uuid)) return alreadyImported(link.uuid);
         const id = insertTemplate(db, {
           uuid: source.uuid,
-          status: 'unlisted',
-          title: source.title,
-          description: source.description,
+          status: overrides.status ?? 'unlisted',
+          title: overrides.title ?? source.title,
+          description: overrides.description ?? source.description,
           tags: tags ?? source.tags,
           categoryId: picked.id,
           creationType: CREATION_TYPE.WORKFLOW,
@@ -565,86 +590,6 @@ export function createWorkflowService(db: Database.Database, storage: FileStorag
         });
         return ok(toAdminTemplate(getTemplateById(db, id)!, config));
       });
-    },
-
-    // Creates a Workflow template from finished uploads: a cover, optional
-    // intro images and videos, and an optional inputs definition, whose
-    // inputs then decide the input counts.
-    async create(body: unknown) {
-      if (!isObject(body)) return fail(400, 'invalid_template', 'Send a JSON object');
-      const invalid = (message: string) => fail(400, 'invalid_template', message);
-      const title = typeof body.title === 'string' ? body.title.trim() : '';
-      if (!title || [...title].length > LIMITS.TITLE) return invalid(`title must be 1 to ${LIMITS.TITLE} characters`);
-      if (body.description !== undefined && typeof body.description !== 'string') return invalid('description must be a string');
-      const description = ((body.description as string | undefined) ?? '').trim();
-      if ([...description].length > LIMITS.DESCRIPTION) return invalid(`description must be at most ${LIMITS.DESCRIPTION} characters`);
-      const tags = tagList(body.tags);
-      if (isFailure(tags)) return tags;
-      if (body.status !== undefined && body.status !== 'listed' && body.status !== 'unlisted') return invalid('status must be listed or unlisted');
-      const picked = category(body.category_id);
-      if (isFailure(picked)) return picked;
-      const workflowId = publicWorkflowId(body.public_workflow_id);
-      if (isFailure(workflowId)) return workflowId;
-      for (const name of ['pixel_width', 'pixel_height']) {
-        const value = body[name];
-        if (value !== undefined && !(typeof value === 'number' && Number.isInteger(value) && value >= 0)) return invalid(`${name} must be a whole number of 0 or more`);
-      }
-      const cover = uploaded(body.cover_file_id, [MEDIA_TYPE.COVER_IMG]);
-      if (!cover) return invalid('A cover image is required. cover_file_id must be a finished cover upload');
-      const intro = body.intro_file_ids === undefined ? [] : introUploads(body.intro_file_ids);
-      if (isFailure(intro)) return intro;
-      if (body.skip_background !== undefined && typeof body.skip_background !== 'boolean') return invalid('skip_background must be true or false');
-
-      let inputs: WorkflowCounts = { ...NO_WORKFLOW_COUNTS };
-      let inputsFile: FileRow | null = null;
-      let clips: number;
-      if (body.workflow_inputs_file_id !== undefined && body.workflow_inputs_file_id !== null) {
-        if (body.inputs !== undefined) return invalid('Give inputs or workflow_inputs_file_id, not both: the file decides the input counts');
-        const read = await inputsUpload(body.workflow_inputs_file_id);
-        if (isFailure(read)) return read;
-        inputs = read.counts;
-        inputsFile = read.file;
-        clips = read.total;
-      } else {
-        if (body.inputs !== undefined) {
-          const counts = parseCounts(body.inputs, 'inputs');
-          if (typeof counts === 'string') return invalid(counts);
-          inputs = counts;
-        }
-        clips = inputs.text_count + inputs.image_count + inputs.video_count;
-      }
-      const outputs = body.outputs === undefined ? { ...NO_WORKFLOW_COUNTS } : parseCounts(body.outputs, 'outputs');
-      if (typeof outputs === 'string') return invalid(outputs);
-      const price = body.price === undefined ? 0 : parsePrice(body.price);
-      if (typeof price === 'string') return invalid(price);
-      const kits = body.used_ai_kits === undefined ? [] : parseUsedAiKits(body.used_ai_kits);
-      if (typeof kits === 'string') return invalid(kits);
-
-      const id = insertTemplate(db, {
-        uuid: newId(),
-        status: body.status as 'listed' | 'unlisted' | undefined,
-        title,
-        description,
-        tags: tags ?? [],
-        categoryId: picked.id,
-        creationType: CREATION_TYPE.WORKFLOW,
-        duration: 0,
-        clips,
-        pixelWidth: (body.pixel_width as number | undefined) ?? null,
-        pixelHeight: (body.pixel_height as number | undefined) ?? null,
-        vntFileId: null,
-        aiZipFileId: null,
-        coverFileId: cover.id,
-        previewFileId: previewOf(intro),
-        music: [],
-        version: WORKFLOW_VERSION,
-        publicWorkflowId: workflowId,
-        workflowInputsFileId: inputsFile?.id ?? null,
-        workflowMeta: { inputs, outputs, skip_background: body.skip_background === true },
-        introFileIds: intro.map((file) => file.id),
-        rawParam: workflowRawParam({ price, usedAiKits: kits }),
-      });
-      return ok(toAdminTemplate(getTemplateById(db, id)!, config));
     },
 
     // The workflow fields of a template edit (public_workflow_id,

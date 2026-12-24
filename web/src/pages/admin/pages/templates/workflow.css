@@ -1,71 +1,52 @@
-.workflow-import-actions {
-  display: flex;
-  justify-content: flex-end;
-}
-
-.workflow-import-preview {
+.workflow-source-card {
   display: grid;
-  gap: 12px;
-  margin-top: 16px;
-}
-
-.workflow-import-summary {
-  display: grid;
-  grid-template-columns: 96px 1fr;
-  gap: 12px;
+  grid-template-columns: 72px 1fr;
+  gap: var(--space-12, 12px);
   align-items: start;
+  padding: var(--space-12, 12px);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-small, 8px);
 }
 
-.workflow-import-summary h3 {
-  margin: 0 0 4px;
+.workflow-source-card-body {
+  min-width: 0;
 }
 
-.workflow-import-summary p {
+.workflow-source-card-body p {
   margin: 0;
   overflow-wrap: anywhere;
 }
 
 .workflow-import-cover {
-  width: 96px;
+  width: 72px;
   aspect-ratio: 3 / 4;
-  border-radius: 8px;
+  border-radius: var(--radius-small, 8px);
   object-fit: cover;
+}
+
+.workflow-source-link {
+  display: grid;
+  gap: var(--space-4, 4px);
+  justify-items: start;
+}
+
+.workflow-source-link .admin-field {
+  width: 100%;
 }
 
 .workflow-import-facts {
   display: grid;
   grid-template-columns: max-content 1fr;
-  gap: 6px 16px;
+  gap: var(--space-6, 6px) var(--space-16, 16px);
   margin: 0;
+  font-size: var(--font-size-small);
 }
 
 .workflow-import-facts dt {
-  opacity: 0.7;
+  color: var(--color-text-muted);
 }
 
 .workflow-import-facts dd {
   margin: 0;
   overflow-wrap: anywhere;
-}
-
-.workflow-count-fields {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-8, 8px);
-  margin: 0;
-  padding: 0;
-  border: 0;
-  min-width: 0;
-}
-
-.workflow-count-fields legend {
-  margin-bottom: var(--space-4, 4px);
-  padding: 0;
-}
-
-.workflow-inputs-file {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: var(--space-8, 8px);
 }

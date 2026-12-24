@@ -864,16 +864,14 @@
       "couldNotLoadUploadSettings": "無法載入上傳設定。",
       "workflow": "工作流程"
     },
-    "importWorkflowDialog": {
-      "open": "從 CawCut 匯入",
-      "title": "匯入工作流程範本",
-      "description": "貼上 CawCut 範本 QR 碼中的連結，或拖入分享圖。範本在 VN 的工作流程服務上執行，商店只負責展示。",
+    "workflowSource": {
+      "title": "CawCut 範本",
+      "help": "拖入 CawCut 範本的分享圖，或貼上它的連結。商店會從 VN 複製這個範本，範本在 VN 的工作流程服務上執行。",
       "link": "範本連結",
       "lookUp": "查詢",
       "qrImage": "分享圖",
       "qrImageHelp": "含有 CawCut QR 碼的 PNG、JPEG 或 WebP",
       "chooseImage": "選擇圖片",
-      "preview": "範本預覽",
       "price": "價格",
       "credits": "每次執行 {count} 點數",
       "free": "免費",
@@ -882,9 +880,7 @@
       "counts": "文字 {text} · 圖片 {image} · 影片 {video}",
       "aiModels": "AI 模型",
       "workflowId": "工作流程 ID",
-      "import": "匯入",
       "alreadyImported": "商店裡已經有這個範本。",
-      "importedUnlisted": "匯入的範本預設不上架，可在編輯面板中上架。",
       "errors": {
         "invalidLink": "這不是 CawCut 範本連結或 uuid。",
         "otherStore": "這個 QR 碼來自其他範本商店，不是 CawCut 的。",
@@ -893,22 +889,12 @@
         "unavailable": "無法連線 VN 或下載範本檔案，請稍後再試。",
         "notAnImage": "請選擇一個圖片檔案。",
         "noQrCode": "這張圖片裡沒有找到 QR 碼。"
-      }
-    },
-    "workflowFields": {
-      "workflowIdRequired": "工作流程 ID 為必填",
-      "workflowIdHelp": "App 在 VN 工作流程服務上執行的公開工作流程。",
+      },
       "inputsFile": "輸入定義",
-      "inputsFileHelp": "選填的 JSON 檔案（media type 10033），定義工作流程的輸入，輸入數量從中讀取。",
-      "inputsFileInvalid": "請選擇含有 inputs 陣列的 JSON 輸入檔案，最大 1 MB。",
-      "chooseFile": "選擇檔案",
       "download": "下載",
       "none": "無",
       "introFiles": "介紹素材",
-      "priceHelp": "VN 每次執行收取的點數，0 為免費。",
-      "text": "文字",
-      "images": "圖片",
-      "videos": "影片"
+      "openTemplate": "開啟範本"
     },
     "useTemplateUploads": {
       "uploadFailedPleaseTryAgain": "上傳失敗。請再試一次。"

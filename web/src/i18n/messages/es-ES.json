@@ -864,16 +864,14 @@
       "couldNotLoadUploadSettings": "No se pudo cargar la configuración de carga.",
       "workflow": "Flujo de trabajo"
     },
-    "importWorkflowDialog": {
-      "open": "Importar desde CawCut",
-      "title": "Importar plantilla de flujo de trabajo",
-      "description": "Pega el enlace del código QR de una plantilla de CawCut o suelta la imagen para compartir. La plantilla se ejecuta en el servicio de flujos de trabajo de VN; la tienda solo la muestra.",
+    "workflowSource": {
+      "title": "Plantilla de CawCut",
+      "help": "Suelta la imagen para compartir de una plantilla de CawCut o pega su enlace. La tienda copia la plantilla desde VN; se ejecuta en el servicio de flujos de trabajo de VN.",
       "link": "Enlace de la plantilla",
       "lookUp": "Consultar",
       "qrImage": "una imagen para compartir",
       "qrImageHelp": "PNG, JPEG o WebP con el código QR de CawCut",
       "chooseImage": "Elegir imagen",
-      "preview": "Vista previa de la plantilla",
       "price": "Precio",
       "credits": "{count, plural, one {# crédito} other {# créditos}} por ejecución",
       "free": "Gratis",
@@ -882,9 +880,7 @@
       "counts": "Texto {text} · Imágenes {image} · Vídeos {video}",
       "aiModels": "Modelos de IA",
       "workflowId": "ID del flujo de trabajo",
-      "import": "Importar",
       "alreadyImported": "Esta plantilla ya está en la tienda.",
-      "importedUnlisted": "Las plantillas importadas empiezan sin publicar. Publícalas desde el panel de edición.",
       "errors": {
         "invalidLink": "No es un enlace ni un uuid de plantilla de CawCut.",
         "otherStore": "Este código QR es de otra tienda de plantillas, no de CawCut.",
@@ -893,22 +889,12 @@
         "unavailable": "No se pudo conectar con VN ni descargar los archivos de la plantilla. Inténtalo más tarde.",
         "notAnImage": "Elige un archivo de imagen.",
         "noQrCode": "No se encontró ningún código QR en esta imagen."
-      }
-    },
-    "workflowFields": {
-      "workflowIdRequired": "El ID del flujo de trabajo es obligatorio",
-      "workflowIdHelp": "El flujo de trabajo público que la app ejecuta en el servicio de flujos de trabajo de VN.",
+      },
       "inputsFile": "Definición de entradas",
-      "inputsFileHelp": "Archivo JSON opcional (media type 10033) que define las entradas del flujo de trabajo. El número de entradas se toma de él.",
-      "inputsFileInvalid": "Elige un archivo JSON de entradas con una matriz inputs, de hasta 1 MB.",
-      "chooseFile": "Elegir archivo",
       "download": "Descargar",
       "none": "Ninguno",
       "introFiles": "Archivos de introducción",
-      "priceHelp": "Créditos que VN cobra por ejecución. 0 es gratis.",
-      "text": "Texto",
-      "images": "Imágenes",
-      "videos": "Vídeos"
+      "openTemplate": "Abrir plantilla"
     },
     "useTemplateUploads": {
       "uploadFailedPleaseTryAgain": "La carga falló. Por favor inténtalo de nuevo."

@@ -164,7 +164,7 @@ After editing `.env`, run `docker compose up -d` to apply the changes. `STORE_NA
 | `ADMIN_EMAIL`, `ADMIN_PASSWORD` | empty | Used to create the admin account. Change the initial password at first sign-in. |
 | `TRUST_PROXY` | `false` | Set to `true` when a reverse proxy or tunnel sits in front of the store |
 | `MAX_UPLOAD_MB` | `500` | Largest file the store accepts, in MB |
-| `VN_IMPORT_API_URL` | `https://api2.vlognow.me/vnflow/api/v1` | VN's template API, which **Import from CawCut** reads Workflow templates from. Leave it unset unless you test against a stand-in |
+| `VN_IMPORT_API_URL` | `https://api2.vlognow.me/vnflow/api/v1` | VN's template API, which Workflow templates are added from (CawCut QR codes). Leave it unset unless you test against a stand-in |
 
 `"3000:3000"` publishes the port on every network interface of the machine: phones on your network can reach the store, and so can the internet when the machine has a public IP (then follow [HTTPS](#https)). To only try the store on this computer, use `"127.0.0.1:3000:3000"` with `PUBLIC_URL=http://localhost:3000`. Phones cannot reach it that way, so publishing from VN and scanning QR codes only work after you switch to an address phones can reach.
 

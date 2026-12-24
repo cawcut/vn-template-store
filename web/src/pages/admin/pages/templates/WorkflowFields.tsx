@@ -1,137 +1,119 @@
 import { useEffect, useRef, useState } from 'react'
-import { FileTrigger, Input, Label } from 'react-aria-components'
+import { DropZone, Input, Label, Link } from 'react-aria-components'
 import { useT } from '../../../../i18n/runtime'
 import { ButtonInline } from '../../../../components/ButtonInline'
 import { FieldLabel } from '../../../../components/FieldLabel'
 import { TextField } from '../../../../components/TextField'
-import { InputError } from '../../../../components/InputError'
 import { LoadingDots } from '../../../../components/LoadingDots'
-import { uploadFile } from '../../api/uploads'
-import type { AdminWorkflow, WorkflowCounts } from '../../api/workflow'
-import { formatFileSize } from './templateFiles'
+import { Image } from '../../../../components/Image'
+import { NetworkRequestError } from '../../../../api/networkError'
+import { UploadPrompt } from '../../components/UploadPrompt'
+import {
+  previewWorkflowImport,
+  type AdminWorkflow,
+  type UsedAiKit,
+  type WorkflowCounts,
+  type WorkflowImportPreview,
+} from '../../api/workflow'
+import { decodeQrImage } from './decodeQrImage'
+import './template-upload.css'
 import './workflow.css'
 
-export const WORKFLOW_INPUTS_MAX_BYTES = 1024 * 1024
-const COUNT_FIELDS = ['text_count', 'image_count', 'video_count'] as const
+const IMAGE_TYPES = ['image/png', 'image/jpeg', 'image/webp']
 
-export type CountDraft = Record<(typeof COUNT_FIELDS)[number], string>
-export const EMPTY_COUNTS: CountDraft = {
-  text_count: '',
-  image_count: '',
-  video_count: '',
-}
-export function countsPayload(draft: CountDraft): WorkflowCounts {
-  return {
-    text_count: Number(draft.text_count || 0),
-    image_count: Number(draft.image_count || 0),
-    video_count: Number(draft.video_count || 0),
+type Translate = ReturnType<typeof useT>
+type ApiError = Error & { status?: number; code?: string }
+
+/** The message for a failed Workflow lookup or import, by its API error. */
+export function workflowErrorMessage(tr: Translate, cause: unknown) {
+  const failure = cause as ApiError
+  if (cause instanceof NetworkRequestError) return failure.message
+  switch (failure?.code) {
+    case 'invalid_link':
+      return tr('admin.workflowSource.errors.invalidLink')
+    case 'unsupported_template_type':
+      return tr('admin.workflowSource.errors.notWorkflow')
+    case 'source_not_found':
+      return tr('admin.workflowSource.errors.notFound')
+    case 'source_unavailable':
+      return tr('admin.workflowSource.errors.unavailable')
+    case 'template_exists':
+      return tr('admin.workflowSource.alreadyImported')
+    default:
+      return failure instanceof Error
+        ? failure.message
+        : tr('common.error.somethingWentWrongPleaseTryAgain')
   }
 }
 
-/** Counts the inputs a 10033 workflow inputs file defines, as the server does. */
-export function countWorkflowInputs(text: string): WorkflowCounts | null {
-  let parsed: unknown
-  try {
-    parsed = JSON.parse(text)
-  } catch {
-    return null
-  }
-  const inputs =
-    parsed && typeof parsed === 'object' && !Array.isArray(parsed)
-      ? (parsed as { inputs?: unknown }).inputs
-      : undefined
-  if (!Array.isArray(inputs)) return null
-  const counts = { text_count: 0, image_count: 0, video_count: 0 }
-  for (const input of inputs) {
-    const type =
-      input && typeof input === 'object' && typeof input.data_type === 'string'
-        ? input.data_type.toLowerCase()
-        : ''
-    if (type === 'text') counts.text_count++
-    else if (type === 'image') counts.image_count++
-    else if (type === 'video') counts.video_count++
-  }
-  return counts
-}
-
-function useCountsLabel() {
+/** What VN decides about a Workflow template, shown read-only. */
+function WorkflowFacts({
+  price,
+  inputs,
+  outputs,
+  usedAiKits,
+  workflowId,
+  children,
+}: {
+  price: number
+  inputs: WorkflowCounts
+  outputs: WorkflowCounts
+  usedAiKits: Pick<UsedAiKit, 'model_id' | 'model_name'>[]
+  workflowId: string
+  children?: React.ReactNode
+}) {
   const tr = useT()
-  return (value: WorkflowCounts) =>
-    tr('admin.importWorkflowDialog.counts', {
+  const counts = (value: WorkflowCounts) =>
+    tr('admin.workflowSource.counts', {
       text: value.text_count,
       image: value.image_count,
       video: value.video_count,
     })
-}
-
-function WorkflowIdField({
-  value,
-  onChange,
-  isDisabled,
-}: {
-  value: string
-  onChange: (value: string) => void
-  isDisabled: boolean
-}) {
-  const tr = useT()
   return (
-    <TextField
-      className="admin-field category-property-row"
-      isRequired
-      value={value}
-      onChange={onChange}
-      isDisabled={isDisabled}
-      validate={(text) =>
-        !text.trim() ? tr('admin.workflowFields.workflowIdRequired') : null
-      }
-    >
-      <FieldLabel description={tr('admin.workflowFields.workflowIdHelp')}>
-        {tr('admin.importWorkflowDialog.workflowId')}
-      </FieldLabel>
-      <Input maxLength={128} />
-      <InputError
-        label={tr('admin.importWorkflowDialog.workflowId')}
-        maxLength={128}
-      />
-    </TextField>
+    <dl className="workflow-import-facts">
+      <dt>{tr('admin.workflowSource.price')}</dt>
+      <dd>
+        {price > 0
+          ? tr('admin.workflowSource.credits', { count: price })
+          : tr('admin.workflowSource.free')}
+      </dd>
+      <dt>{tr('admin.workflowSource.inputs')}</dt>
+      <dd>{counts(inputs)}</dd>
+      <dt>{tr('admin.workflowSource.outputs')}</dt>
+      <dd>{counts(outputs)}</dd>
+      {usedAiKits.length > 0 && (
+        <>
+          <dt>{tr('admin.workflowSource.aiModels')}</dt>
+          <dd>
+            {usedAiKits.map((kit) => kit.model_name || kit.model_id).join(', ')}
+          </dd>
+        </>
+      )}
+      <dt>{tr('admin.workflowSource.workflowId')}</dt>
+      <dd>
+        <code>{workflowId}</code>
+      </dd>
+      {children}
+    </dl>
   )
 }
 
-/** The Workflow part of the edit panel: the workflow id and what VN set. */
-export function WorkflowEditFields({
-  workflow,
-  workflowId,
-  onWorkflowIdChange,
-  isDisabled,
-}: {
-  workflow: AdminWorkflow
-  workflowId: string
-  onWorkflowIdChange: (value: string) => void
-  isDisabled: boolean
-}) {
+/** The Workflow part of the edit panel: what VN set, read-only. */
+export function WorkflowEditFields({ workflow }: { workflow: AdminWorkflow }) {
   const tr = useT()
-  const counts = useCountsLabel()
   return (
     <div className="category-property-group">
-      <WorkflowIdField
-        value={workflowId}
-        onChange={onWorkflowIdChange}
-        isDisabled={isDisabled}
-      />
-      <dl className="workflow-import-facts">
-        <dt>{tr('admin.importWorkflowDialog.price')}</dt>
-        <dd>
-          {workflow.price > 0
-            ? tr('admin.importWorkflowDialog.credits', {
-                count: workflow.price,
-              })
-            : tr('admin.importWorkflowDialog.free')}
-        </dd>
-        <dt>{tr('admin.importWorkflowDialog.inputs')}</dt>
-        <dd>{counts(workflow.inputs)}</dd>
-        <dt>{tr('admin.importWorkflowDialog.outputs')}</dt>
-        <dd>{counts(workflow.outputs)}</dd>
-        <dt>{tr('admin.workflowFields.inputsFile')}</dt>
+      <WorkflowFacts
+        price={workflow.price}
+        inputs={workflow.inputs}
+        outputs={workflow.outputs}
+        usedAiKits={workflow.used_ai_kits.map((kit) => ({
+          model_id: String(kit.model_id ?? ''),
+          model_name: String(kit.model_name ?? ''),
+        }))}
+        workflowId={workflow.public_workflow_id}
+      >
+        <dt>{tr('admin.workflowSource.inputsFile')}</dt>
         <dd>
           {workflow.workflow_inputs_url ? (
             <a
@@ -139,230 +121,237 @@ export function WorkflowEditFields({
               target="_blank"
               rel="noreferrer"
             >
-              {tr('admin.workflowFields.download')}
+              {tr('admin.workflowSource.download')}
             </a>
           ) : (
-            tr('admin.workflowFields.none')
+            tr('admin.workflowSource.none')
           )}
         </dd>
-        <dt>{tr('admin.workflowFields.introFiles')}</dt>
+        <dt>{tr('admin.workflowSource.introFiles')}</dt>
         <dd>{workflow.intro_files.length}</dd>
-      </dl>
+      </WorkflowFacts>
     </div>
   )
 }
 
-export type WorkflowDraft = {
-  publicWorkflowId: string
-  price: string
-  inputs: CountDraft
-  outputs: CountDraft
-}
-export const EMPTY_WORKFLOW_DRAFT: WorkflowDraft = {
-  publicWorkflowId: '',
-  price: '',
-  inputs: EMPTY_COUNTS,
-  outputs: EMPTY_COUNTS,
-}
-
-function CountFields({
-  label,
-  value,
-  onChange,
-  isDisabled,
-}: {
-  label: string
-  value: CountDraft
-  onChange: (value: CountDraft) => void
-  isDisabled: boolean
-}) {
-  const tr = useT()
-  const names = {
-    text_count: tr('admin.workflowFields.text'),
-    image_count: tr('admin.workflowFields.images'),
-    video_count: tr('admin.workflowFields.videos'),
-  }
-  return (
-    <fieldset className="workflow-count-fields" disabled={isDisabled}>
-      <legend>{label}</legend>
-      {COUNT_FIELDS.map((field) => (
-        <TextField
-          key={field}
-          className="admin-field"
-          value={value[field]}
-          onChange={(text) => onChange({ ...value, [field]: text })}
-          isDisabled={isDisabled}
-        >
-          <Label>{names[field]}</Label>
-          <Input type="number" min={0} max={100} step={1} placeholder="0" />
-          <InputError label={names[field]} />
-        </TextField>
-      ))}
-    </fieldset>
-  )
+export type WorkflowSourceValue = {
+  link: string
+  template: WorkflowImportPreview
 }
 
 /**
- * The Workflow fields of the add dialog. The inputs file uploads as soon as
- * it is chosen; onInputsFile reports its file id, or null while there is
- * none, and onPendingChange whether it is still uploading.
+ * Picks the CawCut template a Workflow template is imported from: its share
+ * image (the QR code is read in the browser) or its link. Reports the
+ * template VN has under it, or null while there is none.
  */
-export function WorkflowCreateFields({
+export function WorkflowSource({
   value,
   onChange,
-  onInputsFile,
   onPendingChange,
+  error: submitError,
   isDisabled,
 }: {
-  value: WorkflowDraft
-  onChange: (value: WorkflowDraft) => void
-  onInputsFile: (fileId: string | null) => void
+  value: WorkflowSourceValue | null
+  onChange: (value: WorkflowSourceValue | null) => void
   onPendingChange: (pending: boolean) => void
+  /** A failed import, shown in place of the lookup's own errors. */
+  error?: string
   isDisabled: boolean
 }) {
   const tr = useT()
-  const counts = useCountsLabel()
-  const [file, setFile] = useState<File | null>(null)
-  const [fileCounts, setFileCounts] = useState<WorkflowCounts | null>(null)
-  const [uploading, setUploading] = useState(false)
+  const [link, setLink] = useState('')
+  const [looking, setLooking] = useState(false)
+  const [decoding, setDecoding] = useState(false)
   const [error, setError] = useState('')
-  const upload = useRef<AbortController | null>(null)
-  useEffect(() => () => upload.current?.abort(), [])
+  const [existingId, setExistingId] = useState<number | null>(null)
+  const request = useRef<AbortController | null>(null)
+  useEffect(() => () => request.current?.abort(), [])
+  const working = isDisabled || looking || decoding
 
-  function clear() {
-    upload.current?.abort()
-    setFile(null)
-    setFileCounts(null)
-    setUploading(false)
-    setError('')
-    onInputsFile(null)
-    onPendingChange(false)
+  function setPending(next: boolean) {
+    setLooking(next)
+    onPendingChange(next)
   }
 
-  async function choose(next: File) {
-    clear()
-    if (!/\.json$/i.test(next.name) || next.size > WORKFLOW_INPUTS_MAX_BYTES) {
-      setError(tr('admin.workflowFields.inputsFileInvalid'))
-      return
-    }
-    const parsed = countWorkflowInputs(await next.text())
-    if (!parsed) {
-      setError(tr('admin.workflowFields.inputsFileInvalid'))
+  async function lookUp(text: string) {
+    const trimmed = text.trim()
+    request.current?.abort()
+    setError('')
+    setExistingId(null)
+    onChange(null)
+    if (!trimmed) return
+    // A store QR code names its store; only CawCut codes have no host.
+    if (/^vn:\/\/template\?/i.test(trimmed) && /[?&]host=/i.test(trimmed)) {
+      setError(tr('admin.workflowSource.errors.otherStore'))
       return
     }
     const controller = new AbortController()
-    upload.current = controller
-    setFile(next)
-    setFileCounts(parsed)
-    setUploading(true)
-    onPendingChange(true)
+    request.current = controller
+    setPending(true)
     try {
-      const id = await uploadFile(
-        'workflow_inputs',
-        next,
-        undefined,
-        controller.signal,
-        true
-      )
+      const template = await previewWorkflowImport(trimmed, controller.signal)
       if (controller.signal.aborted) return
-      onInputsFile(id)
-    } catch (cause) {
-      if (controller.signal.aborted) return
-      setError(
-        cause instanceof Error
-          ? cause.message
-          : tr('admin.useTemplateUploads.uploadFailedPleaseTryAgain')
-      )
-    } finally {
-      if (!controller.signal.aborted) {
-        setUploading(false)
-        onPendingChange(false)
+      if (template.already_imported) {
+        setError(tr('admin.workflowSource.alreadyImported'))
+        setExistingId(template.template_id)
+        return
       }
+      onChange({ link: trimmed, template })
+    } catch (cause) {
+      if (!controller.signal.aborted) setError(workflowErrorMessage(tr, cause))
+    } finally {
+      if (!controller.signal.aborted) setPending(false)
     }
   }
 
+  async function readImage(file: File) {
+    if (!file.type.startsWith('image/')) {
+      setError(tr('admin.workflowSource.errors.notAnImage'))
+      return
+    }
+    setError('')
+    setDecoding(true)
+    onPendingChange(true)
+    try {
+      const text = await decodeQrImage(file)
+      if (!text) {
+        setError(tr('admin.workflowSource.errors.noQrCode'))
+        return
+      }
+      setLink(text)
+      await lookUp(text)
+    } catch {
+      setError(tr('admin.workflowSource.errors.noQrCode'))
+    } finally {
+      setDecoding(false)
+      onPendingChange(false)
+    }
+  }
+
+  function clear() {
+    request.current?.abort()
+    setLink('')
+    setError('')
+    setExistingId(null)
+    onChange(null)
+  }
+
+  const shownError = submitError || error
   return (
-    <div className="category-property-group">
-      <WorkflowIdField
-        value={value.publicWorkflowId}
-        onChange={(publicWorkflowId) =>
-          onChange({ ...value, publicWorkflowId })
-        }
-        isDisabled={isDisabled}
-      />
-      <TextField
-        className="admin-field category-property-row"
-        value={value.price}
-        onChange={(price) => onChange({ ...value, price })}
-        isDisabled={isDisabled}
+    <div className="category-property-group workflow-source">
+      <FieldLabel
+        id="workflow-source-label"
+        isStatic
+        isRequired
+        description={tr('admin.workflowSource.help')}
       >
-        <FieldLabel description={tr('admin.workflowFields.priceHelp')}>
-          {tr('admin.importWorkflowDialog.price')}
-        </FieldLabel>
-        <Input type="number" min={0} step="any" placeholder="0" />
-        <InputError label={tr('admin.importWorkflowDialog.price')} />
-      </TextField>
-      <div className="category-property-row">
-        <FieldLabel
-          isStatic
-          description={tr('admin.workflowFields.inputsFileHelp')}
-        >
-          {tr('admin.workflowFields.inputsFile')}
-        </FieldLabel>
-        <div className="category-property-control workflow-inputs-file">
-          {file && (
-            <span>
-              {file.name} · {formatFileSize(file.size)}
-              {uploading && <LoadingDots />}
-            </span>
+        {tr('admin.workflowSource.title')}
+      </FieldLabel>
+      {value ? (
+        <div className="workflow-source-card">
+          {value.template.cover_url && (
+            <Image
+              className="workflow-import-cover"
+              src={value.template.cover_url}
+              alt=""
+            />
           )}
-          <FileTrigger
-            acceptedFileTypes={['.json', 'application/json']}
-            onSelect={(files) => {
-              const next = files?.item(0)
-              if (next) void choose(next)
+          <div className="workflow-source-card-body">
+            <p className="content-image-filename">{value.template.title}</p>
+            <p className="template-file-hint">uuid {value.template.uuid}</p>
+            <div className="content-image-actions">
+              <ButtonInline isDisabled={isDisabled} onPress={clear}>
+                {tr('admin.sampleMetadataImport.change')}
+              </ButtonInline>
+            </div>
+          </div>
+        </div>
+      ) : (
+        <>
+          <DropZone
+            className="admin-upload-dropzone"
+            aria-labelledby="workflow-source-label"
+            isDisabled={working}
+            onDrop={async (event) => {
+              const files = event.items.filter((item) => item.kind === 'file')
+              if (files.length !== 1) {
+                setError(tr('admin.workflowSource.errors.notAnImage'))
+                return
+              }
+              await readImage(await files[0].getFile())
             }}
           >
-            <ButtonInline isDisabled={isDisabled}>
-              {file
-                ? tr('admin.sampleMetadataImport.change')
-                : tr('admin.workflowFields.chooseFile')}
-            </ButtonInline>
-          </FileTrigger>
-          {file && (
-            <ButtonInline
-              tone="destructive"
+            <UploadPrompt
+              subject={tr('admin.workflowSource.qrImage')}
+              description={tr('admin.workflowSource.qrImageHelp')}
+              acceptedFileTypes={IMAGE_TYPES}
+              isDisabled={working}
+              reading={decoding}
+              browseLabel={tr('admin.workflowSource.chooseImage')}
+              onSelect={(files) => {
+                const file = files?.item(0)
+                if (file) void readImage(file)
+              }}
+            />
+          </DropZone>
+          <div className="workflow-source-link">
+            <TextField
+              className="admin-field"
+              value={link}
+              onChange={(text) => {
+                setLink(text)
+                setError('')
+                setExistingId(null)
+              }}
               isDisabled={isDisabled}
-              onPress={clear}
             >
-              {tr('common.actions.remove')}
+              <Label>{tr('admin.workflowSource.link')}</Label>
+              <Input
+                placeholder="VN://template?uuid=…"
+                onKeyDown={(event) => {
+                  if (event.key === 'Enter') {
+                    event.preventDefault()
+                    void lookUp(link)
+                  }
+                }}
+              />
+            </TextField>
+            <ButtonInline
+              isDisabled={working || !link.trim()}
+              onPress={() => void lookUp(link)}
+            >
+              {tr('admin.workflowSource.lookUp')}
             </ButtonInline>
-          )}
-        </div>
-      </div>
-      {error && (
-        <p className="template-file-error" role="alert">
-          {error}
+          </div>
+        </>
+      )}
+      {looking && (
+        <p className="template-file-hint" role="status">
+          <LoadingDots />
         </p>
       )}
-      {fileCounts ? (
-        <p className="category-property-hint" role="status">
-          {tr('admin.importWorkflowDialog.inputs')}: {counts(fileCounts)}
+      {shownError && (
+        <p className="template-file-error" role="alert">
+          {shownError}
+          {existingId !== null && !submitError && (
+            <>
+              {' '}
+              <Link href={`/admin/templates/${existingId}/edit`}>
+                {tr('admin.workflowSource.openTemplate')}
+              </Link>
+            </>
+          )}
         </p>
-      ) : (
-        <CountFields
-          label={tr('admin.importWorkflowDialog.inputs')}
-          value={value.inputs}
-          onChange={(inputs) => onChange({ ...value, inputs })}
-          isDisabled={isDisabled}
+      )}
+      {value && (
+        <WorkflowFacts
+          price={value.template.price}
+          inputs={value.template.inputs}
+          outputs={value.template.outputs}
+          usedAiKits={value.template.used_ai_kits}
+          workflowId={value.template.public_workflow_id}
         />
       )}
-      <CountFields
-        label={tr('admin.importWorkflowDialog.outputs')}
-        value={value.outputs}
-        onChange={(outputs) => onChange({ ...value, outputs })}
-        isDisabled={isDisabled}
-      />
     </div>
   )
 }

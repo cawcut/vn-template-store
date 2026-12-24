@@ -63,7 +63,6 @@ import { Checkbox, Input, Label, TextArea } from 'react-aria-components'
 import { Outlet, useNavigate } from 'react-router-dom'
 import { adminApi, json, type Category, type Template } from '../../api/client'
 import { UploadTemplateDialog } from './UploadTemplateDialog'
-import { ImportWorkflowDialog } from './ImportWorkflowDialog'
 import { WorkflowEditFields } from './WorkflowFields'
 type TemplateResult = {
   items: Template[]
@@ -250,7 +249,6 @@ export function TemplatesPage({
   )
   const [editing, setEditSnapshot] = useState<Template | null>(null)
   const uploadOpen = panel.mode === 'add'
-  const [importOpen, setImportOpen] = useState(false)
   const setUploadOpen = (value: boolean) =>
     value ? panel.openAdd() : panel.close()
   const setEditing = (item: Template | null) =>
@@ -315,7 +313,6 @@ export function TemplatesPage({
     clips: '',
   })
   const [categoryId, setCategoryId] = useState('none')
-  const [workflowId, setWorkflowId] = useState('')
   async function load() {
     const pending = loadList()
     const version = requestVersion.current
@@ -462,7 +459,6 @@ export function TemplatesPage({
     setDescription(item.description)
     setTags(item.tags)
     setCategoryId(item.category_id === null ? 'none' : String(item.category_id))
-    setWorkflowId(item.workflow?.public_workflow_id ?? '')
   }
   useEffect(() => {
     if (panel.mode !== 'edit') {
@@ -472,14 +468,10 @@ export function TemplatesPage({
     if (panel.item && editing?.id !== panel.item.id) openEdit(panel.item)
   }, [panel.mode, panel.item])
   const titleChanged = !!editing && title.trim() !== editing.title
-  const workflowIdChanged =
-    !!editing?.workflow &&
-    workflowId.trim() !== editing.workflow.public_workflow_id
   const hasTemplateChanges =
     !!editing &&
     (editPublished !== (editing.status === 'listed') ||
       mediaChanged ||
-      workflowIdChanged ||
       (metadata.duration === ''
         ? null
         : Math.round(Number(metadata.duration) * 1000)) !== editing.duration ||
@@ -493,7 +485,6 @@ export function TemplatesPage({
   async function save(event: FormEvent) {
     event.preventDefault()
     if (!editing || !hasTemplateChanges || busy || !mediaReady) return
-    if (editing.workflow && !workflowId.trim()) return
     const mediaIds = mediaUploads.getIds()
     if (!mediaIds) return
     await run(async () => {
@@ -521,9 +512,6 @@ export function TemplatesPage({
               : Math.round(Number(metadata.duration) * 1000),
           clips: metadata.clips === '' ? null : Number(metadata.clips),
           category_id: categoryId === 'none' ? null : Number(categoryId),
-          ...(workflowIdChanged
-            ? { public_workflow_id: workflowId.trim() }
-            : {}),
         })
       )
       setEditing(null)
@@ -595,16 +583,6 @@ export function TemplatesPage({
           initialTags={collection ? [collection.keyword] : undefined}
         />
       )}
-      {importOpen && (
-        <ImportWorkflowDialog
-          onClose={() => setImportOpen(false)}
-          onImported={async (created) => {
-            await load()
-            openEdit(created)
-          }}
-          initialTags={collection ? [collection.keyword] : undefined}
-        />
-      )}
       {!datasetEmpty && (
         <div className="admin-list-toolbar">
           <div className="admin-list-filters">
@@ -658,14 +636,9 @@ export function TemplatesPage({
             )}
           </div>
           {!datasetEmpty && (
-            <div className="admin-list-actions">
-              <AdminButton tone="neutral" onPress={() => setImportOpen(true)}>
-                {tr('admin.importWorkflowDialog.open')}
-              </AdminButton>
-              <AdminButton onPress={() => setUploadOpen(true)}>
-                {tr('admin.templatesPage.addTemplate')}{' '}
-              </AdminButton>
-            </div>
+            <AdminButton onPress={() => setUploadOpen(true)}>
+              {tr('admin.templatesPage.addTemplate')}{' '}
+            </AdminButton>
           )}
         </div>
       )}
@@ -1216,12 +1189,7 @@ export function TemplatesPage({
             />
           </div>
           {editing?.workflow && (
-            <WorkflowEditFields
-              workflow={editing.workflow}
-              workflowId={workflowId}
-              onWorkflowIdChange={setWorkflowId}
-              isDisabled={busy}
-            />
+            <WorkflowEditFields workflow={editing.workflow} />
           )}
           <div className="category-property-group template-category-property">
             <CategorySelect

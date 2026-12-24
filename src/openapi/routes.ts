@@ -31,7 +31,6 @@ import {
   newCategory,
   newCollection,
   newTemplate,
-  newWorkflowTemplate,
   workflowImport,
   workflowImportPreview,
   workflowImportRequest,
@@ -440,18 +439,6 @@ export const API_ROUTES: ApiRoute[] = [
   },
   {
     method: 'POST',
-    path: '/api/admin/templates/workflow',
-    tag: 'Templates',
-    summary: 'Create a Workflow template from finished uploads',
-    description:
-      "A Workflow template (creation_type 7) points at a public workflow that the VN app runs on VN's workflow service; the store only distributes it. Upload the cover, any intro images and videos (cover and preview kinds) and optionally the inputs definition (workflow_inputs) first.",
-    access: 'admin',
-    body: newWorkflowTemplate,
-    success: { status: 201, schema: adminTemplate },
-    errors: { 400: ['invalid_template', 'category_type_mismatch'] },
-  },
-  {
-    method: 'POST',
     path: '/api/admin/templates/import/preview',
     tag: 'Templates',
     summary: 'Look up a CawCut Workflow template before importing it',
@@ -467,7 +454,7 @@ export const API_ROUTES: ApiRoute[] = [
     tag: 'Templates',
     summary: 'Import a Workflow template from a CawCut QR code',
     description:
-      "Copies the template's fields, cover, intro files and inputs definition from VN into the store. It keeps its VN uuid, so each template is imported once, and starts unlisted.",
+      "Copies the template's fields, cover, intro files and inputs definition from VN into the store. It keeps its VN uuid, so each template is imported once. Title, description and status may be given instead of VN's; it starts unlisted unless status says otherwise. Workflow templates can only be added this way.",
     access: 'admin',
     body: workflowImport,
     success: { status: 201, schema: adminTemplate },

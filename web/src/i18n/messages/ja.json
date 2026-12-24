@@ -864,16 +864,14 @@
       "couldNotLoadUploadSettings": "アップロード設定を読み込めませんでした。",
       "workflow": "ワークフロー"
     },
-    "importWorkflowDialog": {
-      "open": "CawCut からインポート",
-      "title": "ワークフローテンプレートをインポート",
-      "description": "CawCut テンプレートの QR コードのリンクを貼り付けるか、共有画像をドロップしてください。テンプレートは VN のワークフローサービスで実行され、ストアは掲載のみを行います。",
+    "workflowSource": {
+      "title": "CawCut テンプレート",
+      "help": "CawCut テンプレートの共有画像をドロップするか、リンクを貼り付けてください。ストアは VN からテンプレートをコピーします。テンプレートは VN のワークフローサービスで実行されます。",
       "link": "テンプレートのリンク",
       "lookUp": "照会",
       "qrImage": "共有画像",
       "qrImageHelp": "CawCut の QR コードを含む PNG、JPEG、WebP",
       "chooseImage": "画像を選択",
-      "preview": "テンプレートのプレビュー",
       "price": "価格",
       "credits": "1 回の実行につき {count} クレジット",
       "free": "無料",
@@ -882,9 +880,7 @@
       "counts": "テキスト {text} · 画像 {image} · 動画 {video}",
       "aiModels": "AI モデル",
       "workflowId": "ワークフロー ID",
-      "import": "インポート",
       "alreadyImported": "このテンプレートはすでにストアにあります。",
-      "importedUnlisted": "インポートしたテンプレートは非公開で追加されます。編集パネルから公開できます。",
       "errors": {
         "invalidLink": "CawCut のテンプレートリンクまたは uuid ではありません。",
         "otherStore": "この QR コードは CawCut ではなく、別のテンプレートストアのものです。",
@@ -893,22 +889,12 @@
         "unavailable": "VN に接続できないか、テンプレートファイルをダウンロードできませんでした。しばらくしてから再試行してください。",
         "notAnImage": "画像ファイルを 1 つ選択してください。",
         "noQrCode": "この画像に QR コードが見つかりません。"
-      }
-    },
-    "workflowFields": {
-      "workflowIdRequired": "ワークフロー ID は必須です",
-      "workflowIdHelp": "アプリが VN のワークフローサービスで実行する公開ワークフロー。",
+      },
       "inputsFile": "入力定義",
-      "inputsFileHelp": "ワークフローの入力を定義する任意の JSON ファイル（media type 10033）。入力数はこのファイルから取得します。",
-      "inputsFileInvalid": "inputs 配列を含む 1 MB 以下の JSON 入力ファイルを選択してください。",
-      "chooseFile": "ファイルを選択",
       "download": "ダウンロード",
       "none": "なし",
       "introFiles": "紹介素材",
-      "priceHelp": "VN が 1 回の実行で請求するクレジット。0 は無料です。",
-      "text": "テキスト",
-      "images": "画像",
-      "videos": "動画"
+      "openTemplate": "テンプレートを開く"
     },
     "useTemplateUploads": {
       "uploadFailedPleaseTryAgain": "失敗しました"

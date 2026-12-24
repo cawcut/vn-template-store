@@ -58,26 +58,12 @@ export function importWorkflow(body: {
   link: string
   category_id: number | null
   tags?: string[]
+  title?: string
+  description?: string
+  status?: 'listed' | 'unlisted'
 }) {
   return adminApi<Template>('/templates/import', json('POST', body), {
     silent: true,
     timeoutMs: 120_000,
   })
-}
-
-export function createWorkflowTemplate(body: {
-  title: string
-  description: string
-  tags: string[]
-  category_id: number | null
-  status: 'listed' | 'unlisted'
-  public_workflow_id: string
-  cover_file_id: string
-  intro_file_ids?: string[]
-  workflow_inputs_file_id?: string
-  inputs?: WorkflowCounts
-  outputs: WorkflowCounts
-  price: number
-}) {
-  return adminApi<Template>('/templates/workflow', json('POST', body))
 }

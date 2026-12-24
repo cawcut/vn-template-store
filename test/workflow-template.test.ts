@@ -247,7 +247,7 @@ test('an imported template whose cover came from a video leaves the cover out of
     workflow_param: { ...(base.workflow_param as object), intro_files: [`${vn.base}/assets/10017/intro.mp4`] },
     project: { configs: [] },
   });
-  const template = (await admin('POST', '/api/admin/templates/import', { link: UUID })).json();
+  const template = (await admin('POST', '/api/admin/templates/import', { link: UUID, status: 'listed' })).json();
   assert.equal(template.workflow.skip_background, true);
   assert.equal(template.workflow.workflow_inputs_file_id, null);
   await admin('PATCH', `/api/admin/templates/${template.id}`, { status: 'listed' });
@@ -311,60 +311,56 @@ test('the store reports when VN cannot be reached', async (t) => {
   assert.equal(response.json().error, 'source_unavailable');
 });
 
-test('the admin creates a Workflow template from uploads; its inputs file sets the input counts', async (t) => {
+test('an import may set its title, description and status; Workflow templates cannot be made by hand', async (t) => {
+  const { admin } = await setup(t);
+  assert.equal((await admin('POST', '/api/admin/templates/workflow', { title: 'T' })).statusCode, 404);
+  const bad = async (body: Record<string, unknown>) => {
+    const response = await admin('POST', '/api/admin/templates/import', { link: UUID, ...body });
+    assert.equal(response.statusCode, 400, JSON.stringify(body));
+    return response.json().message as string;
+  };
+  assert.match(await bad({ title: ' ' }), /title/);
+  assert.match(await bad({ description: 3 }), /description/);
+  assert.match(await bad({ status: 'hidden' }), /status/);
+  const vntCategory = (await admin('POST', '/api/admin/categories', { name: 'Video', creation_type: 3 })).json();
+  const mismatch = await admin('POST', '/api/admin/templates/import', { link: UUID, category_id: vntCategory.id });
+  assert.equal(mismatch.json().error, 'category_type_mismatch');
+
+  const imported = await admin('POST', '/api/admin/templates/import', {
+    link: UUID,
+    title: ' My story ',
+    description: 'Told by the store',
+    status: 'listed',
+  });
+  assert.equal(imported.statusCode, 201, imported.body);
+  const template = imported.json();
+  assert.equal(template.title, 'My story');
+  assert.equal(template.description, 'Told by the store');
+  assert.equal(template.status, 'listed');
+  assert.equal(template.workflow.public_workflow_id, WORKFLOW_ID);
+});
+
+test('workflow fields of an imported template can be edited, and fit only Workflow templates', async (t) => {
   const { app, cookie, admin } = await setup(t);
-  const cover = await adminUpload(app, admin, cookie, 'cover', COVER, 'cover.jpg');
-  const video = await adminUpload(app, admin, cookie, 'preview', INTRO_VIDEO, 'intro.mp4');
+  const template = (await admin('POST', '/api/admin/templates/import', { link: UUID, status: 'listed' })).json();
   const image = await adminUpload(app, admin, cookie, 'cover', INTRO_IMAGE, 'intro.jpg');
   const inputs = await adminUpload(app, admin, cookie, 'workflow_inputs', Buffer.from(INPUTS_JSON), 'inputs.json');
   const wrongName = await admin('POST', '/api/admin/uploads', { kind: 'workflow_inputs', file_size: 10, file_name: 'inputs.txt' });
   assert.equal(wrongName.statusCode, 400);
 
-  const both = await admin('POST', '/api/admin/templates/workflow', {
-    title: 'Story',
-    public_workflow_id: WORKFLOW_ID,
-    cover_file_id: cover,
-    workflow_inputs_file_id: inputs,
-    inputs: { text_count: 3 },
-  });
-  assert.equal(both.statusCode, 400);
-  assert.match(both.json().message, /not both/);
-
-  const created = await admin('POST', '/api/admin/templates/workflow', {
-    title: ' Story ',
-    description: 'Made by hand',
-    tags: ['ai'],
-    public_workflow_id: WORKFLOW_ID,
-    cover_file_id: cover,
-    intro_file_ids: [image, video],
-    workflow_inputs_file_id: inputs,
-    outputs: { video_count: 1 },
-    price: 5,
-    used_ai_kits: [{ vendor: 'ExampleVendor', model_id: 'example-model' }],
-  });
-  assert.equal(created.statusCode, 201, created.body);
-  const template = created.json();
-  assert.equal(template.title, 'Story');
-  assert.equal(template.status, 'listed');
-  assert.equal(template.creation_type, 7);
-  assert.equal(template.clips, 2);
-  assert.notEqual(template.uuid, UUID);
-  assert.deepEqual(template.workflow.inputs, { text_count: 1, image_count: 1, video_count: 0 });
-  assert.deepEqual(template.workflow.outputs, { text_count: 0, image_count: 0, video_count: 1 });
-  assert.equal(template.workflow.payment_type, 'credit');
-  assert.deepEqual(template.workflow.used_ai_kits, [{ vendor: 'ExampleVendor', app_id: '', model_id: 'example-model', model_name: '', icon: '' }]);
-  assert.deepEqual(await download(app, template.preview_file_url), INTRO_VIDEO);
-
-  const data = (await app.inject({ method: 'GET', url: `/vnflow/api/v1/public/template/unique_id/${template.uuid}` })).json().data;
-  assert.equal(data.version, 2);
-  assert.equal(data.platform, 'Web');
-  assert.deepEqual(data.workflow_param.inputs, { text_count: 1, image_count: 1 });
-  assert.deepEqual(data.workflow_param.intro_files.length, 3);
-  assert.equal(data.project.configs[0].unique_id, inputs);
+  const bad = async (body: Record<string, unknown>) => {
+    const response = await admin('PATCH', `/api/admin/templates/${template.id}`, body);
+    assert.equal(response.statusCode, 400, JSON.stringify(body));
+    return response.json().message as string;
+  };
+  assert.match(await bad({ public_workflow_id: '' }), /public_workflow_id/);
+  assert.match(await bad({ intro_file_ids: ['nope'] }), /intro_file_ids\[0\]/);
+  assert.match(await bad({ inputs: { text_count: 4 } }), /not both|inputs/);
+  assert.match(await bad({ price: -1 }), /price/);
+  assert.match(await bad({ used_ai_kits: [{}] }), /used_ai_kits\[0\]/);
+  assert.match(await bad({ cover_file_id: null }), /cover_file_id is required/);
 
   // Edits: the inputs file decides the counts until it is removed.
-  const counted = await admin('PATCH', `/api/admin/templates/${template.id}`, { inputs: { text_count: 4 } });
-  assert.equal(counted.statusCode, 400);
   const edited = await admin('PATCH', `/api/admin/templates/${template.id}`, {
     workflow_inputs_file_id: null,
     inputs: { text_count: 4 },
@@ -383,31 +379,14 @@ test('the admin creates a Workflow template from uploads; its inputs file sets t
   assert.equal(after.workflow.public_workflow_id, 'wf-example-0002');
   assert.equal(after.workflow.payment_type, 'free');
   assert.equal(after.workflow.skip_background, true);
-  const refused = await admin('PATCH', `/api/admin/templates/${template.id}`, { cover_file_id: null });
-  assert.equal(refused.statusCode, 400);
-
   const detail = (await app.inject({ method: 'GET', url: `/vnflow/api/v1/public/template/unique_id/${template.uuid}` })).json().data;
   assert.equal(detail.workflow_param.intro_files.length, 1);
   assert.deepEqual(detail.project.configs, []);
-});
 
-test('Workflow creation is validated, and workflow fields fit only Workflow templates', async (t) => {
-  const { app, cookie, admin } = await setup(t);
-  const cover = await adminUpload(app, admin, cookie, 'cover', COVER, 'cover.jpg');
-  const bad = async (body: Record<string, unknown>) => {
-    const response = await admin('POST', '/api/admin/templates/workflow', { title: 'T', public_workflow_id: WORKFLOW_ID, cover_file_id: cover, ...body });
-    assert.equal(response.statusCode, 400, JSON.stringify(body));
-    return response.json().message as string;
-  };
-  assert.match(await bad({ public_workflow_id: '' }), /public_workflow_id/);
-  assert.match(await bad({ cover_file_id: 'nope' }), /cover image is required/);
-  assert.match(await bad({ intro_file_ids: ['nope'] }), /intro_file_ids\[0\]/);
-  assert.match(await bad({ inputs: { text_count: -1 } }), /inputs.text_count/);
-  assert.match(await bad({ price: -1 }), /price/);
-  assert.match(await bad({ used_ai_kits: [{}] }), /used_ai_kits\[0\]/);
-  const vntCategory = (await admin('POST', '/api/admin/categories', { name: 'Video', creation_type: 3 })).json();
-  const mismatch = await admin('POST', '/api/admin/templates/workflow', { title: 'T', public_workflow_id: WORKFLOW_ID, cover_file_id: cover, category_id: vntCategory.id });
-  assert.equal(mismatch.json().error, 'category_type_mismatch');
+  const restored = await admin('PATCH', `/api/admin/templates/${template.id}`, { workflow_inputs_file_id: inputs });
+  assert.equal(restored.statusCode, 200, restored.body);
+  assert.deepEqual(restored.json().workflow.inputs, { text_count: 1, image_count: 1, video_count: 0 });
+  assert.equal(restored.json().clips, 2);
 
   const vnt = await uploadWithForm(app, Buffer.from('vnt bytes'));
   const published = await app.inject({

@@ -864,16 +864,14 @@
       "couldNotLoadUploadSettings": "无法加载上传设置。",
       "workflow": "工作流"
     },
-    "importWorkflowDialog": {
-      "open": "从 CawCut 导入",
-      "title": "导入工作流模板",
-      "description": "粘贴 CawCut 模板二维码中的链接，或拖入分享图。模板在 VN 的工作流服务上运行，商城只负责展示。",
+    "workflowSource": {
+      "title": "CawCut 模板",
+      "help": "拖入 CawCut 模板的分享图，或粘贴它的链接。商城会从 VN 复制这个模板，模板在 VN 的工作流服务上运行。",
       "link": "模板链接",
       "lookUp": "查询",
       "qrImage": "分享图",
       "qrImageHelp": "带有 CawCut 二维码的 PNG、JPEG 或 WebP",
       "chooseImage": "选择图片",
-      "preview": "模板预览",
       "price": "价格",
       "credits": "每次运行 {count} 积分",
       "free": "免费",
@@ -882,9 +880,7 @@
       "counts": "文本 {text} · 图片 {image} · 视频 {video}",
       "aiModels": "AI 模型",
       "workflowId": "工作流 ID",
-      "import": "导入",
       "alreadyImported": "商城里已经有这个模板。",
-      "importedUnlisted": "导入的模板默认不上架，可在编辑面板中上架。",
       "errors": {
         "invalidLink": "这不是 CawCut 模板链接或 uuid。",
         "otherStore": "这个二维码来自其他模板商城，不是 CawCut 的。",
@@ -893,22 +889,12 @@
         "unavailable": "无法连接 VN 或下载模板文件，请稍后重试。",
         "notAnImage": "请选择一个图片文件。",
         "noQrCode": "这张图片里没有找到二维码。"
-      }
-    },
-    "workflowFields": {
-      "workflowIdRequired": "工作流 ID 为必填项",
-      "workflowIdHelp": "App 在 VN 工作流服务上运行的公开工作流。",
+      },
       "inputsFile": "输入定义",
-      "inputsFileHelp": "可选的 JSON 文件（media type 10033），定义工作流的输入，输入数量从中读取。",
-      "inputsFileInvalid": "请选择包含 inputs 数组的 JSON 输入文件，最大 1 MB。",
-      "chooseFile": "选择文件",
       "download": "下载",
       "none": "无",
       "introFiles": "介绍素材",
-      "priceHelp": "VN 每次运行收取的积分，0 为免费。",
-      "text": "文本",
-      "images": "图片",
-      "videos": "视频"
+      "openTemplate": "打开模板"
     },
     "useTemplateUploads": {
       "uploadFailedPleaseTryAgain": "上传失败。请再试一次。"

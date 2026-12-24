@@ -22,12 +22,11 @@ import { CategorySelect } from './CategorySelect'
 import { AdminModal } from '../../components/AdminModal'
 import { adminApi, json } from '../../api/client'
 import { TemplateFilePicker } from './TemplateFilePicker'
-import { createWorkflowTemplate } from '../../api/workflow'
+import { importWorkflow } from '../../api/workflow'
 import {
-  EMPTY_WORKFLOW_DRAFT,
-  WorkflowCreateFields,
-  countsPayload,
-  type WorkflowDraft,
+  WorkflowSource,
+  workflowErrorMessage,
+  type WorkflowSourceValue,
 } from './WorkflowFields'
 import {
   isPhotoVntFileName,
@@ -60,10 +59,11 @@ export function UploadTemplateDialog({
   const { files, progress, errors } = uploads
   const [creationType, setCreationType] = useState('3')
   const isWorkflow = creationType === '7'
-  const required: TemplateFileKind[] = isWorkflow ? ['cover'] : ['vnt', 'cover']
-  const [workflow, setWorkflow] = useState<WorkflowDraft>(EMPTY_WORKFLOW_DRAFT)
-  const [inputsFileId, setInputsFileId] = useState<string | null>(null)
-  const [inputsPending, setInputsPending] = useState(false)
+  const required: TemplateFileKind[] = ['vnt', 'cover']
+  // A Workflow template comes whole from CawCut: no files are uploaded.
+  const [source, setSource] = useState<WorkflowSourceValue | null>(null)
+  const [sourcePending, setSourcePending] = useState(false)
+  const [importError, setImportError] = useState('')
   const [metadata, setMetadata] = useState<TemplateMetadata>({
     duration: '',
     clips: '',
@@ -81,14 +81,14 @@ export function UploadTemplateDialog({
   const [pending, setPending] = useState(false)
   const [busy, setBusy] = useState(false)
   const locked = useRef(false)
-  const canSubmit =
-    uploads.ready &&
-    required.every((kind) => !!files[kind]) &&
-    !!title.trim() &&
-    !pending &&
-    !readingDuration &&
-    !!maxBytes &&
-    (!isWorkflow || (!!workflow.publicWorkflowId.trim() && !inputsPending))
+  const canSubmit = isWorkflow
+    ? !!source && !!title.trim() && !sourcePending
+    : uploads.ready &&
+      required.every((kind) => !!files[kind]) &&
+      !!title.trim() &&
+      !pending &&
+      !readingDuration &&
+      !!maxBytes
   const vntUploadKind = (type: string) => (type === '4' ? 'graphic_vnt' : 'vnt')
   function changeFile(kind: TemplateFileKind, file: File | null) {
     if (locked.current) return
@@ -118,12 +118,12 @@ export function UploadTemplateDialog({
   // video VNT, so it is dropped.
   function changeType(type: string) {
     setType(type)
-    const vnt = files.vnt
-    if (!vnt) return
     if (type === '7') {
-      uploads.setFile('vnt', null)
+      uploads.reset()
       return
     }
+    const vnt = files.vnt
+    if (!vnt) return
     if ((type === '4') !== isPhotoVntFileName(vnt.name))
       uploads.setFile('vnt', null)
     else uploads.setFile('vnt', vnt, vntUploadKind(type))
@@ -131,32 +131,37 @@ export function UploadTemplateDialog({
   async function submit(event: FormEvent) {
     event.preventDefault()
     if (locked.current || !canSubmit) return
+    if (isWorkflow) {
+      await submitWorkflow()
+      return
+    }
     const ids = uploads.getIds()
     if (!ids || !required.every((kind) => ids[kind])) return
     locked.current = true
     setBusy(true)
     try {
-      if (isWorkflow) await createWorkflow(ids)
-      else
-        await adminApi(
-          '/templates',
-          json('POST', {
-            title: title.trim(),
-            status: published ? 'listed' : 'unlisted',
-            description,
-            tags,
-            ...metadataPayload(metadata),
-            category_id: categoryId === 'none' ? null : Number(categoryId),
-            vnt_file_id: ids.vnt,
-            ...(ids.cover && { cover_file_id: ids.cover }),
-            ...(ids.preview && { preview_file_id: ids.preview }),
-          })
-        )
+      await adminApi(
+        '/templates',
+        json('POST', {
+          title: title.trim(),
+          status: published ? 'listed' : 'unlisted',
+          description,
+          tags,
+          ...metadataPayload(metadata),
+          category_id: categoryId === 'none' ? null : Number(categoryId),
+          vnt_file_id: ids.vnt,
+          ...(ids.cover && { cover_file_id: ids.cover }),
+          ...(ids.preview && { preview_file_id: ids.preview }),
+        })
+      )
     } catch {
       setBusy(false)
       locked.current = false
       return
     }
+    await finish()
+  }
+  async function finish() {
     // Creation succeeded. A refresh failure must not lead to a duplicate template.
     try {
       await onCreated()
@@ -166,28 +171,48 @@ export function UploadTemplateDialog({
       onClose()
     }
   }
-  async function createWorkflow(
-    ids: Partial<Record<TemplateFileKind, string>>
-  ) {
-    await createWorkflowTemplate({
-      title: title.trim(),
-      status: published ? 'listed' : 'unlisted',
-      description,
-      tags,
-      category_id: categoryId === 'none' ? null : Number(categoryId),
-      public_workflow_id: workflow.publicWorkflowId.trim(),
-      cover_file_id: ids.cover!,
-      ...(ids.preview && { intro_file_ids: [ids.preview] }),
-      ...(inputsFileId
-        ? { workflow_inputs_file_id: inputsFileId }
-        : { inputs: countsPayload(workflow.inputs) }),
-      outputs: countsPayload(workflow.outputs),
-      price: Number(workflow.price || 0),
-    })
+  async function submitWorkflow() {
+    if (!source) return
+    locked.current = true
+    setBusy(true)
+    setImportError('')
+    try {
+      await importWorkflow({
+        link: source.link,
+        title: title.trim(),
+        description,
+        tags,
+        status: published ? 'listed' : 'unlisted',
+        category_id: categoryId === 'none' ? null : Number(categoryId),
+      })
+    } catch (cause) {
+      setImportError(workflowErrorMessage(tr, cause))
+      setBusy(false)
+      locked.current = false
+      return
+    }
+    await finish()
+  }
+  // VN's title and description fill the fields while they are empty or
+  // still hold what the previous template filled in.
+  function changeSource(next: WorkflowSourceValue | null) {
+    setImportError('')
+    const previous = source?.template
+    setSource(next)
+    if (!next) return
+    setTitle((current) =>
+      !current.trim() || current === previous?.title
+        ? next.template.title.slice(0, 128)
+        : current
+    )
+    setDescription((current) =>
+      !current.trim() || current === previous?.description
+        ? next.template.description.slice(0, 512)
+        : current
+    )
   }
   const dirty = Boolean(
-    workflow.publicWorkflowId.trim() ||
-      inputsFileId ||
+    source ||
       metadata.duration ||
       metadata.clips ||
       title.trim() ||
@@ -231,41 +256,6 @@ export function UploadTemplateDialog({
         <h3 id="upload-properties-title">
           {tr('admin.uploadTemplateDialog.properties')}
         </h3>
-        <div className="category-property-group">
-          <TextField
-            className="admin-field category-property-row"
-            isRequired
-            validate={(value) =>
-              !value.trim()
-                ? tr('admin.uploadTemplateDialog.templateNameIsRequired')
-                : null
-            }
-            value={title}
-            onChange={setTitle}
-            isDisabled={busy}
-          >
-            <Label>{tr('common.fields.title')}</Label>
-            <Input maxLength={128} />
-            <InputError
-              label={tr('admin.uploadTemplateDialog.templateName')}
-              maxLength={128}
-            />
-          </TextField>
-          <TextField
-            className="admin-field category-property-row"
-            value={description}
-            onChange={setDescription}
-            isDisabled={busy}
-          >
-            <Label>{tr('common.fields.description')}</Label>
-            <TextArea rows={3} maxLength={512} />
-            <InputError
-              label={tr('common.fields.description')}
-              maxLength={512}
-            />
-          </TextField>
-          <InputTag value={tags} onChange={setTags} isDisabled={busy} />
-        </div>
         <div className="category-property-group template-category-property">
           <Select
             label={tr('admin.uploadTemplateDialog.templateType')}
@@ -281,19 +271,55 @@ export function UploadTemplateDialog({
           />
         </div>
         {isWorkflow && (
-          <WorkflowCreateFields
-            value={workflow}
-            onChange={setWorkflow}
-            onInputsFile={setInputsFileId}
-            onPendingChange={setInputsPending}
+          <WorkflowSource
+            value={source}
+            onChange={changeSource}
+            onPendingChange={setSourcePending}
+            error={importError}
             isDisabled={busy}
           />
         )}
+        <div className="category-property-group">
+          <TextField
+            className="admin-field category-property-row"
+            isRequired
+            validate={(value) =>
+              !value.trim()
+                ? tr('admin.uploadTemplateDialog.templateNameIsRequired')
+                : null
+            }
+            value={title}
+            onChange={setTitle}
+            isDisabled={busy || (isWorkflow && !source)}
+          >
+            <Label>{tr('common.fields.title')}</Label>
+            <Input maxLength={128} />
+            <InputError
+              label={tr('admin.uploadTemplateDialog.templateName')}
+              maxLength={128}
+            />
+          </TextField>
+          <TextField
+            className="admin-field category-property-row"
+            value={description}
+            onChange={setDescription}
+            isDisabled={busy || (isWorkflow && !source)}
+          >
+            <Label>{tr('common.fields.description')}</Label>
+            <TextArea rows={3} maxLength={512} />
+            <InputError
+              label={tr('common.fields.description')}
+              maxLength={512}
+            />
+          </TextField>
+          <InputTag value={tags} onChange={setTags} isDisabled={busy} />
+        </div>
         <div className="category-property-group template-category-property">
           <CategorySelect
             value={categoryId}
             onChange={setCategoryId}
             isDisabled={busy}
+            creationType={Number(creationType)}
           />
         </div>
         {!isWorkflow && (
@@ -337,50 +363,46 @@ export function UploadTemplateDialog({
           </Switch>
         </div>
       </section>
-      <section
-        className="category-panel-section"
-        aria-labelledby="upload-files-title"
-      >
-        <h3 id="upload-files-title">
-          <FieldLabel
-            fontSize="inherit"
-            color="inherit"
-            isStatic
-            interactiveDescription
-            description={richT('admin.uploadTemplateDialog.filesUploadHelp', {
-              add: () => (
-                <ButtonInline
-                  isDisabled={busy || !canSubmit}
-                  onPress={() => addButtonRef.current?.click()}
-                >
-                  {tr('common.actions.add')}
-                </ButtonInline>
-              ),
-            })}
-          >
-            {tr('admin.uploadTemplateDialog.files')}
-          </FieldLabel>
-        </h3>
+      {!isWorkflow && (
+        <section
+          className="category-panel-section"
+          aria-labelledby="upload-files-title"
+        >
+          <h3 id="upload-files-title">
+            <FieldLabel
+              fontSize="inherit"
+              color="inherit"
+              isStatic
+              interactiveDescription
+              description={richT('admin.uploadTemplateDialog.filesUploadHelp', {
+                add: () => (
+                  <ButtonInline
+                    isDisabled={busy || !canSubmit}
+                    onPress={() => addButtonRef.current?.click()}
+                  >
+                    {tr('common.actions.add')}
+                  </ButtonInline>
+                ),
+              })}
+            >
+              {tr('admin.uploadTemplateDialog.files')}
+            </FieldLabel>
+          </h3>
 
-        <TemplateFilePicker
-          isPhoto={creationType === '4'}
-          maxBytes={maxBytes}
-          files={files}
-          onChange={changeFile}
-          busy={busy}
-          progress={progress}
-          errors={errors}
-          onPendingChange={setPending}
-          required={required}
-          kinds={
-            creationType === '4'
-              ? ['vnt', 'cover']
-              : isWorkflow
-                ? ['cover', 'preview']
-                : undefined
-          }
-        />
-      </section>
+          <TemplateFilePicker
+            isPhoto={creationType === '4'}
+            maxBytes={maxBytes}
+            files={files}
+            onChange={changeFile}
+            busy={busy}
+            progress={progress}
+            errors={errors}
+            onPendingChange={setPending}
+            required={required}
+            kinds={creationType === '4' ? ['vnt', 'cover'] : undefined}
+          />
+        </section>
+      )}
     </AdminModal>
   )
 }

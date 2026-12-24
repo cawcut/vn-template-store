@@ -9,6 +9,30 @@ minor version (0.2 → 0.3) may change the database: back up before moving to
 it, because going back needs that backup. A patch version (0.2.0 → 0.2.1)
 normally avoids database changes. Check the upgrade notes for exceptions.
 
+## [0.7.20]
+
+### Added
+
+- Storefront GA4 analytics records page views, searches, template previews, Open in VN actions, downloads, and help and outbound link clicks. Admin and sign-in pages remain untagged.
+- Template uploads can be saved as unpublished or published immediately.
+- Added setup instructions for Admin MCP and REST API clients, with improved code examples and copy feedback.
+
+### Changed
+
+- Improved template file validation, image upload limits, crop controls, and collection image management.
+- Unified Admin confirmation dialogs, inline settings actions, store key setup, and release note headings.
+- Simplified storefront navigation and collection layouts.
+
+### Fixed
+
+- Bulk action controls remain above open Admin side panels.
+
+### Upgrade notes
+
+- GA4 analytics is enabled by default using the VN Template Store measurement ID. Set `GA_MEASUREMENT_ID` to your own ID or `disabled` to turn it off. Search terms are included in analytics events; see the [analytics guide](docs/analytics.md) for the event list and configuration.
+- When using direct GA4 analytics, set `GTM_CONTAINER_ID=disabled` unless you intentionally need a separate GTM container, to avoid duplicate collection.
+- This release adds no database migration or automatic CloudFormation stack update. Existing stores can upgrade through **Admin → Settings → Software Updates**; Docker Compose deployments can follow the [Docker upgrade guide](docs/deploy-docker.md#upgrade-the-store).
+
 ## [0.7.19]
 
 ### Changed

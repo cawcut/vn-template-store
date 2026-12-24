@@ -31,7 +31,7 @@ export function FileUpload({
   onDrop,
   cropPreset,
 }: Omit<CardProps, 'className' | 'onCrop'> & {
-  cropPreset?: 'collection-banner'
+  cropPreset?: 'collection-banner' | 'collection-detail-banner'
   className?: string
   cardClassName?: string
   subject: string

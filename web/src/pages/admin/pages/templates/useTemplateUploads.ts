@@ -1,3 +1,4 @@
+import { validateTemplateSize } from '../../api/imageUploadLimit'
 import { translate as tr, useT } from '../../../../i18n/runtime'
 import { useEffect, useRef, useState } from 'react'
 import { uploadFile, type UploadKind } from '../../api/uploads'
@@ -40,6 +41,7 @@ export function useTemplateUploads() {
     file: File | null,
     kind: UploadKind = role
   ) {
+    if (file && !validateTemplateSize(file, role)) return
     current.current[role]?.controller.abort()
     delete current.current[role]
     if (!file) {
@@ -90,6 +92,13 @@ export function useTemplateUploads() {
     fileKinds.map((kind) => [kind, uploads[kind]?.error])
   )
   function getIds() {
+    if (
+      Object.entries(current.current).some(
+        ([role, entry]) =>
+          !validateTemplateSize(entry.file, role as TemplateFileKind)
+      )
+    )
+      return null
     const values = Object.values(current.current)
     if (values.some((entry) => !entry.id)) return null
     return Object.fromEntries(

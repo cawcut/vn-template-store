@@ -67,8 +67,9 @@ export function TemplateGrid({
             key={index}
             style={{ top: index * viewport.rowHeight }}
           >
-            {rows[index].map((template) => (
+            {rows[index].map((template, column) => (
               <TemplateCard
+                position={index * viewport.columns + column + 1}
                 standalone={standalone}
                 key={template.id}
                 template={template}

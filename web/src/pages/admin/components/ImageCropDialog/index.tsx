@@ -29,7 +29,7 @@ export function ImageCropDialog({
   file?: File | null
   url?: string
   label: string
-  preset?: 'collection-banner'
+  preset?: 'collection-banner' | 'collection-detail-banner'
   onApply: (file: File) => void
   onClose: () => void
 }) {
@@ -90,9 +90,11 @@ export function ImageCropDialog({
   const aspect =
     preset === 'collection-banner'
       ? 2
-      : ratio === 'original'
-        ? undefined
-        : Number(ratio)
+      : preset === 'collection-detail-banner'
+        ? 9 / 2
+        : ratio === 'original'
+          ? undefined
+          : Number(ratio)
   const ready =
     !!media && !!area && area.width > 0 && area.height > 0 && !loadFailed
   const changeRatio = (value: string) => {
@@ -139,7 +141,7 @@ export function ImageCropDialog({
           aria-busy={applying}
         >
           <header className="admin-modal-header">
-            <h2 id={titleId}>{tr('admin.imageCrop.title')}</h2>
+            <h2 id={titleId}>{tr('common.actions.edit')}</h2>
             <Button
               variant="tertiary"
               tone="neutral"
@@ -156,9 +158,11 @@ export function ImageCropDialog({
             <p id={helpId} className="image-crop-help">
               {tr('admin.imageCrop.help')}
             </p>
-            {preset === 'collection-banner' ? (
+            {preset ? (
               <span className="image-crop-preset">
-                {tr('admin.imageCrop.bannerRatio')}
+                {preset === 'collection-detail-banner'
+                  ? tr('admin.imageCrop.detailBannerRatio')
+                  : tr('admin.imageCrop.bannerRatio')}
               </span>
             ) : (
               <RadioGroup

@@ -372,9 +372,6 @@
       "heading": "VN テンプレートと QR コードの使い方",
       "seoDescription": "スマートフォンで VN テンプレートを開く方法、パソコンの QR コードの読み取り、素材の置き換え、書き出しとよくある質問をご案内します。",
       "intro": "好きなスタイルを VN で開き、自分の瞬間を加えて物語にしましょう。スマートフォンで始めることも、パソコンで探して QR コードを読み取ることもできます。"
-    },
-    "navigation": {
-      "openMenu": "メニューを開く"
     }
   },
   "admin": {
@@ -419,7 +416,7 @@
       "mcpServerHelpTitle": "Connect an MCP client",
       "mcpServerHelp": "Add this URL to your MCP client. Select Streamable HTTP and enter your API token as the bearer token.",
       "viewMcpSetupGuide": "View MCP Setup Guide",
-      "restApiDescription": "For scripts and integrations.",
+      "restApiDescription": "Use curl, Postman, or your own scripts to manage this store.",
       "viewOpenApiDocument": "View OpenAPI Document",
       "useAnAPITokenToManageThisStoreFromAIAssistants": "AIアシスタント（MCP）や独自のスクリプト（REST API）からこのストアを管理するためのAPIトークンを使用します。",
       "aPIBaseURL": "APIベースURL",
@@ -667,7 +664,9 @@
       "templatesBelongToThisCollectionWhenOneOfTheirTagsMatches": "タグのいずれかがこのキーワードに一致するテンプレートが、このコレクションに含まれます。",
       "files": "ファイル",
       "coverImage": "カバー画像",
-      "coverImageDescription": "コレクションカードとコレクションページの上部に表示されます。",
+      "coverImageDescription": "テンプレート一覧内とコレクション一覧のカードに表示されます。カードは2:1で、画像は枠に合わせて切り抜かれます。",
+      "bannerImage": "バナー画像",
+      "bannerImageDescription": "コレクション詳細ページの上部に表示されます。推奨の縦横比は9:2です。小さい画面ではさらに切り抜かれる場合があります。",
       "longDescription": "Long Description"
     },
     "collectionTemplatesPage": {
@@ -793,8 +792,8 @@
     },
     "templateFilePicker": {
       "vNTFile": "VNTファイル",
-      "flowFile": "FLOW ファイル",
-      "aFlowFile": "FLOW ファイル",
+      "flowFile": "Flow ファイル",
+      "aFlowFile": "Flow ファイル",
       "coverImage": "カバー画像",
       "previewVideo": "プレビュー動画",
       "vNT": "VNT",
@@ -852,6 +851,7 @@
       "bulkUpdateFailure": "{count} 件のテンプレートを更新できませんでした。対象のテンプレートの更新をやり直してください。"
     },
     "uploadTemplateDialog": {
+      "publishHelp": "追加時にストアに公開します。",
       "addTemplate": "テンプレートを追加",
       "properties": "プロパティ",
       "templateNameIsRequired": "テンプレート名を入力してください。",
@@ -859,7 +859,7 @@
       "templateType": "テンプレートの種類",
       "video": "動画",
       "photo": "写真",
-      "filesUploadWhenSelectedAddCreatesTheTemplateAfterUploadsFinish": "ファイルを選ぶとアップロードが始まります。完了後に［追加］を押すとテンプレートを作成できます。",
+      "filesUploadHelp": "ファイルを選択すると自動的にアップロードされます。完了したら<add>追加</add>をクリックしてください。",
       "files": "ファイル",
       "couldNotLoadUploadSettings": "アップロード設定を読み込めませんでした。"
     },
@@ -871,10 +871,16 @@
       "couldNotReadPreviewDurationEnterItManually": "プレビュー動画の長さを取得できませんでした。手動で入力してください。"
     },
     "logoPicker": {},
+    "imageUploadLimit": {
+      "fileTooLarge": "ファイルは{limit} MB以下にしてください。",
+      "tooLarge": "画像は10 MB以下にしてください。",
+      "help": "10 MB以下の画像をアップロードできます。"
+    },
     "imageCrop": {
+      "detailBannerRatio": "バナー 9:2",
+      "cropHelp": "画像を切り抜いて、構図や縦横比を調整します。",
       "crop": "切り抜く",
       "cropLabel": "{label}を切り抜く",
-      "title": "画像を切り抜く",
       "help": "画像をドラッグして切り抜く位置を調整します。スクロールで拡大・縮小し、ガイドで位置を合わせられます。",
       "aspectRatio": "縦横比",
       "original": "元の比率",

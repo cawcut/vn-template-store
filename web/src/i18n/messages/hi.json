@@ -372,9 +372,6 @@
       "heading": "VN टेम्प्लेट और QR कोड कैसे इस्तेमाल करें",
       "seoDescription": "फ़ोन पर VN टेम्प्लेट खोलना, कंप्यूटर से QR स्कैन करना, फ़ोटो और वीडियो बदलना और एक्सपोर्ट करना सीखें। आम सवालों के जवाब पाएँ।",
       "intro": "पसंद की शैली मिल गई? उसे VN में खोलें, अपने पल जोड़ें और एडिट को अपनी कहानी बनाएँ। फ़ोन से शुरू करें या कंप्यूटर पर देखकर QR स्कैन करें।"
-    },
-    "navigation": {
-      "openMenu": "मेनू खोलें"
     }
   },
   "admin": {
@@ -419,7 +416,7 @@
       "mcpServerHelpTitle": "Connect an MCP client",
       "mcpServerHelp": "Add this URL to your MCP client. Select Streamable HTTP and enter your API token as the bearer token.",
       "viewMcpSetupGuide": "View MCP Setup Guide",
-      "restApiDescription": "For scripts and integrations.",
+      "restApiDescription": "Use curl, Postman, or your own scripts to manage this store.",
       "viewOpenApiDocument": "View OpenAPI Document",
       "useAnAPITokenToManageThisStoreFromAIAssistants": "AI असिस्टेंट (MCP) या अपने स्क्रिप्ट से इस स्टोर को प्रबंधित करने के लिए API टोकन का उपयोग करें (REST API).",
       "aPIBaseURL": "API बेस URL",
@@ -667,7 +664,9 @@
       "templatesBelongToThisCollectionWhenOneOfTheirTagsMatches": "जिन टेम्प्लेट का कोई टैग इस कीवर्ड से मेल खाता है, वे इस संग्रह में शामिल होते हैं।",
       "files": "फ़ाइलें",
       "coverImage": "कवर इमेज",
-      "coverImageDescription": "कलेक्शन कार्ड और कलेक्शन पेज के शीर्ष पर दिखाई जाती है।",
+      "coverImageDescription": "टेम्प्लेट सूची और कलेक्शन पेज के कलेक्शन कार्ड पर दिखाई जाती है। कार्ड का अनुपात 2:1 है; चित्र फ़्रेम में फ़िट होने के लिए काटा जाता है।",
+      "bannerImage": "बैनर चित्र",
+      "bannerImageDescription": "कलेक्शन विवरण के शीर्ष पर दिखाई देता है। सुझाया आस्पेक्ट रेशियो: 9:2। छोटी स्क्रीन पर और कट सकता है।",
       "longDescription": "Long Description"
     },
     "collectionTemplatesPage": {
@@ -793,8 +792,8 @@
     },
     "templateFilePicker": {
       "vNTFile": "VNT फ़ाइल",
-      "flowFile": "FLOW फ़ाइल",
-      "aFlowFile": "एक FLOW फ़ाइल",
+      "flowFile": "Flow फ़ाइल",
+      "aFlowFile": "एक Flow फ़ाइल",
       "coverImage": "कवर का चित्र",
       "previewVideo": "झलक वाला वीडियो",
       "vNT": "VNT",
@@ -852,6 +851,7 @@
       "bulkUpdateFailure": "{count} टेम्प्लेट अपडेट नहीं हो सके। इन्हें फिर से अपडेट करें।"
     },
     "uploadTemplateDialog": {
+      "publishHelp": "जोड़ते समय स्टोर पर प्रकाशित करें।",
       "addTemplate": "टेम्प्लेट जोड़ें",
       "properties": "गुण",
       "templateNameIsRequired": "टेम्प्लेट का नाम दर्ज करें।",
@@ -859,7 +859,7 @@
       "templateType": "टेम्प्लेट का प्रकार",
       "video": "वीडियो",
       "photo": "फ़ोटो",
-      "filesUploadWhenSelectedAddCreatesTheTemplateAfterUploadsFinish": "फ़ाइल चुनते ही अपलोड शुरू हो जाता है। अपलोड पूरा होने पर “जोड़ें” से टेम्प्लेट बनाएँ।",
+      "filesUploadHelp": "फ़ाइलें चुनने पर वे अपने आप अपलोड होंगी। अपलोड पूरा होने पर <add>जोड़ें</add> पर क्लिक करें।",
       "files": "फ़ाइलें",
       "couldNotLoadUploadSettings": "अपलोड की सेटिंग लोड नहीं हो सकीं।"
     },
@@ -871,10 +871,16 @@
       "couldNotReadPreviewDurationEnterItManually": "झलक वाले वीडियो की अवधि नहीं मिली। इसे हाथ से दर्ज करें।"
     },
     "logoPicker": {},
+    "imageUploadLimit": {
+      "fileTooLarge": "फ़ाइल का आकार {limit} MB या उससे कम होना चाहिए।",
+      "tooLarge": "चित्र का आकार 10 MB या उससे कम होना चाहिए।",
+      "help": "अधिकतम 10 MB के चित्र अपलोड करें।"
+    },
     "imageCrop": {
+      "detailBannerRatio": "बैनर 9:2",
+      "cropHelp": "फ़्रेमिंग और आस्पेक्ट रेशियो बदलने के लिए चित्र को काटें।",
       "crop": "काटें",
       "cropLabel": "{label} काटें",
-      "title": "चित्र काटें",
       "help": "काटने का क्षेत्र तय करने के लिए चित्र खींचें। ज़ूम करने के लिए स्क्रॉल करें और संरेखण के लिए गाइड का इस्तेमाल करें।",
       "aspectRatio": "पक्ष अनुपात",
       "original": "मूल अनुपात",

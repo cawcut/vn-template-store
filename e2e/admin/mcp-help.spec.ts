@@ -12,16 +12,13 @@ test("MCP connection help exposes the setup guide with keyboard access", async (
     name: "MCP Server URL",
     exact: true,
   });
-  await expect(
-    dialog.getByText("Connect an MCP client", { exact: true }),
-  ).toBeVisible();
   await expect(dialog).toContainText(
-    "Add this URL to your MCP client. Select Streamable HTTP and enter your API token as the bearer token.",
+    "Use this URL to connect your MCP client via Streamable HTTP.\nAuthenticate with your API token as a Bearer token.",
   );
   const link = dialog.getByRole("link", { name: "View MCP Setup Guide" });
   await expect(link).toHaveAttribute(
     "href",
-    "https://code.claude.com/docs/en/mcp#option-1-add-a-remote-http-server",
+    "https://github.com/cawcut/vn-template-store/blob/main/docs/admin.md#connect-an-mcp-client",
   );
   await link.focus();
   await expect(link).toBeFocused();
@@ -85,7 +82,7 @@ test("Create Token keeps footer actions visible and requires a nonblank name", a
 });
 
 for (const fallback of [false, true]) {
-  test(`created token code copies preserve raw formatting (fallback: ${fallback})`, async ({
+  test(`created token dialog copies the token (fallback: ${fallback})`, async ({
     page,
   }) => {
     await login(page);
@@ -141,56 +138,25 @@ for (const fallback of [false, true]) {
       exact: true,
     });
     await expect(dialog).toBeVisible();
-    const blocks = dialog.locator(".token-code-block");
-    await expect(blocks).toHaveCount(4);
-    for (const block of await blocks.all()) {
-      const box = (await block.boundingBox())!;
-      const button = (await block.getByRole("button").boundingBox())!;
-      const icon = (await block
-        .locator('svg[data-visible="true"]')
-        .boundingBox())!;
-      expect(
-        Math.abs(icon.y + icon.height / 2 - button.y - button.height / 2),
-      ).toBeLessThan(1);
-      expect(box.x + box.width - button.x - button.width).toBeLessThan(12);
-      expect(button.y - box.y).toBeLessThan(12);
-      const viewport = block.locator(".token-code-scroll");
-      const sizes = await viewport.evaluate((node) => ({
-        height: node.clientHeight,
-        outer: node.offsetHeight,
-        width: node.clientWidth,
-        content: node.scrollWidth,
-      }));
-      expect(sizes.outer).toBe(sizes.height);
-      if (sizes.content > sizes.width) {
-        const scrollbar = block.getByRole("scrollbar");
-        await expect(scrollbar).toHaveAttribute(
-          "aria-orientation",
-          "horizontal",
-        );
-        const codeBox = (await block.locator("pre").boundingBox())!;
-        const thumbTop = await scrollbar.evaluate(
-          (node) =>
-            node.getBoundingClientRect().top +
-            parseFloat(getComputedStyle(node, "::before").top),
-        );
-        expect(thumbTop).toBeGreaterThanOrEqual(codeBox.y + codeBox.height);
-        await scrollbar.focus();
-        await page.keyboard.press("End");
-        await expect
-          .poll(() => viewport.evaluate((node) => node.scrollLeft))
-          .toBeGreaterThan(0);
-      }
-      const raw = await block.locator("code").textContent();
-      await block.getByRole("button").click();
-      await expect
-        .poll(() => page.evaluate(() => (window as any).__copiedCode))
-        .toBe(raw);
-      await expect(block.locator("[aria-live]")).toHaveText("Copied");
-    }
-    const json = await blocks.last().locator("code").textContent();
-    expect(json).toContain('\n  "mcpServers": {');
-    await expect(blocks.last().locator("[aria-live]")).toHaveText("");
+    await expect(dialog).toContainText(
+      "Copy and save this token securely. It’s shown only once.",
+    );
+    await expect(dialog.locator(".api-access-url")).toHaveCount(1);
+    await expect(dialog.locator(".code-block")).toHaveCount(0);
+    await dialog
+      .getByRole("button", { name: "Copy Copy token", exact: true })
+      .click();
+    await expect
+      .poll(() => page.evaluate(() => (window as any).__copiedCode))
+      .toBe("test-token");
+    await expect(
+      dialog.getByRole("button", { name: "Copied", exact: true }),
+    ).toBeVisible();
+    await expect(
+      dialog.getByRole("button", { name: "Copy Copy token", exact: true }),
+    ).toBeVisible();
+    await dialog.getByRole("button", { name: "Done", exact: true }).click();
+    await expect(dialog).toHaveCount(0);
   });
 }
 
@@ -276,5 +242,74 @@ test("API tokens use a table with last-used values and revoke actions", async ({
     .click();
   await expect(
     page.getByRole("dialog", { name: "Revoke Token", exact: true }),
+  ).toBeVisible();
+});
+
+test("API Base URL help keeps the REST guide reachable on hover", async ({
+  page,
+}) => {
+  await login(page);
+  await page.goto("/admin/settings/api");
+  await page.getByRole("button", { name: "About API Base URL" }).hover();
+  const dialog = page.getByRole("dialog", {
+    name: "API Base URL",
+    exact: true,
+  });
+  await expect(dialog).toContainText(
+    "Append an endpoint path, such as /templates, to this URL.",
+  );
+  await expect(dialog).toContainText("Authorization: Bearer <token>");
+  const link = dialog.getByRole("link", { name: "View REST API Guide" });
+  await link.hover();
+  await expect(dialog).toBeVisible();
+  await expect(link).toHaveAttribute(
+    "href",
+    "https://github.com/cawcut/vn-template-store/blob/main/docs/admin.md#connect-a-rest-api-client",
+  );
+  await expect(link).toHaveAttribute("target", "_blank");
+});
+
+test("new store key copies without the Clipboard API", async ({ page }) => {
+  await login(page);
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "clipboard", {
+      value: undefined,
+      configurable: true,
+    });
+    document.addEventListener("copy", (event) => {
+      const input = document.activeElement as HTMLTextAreaElement;
+      (window as any).__storeKeyCopy = input.value;
+      event.clipboardData?.setData("text/plain", input.value);
+      event.preventDefault();
+    });
+  });
+  await page.route("**/api/admin/store-key", (route) =>
+    route.fulfill({ json: { store_key: "test-store-key-for-copy" } }),
+  );
+  await page.route("**/api/admin/settings", async (route) => {
+    const response = await route.fetch();
+    await route.fulfill({
+      json: { ...(await response.json()), has_store_key: true },
+    });
+  });
+  await page.goto("/admin/settings/vn-app");
+  await page.getByRole("button", { name: "Replace Key", exact: true }).click();
+  await page
+    .getByRole("dialog")
+    .getByRole("button", { name: "Replace", exact: true })
+    .click();
+  const dialog = page.getByRole("dialog", {
+    name: "Store Key Created",
+    exact: true,
+  });
+  await expect(dialog).toContainText("test-store-key-for-copy");
+  await dialog
+    .getByRole("button", { name: "Copy Copy key", exact: true })
+    .click();
+  await expect
+    .poll(() => page.evaluate(() => (window as any).__storeKeyCopy))
+    .toBe("test-store-key-for-copy");
+  await expect(
+    dialog.getByRole("button", { name: "Copied", exact: true }),
   ).toBeVisible();
 });

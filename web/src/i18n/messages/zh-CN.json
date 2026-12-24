@@ -372,9 +372,6 @@
       "heading": "VN 模板与二维码使用指南",
       "seoDescription": "了解如何在手机上打开 VN 模板、扫描电脑上的二维码、替换照片和视频并导出作品，查找常见问题的解答。",
       "intro": "找到喜欢的风格了吗？在 VN 中打开，加入自己的精彩片段，让剪辑成为你的故事。手机上即可开始，也可以先用电脑浏览，再扫码继续。"
-    },
-    "navigation": {
-      "openMenu": "打开菜单"
     }
   },
   "admin": {
@@ -419,7 +416,7 @@
       "mcpServerHelpTitle": "Connect an MCP client",
       "mcpServerHelp": "Add this URL to your MCP client. Select Streamable HTTP and enter your API token as the bearer token.",
       "viewMcpSetupGuide": "View MCP Setup Guide",
-      "restApiDescription": "For scripts and integrations.",
+      "restApiDescription": "Use curl, Postman, or your own scripts to manage this store.",
       "viewOpenApiDocument": "View OpenAPI Document",
       "useAnAPITokenToManageThisStoreFromAIAssistants": "使用 API 令牌通过 AI 助手（MCP）或您自己的脚本（REST API）管理此商店。",
       "aPIBaseURL": "API 基址 URL",
@@ -667,7 +664,9 @@
       "templatesBelongToThisCollectionWhenOneOfTheirTagsMatches": "当模板的标签之一与此关键字匹配时，模板就属于此集合。",
       "files": "文件",
       "coverImage": "封面图片",
-      "coverImageDescription": "显示在合集卡片和合集页面顶部。",
+      "coverImageDescription": "用于模板列表中的合集卡片及合集列表。卡片比例为 2:1，图片会裁切以适配。",
+      "bannerImage": "横幅图片",
+      "bannerImageDescription": "用于合集详情页顶部。建议宽高比为 9:2，小屏幕可能进一步裁切。",
       "longDescription": "Long Description"
     },
     "collectionTemplatesPage": {
@@ -793,8 +792,8 @@
     },
     "templateFilePicker": {
       "vNTFile": "VNT文件",
-      "flowFile": "FLOW 文件",
-      "aFlowFile": "一个 FLOW 文件",
+      "flowFile": "Flow 文件",
+      "aFlowFile": "一个 Flow 文件",
       "coverImage": "封面图片",
       "previewVideo": "预览视频",
       "vNT": "VNT",
@@ -852,6 +851,7 @@
       "bulkUpdateFailure": "有 {count} 个模板未能更新。请重试更新这些模板。"
     },
     "uploadTemplateDialog": {
+      "publishHelp": "添加时发布到商店。",
       "addTemplate": "添加模板",
       "properties": "属性",
       "templateNameIsRequired": "模板名称为必填项。",
@@ -859,7 +859,7 @@
       "templateType": "模板类型",
       "video": "视频",
       "photo": "照片",
-      "filesUploadWhenSelectedAddCreatesTheTemplateAfterUploadsFinish": "选择后上传文件。 Add 在上传完成后创建模板。",
+      "filesUploadHelp": "选择文件后会自动上传。上传完成后，点击<add>添加</add>。",
       "files": "文件",
       "couldNotLoadUploadSettings": "无法加载上传设置。"
     },
@@ -871,10 +871,16 @@
       "couldNotReadPreviewDurationEnterItManually": "无法读取预览持续时间。手动输入。"
     },
     "logoPicker": {},
+    "imageUploadLimit": {
+      "fileTooLarge": "文件大小不能超过 {limit} MB。",
+      "tooLarge": "图片大小不能超过 10 MB。",
+      "help": "支持上传最大 10 MB 的图片。"
+    },
     "imageCrop": {
+      "detailBannerRatio": "横幅 9:2",
+      "cropHelp": "裁剪图片，调整取景范围和宽高比。",
       "crop": "裁剪",
       "cropLabel": "裁剪{label}",
-      "title": "裁剪图片",
       "help": "拖动图片调整裁剪范围，滚动可缩放，并可使用参考线对齐。",
       "aspectRatio": "宽高比",
       "original": "原始比例",

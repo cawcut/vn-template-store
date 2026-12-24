@@ -3,7 +3,6 @@ import { ShowcaseButton } from '../../../components/ShowcaseButton'
 import { Image } from '../../../components/Image'
 import vnLogo from '../../../assets/image/vn-logo.png'
 import { useT } from '../../../i18n/runtime'
-import { ShowcaseMobileMenu } from './ShowcaseMobileMenu'
 import { LocaleSwitcher } from './LocaleSwitcher'
 import { ShowcaseSearch } from './ShowcaseSearch'
 import type { ShowcaseHeaderModel } from '../hooks/useShowcaseLayout'
@@ -37,15 +36,6 @@ export function ShowcaseHeader({ model }: { model: ShowcaseHeaderModel }) {
         </nav>
         <ShowcaseSearch model={model.search} />
         <div className="showcase-header-actions">
-          <ShowcaseButton
-            variant="secondary"
-            size="sm"
-            href="/how-to-use"
-            className="showcase-header-guide"
-            aria-current={model.guide ? 'page' : undefined}
-          >
-            {tr('showcase.guide.title')}
-          </ShowcaseButton>
           <LocaleSwitcher siteLanguage={model.siteLanguage} />
           <ShowcaseButton
             size="sm"
@@ -56,7 +46,6 @@ export function ShowcaseHeader({ model }: { model: ShowcaseHeaderModel }) {
           >
             {tr('showcase.footer.downloadVN')}
           </ShowcaseButton>
-          <ShowcaseMobileMenu model={model} />
         </div>
       </div>
     </header>

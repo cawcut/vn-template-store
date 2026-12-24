@@ -1,3 +1,7 @@
+import {
+  templateUploadLimit,
+  validateTemplateSize,
+} from '../../api/imageUploadLimit'
 import { LoadingDots } from '../../../../components/LoadingDots'
 import { translate as tr, useT } from '../../../../i18n/runtime'
 import { FieldLabel } from '../../../../components/FieldLabel'
@@ -8,7 +12,7 @@ import {
   acceptedTypes,
   fileKinds,
   fileLabels,
-  formatFileSize,
+  formatUploadLimit,
   identifyFile,
   type TemplateFileKind,
   type TemplateFiles,
@@ -54,13 +58,13 @@ export function TemplateFilePicker({
     const selected = new Set<TemplateFileKind>()
     for (const file of incoming) {
       const kind = identifyFile(file)
+      if (kind && !validateTemplateSize(file, kind)) continue
       if (
         !kind ||
         !kinds.includes(kind) ||
         (kind === 'vnt' && isPhoto && !/\.flow$/i.test(file.name)) ||
         (target && kind !== target) ||
         !file.size ||
-        file.size > maxBytes ||
         selected.has(kind)
       )
         continue
@@ -128,7 +132,7 @@ export function TemplateFilePicker({
                           ? 'images'
                           : 'videos',
                     loadingUploadSettings: maxBytes
-                      ? `, max ${formatFileSize(maxBytes)}.`
+                      ? `, max ${formatUploadLimit(templateUploadLimit(kind, isPhoto))}.`
                       : '',
                   }
                 )

@@ -101,7 +101,7 @@ export interface Collection {
   template_count: number
 }
 export const collectionCoverUrl = (collection?: Collection) =>
-  collection?.cover_url || collection?.banner_url || ''
+  collection?.cover_url || ''
 
 export interface Banner {
   id: number

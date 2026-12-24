@@ -1,0 +1,97 @@
+.code-block {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  border: var(--border-divider);
+  border-radius: var(--radius-small);
+  background: var(--color-neutral-01);
+  padding: var(--space-8);
+  padding-right: calc(var(--sizing-code-block-copy) + var(--space-16));
+  min-height: calc(var(--sizing-code-block-copy) + var(--space-16));
+  display: flex;
+  align-items: center;
+}
+.code-block-scroll-frame {
+  width: 100%;
+  overflow: visible;
+  --color-showcase-scrollbar-thumb: var(--color-scrollbar-thumb);
+  --color-showcase-scrollbar-thumb-hover: var(--color-scrollbar-thumb-hover);
+}
+.code-block-scroll-frame[data-orientation='horizontal']
+  > .overlay-scroll-track {
+  inset-block-end: calc(-1 * var(--space-8));
+}
+.code-block-scroll-frame .overlay-scroll-thumb:active::before {
+  background: var(--color-scrollbar-thumb-active);
+}
+.code-block-scroll {
+  overflow-x: auto;
+}
+.code-block pre {
+  margin: 0;
+  white-space: pre;
+  font-family: monospace;
+  font-size: var(--font-size-medium);
+  line-height: var(--space-20);
+}
+.code-block-copy {
+  z-index: 1;
+  position: absolute;
+  top: var(--space-8);
+  right: var(--space-8);
+  display: grid;
+  grid-template: 1fr / 1fr;
+  place-items: center;
+  width: var(--sizing-code-block-copy);
+  height: var(--sizing-code-block-copy);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-code-block-copy);
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+.code-block-copy[data-hovered],
+.code-block-copy[data-pressed] {
+  background: var(--color-neutral-02);
+}
+.code-block-copy[data-focus-visible] {
+  outline: 2px solid var(--color-primary-blue);
+  outline-offset: 2px;
+}
+.code-block-copy > .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.code-block-icon {
+  display: block;
+  align-self: center;
+  justify-self: center;
+  grid-area: 1 / 1;
+  stroke: currentColor;
+  stroke-width: 1.125;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+  transform: scale(0.5);
+  transition:
+    opacity var(--duration-code-block-feedback),
+    transform var(--duration-code-block-feedback);
+}
+.code-block-icon[data-visible='true'] {
+  opacity: 1;
+  transform: scale(1);
+}
+.code-block-icon:nth-of-type(2) {
+  color: var(--color-green-06);
+}
+@media (prefers-reduced-motion: reduce) {
+  .code-block-icon {
+    transition: none;
+  }
+}

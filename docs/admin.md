@@ -19,7 +19,6 @@ Change the initial password when prompted on your first sign-in. Use your new pa
 
 1. Open **Templates → Add Template**.
 2. Choose a **Template Type**, then upload the corresponding file under **Files**.
-
    - **Video:** Export a `.vnt` template file from the VN app and upload it under **VNT File**. You can also upload a **Preview Video** for visitors to watch on the storefront's template detail page. [How to save a template file from the VN app](https://www.vlognow.me/help/templates/share-template/#share-vn-template-file)
    - **Photo:** Download a `.flow` template file from the Flow app and upload it under **Flow File**.
 
@@ -41,15 +40,15 @@ Use the **Publish** switch in the **Templates** list to hide or republish a temp
 Use an MCP client to publish templates, update template details, and manage categories and collections.
 
 1. Open **Settings → API & MCP**.
-2. Under **API Tokens**, choose **Create New**, enter a name, then choose **Create**. Copy and save the full token. The console shows it only once and provides setup examples for Claude Code and Cursor.
+2. Under **API Tokens**, choose **Create New**, enter a name, then choose **Create**. Copy and save the full token. The console shows it only once.
 3. In your MCP client, add a server with the following settings.
 
-   | Setting | Value |
-   | --- | --- |
-   | Server URL | Copy the **MCP Server URL** from your store. |
-   | Transport | Streamable HTTP |
-   | Authentication | Bearer token |
-   | Token | Your saved API token |
+   | Setting        | Value                                        |
+   | -------------- | -------------------------------------------- |
+   | Server URL     | Copy the **MCP Server URL** from your store. |
+   | Transport      | Streamable HTTP                              |
+   | Authentication | Bearer token                                 |
+   | Token          | Your saved API token                         |
 
    If your client asks for a custom request header, use:
 

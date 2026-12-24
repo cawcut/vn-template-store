@@ -1,3 +1,4 @@
+import { ShowcaseAnalytics } from '../../../analytics/ShowcaseAnalytics'
 import { Outlet } from 'react-router-dom'
 import { ShowcaseNotFound } from '../../../components/ShowcaseNotFound'
 import { OverlayScrollArea } from '../../../components/OverlayScrollArea'
@@ -15,6 +16,7 @@ export function ShowcaseLayout() {
   return (
     <ShowcaseContext value={model.context}>
       <ShowcaseMetadata {...model.metadata} />
+      <ShowcaseAnalytics />
       <ShowcaseHeader model={model.header} />
       <OverlayScrollArea
         className="showcase-scroll"

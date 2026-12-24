@@ -372,9 +372,6 @@
       "heading": "Comment utiliser les modèles VN et les codes QR",
       "seoDescription": "Apprenez à ouvrir des modèles VN sur téléphone, scanner un QR sur ordinateur, remplacer les médias et exporter. Retrouvez les réponses aux questions fréquentes.",
       "intro": "Un style vous plaît ? Ouvrez-le dans VN, ajoutez vos moments et racontez votre histoire. Commencez sur téléphone ou explorez sur ordinateur puis scannez le QR."
-    },
-    "navigation": {
-      "openMenu": "Ouvrir le menu"
     }
   },
   "admin": {
@@ -419,7 +416,7 @@
       "mcpServerHelpTitle": "Connect an MCP client",
       "mcpServerHelp": "Add this URL to your MCP client. Select Streamable HTTP and enter your API token as the bearer token.",
       "viewMcpSetupGuide": "View MCP Setup Guide",
-      "restApiDescription": "For scripts and integrations.",
+      "restApiDescription": "Use curl, Postman, or your own scripts to manage this store.",
       "viewOpenApiDocument": "View OpenAPI Document",
       "useAnAPITokenToManageThisStoreFromAIAssistants": "Utilisez un jeton API pour gérer cette boutique depuis les assistants IA (MCP) ou vos propres scripts (REST API).",
       "aPIBaseURL": "URL de base de l’API",
@@ -667,7 +664,9 @@
       "templatesBelongToThisCollectionWhenOneOfTheirTagsMatches": "Les modèles appartiennent à cette collection lorsqu'une de leurs balises correspond à ce mot-clé.",
       "files": "Fichiers",
       "coverImage": "Image de couverture",
-      "coverImageDescription": "Affichée sur les cartes de collection et en haut de la page de collection.",
+      "coverImageDescription": "Affichée sur les cartes de collection de la liste des modèles et de la page des collections. Les images sont recadrées dans un cadre 2:1.",
+      "bannerImage": "Image de bannière",
+      "bannerImageDescription": "Affichée en haut de la collection. Format conseillé : 9:2. Les petits écrans peuvent recadrer davantage.",
       "longDescription": "Long Description"
     },
     "collectionTemplatesPage": {
@@ -793,8 +792,8 @@
     },
     "templateFilePicker": {
       "vNTFile": "Fichier VNT",
-      "flowFile": "Fichier FLOW",
-      "aFlowFile": "un fichier FLOW",
+      "flowFile": "Fichier Flow",
+      "aFlowFile": "un fichier Flow",
       "coverImage": "Image de couverture",
       "previewVideo": "Vidéo d’aperçu",
       "vNT": "VNT",
@@ -852,6 +851,7 @@
       "bulkUpdateFailure": "Impossible de mettre à jour {count} {count, plural, one {modèle} other {modèles}}. Réessayez."
     },
     "uploadTemplateDialog": {
+      "publishHelp": "Publier dans la boutique lors de l’ajout.",
       "addTemplate": "Ajouter un modèle",
       "properties": "Propriétés",
       "templateNameIsRequired": "Le nom du modèle est obligatoire.",
@@ -859,7 +859,7 @@
       "templateType": "Type de modèle",
       "video": "Vidéo",
       "photo": "Photo",
-      "filesUploadWhenSelectedAddCreatesTheTemplateAfterUploadsFinish": "Les fichiers sont téléversés lors de leur sélection. Ajouter crée le modèle une fois les téléversements terminés.",
+      "filesUploadHelp": "Sélectionnez des fichiers pour les importer automatiquement. Une fois les imports terminés, cliquez sur <add>Ajouter</add>.",
       "files": "Fichiers",
       "couldNotLoadUploadSettings": "Impossible de charger les paramètres de téléchargement."
     },
@@ -871,10 +871,16 @@
       "couldNotReadPreviewDurationEnterItManually": "Impossible de lire la durée de l’aperçu. Saisissez-la manuellement."
     },
     "logoPicker": {},
+    "imageUploadLimit": {
+      "fileTooLarge": "Les fichiers ne doivent pas dépasser {limit} Mo.",
+      "tooLarge": "Les images ne doivent pas dépasser 10 Mo.",
+      "help": "Importez des images de 10 Mo maximum."
+    },
     "imageCrop": {
+      "detailBannerRatio": "Bannière 9:2",
+      "cropHelp": "Recadrez l’image pour ajuster le cadrage et le format.",
       "crop": "Recadrer",
       "cropLabel": "Recadrer {label}",
-      "title": "Recadrer l’image",
       "help": "Faites glisser l’image pour ajuster le cadrage. Faites défiler pour zoomer et utilisez les repères pour l’aligner.",
       "aspectRatio": "Rapport largeur-hauteur",
       "original": "Original",

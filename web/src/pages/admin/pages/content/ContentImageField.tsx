@@ -1,10 +1,11 @@
+import { imageUploadLimit, validateImageSize } from '../../api/imageUploadLimit'
 import { LoadingDots } from '../../../../components/LoadingDots'
 import { translate as tr, useT } from '../../../../i18n/runtime'
 import { FileUpload } from '../../components/FileUpload'
 import { FieldLabel } from '../../../../components/FieldLabel'
 import { useEffect, useId, useRef, useState } from 'react'
 import { ButtonInline } from '../../../../components/ButtonInline'
-import { formatFileSize, identifyFile } from '../templates/templateFiles'
+import { formatUploadLimit, identifyFile } from '../templates/templateFiles'
 import { adminApi } from '../../api/client'
 import { uploadFile } from '../../api/uploads'
 import { showErrorToast } from '../../../../components/Toast/queue'
@@ -53,6 +54,8 @@ export function useImageUploads() {
   }, [])
   const resolve = async (key: string, draft: ImageDraft) => {
     if (!draft.file) return draft.id
+    if (!validateImageSize(draft.file))
+      throw new Error(tr('admin.imageUploadLimit.tooLarge'))
     const existing = cached.current.get(draft.file)
     if (existing) return existing
     const id = await uploadFile('cover', draft.file, (value) => {
@@ -78,7 +81,7 @@ export function ContentImageField({
   label: string
   description?: string
   preview?: 'square' | 'wide'
-  cropPreset?: 'collection-banner'
+  cropPreset?: 'collection-banner' | 'collection-detail-banner'
   value: ImageDraft
   onChange: (draft: ImageDraft) => void
   busy: boolean
@@ -87,6 +90,7 @@ export function ContentImageField({
   onReadingChange?: (reading: boolean) => void
 }) {
   const tr = useT()
+  maxBytes = imageUploadLimit(maxBytes)
 
   const labelId = useId()
   const [error, setError] = useState('')
@@ -102,6 +106,10 @@ export function ContentImageField({
   )
   const choose = (file: File) => {
     if ((busy && !choosing.current) || !maxBytes) return
+    if (!validateImageSize(file)) {
+      setError(tr('admin.imageUploadLimit.tooLarge'))
+      return
+    }
     if (identifyFile(file) !== 'cover' || !file.size || file.size > maxBytes) {
       setError(
         tr('admin.contentImageField.chooseANonEmptyImageWithinTheUploadLimit')
@@ -128,11 +136,13 @@ export function ContentImageField({
         isStatic
         className="content-image-label"
         description={
-          description ??
-          tr('common.files.imageHelp', {
-            hasLimit: maxBytes ? 'yes' : 'no',
-            limit: maxBytes ? formatFileSize(maxBytes) : '',
-          })
+          <>
+            {description && <>{description} </>}
+            {tr('common.files.imageHelp', {
+              hasLimit: maxBytes ? 'yes' : 'no',
+              limit: maxBytes ? formatUploadLimit(maxBytes) : '',
+            })}
+          </>
         }
       >
         {label}
@@ -158,7 +168,7 @@ export function ContentImageField({
                 'admin.contentImageField.supportsImagesOneImageOnlyLoadingUploadSettings',
                 {
                   loadingUploadSettings: maxBytes
-                    ? `, max ${formatFileSize(maxBytes)}.`
+                    ? `, max ${formatUploadLimit(maxBytes)}.`
                     : '',
                 }
               )

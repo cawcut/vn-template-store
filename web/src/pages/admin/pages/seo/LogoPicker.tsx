@@ -1,3 +1,4 @@
+import { imageUploadLimit, validateImageSize } from '../../api/imageUploadLimit'
 import { Image } from '../../../../components/Image'
 import { LoadingDots } from '../../../../components/LoadingDots'
 import { translate as tr, useT } from '../../../../i18n/runtime'
@@ -27,6 +28,7 @@ export function LogoPicker({
   uploading: boolean
 }) {
   const tr = useT()
+  maxBytes = imageUploadLimit(maxBytes)
 
   const inputRef = useRef<HTMLInputElement>(null)
   const [preview, setPreview] = useState(value.url)
@@ -47,10 +49,14 @@ export function LogoPicker({
   function select(files: FileList | null) {
     const file = files?.[0]
     if (!file || disabled) return
+    if (!validateImageSize(file)) {
+      setError(tr('admin.imageUploadLimit.tooLarge'))
+      return
+    }
     if (
       !['image/jpeg', 'image/png'].includes(file.type) ||
       !file.size ||
-      file.size > Math.min(maxBytes!, 10 * 1024 * 1024)
+      file.size > maxBytes!
     ) {
       setError(tr('admin.settings.chooseANonEmptyJPGOrPNGWithinTheUploadLimit'))
       return
@@ -59,7 +65,10 @@ export function LogoPicker({
     onChange({ id: null, url: '', file })
   }
   return (
-    <SettingsRow label={tr('common.fields.logo')}>
+    <SettingsRow
+      label={tr('common.fields.logo')}
+      description={tr('admin.imageUploadLimit.help')}
+    >
       <div className="settings-logo-picker">
         <input
           ref={inputRef}

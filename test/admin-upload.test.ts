@@ -262,6 +262,15 @@ test('admin template creation requires a cover and validates optional preview up
   assert.equal((await admin('GET', '/api/admin/templates')).json().total, 0);
   const complete = await admin('POST', '/api/admin/templates', { ...base, cover_file_id: coverId, preview_file_id: previewId });
   assert.equal(complete.statusCode, 201, complete.body);
+  assert.equal(complete.json().status, 'listed');
+  const unpublished = await admin('POST', '/api/admin/templates', { ...base, cover_file_id: coverId, status: 'unlisted' });
+  assert.equal(unpublished.statusCode, 201, unpublished.body);
+  assert.equal(unpublished.json().status, 'unlisted');
+  const publicDetail = await app.inject({ method: 'GET', url: `/api/templates/${unpublished.json().id}` });
+  assert.equal(publicDetail.statusCode, 404);
+  const invalidStatus = await admin('POST', '/api/admin/templates', { ...base, cover_file_id: coverId, status: 'draft' });
+  assert.equal(invalidStatus.statusCode, 400);
+
   const withoutVideo = await admin('POST', '/api/admin/templates', { ...base, cover_file_id: coverId });
   assert.equal(withoutVideo.statusCode, 201, withoutVideo.body);
   assert.equal(withoutVideo.json().preview_file_url, '');

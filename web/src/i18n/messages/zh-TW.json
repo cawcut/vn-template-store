@@ -372,9 +372,6 @@
       "heading": "VN 範本與 QR 碼使用指南",
       "seoDescription": "了解如何在手機上開啟 VN 範本、掃描電腦上的 QR 碼、替換照片和影片並匯出作品，查找常見問題的解答。",
       "intro": "找到喜歡的風格了嗎？在 VN 中開啟，加入自己的精彩片段，讓剪輯成為你的故事。手機上即可開始，也可以先用電腦瀏覽，再掃碼繼續。"
-    },
-    "navigation": {
-      "openMenu": "開啟選單"
     }
   },
   "admin": {
@@ -419,7 +416,7 @@
       "mcpServerHelpTitle": "Connect an MCP client",
       "mcpServerHelp": "Add this URL to your MCP client. Select Streamable HTTP and enter your API token as the bearer token.",
       "viewMcpSetupGuide": "View MCP Setup Guide",
-      "restApiDescription": "For scripts and integrations.",
+      "restApiDescription": "Use curl, Postman, or your own scripts to manage this store.",
       "viewOpenApiDocument": "View OpenAPI Document",
       "useAnAPITokenToManageThisStoreFromAIAssistants": "使用 API 權杖透過 AI 助手（MCP）或您自己的指令碼（REST API）管理此商店。",
       "aPIBaseURL": "API 基礎 URL",
@@ -667,7 +664,9 @@
       "templatesBelongToThisCollectionWhenOneOfTheirTagsMatches": "模板的標籤與此關鍵字相符時，就會加入這個合輯。",
       "files": "檔案",
       "coverImage": "封面圖片",
-      "coverImageDescription": "顯示於合集卡片及合集頁面頂部。",
+      "coverImageDescription": "用於模板列表中的合集卡片及合集列表。卡片比例為 2:1，圖片會裁切以符合版面。",
+      "bannerImage": "橫幅圖片",
+      "bannerImageDescription": "用於合集詳情頁頂部。建議長寬比為 9:2，小螢幕可能進一步裁切。",
       "longDescription": "Long Description"
     },
     "collectionTemplatesPage": {
@@ -793,8 +792,8 @@
     },
     "templateFilePicker": {
       "vNTFile": "VNT檔案",
-      "flowFile": "FLOW 檔案",
-      "aFlowFile": "一個 FLOW 檔案",
+      "flowFile": "Flow 檔案",
+      "aFlowFile": "一個 Flow 檔案",
       "coverImage": "封面圖片",
       "previewVideo": "預覽影片",
       "vNT": "VNT",
@@ -852,6 +851,7 @@
       "bulkUpdateFailure": "有 {count} 個模板未能更新。請重試更新這些模板。"
     },
     "uploadTemplateDialog": {
+      "publishHelp": "新增時發佈至商店。",
       "addTemplate": "新增模板",
       "properties": "屬性",
       "templateNameIsRequired": "模板名稱為必填項。",
@@ -859,7 +859,7 @@
       "templateType": "模板類型",
       "video": "影片",
       "photo": "照片",
-      "filesUploadWhenSelectedAddCreatesTheTemplateAfterUploadsFinish": "選取後上傳檔案；上傳完成後建立模板。",
+      "filesUploadHelp": "選取檔案後會自動上傳。上傳完成後，點擊<add>新增</add>。",
       "files": "檔案",
       "couldNotLoadUploadSettings": "無法載入上傳設定。"
     },
@@ -871,10 +871,16 @@
       "couldNotReadPreviewDurationEnterItManually": "無法取得預覽影片的長度，請手動輸入。"
     },
     "logoPicker": {},
+    "imageUploadLimit": {
+      "fileTooLarge": "檔案大小不可超過 {limit} MB。",
+      "tooLarge": "圖片大小不可超過 10 MB。",
+      "help": "支援上傳最大 10 MB 的圖片。"
+    },
     "imageCrop": {
+      "detailBannerRatio": "橫幅 9:2",
+      "cropHelp": "裁切圖片，調整取景範圍和長寬比。",
       "crop": "裁切",
       "cropLabel": "裁切{label}",
-      "title": "裁切圖片",
       "help": "拖曳圖片以調整裁切範圍，捲動可縮放，並可利用輔助線對齊。",
       "aspectRatio": "長寬比",
       "original": "原始比例",

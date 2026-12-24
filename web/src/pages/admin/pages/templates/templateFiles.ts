@@ -44,7 +44,10 @@ export function identifyFile(
     return 'preview'
   return null
 }
-export { formatFileSize } from '../../components/FileUpload/fileUtils'
+export {
+  formatFileSize,
+  formatUploadLimit,
+} from '../../components/FileUpload/fileUtils'
 export function fileKey(file: File) {
   return `${file.name}:${file.size}:${file.lastModified}`
 }

@@ -1,3 +1,4 @@
+import { useLocation } from 'react-router-dom'
 import { mediaFor } from '../../../../utils/templateMedia'
 import { useVideoFrameReady } from '../../../../hooks/useVideoFrameReady'
 import { useTemplateUses } from '../../../../api/templateUses'
@@ -26,10 +27,12 @@ interface TemplateCardProps {
   eager: boolean
   suffix: string
   standalone?: boolean
+  position: number
   returnTo: string
 }
 export const TemplateCard = memo(function TemplateCard({
   template,
+  position,
   wideCovers,
   setWideCovers,
   setFocusedTemplate,
@@ -41,6 +44,7 @@ export const TemplateCard = memo(function TemplateCard({
   standalone = false,
 }: TemplateCardProps) {
   const tr = useT()
+  const location = useLocation()
   const applyNum = useTemplateUses(template.id, template.apply_num)
 
   const { cover, video } = mediaFor(template)
@@ -91,6 +95,8 @@ export const TemplateCard = memo(function TemplateCard({
         routerOptions={{
           state: {
             fromList: !standalone,
+            cardPosition: position,
+            analyticsSource: location.pathname,
             template,
             returnTo: returnTo,
           },

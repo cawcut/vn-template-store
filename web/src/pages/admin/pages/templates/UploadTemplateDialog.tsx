@@ -1,5 +1,6 @@
+import { ButtonInline } from '../../../../components/ButtonInline'
 import { LoadingDots } from '../../../../components/LoadingDots'
-import { translate as tr, useT } from '../../../../i18n/runtime'
+import { translate as tr, useT, useRichT } from '../../../../i18n/runtime'
 import { useUploadLimits } from './useUploadLimits'
 import { Select } from '../../../../components/Select'
 import { useTemplateUploads } from './useTemplateUploads'
@@ -16,7 +17,7 @@ import { Button as AdminButton } from '../../../../components/Button'
 import '../categories/categories.css'
 import { InputTag } from '../../../../components/InputTag'
 import { useRef, useState, type FormEvent } from 'react'
-import { Input, Label, TextArea } from 'react-aria-components'
+import { Input, Label, TextArea, Switch } from 'react-aria-components'
 import { CategorySelect } from './CategorySelect'
 import { AdminModal } from '../../components/AdminModal'
 import { adminApi, json } from '../../api/client'
@@ -39,12 +40,15 @@ export function UploadTemplateDialog({
   onCreated: () => Promise<void>
 }) {
   const tr = useT()
+  const richT = useRichT()
+  const addButtonRef = useRef<HTMLButtonElement>(null)
 
   const { maxBytes } = useUploadLimits()
   const [title, setTitle] = useState('')
   const [description, setDescription] = useState('')
   const [tags, setTags] = useState<string[]>(initialTags)
   const [categoryId, setCategoryId] = useState('none')
+  const [published, setPublished] = useState(true)
   const uploads = useTemplateUploads()
   const { files, progress, errors } = uploads
   const [creationType, setCreationType] = useState('3')
@@ -120,6 +124,7 @@ export function UploadTemplateDialog({
         '/templates',
         json('POST', {
           title: title.trim(),
+          status: published ? 'listed' : 'unlisted',
           description,
           tags,
           ...metadataPayload(metadata),
@@ -150,6 +155,7 @@ export function UploadTemplateDialog({
       description ||
       JSON.stringify(tags) !== JSON.stringify(initialTags) ||
       categoryId !== 'none' ||
+      !published ||
       creationType !== '3' ||
       Object.values(files).some(Boolean)
   )
@@ -168,6 +174,7 @@ export function UploadTemplateDialog({
               {tr('common.actions.cancel')}{' '}
             </AdminButton>
             <AdminButton
+              ref={addButtonRef}
               type="submit"
               isDisabled={busy || !canSubmit}
               isPending={busy}
@@ -258,6 +265,26 @@ export function UploadTemplateDialog({
               {readingDuration ? <LoadingDots /> : durationStatus}
             </p>
           )}
+        <div className="category-property-row">
+          <FieldLabel
+            id="upload-publish-label"
+            isStatic
+            description={tr('admin.uploadTemplateDialog.publishHelp')}
+          >
+            {tr('admin.templatesPage.publish')}
+          </FieldLabel>
+          <Switch
+            className="category-switch category-property-value"
+            aria-labelledby="upload-publish-label"
+            isSelected={published}
+            onChange={setPublished}
+            isDisabled={busy}
+          >
+            <span className="category-switch-track">
+              <span />
+            </span>
+          </Switch>
+        </div>
       </section>
       <section
         className="category-panel-section"
@@ -268,9 +295,17 @@ export function UploadTemplateDialog({
             fontSize="inherit"
             color="inherit"
             isStatic
-            description={tr(
-              'admin.uploadTemplateDialog.filesUploadWhenSelectedAddCreatesTheTemplateAfterUploadsFinish'
-            )}
+            interactiveDescription
+            description={richT('admin.uploadTemplateDialog.filesUploadHelp', {
+              add: () => (
+                <ButtonInline
+                  isDisabled={busy || !canSubmit}
+                  onPress={() => addButtonRef.current?.click()}
+                >
+                  {tr('common.actions.add')}
+                </ButtonInline>
+              ),
+            })}
           >
             {tr('admin.uploadTemplateDialog.files')}
           </FieldLabel>

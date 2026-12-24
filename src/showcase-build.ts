@@ -5,7 +5,7 @@ import type { Config } from "./config.js";
 export function showcaseBuildHash(
   shell: string | Buffer,
   renderer: Buffer,
-  config: Pick<Config, "publicUrl" | "fileBaseUrl" | "showcasePublicUrl" | "gtmContainerId">,
+  config: Pick<Config, "publicUrl" | "fileBaseUrl" | "showcasePublicUrl" | "gtmContainerId" | "gaMeasurementId">,
 ) {
   return createHash("sha256")
     .update(shell)
@@ -16,6 +16,7 @@ export function showcaseBuildHash(
         fileBaseUrl: config.fileBaseUrl,
         showcasePublicUrl: config.showcasePublicUrl,
         gtmContainerId: config.gtmContainerId,
+        gaMeasurementId: config.gaMeasurementId,
       }),
     )
     .digest("hex");
@@ -28,7 +29,10 @@ export function withAssetBase(shell: string, market = "") {
     : shell.replace("<head>", "<head>" + base);
 }
 
-export function withStoreAnalytics(shell: string, containerId?: string) {
+export function withStoreAnalytics(shell: string, containerId?: string, measurementId?: string) {
+  if (measurementId) {
+    shell = shell.replace('<head>', () => '<head>\n<script>window.__GA_MEASUREMENT_ID__=' + JSON.stringify(measurementId).replace(/</g, '\\u003c') + ';</script>');
+  }
   if (!containerId) return shell;
   const script = `<script>window.dataLayer = window.dataLayer || [];
 function gtag(){window.dataLayer.push(arguments);}

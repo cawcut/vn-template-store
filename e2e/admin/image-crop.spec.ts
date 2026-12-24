@@ -6,28 +6,29 @@ import {
 } from "../support/actions.js";
 import type { Page } from "@playwright/test";
 
-async function bannerCrop(page: Page, name: string) {
+async function coverCrop(page: Page, name: string) {
   await page.goto("/admin/collections");
   const panel = await editCollection(page, name);
-  const field = panel.getByRole("group", { name: "Banner Image", exact: true });
+  const field = panel.getByRole("group", { name: "Cover Image", exact: true });
+  await field.locator(".uploaded-file-thumbnail").hover();
   await field
-    .getByRole("button", { name: "Crop Banner Image", exact: true })
+    .getByRole("button", { name: "Crop Cover Image", exact: true })
     .click();
-  const dialog = page.getByRole("dialog", { name: "Crop Image", exact: true });
+  const dialog = page.getByRole("dialog", { name: "Edit", exact: true });
   await expect(
     dialog.getByRole("button", { name: "Apply", exact: true }),
   ).toBeEnabled();
   return { panel, field, dialog };
 }
 
-test("fixed Banner crop stays 2:1, Cancel preserves the original, and Save persists exported pixels", async ({
+test("fixed Cover crop stays 2:1, Cancel preserves the original, and Save persists exported pixels", async ({
   adminPage: page,
   data,
   adminApi,
 }) => {
-  let { panel, field, dialog } = await bannerCrop(page, data.travel.name);
+  let { panel, field, dialog } = await coverCrop(page, data.travel.name);
   const original = await field.locator("img").getAttribute("src");
-  await expect(dialog.getByText("Banner 2:1", { exact: true })).toBeVisible();
+  await expect(dialog.getByText("Cover 2:1", { exact: true })).toBeVisible();
   await expect(dialog.getByRole("radiogroup")).toHaveCount(0);
   await expect(dialog.locator(".image-crop-toolbar")).toHaveCount(0);
   await expect(
@@ -57,10 +58,11 @@ test("fixed Banner crop stays 2:1, Cancel preserves the original, and Save persi
   await dialog.getByRole("button", { name: "Cancel", exact: true }).click();
   await expect(field.locator("img")).toHaveAttribute("src", original!);
   await expect(panel.locator(".admin-modal-footer")).toHaveCount(0);
+  await field.locator(".uploaded-file-thumbnail").hover();
   await field
-    .getByRole("button", { name: "Crop Banner Image", exact: true })
+    .getByRole("button", { name: "Crop Cover Image", exact: true })
     .click();
-  dialog = page.getByRole("dialog", { name: "Crop Image", exact: true });
+  dialog = page.getByRole("dialog", { name: "Edit", exact: true });
   await expect(
     dialog.getByRole("button", { name: "Apply", exact: true }),
   ).toBeEnabled();
@@ -72,8 +74,8 @@ test("fixed Banner crop stays 2:1, Cancel preserves the original, and Save persi
   const before = await (await adminApi.get("/api/admin/collections")).json();
   expect(
     before.items.find((item: { id: number }) => item.id === data.travel.id)
-      .banner_file_id,
-  ).toBe(data.travel.banner_file_id);
+      .cover_file_id,
+  ).toBe(data.travel.cover_file_id);
   await panel
     .getByRole("button", { name: "Save Changes", exact: true })
     .click();
@@ -82,8 +84,8 @@ test("fixed Banner crop stays 2:1, Cancel preserves the original, and Save persi
   const record = saved.items.find(
     (item: { id: number }) => item.id === data.travel.id,
   );
-  expect(record.banner_file_id).not.toBe(data.travel.banner_file_id);
-  const bytes = await (await page.request.get(record.banner_url)).body();
+  expect(record.cover_file_id).not.toBe(data.travel.cover_file_id);
+  const bytes = await (await page.request.get(record.cover_url)).body();
   const size = await page.evaluate(
     async (bytes) => {
       const bitmap = await createImageBitmap(new Blob([new Uint8Array(bytes)]));
@@ -123,12 +125,48 @@ test("Template cover crop is opt-in with original and square frames and still pr
     field.getByRole("button", { name: "Crop cover image", exact: true }),
   ).toBeEnabled();
   await expect(
-    page.getByRole("dialog", { name: "Crop Image", exact: true }),
+    page.getByRole("dialog", { name: "Edit", exact: true }),
   ).toHaveCount(0);
+  const cropButton = field.getByRole("button", {
+    name: "Crop cover image",
+    exact: true,
+  });
+  const thumbnail = field.locator(".uploaded-file-thumbnail");
+  await expect(
+    thumbnail.getByRole("button", { name: "Crop cover image", exact: true }),
+  ).toHaveCount(1);
+  await expect(field.locator(".template-file-actions")).not.toContainText(
+    "Crop",
+  );
+  await page
+    .getByRole("heading", { name: "Add Template", exact: true })
+    .hover();
+  await expect(cropButton).toHaveCSS("opacity", "0");
+  await thumbnail.hover();
+  await expect(cropButton).toHaveCSS("opacity", "1");
+  await expect(cropButton).toHaveCSS("width", "20px");
+  await expect(cropButton).toHaveCSS("height", "20px");
+  await cropButton.hover();
+  await expect(page.getByRole("tooltip")).toContainText(
+    "Crop the image to adjust its framing and aspect ratio.",
+  );
+  await page
+    .getByRole("heading", { name: "Add Template", exact: true })
+    .hover();
+  await cropButton.focus();
+  await expect(cropButton).toHaveCSS("opacity", "1");
+  await page.keyboard.press("Enter");
+  const dialog = page.getByRole("dialog", { name: "Edit", exact: true });
+  await expect(
+    dialog.getByRole("button", { name: /Replace Image/i }),
+  ).toHaveCount(0);
+  const originalSource = await field.locator("img").getAttribute("src");
+  await dialog.getByRole("button", { name: "Cancel", exact: true }).click();
+  await expect(dialog).toHaveCount(0);
+  await expect(field.locator("img")).toHaveAttribute("src", originalSource!);
   await field
     .getByRole("button", { name: "Crop cover image", exact: true })
     .click();
-  const dialog = page.getByRole("dialog", { name: "Crop Image", exact: true });
   await expect(
     dialog.getByRole("radio", { name: "Original", exact: true }),
   ).toBeChecked();
@@ -156,13 +194,13 @@ test("Template cover crop is opt-in with original and square frames and still pr
 
 test.describe("touch devices", () => {
   test.use({ hasTouch: true });
-  test("touch moves the image under a fixed Banner frame and Cancel preserves saved content", async ({
+  test("touch moves the image under a fixed Cover frame and Cancel preserves saved content", async ({
     adminPage: page,
     data,
     adminApi,
   }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    const { panel, field, dialog } = await bannerCrop(page, data.travel.name);
+    const { panel, field, dialog } = await coverCrop(page, data.travel.name);
     const frame = dialog.locator(".reactEasyCrop_CropArea");
     const before = (await frame.boundingBox())!;
     const image = dialog.locator(".reactEasyCrop_Image");
@@ -206,8 +244,8 @@ test.describe("touch devices", () => {
     const saved = await (await adminApi.get("/api/admin/collections")).json();
     expect(
       saved.items.find((item: { id: number }) => item.id === data.travel.id)
-        .banner_file_id,
-    ).toBe(data.travel.banner_file_id);
+        .cover_file_id,
+    ).toBe(data.travel.cover_file_id);
   });
 });
 
@@ -215,7 +253,7 @@ test("image movement snaps to center and edges while the crop frame stays fixed"
   adminPage: page,
   data,
 }) => {
-  const { panel, dialog } = await bannerCrop(page, data.travel.name);
+  const { panel, dialog } = await coverCrop(page, data.travel.name);
   const frame = dialog.locator(".reactEasyCrop_CropArea");
   const rect = (await frame.boundingBox())!;
   const x = rect.x + rect.width / 2,
@@ -277,7 +315,7 @@ test("wheel zoom is pointer anchored and bounded without zooming the browser", a
   adminPage: page,
   data,
 }) => {
-  const { dialog } = await bannerCrop(page, data.travel.name);
+  const { dialog } = await coverCrop(page, data.travel.name);
   const frame = (await dialog
     .locator(".reactEasyCrop_CropArea")
     .boundingBox())!;
@@ -331,19 +369,21 @@ test("source and export failures leave the editor recoverable", async ({
 }) => {
   await page.goto("/admin/collections");
   const panel = await editCollection(page, data.travel.name);
-  const field = panel.getByRole("group", { name: "Banner Image", exact: true });
-  await page.route("**/files/banner.png", (route) => route.abort());
+  const field = panel.getByRole("group", { name: "Cover Image", exact: true });
+  await page.route("**/files/cover.png", (route) => route.abort());
+  await field.locator(".uploaded-file-thumbnail").hover();
   await field
-    .getByRole("button", { name: "Crop Banner Image", exact: true })
+    .getByRole("button", { name: "Crop Cover Image", exact: true })
     .click();
-  let dialog = page.getByRole("dialog", { name: "Crop Image", exact: true });
+  let dialog = page.getByRole("dialog", { name: "Edit", exact: true });
   await expect(dialog.getByRole("alert")).toContainText("could not be loaded");
   await dialog.getByRole("button", { name: "Close", exact: true }).click();
-  await page.unroute("**/files/banner.png");
+  await page.unroute("**/files/cover.png");
+  await field.locator(".uploaded-file-thumbnail").hover();
   await field
-    .getByRole("button", { name: "Crop Banner Image", exact: true })
+    .getByRole("button", { name: "Crop Cover Image", exact: true })
     .click();
-  dialog = page.getByRole("dialog", { name: "Crop Image", exact: true });
+  dialog = page.getByRole("dialog", { name: "Edit", exact: true });
   await expect(
     dialog.getByRole("button", { name: "Apply", exact: true }),
   ).toBeEnabled();

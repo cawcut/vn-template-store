@@ -1,5 +1,5 @@
 import { useT } from '../../../i18n/runtime'
-import { collectionCoverUrl, type Collection } from '../../../api/showcase'
+import { type Collection } from '../../../api/showcase'
 import { TopicHeader } from '../shared/TopicHeader'
 
 export function CollectionHeader({
@@ -19,7 +19,7 @@ export function CollectionHeader({
         name ?? collection?.name ?? tr('showcase.collectionHeader.collection')
       }
       description={collection?.description}
-      banner={collectionCoverUrl(collection)}
+      banner={collection?.banner_url}
       featured={collection?.featured}
       seed={`collection:${name ?? id}`}
     />

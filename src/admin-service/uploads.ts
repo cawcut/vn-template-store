@@ -208,6 +208,7 @@ export function createUploadService(db: Database.Database, storage: FileStorage,
       const tags = ((fields.tags as string[] | undefined) ?? []).map((tag) => tag.trim()).filter((tag) => tag !== '');
       const tagProblem = tagsError(tags);
       if (tagProblem) return invalid(tagProblem);
+      if (fields.status !== undefined && fields.status !== 'listed' && fields.status !== 'unlisted') return invalid('status must be listed or unlisted');
       const categoryId = fields.category_id ?? null;
       const category = typeof categoryId === 'number' ? getCategory(db, categoryId) : undefined;
       if (categoryId !== null && !category) return invalid('No such category');
@@ -236,6 +237,7 @@ export function createUploadService(db: Database.Database, storage: FileStorage,
       const count = (name: string) => (isCount(fields[name]) ? (fields[name] as number) : null);
       const id = insertTemplate(db, {
         uuid: newId(),
+        status: fields.status as 'listed' | 'unlisted' | undefined,
         title,
         description,
         tags,

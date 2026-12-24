@@ -1,3 +1,4 @@
+import { trackEvent } from '../../../../analytics/events'
 import { ShowcaseButton } from '../../../../components/ShowcaseButton'
 import type { TemplateDetail } from '../../../../api/showcase'
 import { storefrontRequestPath } from '../../../../api/showcase'
@@ -20,6 +21,10 @@ export function TemplateOpenButton({
       href={detail.app_link}
       onClick={onOpen}
       onPress={() => {
+        trackEvent('Use_Template_Click', {
+          template_id: detail.id,
+          template_name: detail.title,
+        })
         void fetch(
           storefrontRequestPath(
             `/vnflow/api/v1/public/template/apply/${detail.id}`

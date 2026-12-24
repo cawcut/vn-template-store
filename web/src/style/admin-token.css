@@ -5,8 +5,8 @@
  */
 [data-app-theme='admin'] {
   --font-family-default:
-    'Inter', system-ui, -apple-system, BlinkMacSystemFont,
-    'Segoe UI', sans-serif;
+    'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    sans-serif;
   --font-weight-regular: 400;
   --font-weight-medium: 500;
   --font-weight-semibold: 600;
@@ -387,6 +387,7 @@
   --sizing-admin-modal-small: 400px;
   --sizing-admin-modal-medium: 600px;
   --z-index-admin-modal: 7500;
+  --z-index-admin-side-panel: calc(var(--z-index-admin-modal) - 200);
   --color-admin-modal-overlay: hsl(0 0% 8% / 40%);
 }
 
@@ -477,7 +478,7 @@
 }
 
 [data-app-theme='admin'] {
-  --z-index-template-bulk: 710;
+  --z-index-template-bulk: calc(var(--z-index-admin-modal) - 100);
   --sizing-template-bulk-bottom: 48px;
   --sizing-template-selection-column: 44px;
   --color-template-bulk-bg: #282b2f;

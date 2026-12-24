@@ -59,6 +59,7 @@ export async function registerShowcaseStatic(
         market,
       ),
       config.gtmContainerId,
+      config.gaMeasurementId,
     );
   async function unavailablePage(pagePath: string) {
     const { seo: _seo, ...presentation } = getPresentation(db);

@@ -20,20 +20,17 @@
   color: var(--font-color-danger);
 }
 
-.admin-software-update-link {
-  color: var(--color-primary-blue);
-}
-
-.admin-software-update-link:hover {
-  text-decoration: underline;
-}
-
 .admin-software-update-notes {
   line-height: 1.6;
 }
 
 .admin-software-update-notes > * + * {
   margin-top: var(--space-16);
+}
+
+/* Release manifests also use plain paragraphs before section lists. */
+.admin-software-update-notes > p:has(+ :is(ul, ol)) {
+  font-weight: var(--font-weight-semibold);
 }
 
 .admin-software-update-notes :is(h1, h2, h3, h4, h5, h6) {

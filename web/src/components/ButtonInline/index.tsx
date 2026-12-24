@@ -1,8 +1,35 @@
 import { LoadingDots } from '../LoadingDots'
-import { Button as AriaButton, type ButtonProps } from 'react-aria-components'
+import {
+  Button as AriaButton,
+  Link as AriaLink,
+  type ButtonProps,
+  type LinkProps,
+} from 'react-aria-components'
 import './styles.css'
 
-export function ButtonInline({
+type InlineTone = { tone?: 'emphasis' | 'neutral' | 'destructive' }
+
+export function ButtonInline(
+  props:
+    | (ButtonProps & InlineTone)
+    | (LinkProps & InlineTone & { href: string })
+) {
+  if ('href' in props) {
+    const { tone = 'emphasis', className, ...linkProps } = props
+    return (
+      <AriaLink
+        {...linkProps}
+        data-tone={tone}
+        className={(state) =>
+          `ui-button-inline ${typeof className === 'function' ? className(state) : (className ?? '')}`
+        }
+      />
+    )
+  }
+  return <ButtonInlineButton {...props} />
+}
+
+function ButtonInlineButton({
   tone = 'emphasis',
   className,
   children,

@@ -1,3 +1,4 @@
+import { ContentSwitch } from '../content/ContentFields'
 import { useSynchronizedDraft } from '../../hooks/useSynchronizedDraft'
 import { LoadingSkeleton } from '../../../../components/LoadingSkeleton'
 import { translate as tr, useT } from '../../../../i18n/runtime'
@@ -9,7 +10,7 @@ import { InputError } from '../../../../components/InputError'
 import { DeletePanelCard } from '../../components/DeletePanelCard'
 import { Button as AdminButton } from '../../../../components/Button'
 import { lazy, Suspense, useEffect, useState, type FormEvent } from 'react'
-import { Input, Label, Switch } from 'react-aria-components'
+import { Input, Label } from 'react-aria-components'
 import { AdminModal } from '../../components/AdminModal'
 import { adminApi, json, type Category, type Template } from '../../api/client'
 import { TemplatePickerPopover } from './TemplatePickerPopover'
@@ -186,20 +187,13 @@ export function CategoryPanel({
           </Suspense>
         </div>
         <div className="category-property-group">
-          <Switch
-            className="category-switch category-property-row"
-            isSelected={visible}
+          <ContentSwitch
+            label={tr('admin.categoryPanel.visibility')}
+            description={tr('admin.categoryPanel.visibilityHelp')}
+            value={visible}
             onChange={setVisible}
-            isDisabled={busy}
-          >
-            <span>{tr('admin.categoryPanel.visibility')}</span>
-            <span className="category-property-value">
-              <span className="category-switch-track">
-                <span />
-              </span>
-              {/* {visible ? 'Visible' : 'Hidden'} */}
-            </span>
-          </Switch>
+            disabled={busy}
+          />
         </div>
         <div className="category-property-group">
           <div className="category-property-row">

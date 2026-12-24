@@ -146,7 +146,7 @@
       "videoTitle": "{count, plural, one {视频} other {视频}}"
     },
     "counts": {
-      "showingTemplates": "显示 {visible} 个模板，共 {total} 个",
+      "showingTemplates": "显示 {visible} / {total} 个模板",
       "collectionRange": "第 {start}–{end} 个合集，共 {total} 个",
       "selected": "已选择 {count} 个"
     },
@@ -297,7 +297,14 @@
       "share": "分享",
       "linkCopied": "链接已复制",
       "copyLinkFailed": "无法复制链接，请重试。",
-      "copied": "已复制"
+      "copied": "已复制",
+      "shareTemplate": "分享模板",
+      "closeSharing": "关闭分享",
+      "shareOn": "分享到{platform}",
+      "email": "邮件",
+      "templateLink": "模板链接",
+      "copyLink": "复制",
+      "emailHint": "如果未打开邮件应用，请复制模板链接后手动分享。"
     },
     "templateDetailPage": {
       "vNTemplateStore": "VN 模板商店",
@@ -372,6 +379,22 @@
       "heading": "VN 模板与二维码使用指南",
       "seoDescription": "了解如何在手机上打开 VN 模板、扫描电脑上的二维码、替换照片和视频并导出作品，查找常见问题的解答。",
       "intro": "找到喜欢的风格了吗？在 VN 中打开，加入自己的精彩片段，让剪辑成为你的故事。手机上即可开始，也可以先用电脑浏览，再扫码继续。"
+    },
+    "poster": {
+      "create": "生成海报",
+      "entryDescription": "保存或分享这份灵感",
+      "title": "模板海报",
+      "description": "保存模板海报，使用 VN 扫码即可使用模板。",
+      "scanToExplore": "扫码查看模板",
+      "backToSharing": "返回分享",
+      "imageAlt": "{title}模板海报，含 VN 导入二维码",
+      "failed": "海报生成失败，请重试。",
+      "creating": "正在生成海报",
+      "download": "下载海报",
+      "downloadRequested": "已请求下载。如果打开了图片预览，请在预览中保存图片。",
+      "saveHint": "保存图片后，可在喜欢的应用中分享。",
+      "saveStep": "保存图片到相册",
+      "scanStep": "使用 VN 扫码"
     }
   },
   "admin": {
@@ -638,6 +661,7 @@
       "changesProcessedButCategoriesCouldNotBeRefreshedPleaseRetryLoadingThe": "更改已处理，但类别无法刷新。请重试加载列表。"
     },
     "categoryPanel": {
+      "visibilityHelp": "在商店中展示此分类。",
       "editCategory": "编辑类别",
       "addCategory": "添加类别",
       "properties": "属性",
@@ -657,6 +681,8 @@
       "untitledTemplate": "无标题模板"
     },
     "collectionPanel": {
+      "publishHelp": "在商店中展示此合集。",
+      "hotHelp": "为此合集显示 HOT 标记。",
       "nameAndKeywordAreRequiredTheKeywordCannotContainAComma": "名称和关键字是必需的。关键字不能包含逗号。",
       "editCollection": "编辑合集",
       "addCollection": "添加合集",
@@ -664,9 +690,9 @@
       "templatesBelongToThisCollectionWhenOneOfTheirTagsMatches": "当模板的标签之一与此关键字匹配时，模板就属于此集合。",
       "files": "文件",
       "coverImage": "封面图片",
-      "coverImageDescription": "用于模板列表中的合集卡片及合集列表。卡片比例为 2:1，图片会裁切以适配。",
+      "coverImageDescription": "显示在模板列表中的合集卡片及合集列表中。",
       "bannerImage": "横幅图片",
-      "bannerImageDescription": "用于合集详情页顶部。建议宽高比为 9:2，小屏幕可能进一步裁切。",
+      "bannerImageDescription": "显示在合集详情页顶部。",
       "longDescription": "Long Description"
     },
     "collectionTemplatesPage": {
@@ -811,6 +837,7 @@
       "clipsMustBeAWholeNumberOf0OrGreater": "剪辑必须是 0 或更大的整数。"
     },
     "templatesPage": {
+      "publishHelp": "在商店中展示此模板。",
       "template": "模板",
       "publish": "发布",
       "deleteCountPluralOneTemplateOtherTemplates": "{count, plural, other {删除模板}}",
@@ -867,7 +894,6 @@
       "uploadFailedPleaseTryAgain": "上传失败。请再试一次。"
     },
     "usePreviewDuration": {
-      "durationDetectedFromThePreviewVideoYouCanAdjustItIfNeeded": "从预览视频中检测到的持续时间。如果需要，您可以调整它。",
       "couldNotReadPreviewDurationEnterItManually": "无法读取预览持续时间。手动输入。"
     },
     "logoPicker": {},

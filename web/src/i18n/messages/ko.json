@@ -297,7 +297,14 @@
       "share": "공유",
       "linkCopied": "링크가 복사되었습니다",
       "copyLinkFailed": "링크를 복사하지 못했습니다. 다시 시도해 주세요.",
-      "copied": "복사됨"
+      "copied": "복사됨",
+      "shareTemplate": "템플릿 공유",
+      "closeSharing": "공유 닫기",
+      "shareOn": "{platform}에 공유",
+      "email": "이메일",
+      "templateLink": "템플릿 링크",
+      "copyLink": "복사",
+      "emailHint": "이메일 앱이 열리지 않으면 템플릿 링크를 복사하여 직접 공유해 주세요."
     },
     "templateDetailPage": {
       "vNTemplateStore": "VN 템플릿 스토어",
@@ -372,6 +379,22 @@
       "heading": "VN 템플릿 및 QR 코드 사용 방법",
       "seoDescription": "휴대폰에서 VN 템플릿 열기, 컴퓨터의 QR 코드 스캔, 사진과 영상 교체 및 내보내기 방법과 자주 묻는 질문을 확인하세요.",
       "intro": "마음에 드는 스타일을 찾으셨나요? VN에서 열고 나만의 순간을 더해 이야기를 만들어 보세요. 휴대폰에서 시작하거나 컴퓨터에서 둘러본 뒤 QR 코드를 스캔할 수 있습니다."
+    },
+    "poster": {
+      "create": "포스터 만들기",
+      "entryDescription": "저장하거나 공유할 수 있는 이미지",
+      "title": "템플릿 포스터",
+      "description": "포스터를 저장한 후 VN에서 스캔하여 템플릿을 사용하세요.",
+      "scanToExplore": "스캔하여 템플릿 보기",
+      "backToSharing": "공유로 돌아가기",
+      "imageAlt": "VN 가져오기 QR 코드가 포함된 {title} 포스터",
+      "failed": "포스터를 만들지 못했습니다. 다시 시도해 주세요.",
+      "creating": "포스터 생성 중",
+      "download": "포스터 다운로드",
+      "downloadRequested": "다운로드를 요청했습니다. 이미지 미리보기가 열리면 해당 화면에서 저장해 주세요.",
+      "saveHint": "이미지를 저장한 후 원하는 앱에서 공유하세요.",
+      "saveStep": "사진 앱에 이미지 저장",
+      "scanStep": "VN에서 QR 코드 스캔"
     }
   },
   "admin": {
@@ -638,6 +661,7 @@
       "changesProcessedButCategoriesCouldNotBeRefreshedPleaseRetryLoadingThe": "변경을 처리했지만 카테고리 목록을 새로 고치지 못했습니다. 다시 불러와 주세요."
     },
     "categoryPanel": {
+      "visibilityHelp": "이 카테고리를 스토어에 표시합니다.",
       "editCategory": "카테고리 편집",
       "addCategory": "카테고리 추가",
       "properties": "속성",
@@ -657,6 +681,8 @@
       "untitledTemplate": "제목 없는 템플릿"
     },
     "collectionPanel": {
+      "publishHelp": "이 컬렉션을 스토어에 표시합니다.",
+      "hotHelp": "이 컬렉션에 HOT 배지를 표시합니다.",
       "nameAndKeywordAreRequiredTheKeywordCannotContainAComma": "이름과 키워드를 입력하세요. 키워드에는 쉼표를 사용할 수 없습니다.",
       "editCollection": "컬렉션 편집",
       "addCollection": "컬렉션 추가",
@@ -664,9 +690,9 @@
       "templatesBelongToThisCollectionWhenOneOfTheirTagsMatches": "태그 중 하나가 이 키워드와 일치하는 템플릿이 이 컬렉션에 포함됩니다.",
       "files": "파일",
       "coverImage": "커버 이미지",
-      "coverImageDescription": "템플릿 목록과 컬렉션 페이지의 컬렉션 카드에 표시됩니다. 카드는 2:1 비율이며 이미지가 프레임에 맞게 잘립니다.",
+      "coverImageDescription": "템플릿 목록과 컬렉션 페이지의 컬렉션 카드에 표시됩니다.",
       "bannerImage": "배너 이미지",
-      "bannerImageDescription": "컬렉션 상세 페이지 상단에 표시됩니다. 권장 가로 세로 비율은 9:2입니다. 작은 화면에서는 추가로 잘릴 수 있습니다.",
+      "bannerImageDescription": "컬렉션 상세 페이지 상단에 표시됩니다.",
       "longDescription": "Long Description"
     },
     "collectionTemplatesPage": {
@@ -811,6 +837,7 @@
       "clipsMustBeAWholeNumberOf0OrGreater": "클립 수는 0 이상의 정수여야 합니다."
     },
     "templatesPage": {
+      "publishHelp": "이 템플릿을 스토어에 표시합니다.",
       "template": "템플릿",
       "publish": "게시",
       "deleteCountPluralOneTemplateOtherTemplates": "{count, plural, other {템플릿 삭제}}",
@@ -867,7 +894,6 @@
       "uploadFailedPleaseTryAgain": "업로드에 실패했습니다. 다시 시도해 주세요."
     },
     "usePreviewDuration": {
-      "durationDetectedFromThePreviewVideoYouCanAdjustItIfNeeded": "미리보기 동영상에서 길이를 확인했습니다. 필요한 경우 조정할 수 있습니다.",
       "couldNotReadPreviewDurationEnterItManually": "미리보기 동영상의 길이를 확인하지 못했습니다. 직접 입력하세요."
     },
     "logoPicker": {},

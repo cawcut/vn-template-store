@@ -297,7 +297,14 @@
       "share": "共有",
       "linkCopied": "リンクをコピーしました",
       "copyLinkFailed": "リンクをコピーできませんでした。もう一度お試しください。",
-      "copied": "コピー済み"
+      "copied": "コピー済み",
+      "shareTemplate": "テンプレートを共有",
+      "closeSharing": "共有を閉じる",
+      "shareOn": "{platform}で共有",
+      "email": "メール",
+      "templateLink": "テンプレートのリンク",
+      "copyLink": "コピー",
+      "emailHint": "メールアプリが開かない場合は、テンプレートのリンクをコピーして共有してください。"
     },
     "templateDetailPage": {
       "vNTemplateStore": "VNテンプレートストア",
@@ -372,6 +379,22 @@
       "heading": "VN テンプレートと QR コードの使い方",
       "seoDescription": "スマートフォンで VN テンプレートを開く方法、パソコンの QR コードの読み取り、素材の置き換え、書き出しとよくある質問をご案内します。",
       "intro": "好きなスタイルを VN で開き、自分の瞬間を加えて物語にしましょう。スマートフォンで始めることも、パソコンで探して QR コードを読み取ることもできます。"
+    },
+    "poster": {
+      "create": "ポスターを作成",
+      "entryDescription": "保存してシェアできる一枚",
+      "title": "テンプレートポスター",
+      "description": "ポスターを保存し、VNでスキャンしてテンプレートを使えます。",
+      "scanToExplore": "スキャンしてテンプレートを見る",
+      "backToSharing": "共有に戻る",
+      "imageAlt": "VNインポート用QRコード付きの{title}ポスター",
+      "failed": "ポスターを作成できませんでした。もう一度お試しください。",
+      "creating": "ポスターを作成中",
+      "download": "ポスターをダウンロード",
+      "downloadRequested": "ダウンロードをリクエストしました。画像のプレビューが開いた場合は、そこから保存してください。",
+      "saveHint": "画像を保存して、お好きなアプリで共有できます。",
+      "saveStep": "画像を写真に保存",
+      "scanStep": "VNを開いてQRコードをスキャン"
     }
   },
   "admin": {
@@ -638,6 +661,7 @@
       "changesProcessedButCategoriesCouldNotBeRefreshedPleaseRetryLoadingThe": "変更は処理されましたが、カテゴリー一覧を更新できませんでした。もう一度読み込んでください。"
     },
     "categoryPanel": {
+      "visibilityHelp": "このカテゴリをストアに表示します。",
       "editCategory": "カテゴリーを編集",
       "addCategory": "カテゴリーを追加",
       "properties": "プロパティ",
@@ -657,6 +681,8 @@
       "untitledTemplate": "タイトルのないテンプレート"
     },
     "collectionPanel": {
+      "publishHelp": "このコレクションをストアに表示します。",
+      "hotHelp": "このコレクションにHOTバッジを表示します。",
       "nameAndKeywordAreRequiredTheKeywordCannotContainAComma": "名前とキーワードを入力してください。キーワードにコンマは使用できません。",
       "editCollection": "コレクションを編集",
       "addCollection": "コレクションを追加",
@@ -664,9 +690,9 @@
       "templatesBelongToThisCollectionWhenOneOfTheirTagsMatches": "タグのいずれかがこのキーワードに一致するテンプレートが、このコレクションに含まれます。",
       "files": "ファイル",
       "coverImage": "カバー画像",
-      "coverImageDescription": "テンプレート一覧内とコレクション一覧のカードに表示されます。カードは2:1で、画像は枠に合わせて切り抜かれます。",
+      "coverImageDescription": "テンプレート一覧内とコレクション一覧のカードに表示されます。",
       "bannerImage": "バナー画像",
-      "bannerImageDescription": "コレクション詳細ページの上部に表示されます。推奨の縦横比は9:2です。小さい画面ではさらに切り抜かれる場合があります。",
+      "bannerImageDescription": "コレクション詳細ページの上部に表示されます。",
       "longDescription": "Long Description"
     },
     "collectionTemplatesPage": {
@@ -811,6 +837,7 @@
       "clipsMustBeAWholeNumberOf0OrGreater": "クリップ数は 0 以上の整数で入力してください。"
     },
     "templatesPage": {
+      "publishHelp": "このテンプレートをストアに表示します。",
       "template": "テンプレート",
       "publish": "公開",
       "deleteCountPluralOneTemplateOtherTemplates": "{count, plural, other {テンプレートを削除}}",
@@ -867,7 +894,6 @@
       "uploadFailedPleaseTryAgain": "失敗しました"
     },
     "usePreviewDuration": {
-      "durationDetectedFromThePreviewVideoYouCanAdjustItIfNeeded": "プレビュー動画から長さを取得しました。必要に応じて調整できます。",
       "couldNotReadPreviewDurationEnterItManually": "プレビュー動画の長さを取得できませんでした。手動で入力してください。"
     },
     "logoPicker": {},

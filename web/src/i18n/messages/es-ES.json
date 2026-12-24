@@ -297,7 +297,14 @@
       "share": "Compartir",
       "linkCopied": "Enlace copiado",
       "copyLinkFailed": "No se pudo copiar el enlace. Inténtalo de nuevo.",
-      "copied": "Copiado"
+      "copied": "Copiado",
+      "shareTemplate": "Compartir plantilla",
+      "closeSharing": "Cerrar opciones para compartir",
+      "shareOn": "Compartir en {platform}",
+      "email": "Correo",
+      "templateLink": "Enlace de la plantilla",
+      "copyLink": "Copiar",
+      "emailHint": "Si no se abre una aplicación de correo, copia el enlace de la plantilla para compartirlo manualmente."
     },
     "templateDetailPage": {
       "vNTemplateStore": "Tienda de plantillas VN",
@@ -372,6 +379,22 @@
       "heading": "Cómo usar plantillas y códigos QR de VN",
       "seoDescription": "Aprende a abrir plantillas de VN en el móvil, escanear códigos QR del ordenador, sustituir fotos y vídeos y exportar. Resuelve tus dudas.",
       "intro": "¿Has encontrado un estilo que te gusta? Ábrelo en VN y añade tus momentos para contar tu historia. Empieza en el móvil o explora en el ordenador y escanea el QR."
+    },
+    "poster": {
+      "create": "Crear un Póster",
+      "entryDescription": "Una imagen para guardar o compartir",
+      "title": "Póster de la Plantilla",
+      "description": "Guarda el póster y escanéalo en VN para usar la plantilla.",
+      "scanToExplore": "Escanea para ver la plantilla",
+      "backToSharing": "Volver a Compartir",
+      "imageAlt": "Póster de {title} con un código QR de importación de VN",
+      "failed": "No se pudo crear el póster. Inténtalo de nuevo.",
+      "creating": "Creando póster",
+      "download": "Descargar Póster",
+      "downloadRequested": "Descarga solicitada. Si se abre una vista previa, guarda la imagen desde allí.",
+      "saveHint": "Guarda la imagen y compártela en tu aplicación favorita.",
+      "saveStep": "Guarda la imagen en Fotos",
+      "scanStep": "Abre VN y escanea el código QR"
     }
   },
   "admin": {
@@ -638,6 +661,7 @@
       "changesProcessedButCategoriesCouldNotBeRefreshedPleaseRetryLoadingThe": "Los cambios se procesaron, pero las categorías no se pudieron actualizar. Inténtalo de nuevo cargar la lista."
     },
     "categoryPanel": {
+      "visibilityHelp": "Mostrar esta categoría en la tienda.",
       "editCategory": "Editar categoría",
       "addCategory": "Añadir categoría",
       "properties": "Propiedades",
@@ -657,6 +681,8 @@
       "untitledTemplate": "Plantilla sin título"
     },
     "collectionPanel": {
+      "publishHelp": "Mostrar esta colección en la tienda.",
+      "hotHelp": "Destacar esta colección con una insignia HOT.",
       "nameAndKeywordAreRequiredTheKeywordCannotContainAComma": "El nombre y la palabra clave son obligatorios. La palabra clave no puedes contener una coma.",
       "editCollection": "Editar colección",
       "addCollection": "Añadir colección",
@@ -664,9 +690,9 @@
       "templatesBelongToThisCollectionWhenOneOfTheirTagsMatches": "Las plantillas pertenecen a esta colección cuando una de sus etiquetas coincide con esta palabra clave.",
       "files": "Archivos",
       "coverImage": "Imagen de portada",
-      "coverImageDescription": "Se muestra en las tarjetas de colección de la lista de plantillas y la página de colecciones. Las tarjetas usan un marco 2:1 y recortan la imagen.",
+      "coverImageDescription": "Se muestra en las tarjetas de colección de la lista de plantillas y la página de colecciones.",
       "bannerImage": "Imagen del banner",
-      "bannerImageDescription": "Se muestra en la cabecera de la colección. Proporción recomendada: 9:2. Puede recortarse más en pantallas pequeñas.",
+      "bannerImageDescription": "Se muestra en la parte superior de la página de la colección.",
       "longDescription": "Long Description"
     },
     "collectionTemplatesPage": {
@@ -811,6 +837,7 @@
       "clipsMustBeAWholeNumberOf0OrGreater": "Los clips deben ser un número entero de 0 o mayor."
     },
     "templatesPage": {
+      "publishHelp": "Mostrar esta plantilla en la tienda.",
       "template": "Plantilla",
       "publish": "Publicar",
       "deleteCountPluralOneTemplateOtherTemplates": "{count, plural, one {Eliminar plantilla} other {Eliminar plantillas}}",
@@ -867,7 +894,6 @@
       "uploadFailedPleaseTryAgain": "La carga falló. Por favor inténtalo de nuevo."
     },
     "usePreviewDuration": {
-      "durationDetectedFromThePreviewVideoYouCanAdjustItIfNeeded": "Duración detectada en el vídeo de vista previa. Puedes ajustarlo si es necesario.",
       "couldNotReadPreviewDurationEnterItManually": "No se pudo leer la duración de la vista previa. Ingreselo manualmente."
     },
     "logoPicker": {},

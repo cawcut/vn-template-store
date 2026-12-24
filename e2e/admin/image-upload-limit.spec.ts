@@ -72,6 +72,14 @@ test("settings logo rejects images over 10 MB without enabling Save", async ({
   await page.goto("/admin/settings/general");
   const input = page.locator('input[type=file][accept="image/jpeg,image/png"]');
   await expect(input).toBeEnabled();
+  await expect(
+    page.getByRole("button", { name: "About Logo", exact: true }),
+  ).toHaveCount(0);
+  await page.locator(".settings-logo-picker .ui-button-inline").first().hover();
+  await expect(page.getByRole("tooltip")).toContainText(
+    "JPG or PNG, up to 10 MB.",
+  );
+
   await input.setInputFiles(oversized);
   await expect(page.getByText(message, { exact: true }).first()).toBeVisible();
   await expect(

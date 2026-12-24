@@ -32,6 +32,10 @@ export function SoftwareUpdatesSection() {
     update.deployment_type === 'docker_compose' ||
     update.deployment_type === 'docker'
   const active = aws && busy
+  const completed =
+    aws &&
+    execution?.status === 'succeeded' &&
+    execution.target_version === release?.version
   const failed =
     aws &&
     execution?.status === 'failed' &&
@@ -70,6 +74,8 @@ export function SoftwareUpdatesSection() {
                   })}
                 </span>
               </div>
+            ) : completed ? (
+              <span>{tr('admin.settings.awsUpgradeSucceeded')}</span>
             ) : failed ? (
               <>
                 {tr('admin.settings.upgradeFailedVersion', {
@@ -117,7 +123,7 @@ export function SoftwareUpdatesSection() {
               </>
             )}
           </div>
-          {release && aws && !active && !failed && (
+          {release && aws && !active && !failed && !completed && (
             <ButtonInline onPress={() => setNotesOpen(true)}>
               {tr('admin.settings.viewReleaseNotes')}
             </ButtonInline>

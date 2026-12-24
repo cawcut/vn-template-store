@@ -297,7 +297,14 @@
       "share": "साझा करें",
       "linkCopied": "लिंक कॉपी हो गया",
       "copyLinkFailed": "लिंक कॉपी नहीं हो सका। फिर से कोशिश करें।",
-      "copied": "कॉपी हो गया"
+      "copied": "कॉपी हो गया",
+      "shareTemplate": "टेम्पलेट साझा करें",
+      "closeSharing": "साझाकरण बंद करें",
+      "shareOn": "{platform} पर साझा करें",
+      "email": "ईमेल",
+      "templateLink": "टेम्पलेट लिंक",
+      "copyLink": "कॉपी करें",
+      "emailHint": "अगर ईमेल ऐप नहीं खुलता है, तो टेम्पलेट लिंक कॉपी करके साझा करें।"
     },
     "templateDetailPage": {
       "vNTemplateStore": "VN टेम्प्लेट स्टोर",
@@ -372,6 +379,22 @@
       "heading": "VN टेम्प्लेट और QR कोड कैसे इस्तेमाल करें",
       "seoDescription": "फ़ोन पर VN टेम्प्लेट खोलना, कंप्यूटर से QR स्कैन करना, फ़ोटो और वीडियो बदलना और एक्सपोर्ट करना सीखें। आम सवालों के जवाब पाएँ।",
       "intro": "पसंद की शैली मिल गई? उसे VN में खोलें, अपने पल जोड़ें और एडिट को अपनी कहानी बनाएँ। फ़ोन से शुरू करें या कंप्यूटर पर देखकर QR स्कैन करें।"
+    },
+    "poster": {
+      "create": "पोस्टर बनाएँ",
+      "entryDescription": "सहेजने या साझा करने के लिए एक तस्वीर",
+      "title": "टेम्पलेट पोस्टर",
+      "description": "पोस्टर सहेजें और टेम्पलेट इस्तेमाल करने के लिए VN में स्कैन करें।",
+      "scanToExplore": "टेम्पलेट देखने के लिए स्कैन करें",
+      "backToSharing": "साझाकरण पर वापस जाएँ",
+      "imageAlt": "VN आयात QR कोड के साथ {title} का पोस्टर",
+      "failed": "पोस्टर नहीं बन सका। फिर से कोशिश करें।",
+      "creating": "पोस्टर बन रहा है",
+      "download": "पोस्टर डाउनलोड करें",
+      "downloadRequested": "डाउनलोड का अनुरोध किया गया है। अगर तस्वीर का पूर्वावलोकन खुले, तो वहीं से सहेजें।",
+      "saveHint": "तस्वीर सहेजें, फिर अपने पसंदीदा ऐप में साझा करें।",
+      "saveStep": "तस्वीर को फ़ोटो में सहेजें",
+      "scanStep": "VN खोलें और QR कोड स्कैन करें"
     }
   },
   "admin": {
@@ -638,6 +661,7 @@
       "changesProcessedButCategoriesCouldNotBeRefreshedPleaseRetryLoadingThe": "बदलाव लागू हो गए, लेकिन श्रेणियों की सूची रीफ़्रेश नहीं हो सकी। फिर से लोड करें।"
     },
     "categoryPanel": {
+      "visibilityHelp": "इस श्रेणी को स्टोर में दिखाएँ।",
       "editCategory": "श्रेणी संपादित करें",
       "addCategory": "श्रेणी जोड़ें",
       "properties": "गुण",
@@ -657,6 +681,8 @@
       "untitledTemplate": "शीर्षकहीन टेम्पलेट"
     },
     "collectionPanel": {
+      "publishHelp": "इस कलेक्शन को स्टोर में दिखाएँ।",
+      "hotHelp": "इस कलेक्शन पर HOT बैज दिखाएँ।",
       "nameAndKeywordAreRequiredTheKeywordCannotContainAComma": "नाम और कीवर्ड दर्ज करें। कीवर्ड में अल्पविराम नहीं हो सकता।",
       "editCollection": "संग्रह संपादित करें",
       "addCollection": "संग्रह जोड़ें",
@@ -664,9 +690,9 @@
       "templatesBelongToThisCollectionWhenOneOfTheirTagsMatches": "जिन टेम्प्लेट का कोई टैग इस कीवर्ड से मेल खाता है, वे इस संग्रह में शामिल होते हैं।",
       "files": "फ़ाइलें",
       "coverImage": "कवर इमेज",
-      "coverImageDescription": "टेम्प्लेट सूची और कलेक्शन पेज के कलेक्शन कार्ड पर दिखाई जाती है। कार्ड का अनुपात 2:1 है; चित्र फ़्रेम में फ़िट होने के लिए काटा जाता है।",
+      "coverImageDescription": "टेम्प्लेट सूची और कलेक्शन पेज के कलेक्शन कार्ड पर दिखाई देती है।",
       "bannerImage": "बैनर चित्र",
-      "bannerImageDescription": "कलेक्शन विवरण के शीर्ष पर दिखाई देता है। सुझाया आस्पेक्ट रेशियो: 9:2। छोटी स्क्रीन पर और कट सकता है।",
+      "bannerImageDescription": "कलेक्शन विवरण पेज के शीर्ष पर दिखाई देती है।",
       "longDescription": "Long Description"
     },
     "collectionTemplatesPage": {
@@ -811,6 +837,7 @@
       "clipsMustBeAWholeNumberOf0OrGreater": "क्लिप की संख्या 0 या उससे बड़ी पूर्ण संख्या होनी चाहिए।"
     },
     "templatesPage": {
+      "publishHelp": "इस टेम्प्लेट को स्टोर में दिखाएँ।",
       "template": "टेम्पलेट",
       "publish": "प्रकाशित करें",
       "deleteCountPluralOneTemplateOtherTemplates": "{count, plural, other {टेम्प्लेट हटाएँ}}",
@@ -867,7 +894,6 @@
       "uploadFailedPleaseTryAgain": "अपलोड विफल. कृपया कोशिश करें फिर."
     },
     "usePreviewDuration": {
-      "durationDetectedFromThePreviewVideoYouCanAdjustItIfNeeded": "झलक वाले वीडियो से अवधि मिली। ज़रूरत हो तो इसे बदलें।",
       "couldNotReadPreviewDurationEnterItManually": "झलक वाले वीडियो की अवधि नहीं मिली। इसे हाथ से दर्ज करें।"
     },
     "logoPicker": {},

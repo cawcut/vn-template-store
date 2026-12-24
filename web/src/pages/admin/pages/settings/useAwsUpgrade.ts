@@ -1,5 +1,5 @@
 import { adminStorageKey } from '../../api/location'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState, useSyncExternalStore } from 'react'
 import { apiFetch } from '../../api/request'
 
 type UpgradeStatus = 'queued' | 'running' | 'succeeded' | 'failed'
@@ -14,11 +14,9 @@ const storageKey = 'vn-template-store-aws-upgrade'
 const running = (status: UpgradeStatus) =>
   status === 'queued' || status === 'running'
 
-function readExecution(): Execution | null {
+function readExecution(key: string): Execution | null {
   try {
-    const value = JSON.parse(
-      localStorage.getItem(adminStorageKey(storageKey)) ?? 'null'
-    )
+    const value = JSON.parse(localStorage.getItem(key) ?? 'null')
     if (
       typeof value?.execution_id === 'string' &&
       /^[0-9a-f-]{36}$/i.test(value.execution_id) &&
@@ -33,9 +31,9 @@ function readExecution(): Execution | null {
   return null
 }
 
-function saveExecution(value: Execution) {
+function saveExecution(key: string, value: Execution) {
   try {
-    localStorage.setItem(adminStorageKey(storageKey), JSON.stringify(value))
+    localStorage.setItem(key, JSON.stringify(value))
   } catch {
     /* The open page can still poll. */
   }
@@ -57,11 +55,40 @@ function requestId(): string {
   ].join('-')
 }
 
+type Snapshot = { execution: Execution | null; submitting: boolean }
+const snapshots = new Map<string, Snapshot>()
+const listeners = new Set<() => void>()
+const emptySnapshot: Snapshot = { execution: null, submitting: false }
+
+function getSnapshot(key: string): Snapshot {
+  let snapshot = snapshots.get(key)
+  if (!snapshot) {
+    snapshot = { execution: readExecution(key), submitting: false }
+    snapshots.set(key, snapshot)
+  }
+  return snapshot
+}
+
+function publish(key: string, patch: Partial<Snapshot>) {
+  snapshots.set(key, { ...getSnapshot(key), ...patch })
+  listeners.forEach((listener) => listener())
+}
+
+function subscribe(listener: () => void) {
+  listeners.add(listener)
+  return () => {
+    listeners.delete(listener)
+  }
+}
+
 export function useAwsUpgrade() {
-  const [execution, setExecution] = useState(readExecution)
+  const key = adminStorageKey(storageKey)
+  const { execution, submitting } = useSyncExternalStore(
+    subscribe,
+    () => getSnapshot(key),
+    () => emptySnapshot
+  )
   const [reconnecting, setReconnecting] = useState(false)
-  const [confirming, setConfirming] = useState(false)
-  const confirmation = useRef(false)
   const activeId =
     execution && running(execution.status) ? execution.execution_id : null
 
@@ -79,8 +106,8 @@ export function useAwsUpgrade() {
         )
         const result = (await response.json()) as Execution
         if (controller.signal.aborted) return
-        saveExecution(result)
-        setExecution(result)
+        saveExecution(key, result)
+        publish(key, { execution: result })
         setReconnecting(false)
         if (!running(result.status)) return
       } catch {
@@ -95,12 +122,16 @@ export function useAwsUpgrade() {
       controller.abort()
       window.clearTimeout(timer)
     }
-  }, [activeId])
+  }, [activeId, key])
 
   async function start(version: string) {
-    if (activeId || confirmation.current) return
-    confirmation.current = true
-    setConfirming(true)
+    const current = getSnapshot(key)
+    if (
+      current.submitting ||
+      (current.execution && running(current.execution.status))
+    )
+      return
+    publish(key, { submitting: true })
     try {
       const id = requestId()
       const response = await apiFetch('/api/admin/software-upgrade', {
@@ -109,19 +140,18 @@ export function useAwsUpgrade() {
         body: JSON.stringify({ target_version: version, request_id: id }),
       })
       const result = (await response.json()) as Execution
-      saveExecution(result)
-      setExecution(result)
+      saveExecution(key, result)
+      publish(key, { execution: result })
       setReconnecting(false)
     } finally {
-      confirmation.current = false
-      setConfirming(false)
+      publish(key, { submitting: false })
     }
   }
 
   return {
     execution,
     reconnecting,
-    busy: Boolean(activeId) || confirming,
+    busy: Boolean(activeId) || submitting,
     start,
   }
 }

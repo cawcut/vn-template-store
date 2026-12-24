@@ -297,7 +297,14 @@
       "share": "Partager",
       "linkCopied": "Lien copié",
       "copyLinkFailed": "Impossible de copier le lien. Réessayez.",
-      "copied": "Copié"
+      "copied": "Copié",
+      "shareTemplate": "Partager le modèle",
+      "closeSharing": "Fermer le partage",
+      "shareOn": "Partager sur {platform}",
+      "email": "E-mail",
+      "templateLink": "Lien du modèle",
+      "copyLink": "Copier",
+      "emailHint": "Si aucune application de messagerie ne s’ouvre, copiez le lien du modèle pour le partager manuellement."
     },
     "templateDetailPage": {
       "vNTemplateStore": "Boutique de modèles VN",
@@ -372,6 +379,22 @@
       "heading": "Comment utiliser les modèles VN et les codes QR",
       "seoDescription": "Apprenez à ouvrir des modèles VN sur téléphone, scanner un QR sur ordinateur, remplacer les médias et exporter. Retrouvez les réponses aux questions fréquentes.",
       "intro": "Un style vous plaît ? Ouvrez-le dans VN, ajoutez vos moments et racontez votre histoire. Commencez sur téléphone ou explorez sur ordinateur puis scannez le QR."
+    },
+    "poster": {
+      "create": "Créer une Affiche",
+      "entryDescription": "Une image à enregistrer ou à partager",
+      "title": "Affiche du Modèle",
+      "description": "Enregistrez l’affiche et scannez-la dans VN pour utiliser le modèle.",
+      "scanToExplore": "Scannez pour découvrir le modèle",
+      "backToSharing": "Retour au Partage",
+      "imageAlt": "Affiche de {title} avec un code QR d’importation VN",
+      "failed": "Impossible de créer l’affiche. Réessayez.",
+      "creating": "Création de l’affiche",
+      "download": "Télécharger l’Affiche",
+      "downloadRequested": "Téléchargement demandé. Si un aperçu s’ouvre, enregistrez l’image depuis cet aperçu.",
+      "saveHint": "Enregistrez l’image, puis partagez-la dans votre application préférée.",
+      "saveStep": "Enregistrez l’image dans Photos",
+      "scanStep": "Ouvrez VN et scannez le code QR"
     }
   },
   "admin": {
@@ -638,6 +661,7 @@
       "changesProcessedButCategoriesCouldNotBeRefreshedPleaseRetryLoadingThe": "Modifications traitées, mais les catégories n'ont pas pu être actualisées. Veuillez réessayer de charger la liste."
     },
     "categoryPanel": {
+      "visibilityHelp": "Afficher cette catégorie dans la boutique.",
       "editCategory": "Modifier la catégorie",
       "addCategory": "Ajouter une catégorie",
       "properties": "Propriétés",
@@ -657,6 +681,8 @@
       "untitledTemplate": "Modèle sans titre"
     },
     "collectionPanel": {
+      "publishHelp": "Afficher cette collection dans la boutique.",
+      "hotHelp": "Mettre cette collection en avant avec un badge HOT.",
       "nameAndKeywordAreRequiredTheKeywordCannotContainAComma": "Le nom et le mot-clé sont obligatoires. Le mot-clé ne peut pas contenir de virgule.",
       "editCollection": "Modifier la collection",
       "addCollection": "Ajouter une collection",
@@ -664,9 +690,9 @@
       "templatesBelongToThisCollectionWhenOneOfTheirTagsMatches": "Les modèles appartiennent à cette collection lorsqu'une de leurs balises correspond à ce mot-clé.",
       "files": "Fichiers",
       "coverImage": "Image de couverture",
-      "coverImageDescription": "Affichée sur les cartes de collection de la liste des modèles et de la page des collections. Les images sont recadrées dans un cadre 2:1.",
+      "coverImageDescription": "Affichée sur les cartes de collection de la liste des modèles et de la page des collections.",
       "bannerImage": "Image de bannière",
-      "bannerImageDescription": "Affichée en haut de la collection. Format conseillé : 9:2. Les petits écrans peuvent recadrer davantage.",
+      "bannerImageDescription": "Affichée en haut de la page de la collection.",
       "longDescription": "Long Description"
     },
     "collectionTemplatesPage": {
@@ -811,6 +837,7 @@
       "clipsMustBeAWholeNumberOf0OrGreater": "Les clips doivent être un nombre entier égal ou supérieur à 0."
     },
     "templatesPage": {
+      "publishHelp": "Afficher ce modèle dans la boutique.",
       "template": "Modèle",
       "publish": "Publier",
       "deleteCountPluralOneTemplateOtherTemplates": "{count, plural, one {Supprimer le modèle} other {Supprimer les modèles}}",
@@ -867,7 +894,6 @@
       "uploadFailedPleaseTryAgain": "Échec du téléversement. Réessayez."
     },
     "usePreviewDuration": {
-      "durationDetectedFromThePreviewVideoYouCanAdjustItIfNeeded": "Durée détectée à partir de la vidéo d’aperçu. Vous pouvez l’ajuster si nécessaire.",
       "couldNotReadPreviewDurationEnterItManually": "Impossible de lire la durée de l’aperçu. Saisissez-la manuellement."
     },
     "logoPicker": {},

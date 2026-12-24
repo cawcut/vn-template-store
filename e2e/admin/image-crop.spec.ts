@@ -6,6 +6,8 @@ import {
 } from "../support/actions.js";
 import type { Page } from "@playwright/test";
 
+test.skip(true, "Image cropping entry points are temporarily hidden.");
+
 async function coverCrop(page: Page, name: string) {
   await page.goto("/admin/collections");
   const panel = await editCollection(page, name);

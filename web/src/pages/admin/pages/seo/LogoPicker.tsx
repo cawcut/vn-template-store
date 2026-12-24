@@ -65,10 +65,7 @@ export function LogoPicker({
     onChange({ id: null, url: '', file })
   }
   return (
-    <SettingsRow
-      label={tr('common.fields.logo')}
-      description={tr('admin.imageUploadLimit.help')}
-    >
+    <SettingsRow label={tr('common.fields.logo')}>
       <div className="settings-logo-picker">
         <input
           ref={inputRef}

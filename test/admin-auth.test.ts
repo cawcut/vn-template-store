@@ -91,12 +91,12 @@ test('the seeded admin signs in and must change the initial password first', asy
     method: 'POST',
     url: '/api/admin/password',
     headers: { cookie, origin: PUBLIC_URL },
-    payload: { current_password: ADMIN_PASSWORD, new_password: 'a-new-password-789' },
+    payload: { current_password: ADMIN_PASSWORD, new_password: 'A-new-password-789!' },
   });
   assert.equal(changed.statusCode, 200);
 
   assert.equal(await signIn(app), undefined, 'the initial password no longer works');
-  const fresh = await signIn(app, ADMIN_EMAIL, 'a-new-password-789');
+  const fresh = await signIn(app, ADMIN_EMAIL, 'A-new-password-789!');
   assert.ok(fresh);
   const after = await app.inject({ method: 'GET', url: '/api/admin/me', headers: { cookie: fresh } });
   assert.equal(after.json().must_change_password, false);
@@ -104,14 +104,14 @@ test('the seeded admin signs in and must change the initial password first', asy
   assert.equal(allowed.statusCode, 200);
 });
 
-test('a password change needs the current password and a new one of at least 8 characters', async (t) => {
+test('a password change enforces the current password and password complexity', async (t) => {
   const app = await startServer(t);
   const cookie = (await signIn(app))!;
   const wrong = await app.inject({
     method: 'POST',
     url: '/api/admin/password',
     headers: { cookie, origin: PUBLIC_URL },
-    payload: { current_password: 'not-it', new_password: 'a-new-password-789' },
+    payload: { current_password: 'not-it', new_password: 'A-new-password-789!' },
   });
   assert.equal(wrong.statusCode, 400);
   const short = await app.inject({
@@ -121,6 +121,23 @@ test('a password change needs the current password and a new one of at least 8 c
     payload: { current_password: ADMIN_PASSWORD, new_password: 'short' },
   });
   assert.equal(short.statusCode, 400);
+  for (const [password, message] of [
+    ['lowercase123!', 'Include at least one uppercase letter.'],
+    ['UPPERCASE123!', 'Include at least one lowercase letter.'],
+    ['MixedCase!!!', 'Include at least one number.'],
+    ['MixedCase123', 'Include at least one symbol.'],
+    ['MixedCase123 ', 'Include at least one symbol.'],
+  ]) {
+    const invalid = await app.inject({
+      method: 'POST', url: '/api/admin/password',
+      headers: { cookie, origin: PUBLIC_URL },
+      payload: { current_password: ADMIN_PASSWORD, new_password: password },
+    });
+    assert.equal(invalid.statusCode, 400);
+    assert.equal(invalid.json().error, 'weak_password');
+    assert.equal(invalid.json().message, message);
+  }
+
   const same = await app.inject({
     method: 'POST',
     url: '/api/admin/password',
@@ -128,6 +145,19 @@ test('a password change needs the current password and a new one of at least 8 c
     payload: { current_password: ADMIN_PASSWORD, new_password: ADMIN_PASSWORD },
   });
   assert.equal(same.statusCode, 400);
+});
+
+test('the authentication password endpoint enforces the same complexity policy', async (t) => {
+  const app = await startServer(t);
+  const cookie = (await signIn(app))!;
+  const response = await app.inject({
+    method: 'POST', url: '/api/auth/change-password',
+    headers: { cookie, origin: PUBLIC_URL },
+    payload: { currentPassword: ADMIN_PASSWORD, newPassword: 'lowercase123!' },
+  });
+  assert.equal(response.statusCode, 400);
+  assert.equal(response.json().code, 'WEAK_PASSWORD');
+  assert.ok(await signIn(app), 'a rejected password change preserves the original password');
 });
 
 test('admin endpoints need a session', async (t) => {
@@ -169,14 +199,14 @@ test('a changed password survives a restart with the old ADMIN_PASSWORD still se
     method: 'POST',
     url: '/api/admin/password',
     headers: { cookie, origin: PUBLIC_URL },
-    payload: { current_password: ADMIN_PASSWORD, new_password: 'a-new-password-789' },
+    payload: { current_password: ADMIN_PASSWORD, new_password: 'A-new-password-789!' },
   });
   await first.close();
 
   const second = await buildServer({ env, logger: false });
   t.after(() => second.close());
   assert.equal(await signIn(second), undefined);
-  assert.ok(await signIn(second, ADMIN_EMAIL, 'a-new-password-789'));
+  assert.ok(await signIn(second, ADMIN_EMAIL, 'A-new-password-789!'));
 });
 
 test('admin changes from another origin are refused', async (t) => {
@@ -187,7 +217,7 @@ test('admin changes from another origin are refused', async (t) => {
       method: 'POST',
       url: '/api/admin/password',
       headers,
-      payload: { current_password: ADMIN_PASSWORD, new_password: 'a-new-password-789' },
+      payload: { current_password: ADMIN_PASSWORD, new_password: 'A-new-password-789!' },
     });
     assert.equal(response.statusCode, 403, JSON.stringify(headers));
     assert.equal(response.json().error, 'invalid_origin');

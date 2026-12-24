@@ -1,5 +1,7 @@
 import type Database from 'better-sqlite3';
 import { betterAuth } from 'better-auth';
+import { APIError, createAuthMiddleware } from 'better-auth/api';
+import { passwordPolicyError, passwordPolicyMessages } from './password-policy.js';
 import { hashPassword } from 'better-auth/crypto';
 import { getMigrations } from 'better-auth/db/migration';
 import { randomUUID } from 'node:crypto';
@@ -36,6 +38,15 @@ function createBetterAuth(db: Database.Database, config: Config) {
     // One admin, seeded from ADMIN_EMAIL / ADMIN_PASSWORD; nobody signs up.
     // disableSignUp also blocks server-side signUpEmail, so seedAdmin
     // writes the rows itself.
+    hooks: {
+      before: createAuthMiddleware(async (ctx) => {
+        if (!['/change-password', '/reset-password', '/set-password'].includes(ctx.path)) return;
+        const password = ctx.path === '/set-password' ? ctx.body?.password : ctx.body?.newPassword;
+        if (typeof password !== 'string') return;
+        const error = passwordPolicyError(password);
+        if (error) throw new APIError('BAD_REQUEST', { code: 'WEAK_PASSWORD', message: passwordPolicyMessages[error] });
+      }),
+    },
     emailAndPassword: {
       enabled: true,
       disableSignUp: true,

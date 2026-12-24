@@ -9,6 +9,12 @@ minor version (0.2 → 0.3) may change the database: back up before moving to
 it, because going back needs that backup. A patch version (0.2.0 → 0.2.1)
 normally avoids database changes. Check the upgrade notes for exceptions.
 
+## [0.7.24]
+
+### Fixed
+
+- Software Updates refreshes the installed version and update status after a successful AWS upgrade, without requiring a page refresh or navigating away. The page shows “You're up to date.” instead of leaving the previous version or upgrade completion message on screen.
+
 ## [0.7.23]
 
 ### Changed

@@ -48,7 +48,7 @@ test('bad input comes back as a problem with the REST error code', async (t) => 
     ok: false,
     problem: { status: 400, error: 'invalid_category', message: 'name must be 1 to 32 characters' },
   });
-  assert.deepEqual(service.templates.update(1, 'not an object'), {
+  assert.deepEqual(await service.templates.update(1, 'not an object'), {
     ok: false,
     problem: { status: 400, error: 'invalid_request', message: 'Send a JSON object' },
   });

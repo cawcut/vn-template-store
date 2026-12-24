@@ -1,6 +1,7 @@
 import type { CollectionRow } from './collections.js';
 import { fileUrl, type SiteUrls } from './file-urls.js';
-import type { TemplateRow } from './templates.js';
+import { MEDIA_TYPE } from './media.js';
+import { CREATION_TYPE, introFiles, parseWorkflowMeta, type TemplateRow } from './templates.js';
 
 // The link a template's QR code and "Use Template in VN App" button carry:
 // VN://template?uuid=<uuid>&host=<host[:port][/prefix]>&tls=<0|1>, with tls
@@ -53,8 +54,33 @@ export function toTemplateDetail(row: TemplateRow, urls: SiteUrls & { showcasePu
   };
 }
 
+// A Workflow template's own fields, as the admin edits them; null for
+// other templates.
+function adminWorkflow(row: TemplateRow, urls: SiteUrls) {
+  if (row.creation_type !== CREATION_TYPE.WORKFLOW) return null;
+  const meta = parseWorkflowMeta(row.workflow_meta);
+  const raw = JSON.parse(row.raw_param) as Record<string, unknown>;
+  return {
+    public_workflow_id: row.public_workflow_id ?? '',
+    inputs: meta.inputs,
+    outputs: meta.outputs,
+    skip_background: meta.skip_background,
+    intro_files: introFiles(row).map((file) => ({
+      file_id: file.file_id,
+      url: fileUrl(urls, file.path),
+      kind: file.media_type === MEDIA_TYPE.VIDEO ? ('video' as const) : ('image' as const),
+    })),
+    workflow_inputs_file_id: row.workflow_inputs_uid,
+    workflow_inputs_url: fileUrl(urls, row.workflow_inputs_path),
+    price: typeof raw.price === 'number' ? raw.price : 0,
+    payment_type: typeof raw.payment_type === 'string' && raw.payment_type ? raw.payment_type : 'free',
+    used_ai_kits: Array.isArray(raw.used_ai_kits) ? (raw.used_ai_kits as Array<Record<string, string>>) : [],
+  };
+}
+
 export function toAdminTemplate(row: TemplateRow, urls: SiteUrls) {
   return {
+    workflow: adminWorkflow(row, urls),
     cover_file_url: fileUrl(urls, row.cover_path),
     preview_file_url: fileUrl(urls, row.preview_path),
     clips: row.clips,

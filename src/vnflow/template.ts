@@ -13,10 +13,12 @@ import {
   getListedTemplateByUuid,
   getTemplateById,
   incrementApplyNum,
+  type TemplateRow,
   insertTemplate,
   parseTags,
   tagsError,
   toApiTemplate,
+  workflowProject,
 } from '../templates.js';
 import { storeFileName } from '../file-urls.js';
 import { CODE, failure, success } from './response.js';
@@ -64,6 +66,9 @@ function templateFiles(param: Record<string, unknown>, uploaded: (url: unknown) 
       const music = paramsMusic(param.params, uploaded);
       return typeof music === 'string' ? music : { music: music.uploaded };
     }
+    // As on VN, where only the workflow service publishes them.
+    case CREATION_TYPE.WORKFLOW:
+      return 'Workflow templates (creation_type 7) are imported from CawCut in the admin page, not published by the app';
     case CREATION_TYPE.MUSIC: {
       const music = paramsMusic(param.params, uploaded);
       if (typeof music === 'string') return music;
@@ -175,11 +180,18 @@ export const userTemplateRoutes: FastifyPluginAsync<StoreContext> = async (app, 
 };
 
 export const publicTemplateRoutes: FastifyPluginAsync<StoreContext> = async (app, { db, config }) => {
+  // VN's template detail: a Workflow template also carries its project,
+  // whose config is the workflow's inputs definition.
+  const detail = (row: TemplateRow) => {
+    const template = toApiTemplate(row, config, getTemplateMusicPaths(db, row.id));
+    return success(row.creation_type === CREATION_TYPE.WORKFLOW ? { ...template, project: workflowProject(row, config) } : template);
+  };
+
   app.get<{ Params: { id: string } }>('/template/:id', async (request) => {
     const id = parseId(request.params.id);
     if (id === undefined) return failure(CODE.PARAMS_INVALID, 'invalid id');
     const row = getListedTemplateById(db, id);
-    return row ? success(toApiTemplate(row, config, getTemplateMusicPaths(db, row.id))) : TEMPLATE_NOT_FOUND;
+    return row ? detail(row) : TEMPLATE_NOT_FOUND;
   });
 
   // Sent when Use is tapped, in VN or on the store's website; each call
@@ -194,6 +206,6 @@ export const publicTemplateRoutes: FastifyPluginAsync<StoreContext> = async (app
   // Scanning a template QR code looks the template up by uuid.
   app.get<{ Params: { uniqueId: string } }>('/template/unique_id/:uniqueId', async (request) => {
     const row = getListedTemplateByUuid(db, request.params.uniqueId);
-    return row ? success(toApiTemplate(row, config, getTemplateMusicPaths(db, row.id))) : TEMPLATE_NOT_FOUND;
+    return row ? detail(row) : TEMPLATE_NOT_FOUND;
   });
 };

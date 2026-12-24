@@ -52,7 +52,13 @@ export interface Config {
   // What file URLs start with: S3_PUBLIC_BASE_URL (a CDN or public bucket)
   // when files are served from there, `${publicUrl}/files` otherwise.
   fileBaseUrl: string;
+  // VN's template API (up to /vnflow/api/v1), where Workflow
+  // templates are imported from by their CawCut QR code.
+  vnImportApiUrl: string;
 }
+
+// VN's public template API, which CawCut's template QR codes point at.
+export const DEFAULT_VN_IMPORT_API_URL = 'https://api2.vlognow.me/vnflow/api/v1';
 
 export interface S3Config {
   bucket: string;
@@ -212,5 +218,6 @@ export function loadConfig(env: Record<string, string | undefined>): Config {
     apiDocsUi: env.API_DOCS_UI === 'true',
     s3,
     fileBaseUrl: s3?.publicBaseUrl ?? `${resolvedPublicUrl}/files`,
+    vnImportApiUrl: httpUrl('VN_IMPORT_API_URL', setting(env.VN_IMPORT_API_URL)) ?? DEFAULT_VN_IMPORT_API_URL,
   };
 }

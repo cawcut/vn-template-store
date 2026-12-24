@@ -282,7 +282,7 @@ const adminRoutes: FastifyPluginAsync<AdminContext> = async (app, { db, auth, co
   // Edits title, description, tags and category, and lists or unlists the
   // template.
   app.patch<{ Params: { id: string } }>('/templates/:id', async (request, reply) =>
-    sendResult(reply, service.templates.update(request.params.id, request.body)),
+    sendResult(reply, await service.templates.update(request.params.id, request.body)),
   );
 
   app.delete<{ Params: { id: string } }>('/templates/:id', async (request, reply) =>

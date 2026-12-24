@@ -861,7 +861,54 @@
       "photo": "Photo",
       "filesUploadHelp": "Sélectionnez des fichiers pour les importer automatiquement. Une fois les imports terminés, cliquez sur <add>Ajouter</add>.",
       "files": "Fichiers",
-      "couldNotLoadUploadSettings": "Impossible de charger les paramètres de téléchargement."
+      "couldNotLoadUploadSettings": "Impossible de charger les paramètres de téléchargement.",
+      "workflow": "Workflow"
+    },
+    "importWorkflowDialog": {
+      "open": "Importer depuis CawCut",
+      "title": "Importer un modèle de workflow",
+      "description": "Collez le lien du code QR d’un modèle CawCut ou déposez l’image de partage. Le modèle s’exécute sur le service de workflows de VN ; la boutique ne fait que le présenter.",
+      "link": "Lien du modèle",
+      "lookUp": "Rechercher",
+      "qrImage": "une image de partage",
+      "qrImageHelp": "PNG, JPEG ou WebP avec le code QR CawCut",
+      "chooseImage": "Choisir une image",
+      "preview": "Aperçu du modèle",
+      "price": "Prix",
+      "credits": "{count, plural, one {# crédit} other {# crédits}} par exécution",
+      "free": "Gratuit",
+      "inputs": "Entrées",
+      "outputs": "Sorties",
+      "counts": "Texte {text} · Images {image} · Vidéos {video}",
+      "aiModels": "Modèles d’IA",
+      "workflowId": "ID du workflow",
+      "import": "Importer",
+      "alreadyImported": "Ce modèle est déjà dans la boutique.",
+      "importedUnlisted": "Les modèles importés ne sont pas publiés au départ. Publiez-les depuis le panneau de modification.",
+      "errors": {
+        "invalidLink": "Ce n’est pas un lien ni un uuid de modèle CawCut.",
+        "otherStore": "Ce code QR provient d’une autre boutique de modèles, pas de CawCut.",
+        "notWorkflow": "Seuls les modèles de workflow peuvent être importés.",
+        "notFound": "VN n’a aucun modèle avec ce lien.",
+        "unavailable": "Impossible de joindre VN ou de télécharger les fichiers du modèle. Réessayez plus tard.",
+        "notAnImage": "Choisissez un seul fichier image.",
+        "noQrCode": "Aucun code QR trouvé dans cette image."
+      }
+    },
+    "workflowFields": {
+      "workflowIdRequired": "L’ID du workflow est obligatoire",
+      "workflowIdHelp": "Le workflow public que l’app exécute sur le service de workflows de VN.",
+      "inputsFile": "Définition des entrées",
+      "inputsFileHelp": "Fichier JSON facultatif (media type 10033) qui définit les entrées du workflow. Le nombre d’entrées en est tiré.",
+      "inputsFileInvalid": "Choisissez un fichier JSON d’entrées avec un tableau inputs, 1 Mo maximum.",
+      "chooseFile": "Choisir un fichier",
+      "download": "Télécharger",
+      "none": "Aucun",
+      "introFiles": "Fichiers d’introduction",
+      "priceHelp": "Crédits que VN facture par exécution. 0 signifie gratuit.",
+      "text": "Texte",
+      "images": "Images",
+      "videos": "Vidéos"
     },
     "useTemplateUploads": {
       "uploadFailedPleaseTryAgain": "Échec du téléversement. Réessayez."

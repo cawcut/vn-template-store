@@ -874,7 +874,54 @@
       "photo": "Photo",
       "filesUploadHelp": "Select files to upload automatically. When uploads finish, click <add>Add</add>.",
       "files": "Files",
-      "couldNotLoadUploadSettings": "Could not load upload settings."
+      "couldNotLoadUploadSettings": "Could not load upload settings.",
+      "workflow": "Workflow"
+    },
+    "importWorkflowDialog": {
+      "open": "Import from CawCut",
+      "title": "Import Workflow template",
+      "description": "Paste the link from a CawCut template QR code, or drop the share image. The template runs on VN's workflow service; the store only lists it.",
+      "link": "Template link",
+      "lookUp": "Look up",
+      "qrImage": "a share image",
+      "qrImageHelp": "PNG, JPEG or WebP with the CawCut QR code",
+      "chooseImage": "Choose image",
+      "preview": "Template preview",
+      "price": "Price",
+      "credits": "{count, plural, one {# credit} other {# credits}} per run",
+      "free": "Free",
+      "inputs": "Inputs",
+      "outputs": "Outputs",
+      "counts": "Text {text} · Images {image} · Videos {video}",
+      "aiModels": "AI models",
+      "workflowId": "Workflow ID",
+      "import": "Import",
+      "alreadyImported": "This template is already in the store.",
+      "importedUnlisted": "Imported templates start unpublished. Publish them from the edit panel.",
+      "errors": {
+        "invalidLink": "This is not a CawCut template link or uuid.",
+        "otherStore": "This QR code is from another template store, not from CawCut.",
+        "notWorkflow": "Only Workflow templates can be imported.",
+        "notFound": "VN has no template with this link.",
+        "unavailable": "Could not reach VN or download the template files. Try again later.",
+        "notAnImage": "Choose one image file.",
+        "noQrCode": "No QR code found in this image."
+      }
+    },
+    "workflowFields": {
+      "workflowIdRequired": "Workflow ID is required",
+      "workflowIdHelp": "The public workflow the app runs on VN's workflow service.",
+      "inputsFile": "Inputs definition",
+      "inputsFileHelp": "Optional JSON file (media type 10033) that defines the workflow's inputs. Input counts come from it.",
+      "inputsFileInvalid": "Choose a JSON inputs file with an inputs array, up to 1 MB.",
+      "chooseFile": "Choose file",
+      "download": "Download",
+      "none": "None",
+      "introFiles": "Intro files",
+      "priceHelp": "Credits VN charges for one run. 0 is free.",
+      "text": "Text",
+      "images": "Images",
+      "videos": "Videos"
     },
     "useTemplateUploads": {
       "uploadFailedPleaseTryAgain": "Upload failed."

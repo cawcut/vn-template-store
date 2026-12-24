@@ -14,7 +14,9 @@ The suite starts the real Fastify API and Vite frontend on loopback ports 3417
 and 8917. It generates a disposable SQLite database, owner account, images and
 video in the operating system temporary directory. Existing project data and
 running development servers are not used. Ports can be configured through
-`E2E_API_PORT` and `E2E_WEB_PORT`; keep the chosen ports free.
+`E2E_API_PORT` and `E2E_WEB_PORT`; keep the chosen ports free. Workflow
+template imports read a made-up template from a stand-in VN API on port 3418
+(`E2E_VN_PORT`), never from VN itself.
 
 Tests cover public collection discovery, filtering, template details, pagination,
 admin creation/editing/deletion, publish/feature switches, bulk actions, ordering,

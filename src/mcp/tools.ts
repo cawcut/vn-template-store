@@ -26,6 +26,10 @@ import {
   newCollection,
   newTemplate,
   newUpload,
+  newWorkflowTemplate,
+  workflowImport,
+  workflowImportPreview,
+  workflowImportRequest,
   order,
   settings,
   settingsChanges,
@@ -77,6 +81,8 @@ export function createMcpServer(service: AdminService, token: ApiTokenRow, log: 
         'Manage a self-hosted VN Template Store: templates, categories, collections and the store name. ' +
         'To publish a template, upload a VNT, a cover image and a preview video (create_upload, run its curl_command, complete_upload), then call publish_template; ' +
         'a graphic_vnt template needs no preview video. ' +
+        'A Workflow template (creation_type 7) is imported from the VN://template link of a CawCut QR code (preview_workflow_import, then import_workflow_template), ' +
+        'or created from uploads with create_workflow_template; the VN app runs it on VN\'s workflow service. ' +
         'Deletes cannot be undone.',
     },
   );
@@ -156,7 +162,7 @@ export function createMcpServer(service: AdminService, token: ApiTokenRow, log: 
           .int()
           .refine((value) => CREATION_TYPES.includes(value), `creation_type must be ${CREATION_TYPES_TEXT}`)
           .optional()
-          .describe('1 Video, 2 Music, 3 Video VNT, 4 Photo VNT, 5 AIKit'),
+          .describe('1 Video, 2 Music, 3 Video VNT, 4 Photo VNT, 5 AIKit, 7 Workflow'),
         q: z.string().optional().describe('Search titles and tags'),
         ...paging,
       }),
@@ -248,7 +254,7 @@ export function createMcpServer(service: AdminService, token: ApiTokenRow, log: 
     'create_upload',
     {
       description:
-        'Start uploading a file for publish_template: kind vnt (a .vnt project) or graphic_vnt (a .flow or .vnt project), cover (an image) or preview (a video). ' +
+        'Start uploading a file for publish_template or create_workflow_template: kind vnt (a .vnt project) or graphic_vnt (a .flow or .vnt project), cover (an image), preview (a video) or workflow_inputs (a Workflow template\'s inputs definition, .json). ' +
         'Then run curl_command with the local file path, and call complete_upload. Needs a client that can run commands. The file goes in one request, so a proxy in front of the store (such as Cloudflare, 100 MB) may refuse large files.',
       input: newUpload,
       output: mcpUpload,
@@ -281,6 +287,46 @@ export function createMcpServer(service: AdminService, token: ApiTokenRow, log: 
     },
     (args) => service.uploads.publishTemplate(args),
     (value) => `Published template ${value.id}: ${value.title}`,
+  );
+
+  tool(
+    'create_workflow_template',
+    {
+      description:
+        'Create a Workflow template (creation_type 7) from finished uploads: a cover, optional intro images and videos, and an optional inputs definition (workflow_inputs). ' +
+        "public_workflow_id names the public workflow the VN app runs on VN's workflow service. It is listed at once unless status is unlisted.",
+      input: newWorkflowTemplate,
+      output: adminTemplate,
+      annotations: WRITE,
+    },
+    (args) => service.workflow.create(args),
+    (value) => `Created Workflow template ${value.id}: ${value.title}`,
+  );
+
+  tool(
+    'preview_workflow_import',
+    {
+      description: 'Look up the Workflow template a CawCut QR code points at (its VN://template link or uuid) on VN, without importing it.',
+      input: workflowImportRequest,
+      output: workflowImportPreview,
+      annotations: READ,
+    },
+    (args) => service.workflow.preview(args),
+    (value) => `${value.title}${value.already_imported ? ' (already imported)' : ''}`,
+  );
+
+  tool(
+    'import_workflow_template',
+    {
+      description:
+        'Import the Workflow template a CawCut QR code points at: its fields, cover, intro files and inputs definition are copied into the store. ' +
+        'It starts unlisted; each template can be imported once.',
+      input: workflowImport,
+      output: adminTemplate,
+      annotations: WRITE,
+    },
+    (args) => service.workflow.importTemplate(args),
+    (value) => `Imported template ${value.id}: ${value.title} (unlisted)`,
   );
 
   // Categories

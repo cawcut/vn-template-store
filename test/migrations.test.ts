@@ -181,3 +181,33 @@ test('databases that already recorded the file GC attempt migration reopen witho
     assert.equal((db.prepare("SELECT applied_at FROM schema_migrations WHERE id='0015-file-gc-attempt'").get() as {applied_at: string}).applied_at, '2026-12-16T00:00:00.000Z');
   } finally { db.close(); }
 });
+
+test('0018 counts a workflow template\'s inputs file and intro files as live file references', () => {
+  const db = new Database(':memory:');
+  runMigrations(db);
+  const now = '2026-12-01T00:00:00.000Z';
+  const addFile = db.prepare(
+    `INSERT INTO file (unique_id, media_type, path, md5, upload_status, upload_token, created_at, updated_at)
+     VALUES (?, ?, ?, 'm', 1, 't', ?, ?)`,
+  );
+  for (const [uid, type, name] of [['c', 1, 'c.jpg'], ['i', 10033, 'i.json'], ['v', 3, 'v.mp4']] as const) addFile.run(uid, type, name, now, now);
+  const fileId = (uid: string) => (db.prepare('SELECT id FROM file WHERE unique_id = ?').get(uid) as { id: number }).id;
+  db.prepare(
+    `INSERT INTO template (uuid, title, tags, creation_type, version, cover_file_id, workflow_inputs_file_id, public_workflow_id, raw_param, created_at, updated_at)
+     VALUES ('w1', 'Workflow', '[]', 7, 2, ?, ?, 'wf-1', '{}', ?, ?)`,
+  ).run(fileId('c'), fileId('i'), now, now);
+  const templateId = (db.prepare("SELECT id FROM template WHERE uuid = 'w1'").get() as { id: number }).id;
+  db.prepare('INSERT INTO template_intro_file (template_id, position, file_id) VALUES (?, 0, ?)').run(templateId, fileId('v'));
+
+  const live = () => (db.prepare('SELECT path FROM live_file_reference ORDER BY path').all() as Array<{ path: string }>).map((row) => row.path);
+  assert.deepEqual(live(), ['c.jpg', 'i.json', 'v.mp4']);
+  const orphaned = (name: string) => (db.prepare('SELECT orphaned_at FROM file_gc WHERE path = ?').get(name) as { orphaned_at: string | null }).orphaned_at;
+  assert.equal(orphaned('i.json'), null);
+  assert.equal(orphaned('v.mp4'), null);
+
+  db.prepare('DELETE FROM template_intro_file WHERE template_id = ?').run(templateId);
+  assert.notEqual(orphaned('v.mp4'), null);
+  db.prepare("UPDATE template SET deleted_at = ? WHERE id = ?").run(now, templateId);
+  assert.deepEqual(live(), []);
+  assert.notEqual(orphaned('i.json'), null);
+});

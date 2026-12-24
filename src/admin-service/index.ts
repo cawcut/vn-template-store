@@ -6,6 +6,7 @@ import { createOverviewService } from './overview.js';
 import { createSettingsService } from './settings.js';
 import { createTemplateService } from './templates.js';
 import { createUploadService } from './uploads.js';
+import { createWorkflowService } from './workflow-templates.js';
 
 export type { Problem, Result } from './result.js';
 
@@ -16,11 +17,13 @@ export type { Problem, Result } from './result.js';
 // REST routes are thin wrappers around it, and so are other admin entry
 // points (such as MCP), so every entry point shares one set of rules.
 export function createAdminService({ db, storage, config }: StoreContext) {
+  const workflow = createWorkflowService(db, storage, config);
   return {
     apiTokens: createApiTokenService(db, config),
     overview: createOverviewService(db, config),
     settings: createSettingsService(db, config.adminGateway ? config.publicUrl : undefined),
-    templates: createTemplateService(db, config),
+    templates: createTemplateService(db, config, workflow),
+    workflow,
     categories: createCategoryService(db),
     collections: createCollectionService(db, config),
     uploads: createUploadService(db, storage, config),

@@ -2,7 +2,12 @@ import { validateTemplateSize } from './imageUploadLimit'
 import { translate as tr } from '../../../i18n/runtime'
 import { apiFetch } from './request'
 import { adminApi, json } from './client'
-export type UploadKind = 'graphic_vnt' | 'vnt' | 'cover' | 'preview'
+export type UploadKind =
+  | 'graphic_vnt'
+  | 'vnt'
+  | 'cover'
+  | 'preview'
+  | 'workflow_inputs'
 export async function uploadFile(
   kind: UploadKind,
   file: File,
@@ -11,7 +16,10 @@ export async function uploadFile(
   silent = false,
   onComplete?: (result: { file_id: string; file_url?: string }) => void
 ): Promise<string> {
-  if (!validateTemplateSize(file, kind === 'graphic_vnt' ? 'vnt' : kind)) {
+  if (
+    kind !== 'workflow_inputs' &&
+    !validateTemplateSize(file, kind === 'graphic_vnt' ? 'vnt' : kind)
+  ) {
     throw new Error(
       kind === 'cover'
         ? tr('admin.imageUploadLimit.tooLarge')

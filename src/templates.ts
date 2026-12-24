@@ -2,6 +2,7 @@ import { templateOrder, type TemplateSort } from './admin-service/table-sort.js'
 import type Database from 'better-sqlite3';
 
 import { fileUrl, type SiteUrls } from './file-urls.js';
+import { MEDIA_TYPE } from './media.js';
 
 // VN's limits for template fields.
 export const LIMITS = {
@@ -14,16 +15,55 @@ export const LIMITS = {
 
 // creation_type values the store accepts (VN's enum). Video uploads a
 // preview video and optional music, Music only music, VNTs a .vnt (Photo VNT
-// a .flow), and AIKit an AI zip; all of them a cover.
+// a .flow), and AIKit an AI zip; all of them a cover. A Workflow template
+// points at a public workflow on VN's workflow service, which runs it; it
+// is imported from CawCut or created by the admin, never published by the
+// app.
 export const CREATION_TYPE = {
   VIDEO: 1,
   MUSIC: 2,
   VIDEO_VNT: 3,
   PHOTO_VNT: 4,
   AI_KIT: 5,
+  WORKFLOW: 7,
 } as const;
 export const CREATION_TYPES: readonly number[] = Object.values(CREATION_TYPE);
 export const CREATION_TYPES_TEXT = `${CREATION_TYPES.slice(0, -1).join(', ')} or ${CREATION_TYPES.at(-1)}`;
+
+// How many text, image and video inputs (or outputs) a workflow has, as
+// VN's Workflow input and output counts.
+export interface WorkflowCounts {
+  text_count: number;
+  image_count: number;
+  video_count: number;
+}
+
+// What a Workflow template keeps besides its files.
+export interface WorkflowMeta {
+  inputs: WorkflowCounts;
+  outputs: WorkflowCounts;
+  // The cover is left out of intro_files, as VN does when the cover was
+  // taken from one of the intro videos.
+  skip_background: boolean;
+}
+
+export const NO_WORKFLOW_COUNTS: WorkflowCounts = Object.freeze({ text_count: 0, image_count: 0, video_count: 0 });
+
+export function parseWorkflowMeta(value: string | null): WorkflowMeta {
+  const parsed = (value ? JSON.parse(value) : {}) as Partial<WorkflowMeta>;
+  return {
+    inputs: { ...NO_WORKFLOW_COUNTS, ...parsed.inputs },
+    outputs: { ...NO_WORKFLOW_COUNTS, ...parsed.outputs },
+    skip_background: parsed.skip_background === true,
+  };
+}
+
+// An intro image or video of a Workflow template, in order.
+export interface IntroFile {
+  path: string;
+  media_type: number;
+  file_id: string;
+}
 
 // An uploaded music file, by its index in params.music.
 export interface TemplateMusicFile {
@@ -67,6 +107,18 @@ export interface TemplateRow {
   preview_path: string | null;
   optimized_cover_path: string | null;
   optimized_preview_path: string | null;
+  cover_uid: string | null;
+  cover_md5: string | null;
+  cover_size: number | null;
+  // Workflow templates (creation_type 7) only; null otherwise.
+  public_workflow_id: string | null;
+  workflow_meta: string | null;
+  workflow_inputs_path: string | null;
+  workflow_inputs_uid: string | null;
+  workflow_inputs_md5: string | null;
+  workflow_inputs_size: number | null;
+  // JSON array of IntroFile, in order; [] for other templates.
+  intro_files: string;
 }
 
 // extra adds columns after the template's own, joins adds joins.
@@ -77,6 +129,12 @@ function selectTemplates(extra = '', joins = ''): string {
          t.created_at, t.updated_at,
          vnt.path AS vnt_path, ai_zip.path AS ai_zip_path, cover.path AS cover_path, preview.path AS preview_path,
          optimized_cover.path AS optimized_cover_path, optimized_preview.path AS optimized_preview_path,
+         cover.unique_id AS cover_uid, cover.md5 AS cover_md5, cover.size AS cover_size,
+         t.public_workflow_id, t.workflow_meta,
+         workflow_inputs.path AS workflow_inputs_path, workflow_inputs.unique_id AS workflow_inputs_uid,
+         workflow_inputs.md5 AS workflow_inputs_md5, workflow_inputs.size AS workflow_inputs_size,
+         (SELECT json_group_array(json_object('path', f.path, 'media_type', f.media_type, 'file_id', f.unique_id) ORDER BY i.position)
+            FROM template_intro_file i JOIN file f ON f.id = i.file_id WHERE i.template_id = t.id) AS intro_files,
          c.name AS category_name,
          (SELECT slug FROM showcase_slug WHERE kind = 'template' AND resource_key = CAST(t.id AS TEXT)) AS slug${extra}
   FROM template t
@@ -85,6 +143,7 @@ function selectTemplates(extra = '', joins = ''): string {
   LEFT JOIN file ai_zip ON ai_zip.id = t.ai_zip_file_id
   LEFT JOIN file cover ON cover.id = t.cover_file_id
   LEFT JOIN file preview ON preview.id = t.preview_file_id
+  LEFT JOIN file workflow_inputs ON workflow_inputs.id = t.workflow_inputs_file_id
   LEFT JOIN template_media_optimization cover_job ON cover_job.template_id=t.id AND cover_job.kind='cover'
   LEFT JOIN template_media_optimization preview_job ON preview_job.template_id=t.id AND preview_job.kind='preview'
   LEFT JOIN file optimized_cover ON optimized_cover.id=cover_job.output_file_id AND optimized_cover.deleted_at IS NULL
@@ -158,23 +217,34 @@ export interface NewTemplate {
   previewFileId: number | null;
   music: TemplateMusicFile[];
   rawParam: unknown;
+  // VN's template version: 1 by default, 2 for a Workflow template.
+  version?: number;
+  publicWorkflowId?: string | null;
+  workflowInputsFileId?: number | null;
+  workflowMeta?: WorkflowMeta | null;
+  // Intro images and videos of a Workflow template, in order.
+  introFileIds?: number[];
 }
 
 export function insertTemplate(db: Database.Database, template: NewTemplate): number {
   const now = new Date().toISOString();
-  const { music, ...columns } = template;
+  const { music, introFileIds, workflowMeta, ...columns } = template;
   return db.transaction(() => {
     const result = db
       .prepare(
         `INSERT INTO template (uuid, title, description, tags, category_id, creation_type, duration, clips,
            pixel_width, pixel_height, version, vnt_file_id, ai_zip_file_id, cover_file_id, preview_file_id, raw_param,
-           status, created_at, updated_at)
+           public_workflow_id, workflow_inputs_file_id, workflow_meta, status, created_at, updated_at)
          VALUES (@uuid, @title, @description, @tags, @categoryId, @creationType, @duration, @clips,
-           @pixelWidth, @pixelHeight, 1, @vntFileId, @aiZipFileId, @coverFileId, @previewFileId, @rawParam,
-           @status, @now, @now)`,
+           @pixelWidth, @pixelHeight, @version, @vntFileId, @aiZipFileId, @coverFileId, @previewFileId, @rawParam,
+           @publicWorkflowId, @workflowInputsFileId, @workflowMeta, @status, @now, @now)`,
       )
       .run({
         ...columns,
+        version: template.version ?? 1,
+        publicWorkflowId: template.publicWorkflowId ?? null,
+        workflowInputsFileId: template.workflowInputsFileId ?? null,
+        workflowMeta: workflowMeta ? JSON.stringify(workflowMeta) : null,
         status: template.status ?? 'listed',
         tags: JSON.stringify(template.tags),
         rawParam: JSON.stringify(template.rawParam),
@@ -183,8 +253,22 @@ export function insertTemplate(db: Database.Database, template: NewTemplate): nu
     const id = Number(result.lastInsertRowid);
     const addMusic = db.prepare('INSERT INTO template_music (template_id, file_id, position) VALUES (?, ?, ?)');
     for (const entry of music) addMusic.run(id, entry.fileId, entry.position);
+    setIntroFiles(db, id, introFileIds ?? []);
     return id;
   })();
+}
+
+// Replaces a template's intro files with fileIds, in order.
+function setIntroFiles(db: Database.Database, templateId: number, fileIds: number[]): void {
+  db.prepare('DELETE FROM template_intro_file WHERE template_id = ?').run(templateId);
+  const add = db.prepare('INSERT INTO template_intro_file (template_id, position, file_id) VALUES (?, ?, ?)');
+  for (const [position, fileId] of fileIds.entries()) add.run(templateId, position, fileId);
+}
+
+// Whether any template, deleted or not, has this uuid: an imported
+// template keeps the uuid it has on VN.
+export function templateUuidTaken(db: Database.Database, uuid: string): boolean {
+  return db.prepare('SELECT 1 FROM template WHERE uuid = ?').get(uuid) !== undefined;
 }
 
 // Templates the public sees: listed and not deleted.
@@ -273,11 +357,25 @@ export interface TemplateChanges {
   status?: TemplateStatus;
   // null moves the template to uncategorized.
   categoryId?: number | null;
+  publicWorkflowId?: string;
+  workflowInputsFileId?: number | null;
+  workflowMeta?: WorkflowMeta;
+  introFileIds?: number[];
+  // Replaces the stored CreateTemplateParam fields.
+  rawParam?: Record<string, unknown>;
 }
 
 // Applies the given changes to an undeleted template; false when there is
 // no such template.
 export function updateTemplate(db: Database.Database, id: number, changes: TemplateChanges): boolean {
+  return db.transaction(() => {
+    const updated = updateTemplateRow(db, id, changes);
+    if (updated && changes.introFileIds) setIntroFiles(db, id, changes.introFileIds);
+    return updated;
+  })();
+}
+
+function updateTemplateRow(db: Database.Database, id: number, changes: TemplateChanges): boolean {
   const result = db
     .prepare(
       `UPDATE template
@@ -290,6 +388,10 @@ export function updateTemplate(db: Database.Database, id: number, changes: Templ
            clips = CASE WHEN @setClips THEN @clips ELSE clips END,
            cover_file_id = CASE WHEN @setCover THEN @coverFileId ELSE cover_file_id END,
            preview_file_id = CASE WHEN @setPreview THEN @previewFileId ELSE preview_file_id END,
+           public_workflow_id = COALESCE(@publicWorkflowId, public_workflow_id),
+           workflow_inputs_file_id = CASE WHEN @setWorkflowInputs THEN @workflowInputsFileId ELSE workflow_inputs_file_id END,
+           workflow_meta = COALESCE(@workflowMeta, workflow_meta),
+           raw_param = COALESCE(@rawParam, raw_param),
            updated_at = @now
        WHERE id = @id AND deleted_at IS NULL`,
     )
@@ -309,6 +411,11 @@ export function updateTemplate(db: Database.Database, id: number, changes: Templ
       clips: changes.clips ?? null,
       setCategory: changes.categoryId === undefined ? 0 : 1,
       categoryId: changes.categoryId ?? null,
+      publicWorkflowId: changes.publicWorkflowId ?? null,
+      setWorkflowInputs: changes.workflowInputsFileId === undefined ? 0 : 1,
+      workflowInputsFileId: changes.workflowInputsFileId ?? null,
+      workflowMeta: changes.workflowMeta ? JSON.stringify(changes.workflowMeta) : null,
+      rawParam: changes.rawParam ? JSON.stringify(changes.rawParam) : null,
       now: new Date().toISOString(),
     });
   return result.changes > 0;
@@ -469,12 +576,79 @@ export function toApiTemplate(
     language: '',
     page_count: 0,
     thumbnails: [],
-    workflow_param: null,
+    workflow_param: row.creation_type === CREATION_TYPE.WORKFLOW ? workflowParam(row, urls) : null,
     create_time: new Date(createdMs).toISOString(),
     create_time_ms: createdMs,
     created_at_ms: createdMs,
     audit_at_ms: createdMs,
     updated_at_ms: toMs(row.updated_at),
+  };
+}
+
+// Input or output counts as VN sends them: counts of zero are left out.
+function ioBrief(counts: WorkflowCounts): Partial<WorkflowCounts> {
+  return Object.fromEntries(Object.entries(counts).filter(([, count]) => count > 0));
+}
+
+export function introFiles(row: Pick<TemplateRow, 'intro_files'>): IntroFile[] {
+  return JSON.parse(row.intro_files ?? '[]') as IntroFile[];
+}
+
+// VN's workflow_param for a Workflow template: intro_files has the cover,
+// unless skip_background, then the intro images and videos in order;
+// intro_images (kept for older apps) always starts with the cover and has
+// only images.
+export function workflowParam(row: TemplateRow, urls: SiteUrls) {
+  const meta = parseWorkflowMeta(row.workflow_meta);
+  const background = fileUrl(urls, row.cover_path);
+  const intro = introFiles(row);
+  const extras = intro.map((file) => fileUrl(urls, file.path));
+  const images = intro.filter((file) => file.media_type !== MEDIA_TYPE.VIDEO).map((file) => fileUrl(urls, file.path));
+  return {
+    inputs: ioBrief(meta.inputs),
+    outputs: ioBrief(meta.outputs),
+    public_workflow_id: row.public_workflow_id ?? '',
+    intro_images: [background, ...images],
+    intro_files: meta.skip_background ? extras : [background, ...extras],
+  };
+}
+
+// VN's project for a Workflow template, sent with the app's template
+// detail: the inputs definition (media_type 10033) as its one config, and
+// the cover.
+export function workflowProject(row: TemplateRow, urls: SiteUrls) {
+  const createdMs = toMs(row.created_at);
+  const updatedMs = toMs(row.updated_at);
+  const configs = row.workflow_inputs_path
+    ? [
+        {
+          download_url: fileUrl(urls, row.workflow_inputs_path),
+          file_md5: row.workflow_inputs_md5 ?? '',
+          media_type: MEDIA_TYPE.WORKFLOW_INPUTS,
+          unique_id: row.workflow_inputs_uid ?? '',
+        },
+      ]
+    : [];
+  return {
+    configs,
+    cover_img_md5: row.cover_md5 ?? '',
+    cover_img_unique_id: row.cover_uid ?? '',
+    cover_img_url: fileUrl(urls, row.cover_path),
+    // VN sends the title here.
+    description: row.title,
+    footages: [],
+    generate_time: createdMs,
+    materials: [],
+    meta: (JSON.parse(row.raw_param) as { params?: unknown }).params ?? '{}',
+    modifier_time: updatedMs,
+    pages: null,
+    size: (row.workflow_inputs_size ?? 0) + (row.cover_size ?? 0),
+    status: 1,
+    title: row.title,
+    unique_id: row.uuid,
+    upload_time: updatedMs,
+    uploaded_time: createdMs,
+    zone: '',
   };
 }
 

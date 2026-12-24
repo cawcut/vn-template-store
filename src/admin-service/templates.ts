@@ -4,6 +4,7 @@ import { getFileByUniqueId, MEDIA_TYPE, UPLOAD_STATUS } from '../media.js';
 
 import { getCategory, templatesOfOtherType, typeMismatchMessage } from '../categories.js';
 import type { Config } from '../config.js';
+import type { WorkflowService } from './workflow-templates.js';
 import { parseId } from '../ids.js';
 import { parsePaging } from '../paging.js';
 import { availableSlug, slugInUse } from '../showcase-paths.js';
@@ -120,7 +121,7 @@ export interface TemplateListQuery {
 }
 
 // Every undeleted template, listed or not; the admin's view of the store.
-export function createTemplateService(db: Database.Database, config: Config) {
+export function createTemplateService(db: Database.Database, config: Config, workflow: WorkflowService) {
   const view = (id: number) => toAdminTemplate(getTemplateById(db, id)!, config);
   // Why the templates cannot go in the category, or undefined when they can.
   const categoryProblem = (categoryId: number, templateIds: number[]) => {
@@ -161,8 +162,9 @@ export function createTemplateService(db: Database.Database, config: Config) {
     },
 
     // Edits title, slug, description, tags, category, duration and clips, and
-    // lists or unlists the template.
-    update(id: unknown, body: unknown): Result<ReturnType<typeof view>> {
+    // lists or unlists the template; a Workflow template also takes its
+    // workflow fields (see WorkflowService.parseChanges).
+    async update(id: unknown, body: unknown): Promise<Result<ReturnType<typeof view>>> {
       const templateId = toId(id);
       if (templateId === undefined) return NOT_FOUND;
       if (!isObject(body)) return fail(400, 'invalid_request', 'Send a JSON object');
@@ -177,7 +179,8 @@ export function createTemplateService(db: Database.Database, config: Config) {
         if (body[field] === undefined) continue;
         if (body[field] === null) {
           const required = field === 'cover_file_id' &&
-            (current.creation_type === CREATION_TYPE.VIDEO_VNT || current.creation_type === CREATION_TYPE.PHOTO_VNT);
+            (current.creation_type === CREATION_TYPE.VIDEO_VNT || current.creation_type === CREATION_TYPE.PHOTO_VNT ||
+              current.creation_type === CREATION_TYPE.WORKFLOW);
           if (required) return fail(400, 'invalid_template', `${field} is required for this template type`);
           changes[key] = null;
           continue;
@@ -187,6 +190,10 @@ export function createTemplateService(db: Database.Database, config: Config) {
           return fail(400, 'invalid_template', `${field} must be a finished upload of the correct type`);
         changes[key] = file.id;
       }
+
+      const workflowChanges = await workflow.parseChanges(current, body);
+      if ('ok' in workflowChanges) return workflowChanges;
+      Object.assign(changes, workflowChanges);
 
       if (typeof changes.categoryId === 'number') {
         const problem = categoryProblem(changes.categoryId, [templateId]);

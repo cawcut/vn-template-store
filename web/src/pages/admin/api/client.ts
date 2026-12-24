@@ -8,8 +8,14 @@ import {
 } from './cache'
 import type { Locale } from '../../../i18n/locales'
 import { apiFetch } from './request'
+import type { AdminWorkflow } from './workflow'
 export type Me = { email: string; must_change_password: boolean }
-export type Settings = { store_name: string; has_store_key: boolean; site_language: Locale; vn_app_url?: string }
+export type Settings = {
+  store_name: string
+  has_store_key: boolean
+  site_language: Locale
+  vn_app_url?: string
+}
 export type ApiToken = {
   id: number
   name: string
@@ -35,6 +41,7 @@ export type Category = {
   visible: boolean
   created_at: string
   template_count: number
+  creation_type?: number | null
 }
 export type Template = {
   creation_type: number | null
@@ -52,6 +59,7 @@ export type Template = {
   cover_url: string
   preview_url: string
   created_at: string
+  workflow?: AdminWorkflow | null
 }
 
 export async function adminApi<T>(

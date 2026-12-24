@@ -27,6 +27,19 @@ Change the initial password when prompted on your first sign-in. Use your new pa
 
 Use the **Publish** switch in the **Templates** list to hide or republish a template. Use the template row’s **Edit** action to change its details.
 
+## Import a Workflow template from CawCut
+
+Workflow templates (creation type 7) are made in CawCut and run on VN's workflow service. The store only lists them: it keeps the title, description, cover, intro images and videos, input definition, and the public workflow ID the VN app runs. Running a Workflow template, and any credits it costs, stays with VN.
+
+1. In CawCut, share the template and save the share card, or copy its link. The QR code on the card holds a `VN://template?uuid=…` link.
+2. Open **Templates → Import from CawCut**.
+3. Paste the link or the template's uuid and click **Look up**, or drop the share card image: the store reads the QR code in your browser.
+4. Check the preview (cover, price, inputs and outputs, AI models, workflow ID), optionally choose a category and tags, and click **Import**.
+
+The store copies the cover, intro files, and input definition from VN, keeps the template's uuid, and adds the template unpublished. Its edit panel opens so you can review it and turn on **Publish**. Importing the same template twice is refused; QR codes from other template stores (they carry a `host=`) are not CawCut links and are refused too.
+
+You can also add a Workflow template by hand: in **Add Template**, choose **Workflow**, enter the **Workflow ID**, add a cover (and optionally a preview video, shown as an intro file), and optionally upload the inputs definition JSON (media type 10033), from which the input counts are read. MCP clients and the REST API use `import_workflow_template` / `POST /api/admin/templates/import` and `create_workflow_template` / `POST /api/admin/templates/workflow`.
+
 ## Organize and configure the store
 
 - **Categories** control the filters available to storefront visitors. Set a category’s order and visibility from the category list.

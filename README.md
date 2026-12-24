@@ -90,6 +90,10 @@ On **Publish Template**, select **My template store** under **Upload to**, enter
    - **Photo** — Download a `.flow` template from the Flow app and upload it under **Flow File**.
 3. Add a **Cover Image** and confirm the **Title**. When the uploads finish, click **Add** to publish.
 
+#### Import Workflow Templates from CawCut
+
+Open **Templates → Import from CawCut**, then paste the link from a CawCut template's QR code or drop its share card. The store copies the template's details and adds it unpublished, ready to review and publish; the template still runs on VN's workflow service. See the [admin guide](docs/admin.md#import-a-workflow-template-from-cawcut).
+
 ## FAQ
 
 <details>

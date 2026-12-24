@@ -861,7 +861,54 @@
       "photo": "फ़ोटो",
       "filesUploadHelp": "फ़ाइलें चुनने पर वे अपने आप अपलोड होंगी। अपलोड पूरा होने पर <add>जोड़ें</add> पर क्लिक करें।",
       "files": "फ़ाइलें",
-      "couldNotLoadUploadSettings": "अपलोड की सेटिंग लोड नहीं हो सकीं।"
+      "couldNotLoadUploadSettings": "अपलोड की सेटिंग लोड नहीं हो सकीं।",
+      "workflow": "वर्कफ़्लो"
+    },
+    "importWorkflowDialog": {
+      "open": "CawCut से इंपोर्ट करें",
+      "title": "वर्कफ़्लो टेम्पलेट इंपोर्ट करें",
+      "description": "CawCut टेम्पलेट QR कोड का लिंक पेस्ट करें या शेयर इमेज यहाँ छोड़ें। टेम्पलेट VN की वर्कफ़्लो सेवा पर चलता है; स्टोर सिर्फ़ उसे दिखाता है।",
+      "link": "टेम्पलेट लिंक",
+      "lookUp": "खोजें",
+      "qrImage": "एक शेयर इमेज",
+      "qrImageHelp": "CawCut QR कोड वाली PNG, JPEG या WebP",
+      "chooseImage": "इमेज चुनें",
+      "preview": "टेम्पलेट प्रीव्यू",
+      "price": "कीमत",
+      "credits": "प्रति रन {count} क्रेडिट",
+      "free": "मुफ़्त",
+      "inputs": "इनपुट",
+      "outputs": "आउटपुट",
+      "counts": "टेक्स्ट {text} · इमेज {image} · वीडियो {video}",
+      "aiModels": "AI मॉडल",
+      "workflowId": "वर्कफ़्लो ID",
+      "import": "इंपोर्ट करें",
+      "alreadyImported": "यह टेम्पलेट पहले से स्टोर में है।",
+      "importedUnlisted": "इंपोर्ट किए गए टेम्पलेट अप्रकाशित रहते हैं। उन्हें एडिट पैनल से प्रकाशित करें।",
+      "errors": {
+        "invalidLink": "यह CawCut टेम्पलेट लिंक या uuid नहीं है।",
+        "otherStore": "यह QR कोड CawCut का नहीं, किसी दूसरे टेम्पलेट स्टोर का है।",
+        "notWorkflow": "सिर्फ़ वर्कफ़्लो टेम्पलेट इंपोर्ट किए जा सकते हैं।",
+        "notFound": "VN पर इस लिंक का कोई टेम्पलेट नहीं है।",
+        "unavailable": "VN से कनेक्ट नहीं हो सका या टेम्पलेट फ़ाइलें डाउनलोड नहीं हो सकीं। बाद में फिर कोशिश करें।",
+        "notAnImage": "एक इमेज फ़ाइल चुनें।",
+        "noQrCode": "इस इमेज में कोई QR कोड नहीं मिला।"
+      }
+    },
+    "workflowFields": {
+      "workflowIdRequired": "वर्कफ़्लो ID ज़रूरी है",
+      "workflowIdHelp": "वह सार्वजनिक वर्कफ़्लो जिसे ऐप VN की वर्कफ़्लो सेवा पर चलाता है।",
+      "inputsFile": "इनपुट परिभाषा",
+      "inputsFileHelp": "वैकल्पिक JSON फ़ाइल (media type 10033) जो वर्कफ़्लो के इनपुट तय करती है। इनपुट की संख्या इसी से ली जाती है।",
+      "inputsFileInvalid": "inputs ऐरे वाली 1 MB तक की JSON इनपुट फ़ाइल चुनें।",
+      "chooseFile": "फ़ाइल चुनें",
+      "download": "डाउनलोड करें",
+      "none": "कोई नहीं",
+      "introFiles": "परिचय फ़ाइलें",
+      "priceHelp": "VN हर रन के लिए जितने क्रेडिट लेता है। 0 का मतलब मुफ़्त।",
+      "text": "टेक्स्ट",
+      "images": "इमेज",
+      "videos": "वीडियो"
     },
     "useTemplateUploads": {
       "uploadFailedPleaseTryAgain": "अपलोड विफल. कृपया कोशिश करें फिर."

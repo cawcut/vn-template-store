@@ -70,7 +70,7 @@ const templateSummaryFields = {
   creation_type: z
     .int()
     .nullable()
-    .describe("1 Video, 2 Music, 3 Video VNT, 4 Photo VNT, 5 AIKit"),
+    .describe("1 Video, 2 Music, 3 Video VNT, 4 Photo VNT, 5 AIKit, 7 Workflow"),
   cover_url: url,
   preview_url: url,
   apply_num: z.int().min(0),
@@ -97,8 +97,65 @@ export const templateDetail = z
   .strictObject(templateDetailFields)
   .register(apiSchemas, { id: "TemplateDetail" });
 
+// Workflow templates (creation_type 7)
+
+const workflowCounts = z
+  .strictObject({
+    text_count: z.int().min(0).max(100),
+    image_count: z.int().min(0).max(100),
+    video_count: z.int().min(0).max(100),
+  })
+  .register(apiSchemas, { id: "WorkflowCounts" });
+const workflowCountsInput = workflowCounts.partial();
+
+export const usedAiKit = z
+  .strictObject({
+    vendor: z.string().min(1).max(64),
+    app_id: z.string().max(64),
+    model_id: z.string().min(1).max(64),
+    model_name: z.string().max(128),
+    icon: z.string().max(512).describe("Icon URL"),
+  })
+  .register(apiSchemas, { id: "UsedAiKit" });
+const usedAiKitInput = usedAiKit.partial({ app_id: true, model_name: true, icon: true });
+
+const publicWorkflowId = z
+  .string()
+  .min(1)
+  .max(128)
+  .describe("The public workflow the app runs on VN's workflow service");
+
+export const adminWorkflow = z
+  .strictObject({
+    public_workflow_id: z.string(),
+    inputs: workflowCounts,
+    outputs: workflowCounts,
+    skip_background: z
+      .boolean()
+      .describe("Whether the cover is left out of the intro files the app shows"),
+    intro_files: z.array(
+      z.strictObject({
+        file_id: z.string(),
+        url,
+        kind: z.enum(["image", "video"]),
+      }),
+    ),
+    workflow_inputs_file_id: z
+      .string()
+      .nullable()
+      .describe("The inputs definition (media_type 10033), or null"),
+    workflow_inputs_url: url,
+    price: z.number().min(0).describe("Credits VN charges for one run"),
+    payment_type: z.string().describe("credit when the workflow costs credits, free otherwise"),
+    used_ai_kits: z.array(z.looseObject({})),
+  })
+  .register(apiSchemas, { id: "AdminWorkflow" });
+
 export const adminTemplate = z
   .strictObject({
+    workflow: adminWorkflow
+      .nullable()
+      .describe("The Workflow template's own fields; null for other templates"),
     cover_file_url: url.describe("Cover URL without preview fallback"),
     preview_file_url: url.describe("Preview URL without cover fallback"),
     ...templateSummaryFields,
@@ -159,6 +216,22 @@ export const templateChanges = z
       .describe("null moves the template to uncategorized"),
     duration: z.int().min(0).nullable().optional(),
     clips: z.int().min(0).nullable().optional(),
+    public_workflow_id: publicWorkflowId.optional().describe("Workflow templates only"),
+    intro_file_ids: z
+      .array(z.string())
+      .max(9)
+      .optional()
+      .describe("Workflow templates only: finished cover or preview uploads, in order; replaces the intro files"),
+    workflow_inputs_file_id: z
+      .string()
+      .nullable()
+      .optional()
+      .describe("Workflow templates only: a finished workflow_inputs upload, whose inputs set the input counts; null removes it"),
+    inputs: workflowCountsInput.optional().describe("Workflow templates without an inputs file only"),
+    outputs: workflowCountsInput.optional().describe("Workflow templates only"),
+    price: z.number().min(0).optional().describe("Workflow templates only: credits per run; payment_type follows"),
+    used_ai_kits: z.array(usedAiKitInput).max(10).optional().describe("Workflow templates only"),
+    skip_background: z.boolean().optional().describe("Workflow templates only"),
   })
   .register(apiSchemas, { id: "TemplateChanges" });
 
@@ -207,6 +280,74 @@ export const newTemplate = z
   })
   .register(apiSchemas, { id: "NewTemplate" });
 
+export const newWorkflowTemplate = z
+  .strictObject({
+    title: z.string().min(1).max(LIMITS.TITLE),
+    description: z.string().max(LIMITS.DESCRIPTION).optional(),
+    tags: tags.optional(),
+    category_id: id.nullable().optional(),
+    status: templateStatus.optional().describe("Defaults to listed"),
+    public_workflow_id: publicWorkflowId,
+    cover_file_id: z.string().describe("file_id of a finished cover upload"),
+    intro_file_ids: z
+      .array(z.string())
+      .max(9)
+      .optional()
+      .describe("Intro images and videos the app shows after the cover: finished cover or preview uploads, in order"),
+    workflow_inputs_file_id: z
+      .string()
+      .nullable()
+      .optional()
+      .describe("file_id of a finished workflow_inputs upload; its inputs set the input counts"),
+    inputs: workflowCountsInput
+      .optional()
+      .describe("Input counts when there is no workflow inputs file"),
+    outputs: workflowCountsInput.optional(),
+    price: z.number().min(0).optional().describe("Credits VN charges per run; 0 (the default) is free"),
+    used_ai_kits: z.array(usedAiKitInput).max(10).optional(),
+    skip_background: z.boolean().optional(),
+    pixel_width: z.int().min(0).optional(),
+    pixel_height: z.int().min(0).optional(),
+  })
+  .register(apiSchemas, { id: "NewWorkflowTemplate" });
+
+const workflowLink = z
+  .string()
+  .describe("The VN://template link a CawCut template QR code carries, or the template uuid");
+
+export const workflowImportRequest = z
+  .strictObject({ link: workflowLink })
+  .register(apiSchemas, { id: "WorkflowImportRequest" });
+
+export const workflowImport = z
+  .strictObject({
+    link: workflowLink,
+    category_id: id.nullable().optional(),
+    tags: tags.optional().describe("Replaces the tags the template has on VN"),
+  })
+  .register(apiSchemas, { id: "WorkflowImport" });
+
+export const workflowImportPreview = z
+  .strictObject({
+    uuid: z.string(),
+    title: z.string(),
+    description: z.string(),
+    cover_url: z.string().describe("On VN; copied into the store on import"),
+    intro_urls: z.array(z.string()),
+    public_workflow_id: z.string(),
+    inputs: workflowCounts,
+    outputs: workflowCounts,
+    has_inputs_definition: z.boolean(),
+    price: z.number().min(0),
+    payment_type: z.string(),
+    used_ai_kits: z.array(usedAiKit),
+    already_imported: z.boolean(),
+    template_id: id
+      .nullable()
+      .describe("The store's template imported from it, unless deleted"),
+  })
+  .register(apiSchemas, { id: "WorkflowImportPreview" });
+
 // Categories
 
 const categoryCreationType = z
@@ -215,7 +356,7 @@ const categoryCreationType = z
   .max(Math.max(...CREATION_TYPES))
   .nullable()
   .describe(
-    "The creation_type of the category's templates: 1 Video, 2 Music, 3 Video VNT, 4 Photo VNT, 5 AIKit; null takes any type",
+    "The creation_type of the category's templates: 1 Video, 2 Music, 3 Video VNT, 4 Photo VNT, 5 AIKit, 7 Workflow; null takes any type",
   );
 
 export const category = z
@@ -447,7 +588,7 @@ export const bannerChanges = z
 
 // Uploads
 
-export const uploadKind = z.enum(["vnt", "graphic_vnt", "cover", "preview"]);
+export const uploadKind = z.enum(["vnt", "graphic_vnt", "cover", "preview", "workflow_inputs"]);
 export const newUpload = z
   .strictObject({
     kind: uploadKind,
@@ -456,7 +597,7 @@ export const newUpload = z
       .string()
       .optional()
       .describe(
-        "Required for vnt and graphic_vnt: a vnt must end in .vnt, a graphic_vnt in .vnt or .flow",
+        "Required for vnt, graphic_vnt and workflow_inputs: a vnt must end in .vnt, a graphic_vnt in .vnt or .flow, a workflow_inputs in .json",
       ),
   })
   .register(apiSchemas, { id: "NewUpload" });

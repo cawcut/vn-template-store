@@ -8,6 +8,8 @@ import {
   writeFileSync,
 } from 'node:fs';
 import { tmpdir } from 'node:os';
+import { createServer } from 'node:http';
+import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { buildServer } from '../../src/server.js';
 import { openDatabase } from '../../src/db.js';
@@ -20,6 +22,8 @@ import {
   ownerEmail,
   ownerPassword,
   mediaIds,
+  vnPort,
+  workflowFixture,
 } from './environment.js';
 
 const directory = mkdtempSync(path.join(tmpdir(), 'vn-collection-e2e-'));
@@ -56,6 +60,64 @@ try {
 }
 copyFileSync(videoPath!, path.join(filesDir, 'preview.webm'));
 writeFileSync(path.join(filesDir, 'sample.vnt'), 'E2E fixture only');
+// A stand-in for VN's template API and CDN, so Workflow imports never reach
+// the real service.
+const vnBase = `http://127.0.0.1:${vnPort}`;
+const workflowInputs = JSON.stringify({
+  inputs: [
+    { data_type: 'Text', node_title: 'Story', port_id: 'port-1' },
+    { data_type: 'Image', node_title: 'Photo', port_id: 'port-2' },
+  ],
+});
+const vnFiles = new Map<string, Buffer>([
+  ['/assets/cover.png', readFileSync(path.join(filesDir, 'cover.png'))],
+  ['/assets/intro.png', readFileSync(path.join(filesDir, 'banner.png'))],
+  ['/assets/inputs.json', Buffer.from(workflowInputs)],
+]);
+const vnTemplate = {
+  uuid: workflowFixture.uuid,
+  title: workflowFixture.title,
+  description: 'Write a story and get a picture',
+  creation_type: 7,
+  version: 2,
+  price: 5,
+  payment_type: 'credit',
+  pixel_width: 360,
+  pixel_height: 640,
+  background: `${vnBase}/assets/cover.png`,
+  used_ai_kits: [{ vendor: 'ExampleVendor', app_id: 'story', model_id: 'example-model', model_name: 'Example Model', icon: '' }],
+  workflow_param: {
+    inputs: { text_count: 1, image_count: 1 },
+    outputs: { image_count: 1 },
+    public_workflow_id: workflowFixture.workflowId,
+    intro_images: [`${vnBase}/assets/cover.png`, `${vnBase}/assets/intro.png`],
+    intro_files: [`${vnBase}/assets/cover.png`, `${vnBase}/assets/intro.png`],
+  },
+  project: {
+    configs: [{
+      download_url: `${vnBase}/assets/inputs.json`,
+      file_md5: createHash('md5').update(workflowInputs).digest('hex'),
+      media_type: 10033,
+      unique_id: 'config-1',
+    }],
+  },
+};
+const vnServer = createServer((request, response) => {
+  const url = request.url ?? '';
+  const detail = /^\/vnflow\/api\/v1\/public\/template\/unique_id\/([^/]+)$/.exec(url);
+  if (detail) {
+    response.setHeader('content-type', 'application/json');
+    response.end(JSON.stringify(decodeURIComponent(detail[1]) === workflowFixture.uuid
+      ? { code: 1, msg: 'success', data: vnTemplate }
+      : { code: 20004, msg: 'template not found' }));
+    return;
+  }
+  const file = vnFiles.get(url);
+  response.statusCode = file ? 200 : 404;
+  response.end(file);
+});
+await new Promise<void>((resolve) => vnServer.listen(vnPort, '127.0.0.1', resolve));
+
 const db = openDatabase(directory);
 for (const [uniqueId, name, mediaType] of [
   [mediaIds.cover, 'cover.png', MEDIA_TYPE.COVER_IMG],
@@ -119,6 +181,7 @@ const app = await buildServer({
     AUTH_SECRET: process.env.E2E_AUTH_SECRET,
     AUTH_RATE_LIMIT: 'off',
     MAX_UPLOAD_MB: process.env.E2E_LOCAL_UPLOAD === '1' ? '100' : '2',
+    VN_IMPORT_API_URL: `${vnBase}/vnflow/api/v1`,
   },
   logger: false,
 });
@@ -136,6 +199,7 @@ app.post('/__e2e/reset-templates', async (request, reply) => {
       const extras = database.prepare(`SELECT id FROM template WHERE id NOT IN (${ids.map(() => '?').join(',')})`).all(...ids) as {id:number}[];
       for (const row of extras) {
         database.prepare('DELETE FROM collection_template WHERE template_id=?').run(row.id);
+        database.prepare('DELETE FROM template_intro_file WHERE template_id=?').run(row.id);
         database.prepare('DELETE FROM template WHERE id=?').run(row.id);
         changed = true;
       }
@@ -157,6 +221,7 @@ async function close() {
   if (closing) return;
   closing = true;
   await app.close();
+  vnServer.close();
   rmSync(directory, { recursive: true, force: true });
 }
 process.on('SIGTERM', () => {

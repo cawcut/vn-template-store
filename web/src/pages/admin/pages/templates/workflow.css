@@ -1,0 +1,71 @@
+.workflow-import-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.workflow-import-preview {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.workflow-import-summary {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 12px;
+  align-items: start;
+}
+
+.workflow-import-summary h3 {
+  margin: 0 0 4px;
+}
+
+.workflow-import-summary p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.workflow-import-cover {
+  width: 96px;
+  aspect-ratio: 3 / 4;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.workflow-import-facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 6px 16px;
+  margin: 0;
+}
+
+.workflow-import-facts dt {
+  opacity: 0.7;
+}
+
+.workflow-import-facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.workflow-count-fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-8, 8px);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.workflow-count-fields legend {
+  margin-bottom: var(--space-4, 4px);
+  padding: 0;
+}
+
+.workflow-inputs-file {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-8, 8px);
+}

@@ -22,6 +22,13 @@ import { CategorySelect } from './CategorySelect'
 import { AdminModal } from '../../components/AdminModal'
 import { adminApi, json } from '../../api/client'
 import { TemplateFilePicker } from './TemplateFilePicker'
+import { createWorkflowTemplate } from '../../api/workflow'
+import {
+  EMPTY_WORKFLOW_DRAFT,
+  WorkflowCreateFields,
+  countsPayload,
+  type WorkflowDraft,
+} from './WorkflowFields'
 import {
   isPhotoVntFileName,
   type TemplateFileKind,
@@ -52,7 +59,11 @@ export function UploadTemplateDialog({
   const uploads = useTemplateUploads()
   const { files, progress, errors } = uploads
   const [creationType, setCreationType] = useState('3')
-  const required: TemplateFileKind[] = ['vnt', 'cover']
+  const isWorkflow = creationType === '7'
+  const required: TemplateFileKind[] = isWorkflow ? ['cover'] : ['vnt', 'cover']
+  const [workflow, setWorkflow] = useState<WorkflowDraft>(EMPTY_WORKFLOW_DRAFT)
+  const [inputsFileId, setInputsFileId] = useState<string | null>(null)
+  const [inputsPending, setInputsPending] = useState(false)
   const [metadata, setMetadata] = useState<TemplateMetadata>({
     duration: '',
     clips: '',
@@ -76,7 +87,8 @@ export function UploadTemplateDialog({
     !!title.trim() &&
     !pending &&
     !readingDuration &&
-    !!maxBytes
+    !!maxBytes &&
+    (!isWorkflow || (!!workflow.publicWorkflowId.trim() && !inputsPending))
   const vntUploadKind = (type: string) => (type === '4' ? 'graphic_vnt' : 'vnt')
   function changeFile(kind: TemplateFileKind, file: File | null) {
     if (locked.current) return
@@ -108,6 +120,10 @@ export function UploadTemplateDialog({
     setType(type)
     const vnt = files.vnt
     if (!vnt) return
+    if (type === '7') {
+      uploads.setFile('vnt', null)
+      return
+    }
     if ((type === '4') !== isPhotoVntFileName(vnt.name))
       uploads.setFile('vnt', null)
     else uploads.setFile('vnt', vnt, vntUploadKind(type))
@@ -120,20 +136,22 @@ export function UploadTemplateDialog({
     locked.current = true
     setBusy(true)
     try {
-      await adminApi(
-        '/templates',
-        json('POST', {
-          title: title.trim(),
-          status: published ? 'listed' : 'unlisted',
-          description,
-          tags,
-          ...metadataPayload(metadata),
-          category_id: categoryId === 'none' ? null : Number(categoryId),
-          vnt_file_id: ids.vnt,
-          ...(ids.cover && { cover_file_id: ids.cover }),
-          ...(ids.preview && { preview_file_id: ids.preview }),
-        })
-      )
+      if (isWorkflow) await createWorkflow(ids)
+      else
+        await adminApi(
+          '/templates',
+          json('POST', {
+            title: title.trim(),
+            status: published ? 'listed' : 'unlisted',
+            description,
+            tags,
+            ...metadataPayload(metadata),
+            category_id: categoryId === 'none' ? null : Number(categoryId),
+            vnt_file_id: ids.vnt,
+            ...(ids.cover && { cover_file_id: ids.cover }),
+            ...(ids.preview && { preview_file_id: ids.preview }),
+          })
+        )
     } catch {
       setBusy(false)
       locked.current = false
@@ -148,8 +166,29 @@ export function UploadTemplateDialog({
       onClose()
     }
   }
+  async function createWorkflow(
+    ids: Partial<Record<TemplateFileKind, string>>
+  ) {
+    await createWorkflowTemplate({
+      title: title.trim(),
+      status: published ? 'listed' : 'unlisted',
+      description,
+      tags,
+      category_id: categoryId === 'none' ? null : Number(categoryId),
+      public_workflow_id: workflow.publicWorkflowId.trim(),
+      cover_file_id: ids.cover!,
+      ...(ids.preview && { intro_file_ids: [ids.preview] }),
+      ...(inputsFileId
+        ? { workflow_inputs_file_id: inputsFileId }
+        : { inputs: countsPayload(workflow.inputs) }),
+      outputs: countsPayload(workflow.outputs),
+      price: Number(workflow.price || 0),
+    })
+  }
   const dirty = Boolean(
-    metadata.duration ||
+    workflow.publicWorkflowId.trim() ||
+      inputsFileId ||
+      metadata.duration ||
       metadata.clips ||
       title.trim() ||
       description ||
@@ -236,10 +275,20 @@ export function UploadTemplateDialog({
             options={[
               { id: '3', label: tr('admin.uploadTemplateDialog.video') },
               { id: '4', label: tr('admin.uploadTemplateDialog.photo') },
+              { id: '7', label: tr('admin.uploadTemplateDialog.workflow') },
             ]}
             onSelectionChange={changeType}
           />
         </div>
+        {isWorkflow && (
+          <WorkflowCreateFields
+            value={workflow}
+            onChange={setWorkflow}
+            onInputsFile={setInputsFileId}
+            onPendingChange={setInputsPending}
+            isDisabled={busy}
+          />
+        )}
         <div className="category-property-group template-category-property">
           <CategorySelect
             value={categoryId}
@@ -247,18 +296,20 @@ export function UploadTemplateDialog({
             isDisabled={busy}
           />
         </div>
-        <TemplateMetadataFields
-          hideDuration={creationType === '4'}
-          value={metadata}
-          isDisabled={busy}
-          onChange={(patch) => {
-            for (const field of ['duration', 'clips'] as const) {
-              if (patch[field] !== undefined)
-                metadataPriority.current[field] = 3
-            }
-            setMetadata((previous) => ({ ...previous, ...patch }))
-          }}
-        />
+        {!isWorkflow && (
+          <TemplateMetadataFields
+            hideDuration={creationType === '4'}
+            value={metadata}
+            isDisabled={busy}
+            onChange={(patch) => {
+              for (const field of ['duration', 'clips'] as const) {
+                if (patch[field] !== undefined)
+                  metadataPriority.current[field] = 3
+              }
+              setMetadata((previous) => ({ ...previous, ...patch }))
+            }}
+          />
+        )}
         {metadataPriority.current.duration < 2 &&
           (durationStatus || readingDuration) && (
             <p className="category-property-hint" role="status">
@@ -321,7 +372,13 @@ export function UploadTemplateDialog({
           errors={errors}
           onPendingChange={setPending}
           required={required}
-          kinds={creationType === '4' ? ['vnt', 'cover'] : undefined}
+          kinds={
+            creationType === '4'
+              ? ['vnt', 'cover']
+              : isWorkflow
+                ? ['cover', 'preview']
+                : undefined
+          }
         />
       </section>
     </AdminModal>

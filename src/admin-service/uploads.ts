@@ -23,6 +23,7 @@ import { toAdminTemplate } from '../showcase.js';
 import { LengthRequiredError, UploadTooLargeError, type FileStorage } from '../storage.js';
 import { CREATION_TYPE, LIMITS, getTemplateById, insertTemplate, tagsError } from '../templates.js';
 import { fail, isObject, ok, type Result } from './result.js';
+import { WORKFLOW_INPUTS_MAX_BYTES } from './workflow-templates.js';
 
 // Uploads arrive in parts this size, like the VN app's.
 export const PART_SIZE = 5 * 1024 * 1024;
@@ -40,13 +41,17 @@ const KINDS: Record<string, number> = {
   graphic_vnt: MEDIA_TYPE.GRAPHIC_VNT,
   cover: MEDIA_TYPE.COVER_IMG,
   preview: MEDIA_TYPE.VIDEO,
+  // A Workflow template's inputs definition, as VN's workflow service
+  // writes it.
+  workflow_inputs: MEDIA_TYPE.WORKFLOW_INPUTS,
 };
 
-// The file names each VNT kind accepts: a graphic VNT is a .flow file on VN
-// and a .vnt file from older builds.
-const VNT_FILE_NAMES: Record<number, { pattern: RegExp; text: string }> = {
+// The file names a kind accepts: a graphic VNT is a .flow file on VN and a
+// .vnt file from older builds; a workflow inputs definition is JSON.
+const FILE_NAMES: Record<number, { pattern: RegExp; text: string }> = {
   [MEDIA_TYPE.VNT]: { pattern: /\.vnt$/i, text: 'a .vnt file' },
   [MEDIA_TYPE.GRAPHIC_VNT]: { pattern: /\.(vnt|flow)$/i, text: 'a .vnt or .flow file' },
+  [MEDIA_TYPE.WORKFLOW_INPUTS]: { pattern: /\.json$/i, text: 'a .json file' },
 };
 
 // The creation_type each VNT media_type publishes as.
@@ -80,15 +85,18 @@ export function createUploadService(db: Database.Database, storage: FileStorage,
     const { kind, file_size: fileSize, file_name: fileName } = (body ?? {}) as Record<string, unknown>;
     const mediaType = typeof kind === 'string' ? KINDS[kind] : undefined;
     if (mediaType === undefined) return fail(400, 'invalid_upload', `kind must be one of ${Object.keys(KINDS).join(', ')}`);
-    // Catches the wrong file picked for a VNT before it is uploaded.
-    const vntName = VNT_FILE_NAMES[mediaType];
-    if (vntName && !(typeof fileName === 'string' && vntName.pattern.test(fileName))) {
-      return fail(400, 'invalid_upload', `A ${kind} upload must be ${vntName.text}`);
+    // Catches the wrong file picked before it is uploaded.
+    const expectedName = FILE_NAMES[mediaType];
+    if (expectedName && !(typeof fileName === 'string' && expectedName.pattern.test(fileName))) {
+      return fail(400, 'invalid_upload', `A ${kind} upload must be ${expectedName.text}`);
     }
     if (typeof fileSize !== 'number' || !Number.isInteger(fileSize) || fileSize <= 0) {
       return fail(400, 'invalid_upload', 'file_size must be a positive integer');
     }
     if (fileSize > config.maxUploadBytes) return fail(413, 'file_too_large', `Files are limited to ${config.maxUploadBytes} bytes`);
+    if (mediaType === MEDIA_TYPE.WORKFLOW_INPUTS && fileSize > WORKFLOW_INPUTS_MAX_BYTES) {
+      return fail(413, 'file_too_large', `A workflow_inputs file is limited to ${WORKFLOW_INPUTS_MAX_BYTES} bytes`);
+    }
     const uploadId = newId();
     const partSize = source === MCP_UPLOAD ? fileSize : PART_SIZE;
     const name = fileNameFor(uploadId, mediaType);

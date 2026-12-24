@@ -16,6 +16,7 @@
     "emojibase": "^17.0.0",
     "emojibase-data": "^17.0.0",
     "idb-keyval": "^6.3.0",
+    "jsqr": "^1.4.0",
     "lucide-react": "^1.89.0",
     "qrcode.react": "^4.2.0",
     "react": "^19.3.1",

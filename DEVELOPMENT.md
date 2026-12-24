@@ -187,6 +187,7 @@ such as the machine's LAN IP when `PUBLIC_URL` is a domain, is refused.
 | `STORE_PORT` | `3000` | Port on this machine that the store listens on |
 | `STORE_BIND` | `0.0.0.0` | Set to `127.0.0.1` to make `STORE_PORT` reachable from this machine only (use this with the HTTPS setups below) |
 | `MAX_UPLOAD_MB` | `500` | Largest file the store accepts, in MB |
+| `VN_IMPORT_API_URL` | `https://api2.vlognow.me/vnflow/api/v1` | VN's template API, which Workflow template imports read from |
 | `API_RATE_LIMIT` | `300` | Requests per minute one address may make with admin API tokens (Settings → API Access), counted separately for the REST API and MCP. The admin page in the browser is not limited |
 | `API_DOCS_UI` | `false` | Set to `true` to serve an interactive API reference at `/api-docs`. The OpenAPI document at `/openapi.json` is always served |
 | `DOMAIN` | (empty) | Your domain name, without `https://`. Only used by the built-in HTTPS setup |

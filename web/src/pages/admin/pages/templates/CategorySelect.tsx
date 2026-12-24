@@ -8,10 +8,13 @@ export function CategorySelect({
   value,
   onChange,
   isDisabled = false,
+  creationType,
 }: {
   value: string
   onChange: (value: string) => void
   isDisabled?: boolean
+  /** Lists only the categories that take this creation_type. */
+  creationType?: number
 }) {
   const tr = useT()
 
@@ -42,11 +45,18 @@ export function CategorySelect({
         placeholder={tr('admin.categorySelect.selectACategory')}
         options={[
           { id: 'none', label: tr('admin.categorySelect.noCategory') },
-          ...categories.map((category) => ({
-            id: String(category.id),
-            label: category.name,
-            icon: <CategoryIcon icon={category.icon} />,
-          })),
+          ...categories
+            .filter(
+              (category) =>
+                creationType === undefined ||
+                category.creation_type == null ||
+                category.creation_type === creationType
+            )
+            .map((category) => ({
+              id: String(category.id),
+              label: category.name,
+              icon: <CategoryIcon icon={category.icon} />,
+            })),
         ]}
       />
     </div>

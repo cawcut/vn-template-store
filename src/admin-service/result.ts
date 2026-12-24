@@ -3,7 +3,7 @@ import { parseId } from '../ids.js';
 // Why an admin operation was refused: a stable error code and message, as
 // the admin REST API sends them, and the HTTP status REST uses for it.
 export interface Problem {
-  status: 400 | 404 | 409 | 413;
+  status: 400 | 404 | 409 | 413 | 502;
   error: string;
   message: string;
 }

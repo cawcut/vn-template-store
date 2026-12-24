@@ -6,7 +6,8 @@ import type { UploadRef } from './storage.js';
 // FRVPostType; not the same enum as creation_type): the preview video, the
 // cover image, a template's own background music, the VNT package of a
 // video template or of a graphic template, and an AIKit template's AI zip
-// (10032 is VN's AI 2.0 zip).
+// (10032 is VN's AI 2.0 zip), and the inputs definition of a Workflow
+// template (10033, a JSON file).
 export const MEDIA_TYPE = {
   COVER_IMG: 1,
   PHOTO: 2,
@@ -17,6 +18,7 @@ export const MEDIA_TYPE = {
   GRAPHIC_VNT: 14,
   AI_ZIP: 10031,
   AI_ZIP_V2: 10032,
+  WORKFLOW_INPUTS: 10033,
 } as const;
 
 // What a template's vnt_url may point at.
@@ -61,6 +63,7 @@ const EXTENSIONS: Record<number, string> = {
   [MEDIA_TYPE.GRAPHIC_VNT]: '.flow',
   [MEDIA_TYPE.AI_ZIP]: '.zip',
   [MEDIA_TYPE.AI_ZIP_V2]: '.zip',
+  [MEDIA_TYPE.WORKFLOW_INPUTS]: '.json',
 };
 
 export function fileNameFor(uniqueId: string, mediaType: number): string {
@@ -155,7 +158,10 @@ export function uploadExpired(file: FileRow, expireSeconds: number, now = Date.n
 const CONTENT_TYPES: Record<string, string> = {
   '.jpg': 'image/jpeg',
   '.webp': 'image/webp',
+  '.png': 'image/png',
   '.mp4': 'video/mp4',
+  '.mov': 'video/quicktime',
+  '.json': 'application/json',
   '.m4a': 'audio/mp4',
   '.zip': 'application/zip',
 };

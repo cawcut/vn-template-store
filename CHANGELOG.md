@@ -9,6 +9,18 @@ minor version (0.2 → 0.3) may change the database: back up before moving to
 it, because going back needs that backup. A patch version (0.2.0 → 0.2.1)
 normally avoids database changes. Check the upgrade notes for exceptions.
 
+## [0.7.22]
+
+### Changed
+
+- Template cards and detail previews no longer display template usage counts.
+- Clarified that collection cover images appear on collection cards on the store homepage and collections page, with updated guidance in all supported languages.
+
+### Upgrade notes
+
+- This release adds no database migration or automatic CloudFormation stack update.
+- AWS stores can upgrade through **Admin → Settings → Software Updates**. Docker deployments can follow the [Docker upgrade and rollback guide](docs/deploy-docker.md#upgrade-the-store).
+
 ## [0.7.21]
 
 ### Fixed

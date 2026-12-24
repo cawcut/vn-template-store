@@ -96,6 +96,6 @@ If deletion returns `DELETE_FAILED`, check **Events** for the resource that bloc
 
 [stacks]: https://us-west-2.console.aws.amazon.com/cloudformation/home?region=us-west-2#/stacks
 [delete-guide]: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cfn-console-delete-stack.html
-[deploy]: https://us-west-2.console.aws.amazon.com/cloudformation/home?region=us-west-2#/stacks/create/review?templateURL=https%3A%2F%2Fvn-template-store-deploy.s3.us-west-2.amazonaws.com%2Freleases%2Fmanaged%2F72f640aad5f95966bc259fbc77757c3a808ccfc99fd26e7ffd6e6262fd1ecf68%2Ftemplate.yaml&stackName=vn-template-store-trial
-[template]: https://vn-template-store-deploy.s3.us-west-2.amazonaws.com/releases/managed/72f640aad5f95966bc259fbc77757c3a808ccfc99fd26e7ffd6e6262fd1ecf68/template.yaml
+[deploy]: https://us-west-2.console.aws.amazon.com/cloudformation/home?region=us-west-2#/stacks/create/review?templateURL=https%3A%2F%2Fvn-template-store-deploy.s3.us-west-2.amazonaws.com%2Freleases%2Fmanaged%2F185b1189a101f898a5822bfd47124d594ed606c6b979c092da3e3370fd67ebf5%2Ftemplate.yaml&stackName=vn-template-store-trial
+[template]: https://vn-template-store-deploy.s3.us-west-2.amazonaws.com/releases/managed/185b1189a101f898a5822bfd47124d594ed606c6b979c092da3e3370fd67ebf5/template.yaml
 [release-manifest]: https://vn-template-store-deploy.s3.us-west-2.amazonaws.com/releases/release.json

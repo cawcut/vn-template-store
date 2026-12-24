@@ -297,7 +297,14 @@
       "share": "Share",
       "linkCopied": "Link copied",
       "copyLinkFailed": "Could not copy the link. Please try again.",
-      "copied": "Copied"
+      "copied": "Copied",
+      "shareTemplate": "Share Template",
+      "closeSharing": "Close sharing",
+      "shareOn": "Share on {platform}",
+      "email": "Email",
+      "templateLink": "Template Link",
+      "copyLink": "Copy",
+      "emailHint": "If no email app opens, copy the template link to share it manually."
     },
     "templateDetailPage": {
       "vNTemplateStore": "VN Template Store",
@@ -372,6 +379,22 @@
       "heading": "How to Use VN Templates And QR Codes",
       "seoDescription": "Learn how to open VN templates on your phone, scan QR codes from a computer, replace photos and videos, and export your edit. Find answers to common questions.",
       "intro": "Found a look you love? Open it in VN, add your own moments, and turn the edit into your story. Use your phone to get started, or browse on a computer and scan the QR code."
+    },
+    "poster": {
+      "create": "Create a Poster",
+      "entryDescription": "A keepsake to save or share",
+      "title": "Template Poster",
+      "description": "Save your template poster and scan it in VN to use the template.",
+      "scanToExplore": "Scan to explore this template",
+      "backToSharing": "Back to Sharing",
+      "imageAlt": "{title} template poster with a VN import QR code",
+      "failed": "Could not create the poster. Please try again.",
+      "creating": "Creating poster",
+      "download": "Download Poster",
+      "downloadRequested": "Download requested. If an image preview opens, save the image from there.",
+      "saveHint": "Save the image, then share it in your favorite app.",
+      "saveStep": "Save the image to Photos",
+      "scanStep": "Open VN and scan the QR code"
     }
   },
   "admin": {
@@ -577,6 +600,23 @@
       "expandNavigation": "Expand navigation",
       "adminNavigation": "Admin navigation",
       "closeNavigation": "Close navigation"
+    },
+    "passwordForm": {
+      "changePassword": "Change Password",
+      "current": "Current Password",
+      "next": "New Password",
+      "confirm": "Confirm New Password",
+      "rules": "At least 8 characters, including uppercase and lowercase letters, numbers, and symbols.",
+      "lengthError": "Use at least 8 characters.",
+      "maxLengthError": "Use no more than 128 characters.",
+      "uppercaseError": "Include at least one uppercase letter.",
+      "lowercaseError": "Include at least one lowercase letter.",
+      "numberError": "Include at least one number.",
+      "symbolError": "Include at least one symbol.",
+      "samePassword": "Choose a password different from your current password.",
+      "mismatch": "Passwords do not match.",
+      "incorrect": "Current password is incorrect.",
+      "success": "Password changed successfully."
     },
     "accountPage": {
       "theNewPasswordsDoNotMatch": "The new passwords do not match",

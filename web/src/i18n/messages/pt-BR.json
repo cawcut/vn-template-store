@@ -297,7 +297,14 @@
       "share": "Compartilhar",
       "linkCopied": "Link copiado",
       "copyLinkFailed": "Não foi possível copiar o link. Tente novamente.",
-      "copied": "Copiado"
+      "copied": "Copiado",
+      "shareTemplate": "Compartilhar modelo",
+      "closeSharing": "Fechar compartilhamento",
+      "shareOn": "Compartilhar no {platform}",
+      "email": "E-mail",
+      "templateLink": "Link do modelo",
+      "copyLink": "Copiar",
+      "emailHint": "Se nenhum aplicativo de e-mail abrir, copie o link do modelo para compartilhar manualmente."
     },
     "templateDetailPage": {
       "vNTemplateStore": "Loja de modelos VN",
@@ -372,6 +379,22 @@
       "heading": "Como usar modelos e códigos QR no VN",
       "seoDescription": "Saiba como abrir modelos no VN pelo celular, escanear códigos QR no computador, substituir fotos e vídeos e exportar. Confira as dúvidas frequentes.",
       "intro": "Gostou de um estilo? Abra no VN, adicione seus momentos e transforme a edição na sua história. Comece pelo celular ou explore no computador e escaneie o QR."
+    },
+    "poster": {
+      "create": "Criar um Pôster",
+      "entryDescription": "Uma imagem para salvar ou compartilhar",
+      "title": "Pôster do Modelo",
+      "description": "Salve o pôster e escaneie no VN para usar o modelo.",
+      "scanToExplore": "Escaneie para ver o modelo",
+      "backToSharing": "Voltar ao Compartilhamento",
+      "imageAlt": "Pôster de {title} com um código QR de importação do VN",
+      "failed": "Não foi possível criar o pôster. Tente novamente.",
+      "creating": "Criando pôster",
+      "download": "Baixar Pôster",
+      "downloadRequested": "Download solicitado. Se uma prévia abrir, salve a imagem a partir dela.",
+      "saveHint": "Salve a imagem e compartilhe no seu aplicativo favorito.",
+      "saveStep": "Salve a imagem em Fotos",
+      "scanStep": "Abra o VN e escaneie o código QR"
     }
   },
   "admin": {

@@ -297,7 +297,14 @@
       "share": "Partager",
       "linkCopied": "Lien copié",
       "copyLinkFailed": "Impossible de copier le lien. Réessayez.",
-      "copied": "Copié"
+      "copied": "Copié",
+      "shareTemplate": "Partager le modèle",
+      "closeSharing": "Fermer le partage",
+      "shareOn": "Partager sur {platform}",
+      "email": "E-mail",
+      "templateLink": "Lien du modèle",
+      "copyLink": "Copier",
+      "emailHint": "Si aucune application de messagerie ne s’ouvre, copiez le lien du modèle pour le partager manuellement."
     },
     "templateDetailPage": {
       "vNTemplateStore": "Boutique de modèles VN",
@@ -372,6 +379,22 @@
       "heading": "Comment utiliser les modèles VN et les codes QR",
       "seoDescription": "Apprenez à ouvrir des modèles VN sur téléphone, scanner un QR sur ordinateur, remplacer les médias et exporter. Retrouvez les réponses aux questions fréquentes.",
       "intro": "Un style vous plaît ? Ouvrez-le dans VN, ajoutez vos moments et racontez votre histoire. Commencez sur téléphone ou explorez sur ordinateur puis scannez le QR."
+    },
+    "poster": {
+      "create": "Créer une Affiche",
+      "entryDescription": "Une image à enregistrer ou à partager",
+      "title": "Affiche du Modèle",
+      "description": "Enregistrez l’affiche et scannez-la dans VN pour utiliser le modèle.",
+      "scanToExplore": "Scannez pour découvrir le modèle",
+      "backToSharing": "Retour au Partage",
+      "imageAlt": "Affiche de {title} avec un code QR d’importation VN",
+      "failed": "Impossible de créer l’affiche. Réessayez.",
+      "creating": "Création de l’affiche",
+      "download": "Télécharger l’Affiche",
+      "downloadRequested": "Téléchargement demandé. Si un aperçu s’ouvre, enregistrez l’image depuis cet aperçu.",
+      "saveHint": "Enregistrez l’image, puis partagez-la dans votre application préférée.",
+      "saveStep": "Enregistrez l’image dans Photos",
+      "scanStep": "Ouvrez VN et scannez le code QR"
     }
   },
   "admin": {

@@ -1,6 +1,6 @@
 import { translate as tr, useT } from '../../i18n/runtime'
 import { ErrorToast } from '../Toast/ErrorToast'
-import { useState, type ReactNode } from 'react'
+import { useRef, useState, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { AdminModal } from '../../pages/admin/components/AdminModal'
 import { Button } from '../Button'
@@ -35,6 +35,7 @@ export function Confirm(options: ConfirmOptions): Promise<boolean> {
       const tr = useT()
 
       const [pending, setPending] = useState(false)
+      const submitting = useRef(false)
       const [error, setError] = useState('')
       return (
         <div data-app-theme="admin">
@@ -44,7 +45,8 @@ export function Confirm(options: ConfirmOptions): Promise<boolean> {
             onClose={() => finish(false)}
             onSubmit={async (event) => {
               event.preventDefault()
-              if (pending || settled) return
+              if (submitting.current || settled) return
+              submitting.current = true
               setPending(true)
               setError('')
               try {
@@ -56,6 +58,7 @@ export function Confirm(options: ConfirmOptions): Promise<boolean> {
                     ? cause.message
                     : tr('common.feedback.pleaseTryAgain')
                 )
+                submitting.current = false
                 setPending(false)
               }
             }}

@@ -1,0 +1,12 @@
+.vn-store-key-created {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+.vn-store-key-created > p {
+  margin: 0;
+}
+
+.admin-modal.vn-store-key-created-modal {
+  width: min(100%, 480px);
+}

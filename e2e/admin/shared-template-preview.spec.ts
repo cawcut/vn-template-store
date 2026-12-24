@@ -23,6 +23,7 @@ test("shared preview uses the authenticated loader for unlisted Admin templates"
     ).toBeVisible();
     await expect(dialog.locator(".showcase-meta")).toBeVisible();
     await expect(dialog.locator(".showcase-app-actions")).toHaveCount(0);
+    await expect(dialog.locator(".showcase-share")).toHaveCount(0);
     await expect.poll(() => privateRequests.length).toBeGreaterThan(0);
     expect(publicRequests).toEqual([]);
     await dialog
@@ -43,4 +44,47 @@ test("shared preview uses the authenticated loader for unlisted Admin templates"
       ).ok(),
     ).toBeTruthy();
   }
+});
+
+test("Admin sharing uses the public Showcase address in both copy and platform actions", async ({
+  adminPage: page,
+}) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "clipboard", {
+      value: {
+        writeText: async (text: string) => {
+          (window as any).adminSharedUrl = text;
+        },
+      },
+    });
+  });
+  await page.route("**/api/admin/templates/33", async (route) => {
+    const response = await route.fetch();
+    const detail = await response.json();
+    await route.fulfill({
+      response,
+      json: { ...detail, showcase_url: "https://store.example.test/jp" },
+    });
+  });
+  await page.goto("/admin/templates/33");
+  await page.locator(".showcase-share").click();
+  const share = page.getByRole("dialog", {
+    name: "Share Template",
+    exact: true,
+  });
+  await expect(share.getByLabel("Template Link")).toHaveValue(
+    "https://store.example.test/jp/template/33",
+  );
+  await share.locator(".template-share-copy").click();
+  expect(await page.evaluate(() => (window as any).adminSharedUrl)).toBe(
+    "https://store.example.test/jp/template/33",
+  );
+  const url = new URL(
+    (await share
+      .getByRole("link", { name: "Share on WhatsApp" })
+      .getAttribute("href"))!,
+  );
+  expect(url.searchParams.get("linkurl")).toBe(
+    "https://store.example.test/jp/template/33",
+  );
 });

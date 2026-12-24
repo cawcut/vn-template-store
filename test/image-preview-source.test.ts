@@ -67,3 +67,12 @@ test("private-address normalization stays limited to local development store fil
   assert.equal(previewSource(src, "http://localhost:8888", false), src);
   assert.equal(previewSource(src, "https://store.example.com", true), src);
 });
+
+test("LAN production pages resolve loopback store images and videos at the current origin", () => {
+  for (const asset of ['cover.jpg', 'preview.mp4']) {
+    assert.equal(previewSource(`http://localhost:3000/files/${asset}?v=2`, 'http://192.168.1.20:3000/template/test/1', false), `http://192.168.1.20:3000/files/${asset}?v=2`);
+    assert.equal(previewSource(`http://127.0.0.1:3000/files/${asset}`, 'http://192.168.1.20:8888/', true), `http://192.168.1.20:8888/files/${asset}`);
+  }
+  assert.equal(previewSource('https://cdn.example.com/files/cover.jpg', 'http://192.168.1.20:3000/', false), 'https://cdn.example.com/files/cover.jpg');
+  assert.equal(previewSource('http://localhost:4000/files/cover.jpg', 'http://192.168.1.20:3000/', false), 'http://localhost:4000/files/cover.jpg');
+});

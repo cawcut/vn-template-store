@@ -1,3 +1,4 @@
+import { useHydrated } from '../../../../hooks/useHydrated'
 import { useLocation } from 'react-router-dom'
 import { mediaFor } from '../../../../utils/templateMedia'
 import { useVideoFrameReady } from '../../../../hooks/useVideoFrameReady'
@@ -47,7 +48,8 @@ export const TemplateCard = memo(function TemplateCard({
   const location = useLocation()
   const applyNum = useTemplateUses(template.id, template.apply_num)
 
-  const { cover, video } = mediaFor(template)
+  const hydrated = useHydrated()
+  const { cover, video } = mediaFor(template, hydrated)
   const videoRef = useRef<HTMLVideoElement>(null)
   const active = activeVideo === template.id
   const previewPlaying = useVideoFrameReady(

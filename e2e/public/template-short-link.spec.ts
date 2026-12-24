@@ -16,9 +16,12 @@ for (const prefix of ["", "/zh-CN"]) {
       new RegExp(`^${prefix}/template/[^/]+/33$`),
     );
     const canonical = response.headers().location;
-    const legacy = await request.get(`${apiURL}${prefix}/detail/old-title/33`, {
-      maxRedirects: 0,
-    });
+    const legacy = await request.get(
+      `${apiURL}${canonical.replace("/template/", "/detail/")}`,
+      {
+        maxRedirects: 0,
+      },
+    );
     expect(legacy.status()).toBe(301);
     expect(legacy.headers().location).toBe(canonical);
     const html = await request.get(apiURL + canonical);
@@ -48,7 +51,8 @@ for (const prefix of ["", "/zh-CN"]) {
       .context()
       .grantPermissions(["clipboard-read", "clipboard-write"]);
     await page.locator(".showcase-share").click();
-    await expect(page.locator(".showcase-share")).toHaveAttribute(
+    await page.locator(".template-share-copy").click();
+    await expect(page.locator(".template-share-copy")).toHaveAttribute(
       "data-copied",
       "true",
     );

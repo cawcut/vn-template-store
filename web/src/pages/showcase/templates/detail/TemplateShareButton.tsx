@@ -1,16 +1,18 @@
-import { copyText } from '../../../../utils/copyText'
 import { useEffect, useRef, useState } from 'react'
-import { Share2, Check } from 'lucide-react'
-import { Button } from 'react-aria-components'
+import { Share2 } from 'lucide-react'
+import {
+  Button,
+  DialogTrigger,
+  Modal,
+  ModalOverlay,
+  Popover,
+} from 'react-aria-components'
 import { Icon } from '../../../../components/Icon'
 import { useT } from '../../../../i18n/runtime'
-import {
-  explicitLocaleFromPath,
-  marketPrefix,
-  stripMarketPrefix,
-} from '../../../../i18n/locales'
-import { templateShortPath } from '../../../../../../src/showcase-routes'
 import type { TemplateDetail } from '../../../../api/showcase'
+import { templateShareUrl } from '../../../../utils/templateShare'
+import { TemplatePosterContent } from './TemplatePosterContent'
+import { TemplateShareContent } from './TemplateShareContent'
 import './TemplateShareButton.css'
 
 export function TemplateShareButton({
@@ -21,75 +23,78 @@ export function TemplateShareButton({
   admin?: boolean
 }) {
   const tr = useT()
-  const [state, setState] = useState<'idle' | 'copied' | 'error'>('idle')
-  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
-  const attempt = useRef(0)
-  useEffect(
-    () => () => {
-      attempt.current++
-      clearTimeout(timer.current)
-    },
-    []
-  )
-  async function copy() {
-    const current = ++attempt.current
-    clearTimeout(timer.current)
-    try {
-      const pathname = window.location.pathname
-      const locale = explicitLocaleFromPath(stripMarketPrefix(pathname))
-      const path =
-        marketPrefix(pathname) +
-        (locale ? `/${locale}` : '') +
-        templateShortPath(detail.id)
-      const url =
-        admin && detail.showcase_url
-          ? new URL(
-              detail.showcase_url.replace(/\/$/, '') +
-                templateShortPath(detail.id)
-            ).href
-          : new URL(path, window.location.origin).href
-      await copyText(url)
-      if (current !== attempt.current) return
-      setState('copied')
-      timer.current = setTimeout(() => setState('idle'), 2000)
-    } catch {
-      if (current === attempt.current) setState('error')
+  const trigger = useRef<HTMLButtonElement>(null)
+  const restoreFocus = useRef(0)
+  const [open, setOpen] = useState(false)
+  const [mobile, setMobile] = useState(false)
+  const [url, setUrl] = useState('')
+  const [poster, setPoster] = useState(false)
+  useEffect(() => {
+    const media = window.matchMedia('(max-width: 600px)')
+    const update = () => setMobile(media.matches)
+    update()
+    media.addEventListener('change', update)
+    return () => {
+      media.removeEventListener('change', update)
+      window.cancelAnimationFrame(restoreFocus.current)
     }
+  }, [])
+  function changeOpen(next: boolean) {
+    window.cancelAnimationFrame(restoreFocus.current)
+    if (next) setUrl(templateShareUrl(detail, window.location, admin))
+    if (!next) {
+      setPoster(false)
+      // Switching between the anchored menu and centered poster replaces a
+      // focus scope. Always restore to the persistent preview Share trigger.
+      restoreFocus.current = window.requestAnimationFrame(() =>
+        trigger.current?.focus({ preventScroll: true })
+      )
+    }
+    setOpen(next)
   }
   return (
-    <>
-      <Button
-        className="showcase-share"
-        onPress={() => void copy()}
-        data-copied={state === 'copied' || undefined}
-      >
-        <Icon
-          icon={state === 'copied' ? Check : Share2}
-          size="var(--space-16)"
-          color={
-            state === 'copied'
-              ? 'var(--desktop-color-green-06)'
-              : 'currentColor'
-          }
-        />
-        {tr(
-          state === 'copied'
-            ? 'showcase.preview.copied'
-            : 'showcase.preview.share'
-        )}
+    <DialogTrigger isOpen={open} onOpenChange={changeOpen}>
+      <Button ref={trigger} className="showcase-share">
+        <Icon icon={Share2} size="var(--space-16)" color="currentColor" />
+        {tr('showcase.preview.share')}
       </Button>
-      <span
-        className={
-          state === 'error' ? 'showcase-share-error' : 'showcase-sr-only'
-        }
-        role="status"
-      >
-        {state === 'copied'
-          ? tr('showcase.preview.linkCopied')
-          : state === 'error'
-            ? tr('showcase.preview.copyLinkFailed')
-            : ''}
-      </span>
-    </>
+      {mobile || poster ? (
+        <ModalOverlay
+          className={`template-share-overlay${poster ? ' template-poster-overlay' : ''}`}
+          isDismissable
+          data-app-theme="showcase"
+        >
+          <Modal
+            className={`template-share-sheet${poster ? ' template-poster-sheet' : ''}`}
+          >
+            {poster ? (
+              <TemplatePosterContent
+                detail={detail}
+                onBack={() => setPoster(false)}
+              />
+            ) : (
+              <TemplateShareContent
+                detail={detail}
+                url={url}
+                onCreatePoster={() => setPoster(true)}
+              />
+            )}
+          </Modal>
+        </ModalOverlay>
+      ) : (
+        <Popover
+          className="template-share-popover"
+          placement="bottom end"
+          offset={12}
+          data-app-theme="showcase"
+        >
+          <TemplateShareContent
+            detail={detail}
+            url={url}
+            onCreatePoster={() => setPoster(true)}
+          />
+        </Popover>
+      )}
+    </DialogTrigger>
   )
 }

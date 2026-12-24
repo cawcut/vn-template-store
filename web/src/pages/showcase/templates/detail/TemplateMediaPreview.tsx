@@ -1,3 +1,4 @@
+import { useHydrated } from '../../../../hooks/useHydrated'
 import { mediaFor } from '../../../../utils/templateMedia'
 import { useEffect, useRef, useState } from 'react'
 import { useT } from '../../../../i18n/runtime'
@@ -25,6 +26,7 @@ export function TemplateMediaPreview({
   problem?: TemplateDetailProblem
 }) {
   const tr = useT()
+  const hydrated = useHydrated()
   const videoRef = useRef<HTMLVideoElement>(null)
   const [videoFailure, setVideoFailure] = useState<'error' | 'timeout'>()
   const videoError = Boolean(videoFailure)
@@ -33,9 +35,10 @@ export function TemplateMediaPreview({
   const [retryRealVideo, setRetryRealVideo] = useState(false)
   const videoDebug = retryRealVideo ? 'off' : previewDebug
   const [mediaReady, setMediaReady] = useState(false)
-  const media = summary ? mediaFor(summary) : { cover: '', video: '' }
+  const media = summary ? mediaFor(summary, hydrated) : { cover: '', video: '' }
   const cover =
-    media.cover || (seed?.id === Number(templateId) ? mediaFor(seed).cover : '')
+    media.cover ||
+    (seed?.id === Number(templateId) ? mediaFor(seed, hydrated).cover : '')
   const video = media.video
   const [autoplayBlockedSource, setAutoplayBlockedSource] = useState<string>()
   const videoFrameReady = useVideoFrameReady(

@@ -15,9 +15,11 @@ const entries = new Map<string, Entry>()
 const maxEntries = 48
 const maxBytes = 64 * 1024 * 1024
 
-export function imageSource(src: string) {
+export function imageSource(src: string, resolveLocal = true) {
   if (typeof window === 'undefined') return src
-  const source = previewSource(src, window.location.href, import.meta.env.DEV)
+  const source = resolveLocal
+    ? previewSource(src, window.location.href, import.meta.env.DEV)
+    : src
   try {
     return new URL(source, window.location.href).href
   } catch {

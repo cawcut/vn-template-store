@@ -40,3 +40,244 @@
 .showcase-dialog:has(.showcase-close) .showcase-detail-title {
   padding-inline-end: calc(var(--space-32) + var(--space-4));
 }
+
+.template-share-popover,
+.template-share-sheet {
+  width: var(--sizing-template-share-width);
+  max-width: calc(100vw - var(--space-32));
+  background: var(--color-surface);
+  color: var(--font-color-primary);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-template-share-panel);
+  box-shadow: var(--shadow-template-share);
+  overflow: auto;
+}
+.template-share-popover {
+  max-height: var(--available-height);
+  z-index: var(--z-template-share);
+}
+.template-share-dialog {
+  padding: var(--space-20);
+  outline: none;
+}
+.template-share-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-12);
+}
+.template-share-heading h2 {
+  margin: 0;
+  font-size: var(--desktop-font-size-xlarge-1);
+  line-height: var(--space-24);
+  font-weight: 600;
+}
+.template-share-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-32);
+  height: var(--space-32);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--font-color-secondary);
+  cursor: pointer;
+}
+.template-share-close[data-hovered],
+.template-share-close[data-pressed] {
+  background: var(--color-hover-overlay);
+}
+.template-share-summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  margin-block: var(--space-24);
+}
+.template-share-summary .app-image {
+  flex: none;
+  border-radius: var(--radius-small);
+  overflow: hidden;
+}
+.template-share-summary > div {
+  min-width: 0;
+}
+.template-share-summary strong {
+  display: block;
+  font-size: var(--desktop-font-size-medium);
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.template-share-summary p {
+  margin: var(--space-4) 0 0;
+  font-size: var(--font-size-body);
+  color: var(--font-color-secondary);
+}
+.template-share-networks {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin-block-end: var(--space-24);
+}
+.template-share-network {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: var(--space-4) 0;
+  border-radius: var(--radius-small);
+  text-decoration: none;
+  color: var(--font-color-primary);
+  font-size: var(--font-size-caption);
+}
+.template-share-network[data-hovered],
+.template-share-network[data-pressed] {
+  background: var(--color-hover-overlay);
+}
+.template-share-network-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-40);
+  height: var(--space-40);
+  flex: none;
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  color: var(--color-btn-primary-text);
+  background: var(--color-share-email);
+  font-size: var(--desktop-font-size-xlarge-2);
+  font-weight: 600;
+}
+.template-share-network-icon img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.template-share-network-icon[data-service='whatsapp'] {
+  background: var(--color-share-whatsapp);
+}
+.template-share-network-icon[data-service='telegram'] {
+  background: var(--color-share-telegram);
+}
+.template-share-network-icon[data-service='facebook'] {
+  background: var(--color-share-facebook);
+}
+.template-share-network-icon[data-service='x'] {
+  background: var(--color-share-x);
+}
+.template-share-network-icon[data-service='pinterest'] {
+  background: var(--color-share-pinterest);
+}
+.template-share-label {
+  display: block;
+  margin-bottom: var(--space-8);
+  font-size: var(--font-size-body);
+  color: var(--font-color-secondary);
+}
+.template-share-copy-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--space-8);
+  padding: var(--space-4);
+}
+.template-share-copy-row input {
+  width: 100%;
+  min-width: 0;
+  padding: var(--space-4) var(--space-8);
+  border: 0;
+  border-radius: var(--radius-small);
+  background: transparent;
+  font: inherit;
+  font-size: var(--font-size-body);
+  color: var(--font-color-secondary);
+}
+.template-share-copy {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  flex: none;
+  min-height: var(--space-32);
+  padding: var(--space-4) var(--space-8);
+  border: 0;
+  border-radius: var(--radius-small);
+  background: var(--color-hover-overlay);
+  color: var(--font-color-primary);
+  font: inherit;
+  font-size: var(--font-size-body);
+  cursor: pointer;
+}
+.template-share-copy[data-hovered],
+.template-share-copy[data-pressed] {
+  background: var(--color-divider);
+}
+.template-share-dialog :is(button, a, input):focus-visible,
+.template-share-dialog [data-focus-visible] {
+  outline: var(--outline-showcase-focus);
+  outline-offset: var(--space-2);
+}
+.template-share-handle {
+  display: none;
+}
+.template-share-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-template-share);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: var(--color-overlay-bg);
+}
+@media (max-width: 600px) {
+  .template-share-sheet {
+    width: 100%;
+    max-width: 100%;
+    max-height: 90dvh;
+    border-radius: var(--radius-template-share-sheet)
+      var(--radius-template-share-sheet) 0 0;
+    border: 0;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .template-share-dialog {
+    padding: var(--space-20) var(--space-24) var(--space-24);
+  }
+  .template-share-handle {
+    display: block;
+    width: var(--space-32);
+    height: var(--space-4);
+    border-radius: var(--radius-pill);
+    background: var(--color-divider);
+    margin: 0 auto var(--space-16);
+  }
+  .template-share-networks {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-12);
+  }
+  .template-share-network {
+    font-size: var(--font-size-body);
+  }
+  .template-share-network-icon {
+    width: var(--space-48);
+    height: var(--space-48);
+  }
+  .template-share-copy {
+    min-height: var(--space-40);
+  }
+  .template-share-close {
+    width: var(--space-40);
+    height: var(--space-40);
+  }
+}
+
+/* The mobile close action sits over the media, outside the information header. */
+@media (max-width: 960px) {
+  .showcase-dialog:has(.showcase-close) .showcase-detail-title {
+    padding-inline-end: 0;
+  }
+}

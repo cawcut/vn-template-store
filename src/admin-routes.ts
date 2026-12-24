@@ -1,6 +1,5 @@
 import { registerBulkRoutes } from './admin-bulk.js';
 import { getPresentation, parsePresentationUpdate } from './showcase-presentation.js';
-import { getMediaOptimization, mediaOptimizationSettings, setMediaOptimization } from './media-optimization-settings.js';
 import { tagRoutes } from './tags.js';
 import fastifyRateLimit from '@fastify/rate-limit';
 import type { FastifyPluginAsync, FastifyRequest } from 'fastify';
@@ -251,12 +250,6 @@ const adminRoutes: FastifyPluginAsync<AdminContext> = async (app, { db, auth, co
   app.get('/settings', async () => service.settings.get());
 
   app.put('/settings', async (request, reply) => sendResult(reply, service.settings.update(request.body)));
-  app.get('/media-optimization', async () => getMediaOptimization(db));
-  app.put('/media-optimization', async (request, reply) => {
-    const parsed = mediaOptimizationSettings.safeParse(request.body);
-    if (!parsed.success) return reply.code(400).send({ error: 'invalid_media_optimization', message: 'Invalid media optimization settings' });
-    return setMediaOptimization(db, parsed.data);
-  });
 
   app.post('/store-key', SESSION_ONLY, async () => service.settings.rotateStoreKey());
 

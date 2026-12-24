@@ -8,7 +8,7 @@ import {
   useBlocker,
   useParams,
 } from 'react-router-dom'
-import { Store, Download, Smartphone, Code, Image } from 'lucide-react'
+import { Store, Download, Smartphone, Code } from 'lucide-react'
 import { Confirm } from '../../../../components/Confirm'
 import { SettingsDirtyContext, SettingsPageContent } from './SettingsFormState'
 import {
@@ -20,13 +20,10 @@ import { GeneralSettings } from './GeneralSettings'
 import { VnAppSettings } from './VnAppSettings'
 import { ApiAccessSection } from './ApiAccessSection'
 import { SoftwareUpdatesSection } from './SoftwareUpdatesSection'
-import { MediaOptimizationSettings } from './MediaOptimizationSettings'
 import './settings-shell.css'
 const icons = {
   store: Store,
   download: Download,
-  media: Image,
-
   app: Smartphone,
   code: Code,
 }
@@ -119,7 +116,6 @@ export function SettingsPage() {
         <div className="settings-content" key={current.id}>
           <SettingsPageContent title={current.label}>
             {current.id === 'general' && <GeneralSettings />}
-            {current.id === 'media-optimization' && <MediaOptimizationSettings />}
             {current.id === 'software-updates' && <SoftwareUpdatesSection />}
 
             {current.id === 'vn-app' && <VnAppSettings />}

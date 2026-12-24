@@ -17,6 +17,9 @@ The AWS identity you use needs permission to create and delete the stack's EC2, 
 | `DomainName` | Optional lowercase DNS hostname such as `templates.example.com`. Enter the hostname only. Leave it blank to use the stack's public IP. |
 | `SiteLanguage` | Choose the storefront language for unprefixed URLs such as `/`. On a new store, `preserve` (the default) starts in English. The admin console is always in English. |
 | `GtmContainerId` | Optional container ID for the public storefront. See [Google Tag Manager](#google-tag-manager) for the default and how to turn it off. |
+| `MediaCoverMaxEdge` | Maximum long edge of list covers in pixels. Choose 480, 720 (default), or 960. |
+| `MediaPreviewMaxEdge` | Maximum long edge of optimized preview videos in pixels. Choose 720, 960 (default), or 1280. |
+| `MediaPreviewQuality` | Choose `balanced` (default, up to 30 fps), `high` (up to 60 fps), or `original` (skip preview encoding). |
 | `FileStorage` | The default `s3` stores uploads in a private S3 bucket and delivers them through CloudFront. Choose `ebs` to keep uploads on the instance disk. S3 requires an image version with S3 storage support. |
 | `ImageTag` | Container image version. Keep the version selected by the deployment link. |
 | `AmazonLinuxAmi` | Amazon Linux image. Keep the default for this deployment. |
@@ -41,6 +44,12 @@ Choose the storage mode when you create the stack. Keep the existing mode when u
 When creating a stack, leave `GtmContainerId` blank to load the VN Template Store container (`GTM-P7H454DM`), enter your own `GTM-…` ID, or enter `disabled` to turn tracking off.
 
 For an existing deployment, set `GTM_CONTAINER_ID` in `/opt/vn-template-store/store.env` before upgrading to a version that supports Google Tag Manager. The upgrade reads that file when it creates the new container. An empty or unset value, or `disabled`, turns tracking off. This setting does not require a stack update.
+
+## Media optimization
+
+Choose the media parameters when creating a stack. Existing stores can upgrade the app with the usual **Upgrade on AWS** flow and use the defaults. To customize them, create a change set using the [current CloudFormation template][template]. Keep the existing storage, image tag, and domain values, then review the change set before executing it. Once the template is installed, future adjustments only require updating these stack parameters.
+
+The running store checks the AWS settings about once a minute. New and replaced media uses the updated values. Previously uploaded media and already queued jobs keep their existing settings.
 
 ## Upgrade the store
 

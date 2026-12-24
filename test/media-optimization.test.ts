@@ -6,29 +6,46 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import Database from 'better-sqlite3';
+import { GetParameterCommand, SSMClient } from '@aws-sdk/client-ssm';
 import { openDatabase } from '../src/db.js';
 import { getFileByUniqueId, insertFile, MEDIA_TYPE, UPLOAD_STATUS } from '../src/media.js';
 import { optimizeNextMedia } from '../src/media-optimizer.js';
-import { getMediaOptimization, setMediaOptimization } from '../src/media-optimization-settings.js';
+import { defaultMediaOptimization, setMediaOptimization, startMediaOptimizationConfiguration } from '../src/media-optimization-settings.js';
 import { migrations } from '../src/migrations/index.js';
 import { runMigrations } from '../src/migrations/run.js';
 import { toTemplateDetail, toTemplateSummary } from '../src/showcase.js';
 import { LocalStorage } from '../src/storage.js';
 import { getTemplateById } from '../src/templates.js';
-import { md5, PUBLIC_URL, signInReady, startServer } from './helpers/server.js';
+import { md5, PUBLIC_URL } from './helpers/server.js';
 
-test('Admin reads and persists valid media options', async (t) => {
-  const app = await startServer(t);
-  const url = '/api/admin/media-optimization';
-  assert.equal((await app.inject(url)).statusCode, 401);
-  const headers = { cookie: await signInReady(app), origin: PUBLIC_URL };
-  assert.deepEqual((await app.inject({ url, headers })).json(), {
-    cover_max_edge: 720, preview_max_edge: 960, preview_quality: 'balanced',
+test('AWS media settings are loaded for this stack and older deployments use defaults', async (t) => {
+  const awsOptions = { cover_max_edge: 480, preview_max_edge: 720, preview_quality: 'high' };
+  const read = t.mock.method(SSMClient.prototype, 'send', async (command: GetParameterCommand) => {
+    assert.equal(command.input.Name, '/vn-template-store/1ab-23/media-optimization');
+    return { Parameter: { Value: JSON.stringify(awsOptions) } };
   });
-  const payload = { cover_max_edge: 480, preview_max_edge: 720, preview_quality: 'high' };
-  assert.deepEqual((await app.inject({ method: 'PUT', url, headers, payload })).json(), payload);
-  assert.equal((await app.inject({ method: 'PUT', url, headers, payload: { ...payload, cover_max_edge: 481 } })).statusCode, 400);
-  assert.deepEqual((await app.inject({ url, headers })).json(), payload);
+  const url = 'https://console.aws.amazon.com/systems-manager/automation/execute/VNTemplateStoreUpgrade-1ab-23?region=ap-northeast-2';
+  const db = new Database(':memory:');
+  t.after(() => db.close());
+  runMigrations(db);
+  const saved = db.prepare('SELECT cover_max_edge, preview_max_edge, preview_quality FROM media_optimization_setting');
+  const unexpected = (error: unknown) => { throw error; };
+
+  const stop = await startMediaOptimizationConfiguration(db, url, unexpected);
+  assert.deepEqual(saved.get(), awsOptions);
+  await stop();
+
+  read.mock.mockImplementationOnce(async () => {
+    throw Object.assign(new Error('No stack parameter'), { name: 'ParameterNotFound' });
+  });
+  const stopLegacy = await startMediaOptimizationConfiguration(db, url, unexpected);
+  assert.deepEqual(saved.get(), defaultMediaOptimization);
+  await stopLegacy();
+
+  const stopDocker = await startMediaOptimizationConfiguration(db, undefined, unexpected);
+  assert.deepEqual(saved.get(), defaultMediaOptimization);
+  assert.equal(read.mock.callCount(), 2);
+  await stopDocker();
 });
 
 test('an upgraded database keeps existing templates and queues only replacements', (t) => {
@@ -105,7 +122,7 @@ test('newly published media gets smaller storefront derivatives while preserving
   assert.equal(statSync(path.join(storage.filesDir, cover.path)).size, cover.size);
   assert.equal(statSync(path.join(storage.filesDir, preview.path)).size, preview.size);
 
-  setMediaOptimization(db, { ...getMediaOptimization(db), preview_quality: 'original' });
+  setMediaOptimization(db, { ...defaultMediaOptimization, preview_quality: 'original' });
   assert.equal(getTemplateById(db, id)?.optimized_preview_path, row.optimized_preview_path);
   const next = Number(db.prepare(`INSERT INTO template(uuid,title,cover_file_id,preview_file_id,raw_param,
     created_at,updated_at) VALUES ('original-fixture','A fixture',?,?,'{}','now','now')`)

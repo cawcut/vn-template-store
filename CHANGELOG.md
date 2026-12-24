@@ -9,6 +9,16 @@ minor version (0.2 → 0.3) may change the database: back up before moving to
 it, because going back needs that backup. A patch version (0.2.0 → 0.2.1)
 normally avoids database changes. Check the upgrade notes for exceptions.
 
+## [0.7.19]
+
+### Changed
+
+- AWS deployments configure storefront cover size, preview size, and preview quality through CloudFormation. The Admin settings page no longer includes these controls.
+
+### Upgrade notes
+
+- Existing stacks can upgrade the app as usual and use the defaults of 720 px covers, 960 px previews, and Balanced quality. Apply the new CloudFormation template separately if you want to customize those values. Docker deployments also use the defaults. Values previously set in Admin on 0.7.18 for future uploads are replaced by deployment settings or defaults.
+
 ## [0.7.18]
 
 ### Added

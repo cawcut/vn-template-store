@@ -59,7 +59,7 @@ Open **Settings → Software Updates** and choose **Release Notes** when an upda
 
 ## Optimize storefront media
 
-Open **Settings → Media Optimization** to set the maximum long edge for list covers (720 px by default) and preview videos (960 px by default). Choose **Balanced** for previews up to 30 fps, **Quality First** for up to 60 fps, or **Keep Original** to skip preview encoding. The store keeps the source proportions and avoids enlarging smaller media.
+The store optimizes list covers up to 720 px and preview videos up to 960 px by default. It keeps the source proportions and avoids enlarging smaller media. AWS deployments can set different values in [CloudFormation](deploy-aws.md#media-optimization).
 
 Settings affect new and replaced template media. The storefront uses the original while optimization runs and keeps it when no smaller result is available. The store retains original uploads and the template packages used by the VN app.
 

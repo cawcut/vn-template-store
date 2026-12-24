@@ -10,12 +10,6 @@ export const settingsSections = () =>
     },
     {
       group: tr('admin.settings.store'),
-      id: 'media-optimization',
-      label: tr('admin.settings.mediaOptimization'),
-      icon: 'media',
-    },
-    {
-      group: tr('admin.settings.store'),
       id: 'software-updates',
       label: tr('admin.settings.softwareUpdates'),
       icon: 'download',

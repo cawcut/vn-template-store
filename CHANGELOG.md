@@ -9,6 +9,24 @@ minor version (0.2 → 0.3) may change the database: back up before moving to
 it, because going back needs that backup. A patch version (0.2.0 → 0.2.1)
 normally avoids database changes. Check the upgrade notes for exceptions.
 
+## [0.7.21]
+
+### Fixed
+
+- Software Updates preserves an in-progress AWS upgrade when navigating between settings pages and shows the completed result without offering the same upgrade again.
+- Aligned publishing and visibility switches across Admin side panels.
+
+### Changed
+
+- Clarified image upload guidance for templates, collections, categories, and store branding. Image cropping controls are temporarily hidden across upload fields.
+- Updated interface translations for sharing, poster images, and Admin controls.
+- Clarified platform-specific upgrade instructions and bearer token setup in the [Admin guide](docs/admin.md).
+
+### Upgrade notes
+
+- This release adds no database migration or automatic CloudFormation stack update.
+- AWS stores can upgrade through **Admin → Settings → Software Updates**. Docker deployments can follow the [Docker upgrade and rollback guide](docs/deploy-docker.md#upgrade-the-store).
+
 ## [0.7.20]
 
 ### Added

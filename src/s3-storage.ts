@@ -279,6 +279,13 @@ export class S3Storage implements FileStorage {
     await this.deleteObject(name);
   }
 
+  async openRead(name: string, signal?: AbortSignal): Promise<Readable> {
+    assertStorageName(name);
+    const { Body } = await this.client.send(new GetObjectCommand({ Bucket: this.bucket, Key: name }), { abortSignal: signal });
+    if (!Body) throw new Error('Stored media has no body');
+    return Body as Readable;
+  }
+
   private async deleteObject(key: string): Promise<void> {
     try {
       await this.client.send(new DeleteObjectCommand({ Bucket: this.bucket, Key: key }));

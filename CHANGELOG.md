@@ -9,6 +9,18 @@ minor version (0.2 → 0.3) may change the database: back up before moving to
 it, because going back needs that backup. A patch version (0.2.0 → 0.2.1)
 normally avoids database changes. Check the upgrade notes for exceptions.
 
+## [0.7.18]
+
+### Added
+
+- Admin can configure storefront cover size, preview size, and preview quality under **Settings → Media Optimization**.
+- A background job generates smaller WebP list covers and H.264 previews for new or replaced template media. The storefront continues to serve the original when optimization does not yield a smaller file.
+
+### Upgrade notes
+
+- The store applies an additive database migration at startup. Previously published media and template packages are retained, and optimization does not enqueue a backfill.
+- FFmpeg is included in the Docker image. The existing AWS upgrade flow can install this release without a CloudFormation change.
+
 ## [0.7.17]
 
 ### Added

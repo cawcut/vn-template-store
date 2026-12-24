@@ -255,7 +255,7 @@ export function* snapshotPages(
   const total = countListedTemplates(db, {});
   for (let offset = 0; offset < total; offset += 100) {
     for (const row of listListedTemplates(db, {}, offset, 100)) {
-      const detail = { ...toTemplateDetail(row, config), ...summary(row) };
+      const detail = { ...summary(row), ...toTemplateDetail(row, config) };
       yield make(
         detail.path,
         row.title,

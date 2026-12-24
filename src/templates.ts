@@ -65,6 +65,8 @@ export interface TemplateRow {
   ai_zip_path: string | null;
   cover_path: string | null;
   preview_path: string | null;
+  optimized_cover_path: string | null;
+  optimized_preview_path: string | null;
 }
 
 // extra adds columns after the template's own, joins adds joins.
@@ -74,6 +76,7 @@ function selectTemplates(extra = '', joins = ''): string {
          t.duration, t.clips, t.pixel_width, t.pixel_height, t.version, t.raw_param, t.status,
          t.created_at, t.updated_at,
          vnt.path AS vnt_path, ai_zip.path AS ai_zip_path, cover.path AS cover_path, preview.path AS preview_path,
+         optimized_cover.path AS optimized_cover_path, optimized_preview.path AS optimized_preview_path,
          c.name AS category_name,
          (SELECT slug FROM showcase_slug WHERE kind = 'template' AND resource_key = CAST(t.id AS TEXT)) AS slug${extra}
   FROM template t
@@ -81,7 +84,11 @@ function selectTemplates(extra = '', joins = ''): string {
   LEFT JOIN file vnt ON vnt.id = t.vnt_file_id
   LEFT JOIN file ai_zip ON ai_zip.id = t.ai_zip_file_id
   LEFT JOIN file cover ON cover.id = t.cover_file_id
-  LEFT JOIN file preview ON preview.id = t.preview_file_id${joins}`;
+  LEFT JOIN file preview ON preview.id = t.preview_file_id
+  LEFT JOIN template_media_optimization cover_job ON cover_job.template_id=t.id AND cover_job.kind='cover'
+  LEFT JOIN template_media_optimization preview_job ON preview_job.template_id=t.id AND preview_job.kind='preview'
+  LEFT JOIN file optimized_cover ON optimized_cover.id=cover_job.output_file_id AND optimized_cover.deleted_at IS NULL
+  LEFT JOIN file optimized_preview ON optimized_preview.id=preview_job.output_file_id AND optimized_preview.deleted_at IS NULL${joins}`;
 }
 
 const SELECT = selectTemplates();

@@ -57,4 +57,10 @@ To disconnect integrations that use a token, choose **Revoke** next to it under 
 
 Open **Settings → Software Updates** and choose **Release Notes** when an update is available. On AWS, choose **Upgrade** and follow the status after the store restarts. Older stacks may open the AWS Console. If an update appears without an upgrade button, check the [AWS upgrade guide](deploy-aws.md#upgrade-the-store).
 
+## Optimize storefront media
+
+Open **Settings → Media Optimization** to set the maximum long edge for list covers (720 px by default) and preview videos (960 px by default). Choose **Balanced** for previews up to 30 fps, **Quality First** for up to 60 fps, or **Keep Original** to skip preview encoding. The store keeps the source proportions and avoids enlarging smaller media.
+
+Settings affect new and replaced template media. The storefront uses the original while optimization runs and keeps it when no smaller result is available. The store retains original uploads and the template packages used by the VN app.
+
 For Docker, follow the [Docker upgrade and rollback guide](deploy-docker.md#upgrade-the-store).

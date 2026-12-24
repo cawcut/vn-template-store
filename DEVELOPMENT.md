@@ -378,6 +378,8 @@ cd web && npm run dev  # website on http://localhost:8888, API proxied to :3000
 
 Checks: `npm run typecheck`, `npm test`, and `cd web && npm run build`.
 
+To exercise media optimization outside Docker, use FFmpeg with the `libwebp` and `libx264` encoders. The production Docker image includes both.
+
 Translation catalogs can be checked without sending text to an external
 service:
 

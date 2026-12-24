@@ -1,4 +1,5 @@
 import { presentationSchema } from '../showcase-presentation.js';
+import { mediaOptimizationSettings } from '../media-optimization-settings.js';
 import { z } from 'zod';
 
 import { CREATION_TYPES_TEXT } from '../templates.js';
@@ -129,6 +130,8 @@ export const API_ROUTES: ApiRoute[] = [
   { method: 'POST', path: '/api/admin/showcase/publish', tag: 'Settings', summary: 'Request public site publication', access: 'admin', success: { status: 202, schema: z.strictObject({accepted:z.literal(true)}) }, errors: {409:['showcase_unavailable']} },
   { method: 'GET', path: '/api/admin/presentation', tag: 'Settings', summary: 'Get public presentation settings', access: 'admin', success: { status: 200, schema: presentationSchema } },
   { method: 'PUT', path: '/api/admin/presentation', tag: 'Settings', summary: 'Update SEO and footer settings', access: 'admin', body: presentationSchema, success: { status: 200, schema: presentationSchema }, errors: { 400: ['invalid_presentation'] } },
+  { method: 'GET', path: '/api/admin/media-optimization', tag: 'Settings', summary: 'Get storefront media optimization settings', access: 'admin', success: { status: 200, schema: mediaOptimizationSettings } },
+  { method: 'PUT', path: '/api/admin/media-optimization', tag: 'Settings', summary: 'Set media optimization for future uploads', access: 'admin', body: mediaOptimizationSettings, success: { status: 200, schema: mediaOptimizationSettings }, errors: { 400: ['invalid_media_optimization'] } },
   // Public showcase
   ...(["/api/public/tags", "/api/admin/tags"] as const).map(
     (path): ApiRoute => ({

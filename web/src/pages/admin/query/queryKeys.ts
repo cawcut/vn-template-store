@@ -13,6 +13,9 @@ export const queryKeys = {
     detail: (scope: string) => ['admin', scope, 'presentation'] as const,
     save: (scope: string) => ['admin', scope, 'presentation', 'save'] as const,
   },
+  mediaOptimization: {
+    detail: (scope: string) => ['admin', scope, 'media-optimization'] as const,
+  },
   apiTokens: {
     list: (scope: string) => ['admin', scope, 'api-tokens'] as const,
     create: (scope: string) =>

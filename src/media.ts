@@ -154,6 +154,7 @@ export function uploadExpired(file: FileRow, expireSeconds: number, now = Date.n
 
 const CONTENT_TYPES: Record<string, string> = {
   '.jpg': 'image/jpeg',
+  '.webp': 'image/webp',
   '.mp4': 'video/mp4',
   '.m4a': 'audio/mp4',
   '.zip': 'application/zip',

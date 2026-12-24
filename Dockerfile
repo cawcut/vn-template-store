@@ -38,6 +38,8 @@ COPY --from=manifests /manifests/web/package*.json ./
 RUN --mount=type=cache,id=vn-npm-runtime-${TARGETARCH},target=/root/.npm npm ci --omit=dev --prefer-offline --no-audit --no-fund
 
 FROM node:22-slim AS runtime
+RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg \
+    && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 ENV NODE_ENV=production
 ENV PORT=3000

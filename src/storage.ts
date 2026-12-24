@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { createWriteStream, mkdirSync } from 'node:fs';
+import { createReadStream, createWriteStream, mkdirSync } from 'node:fs';
 import { open, readFile, readdir, rename, rm, stat, truncate, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { Transform, type Readable, type Writable } from 'node:stream';
@@ -81,6 +81,7 @@ export interface FileStorage {
 
   // Idempotently removes a committed object, separately from staged uploads.
   remove(name: string): Promise<void>;
+  openRead(name: string, signal?: AbortSignal): Promise<Readable>;
 
   // Answers GET/HEAD /files/<name> for a confirmed file.
   serve(name: string, request: FastifyRequest, reply: FastifyReply): Promise<FastifyReply>;
@@ -209,6 +210,11 @@ export class LocalStorage implements FileStorage {
   async remove(name: string): Promise<void> {
     assertStorageName(name);
     await rm(path.join(this.filesDir, name), { force: true });
+  }
+
+  async openRead(name: string, signal?: AbortSignal): Promise<Readable> {
+    assertStorageName(name);
+    return createReadStream(path.join(this.filesDir, name), { signal });
   }
 
   // The server serves filesDir with @fastify/static instead.

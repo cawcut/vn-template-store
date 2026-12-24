@@ -9,6 +9,53 @@ minor version (0.2 → 0.3) may change the database: back up before moving to
 it, because going back needs that backup. A patch version (0.2.0 → 0.2.1)
 normally avoids database changes. Check the upgrade notes for exceptions.
 
+## [0.7.19]
+
+### Changed
+
+- AWS deployments configure storefront cover size, preview size, and preview quality through CloudFormation. The Admin settings page no longer includes these controls.
+
+### Upgrade notes
+
+- Existing stacks can upgrade the app as usual and use the defaults of 720 px covers, 960 px previews, and Balanced quality. Apply the new CloudFormation template separately if you want to customize those values. Docker deployments also use the defaults. Values previously set in Admin on 0.7.18 for future uploads are replaced by deployment settings or defaults.
+
+## [0.7.18]
+
+### Added
+
+- Admin can configure storefront cover size, preview size, and preview quality under **Settings → Media Optimization**.
+- A background job generates smaller WebP list covers and H.264 previews for new or replaced template media. The storefront continues to serve the original when optimization does not yield a smaller file.
+
+### Upgrade notes
+
+- The store applies an additive database migration at startup. Previously published media and template packages are retained, and optimization does not enqueue a backfill.
+- FFmpeg is included in the Docker image. The existing AWS upgrade flow can install this release without a CloudFormation change.
+
+## [0.7.17]
+
+### Added
+
+- Template details include a Share action that copies a short link, preserving the storefront's market and language when applicable.
+- Mobile storefronts include a navigation menu with localized labels.
+
+### Changed
+
+- Template detail URLs now use `/template/:slug/:id`. Short links at `/template/:id` resolve to the current detail page, and older `/detail/` links redirect to the new path.
+- Software Updates shows clearer checking, upgrade progress, and failure states, and displays formatted release notes.
+- Improved the Admin API token table, code examples, and copy actions.
+- Refined localized header layouts and English interface text. The About link is hidden in the storefront footer.
+
+### Fixed
+
+- Prevented the store logo from briefly disappearing while loading.
+- Added localized copy-failure messages for all supported storefront languages.
+
+### Upgrade notes
+
+- This release adds no database migration or automatic CloudFormation stack update.
+- Existing stores can upgrade through **Admin → Settings → Software Updates**. Docker Compose deployments can follow the [Docker upgrade guide](docs/deploy-docker.md#upgrade-the-store).
+- Custom gateways that restrict storefront paths must forward `/template/` requests to the store. Existing `/detail/` links remain supported through redirects.
+
 ## [0.7.16]
 
 ### Added

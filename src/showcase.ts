@@ -14,9 +14,9 @@ export function appLink(publicUrl: string, uuid: string): string {
 
 // Cover and preview each stand in for the other when missing, as in
 // VN's template API.
-function media(row: TemplateRow, urls: SiteUrls) {
-  const cover = fileUrl(urls, row.cover_path);
-  const preview = fileUrl(urls, row.preview_path);
+function media(row: TemplateRow, urls: SiteUrls, optimizeCover: boolean, optimizePreview: boolean) {
+  const cover = fileUrl(urls, (optimizeCover && row.optimized_cover_path) || row.cover_path);
+  const preview = fileUrl(urls, (optimizePreview && row.optimized_preview_path) || row.preview_path);
   return {
     cover_url: cover || preview,
     preview_url: preview || cover,
@@ -31,16 +31,17 @@ export function toTemplateSummary(row: TemplateRow, urls: SiteUrls) {
     tags: JSON.parse(row.tags) as string[],
     category_id: row.category_id,
     creation_type: row.creation_type,
-    ...media(row, urls),
+    ...media(row, urls, true, true),
     apply_num: row.apply_num,
     duration: row.duration,
     created_at: row.created_at,
   };
 }
 
-export function toTemplateDetail(row: TemplateRow, urls: SiteUrls & { showcasePublicUrl?: string }) {
+export function toTemplateDetail(row: TemplateRow, urls: SiteUrls & { showcasePublicUrl?: string }, optimized = true) {
   return {
     ...toTemplateSummary(row, urls),
+    ...media(row, urls, false, optimized),
     description: row.description,
     category_name: row.category_name,
     creation_type: row.creation_type,
@@ -58,6 +59,7 @@ export function toAdminTemplate(row: TemplateRow, urls: SiteUrls) {
     preview_file_url: fileUrl(urls, row.preview_path),
     clips: row.clips,
     ...toTemplateSummary(row, urls),
+    ...media(row, urls, false, false),
     description: row.description,
     category_name: row.category_name,
     status: row.status,

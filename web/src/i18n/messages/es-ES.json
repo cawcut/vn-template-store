@@ -33,6 +33,7 @@
       "close": "Cerrar"
     },
     "error": {
+      "copyFailed": "No se pudo copiar. Selecciona y copia el texto manualmente.",
       "networkError": "Error de red",
       "couldnTLoad": "No se pudo cargar",
       "pageNotFound": "404 - Página no encontrada",

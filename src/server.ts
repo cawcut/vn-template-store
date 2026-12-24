@@ -27,6 +27,8 @@ import { LocalStorage, immutableFileCacheControl, type FileStorage } from './sto
 import publicRoutes from './public-routes.js';
 import uploadRoutes from './upload-routes.js';
 import { sweepOrphanedFiles } from './file-gc.js';
+import { startMediaOptimizationConfiguration } from './media-optimization-settings.js';
+import { startMediaOptimizer } from './media-optimizer.js';
 import { withAssetBase, withStoreIcon, withStoreTitle } from './showcase-build.js';
 import { getPresentation } from './showcase-presentation.js';
 import { rewriteMarketRequest } from './showcase-market.js';
@@ -54,6 +56,7 @@ export interface BuildServerOptions {
   env?: Record<string, string | undefined>;
   logger?: FastifyServerOptions['logger'];
   webDistDirectory?: string;
+  mediaOptimizationWorker?: boolean;
   awsUpgrade?: AwsUpgrade;
   // Tests only: called for each response that differs from the OpenAPI
   // document.
@@ -145,6 +148,9 @@ export async function buildServer(options: BuildServerOptions = {}) {
   } else {
     storage = new LocalStorage(config.dataDir);
   }
+  const stopMediaConfiguration = await startMediaOptimizationConfiguration(
+    db, env.AWS_UPGRADE_URL, (err) => app.log.warn({ err }, 'AWS media optimization settings could not be read'),
+  );
   const context = { db, storage, config, publication: {} };
 
   // Persistent, delayed file reclamation runs at start and hourly. Prevent
@@ -172,7 +178,14 @@ export async function buildServer(options: BuildServerOptions = {}) {
     clearInterval(sweepTimer);
     await sweeping;
   });
-  app.addHook('onClose', async () => db.close());
+  const closeOptimizer = (options.mediaOptimizationWorker ?? process.env.NODE_ENV !== 'test') ? startMediaOptimizer(
+    db, storage, config.maxUploadBytes, (err) => app.log.warn({ err }, 'template media optimization failed'),
+  ) : undefined;
+  app.addHook('onClose', async () => {
+    await stopMediaConfiguration();
+    await closeOptimizer?.();
+    db.close();
+  });
 
   await app.register(fastifyMultipart, {
     limits: {

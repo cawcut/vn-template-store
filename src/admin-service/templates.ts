@@ -157,7 +157,7 @@ export function createTemplateService(db: Database.Database, config: Config) {
       const templateId = toId(id);
       const row = templateId === undefined ? undefined : getTemplateById(db, templateId);
       if (!row) return NOT_FOUND;
-      return ok({ ...toAdminTemplate(row, config), ...toTemplateDetail(row, config) });
+      return ok({ ...toAdminTemplate(row, config), ...toTemplateDetail(row, config, false) });
     },
 
     // Edits title, slug, description, tags, category, duration and clips, and

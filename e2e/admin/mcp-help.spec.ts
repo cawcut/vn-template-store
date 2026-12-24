@@ -142,7 +142,7 @@ for (const fallback of [false, true]) {
       "Copy and save this token securely. It’s shown only once.",
     );
     await expect(dialog.locator(".api-access-url")).toHaveCount(1);
-    await expect(dialog.locator(".token-code-block")).toHaveCount(0);
+    await expect(dialog.locator(".code-block")).toHaveCount(0);
     await dialog
       .getByRole("button", { name: "Copy Copy token", exact: true })
       .click();
@@ -267,4 +267,49 @@ test("API Base URL help keeps the REST guide reachable on hover", async ({
     "https://github.com/cawcut/vn-template-store/blob/main/docs/admin.md#connect-a-rest-api-client",
   );
   await expect(link).toHaveAttribute("target", "_blank");
+});
+
+test("new store key copies without the Clipboard API", async ({ page }) => {
+  await login(page);
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "clipboard", {
+      value: undefined,
+      configurable: true,
+    });
+    document.addEventListener("copy", (event) => {
+      const input = document.activeElement as HTMLTextAreaElement;
+      (window as any).__storeKeyCopy = input.value;
+      event.clipboardData?.setData("text/plain", input.value);
+      event.preventDefault();
+    });
+  });
+  await page.route("**/api/admin/store-key", (route) =>
+    route.fulfill({ json: { store_key: "test-store-key-for-copy" } }),
+  );
+  await page.route("**/api/admin/settings", async (route) => {
+    const response = await route.fetch();
+    await route.fulfill({
+      json: { ...(await response.json()), has_store_key: true },
+    });
+  });
+  await page.goto("/admin/settings/vn-app");
+  await page.getByRole("button", { name: "Replace Key", exact: true }).click();
+  await page
+    .getByRole("dialog")
+    .getByRole("button", { name: "Replace", exact: true })
+    .click();
+  const dialog = page.getByRole("dialog", {
+    name: "Store Key Created",
+    exact: true,
+  });
+  await expect(dialog).toContainText("test-store-key-for-copy");
+  await dialog
+    .getByRole("button", { name: "Copy Copy key", exact: true })
+    .click();
+  await expect
+    .poll(() => page.evaluate(() => (window as any).__storeKeyCopy))
+    .toBe("test-store-key-for-copy");
+  await expect(
+    dialog.getByRole("button", { name: "Copied", exact: true }),
+  ).toBeVisible();
 });

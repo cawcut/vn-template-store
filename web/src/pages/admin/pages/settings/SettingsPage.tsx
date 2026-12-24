@@ -24,7 +24,6 @@ import './settings-shell.css'
 const icons = {
   store: Store,
   download: Download,
-
   app: Smartphone,
   code: Code,
 }

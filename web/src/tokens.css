@@ -804,7 +804,7 @@
 }
 
 :root {
-  --sizing-token-code-copy: 30px;
-  --radius-token-code-copy: 9px;
-  --duration-token-code-feedback: 200ms;
+  --sizing-code-block-copy: 30px;
+  --radius-code-block-copy: 9px;
+  --duration-code-block-feedback: 200ms;
 }

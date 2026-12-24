@@ -109,6 +109,7 @@ for (let index = 1; index <= (process.env.E2E_CAPACITY === '1' ? 276 : 36); inde
 const seedTemplates = db.prepare('SELECT * FROM template ORDER BY id').all() as Record<string, unknown>[];
 db.close();
 const app = await buildServer({
+  mediaOptimizationWorker: false,
   env: {
     DATA_DIR: directory,
     PUBLIC_URL: webURL,

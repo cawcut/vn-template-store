@@ -33,6 +33,7 @@
       "close": "关闭"
     },
     "error": {
+      "copyFailed": "无法复制。请选择文本并手动复制。",
       "networkError": "网络错误",
       "couldnTLoad": "无法加载",
       "pageNotFound": "404 - 页面未找到",

@@ -15,6 +15,7 @@ import showcaseAutoPublish from "./0014-showcase-auto-publish.js";
 import siteLanguage from "./0014-site-language.js";
 import fileGcAttempt from "./0015-file-gc-attempt.js";
 import collectionLongDescription from "./0016-collection-long-description.js";
+import mediaOptimization from "./0017-media-optimization.js";
 import type { Migration } from "./types.js";
 
 // In order. Explicit imports rather than a directory scan, so tsc output and
@@ -38,4 +39,5 @@ export const migrations: Migration[] = [
   showcaseAutoPublish,
   fileGcAttempt,
   collectionLongDescription,
+  mediaOptimization,
 ];

@@ -43,18 +43,21 @@ Use an MCP client to publish templates, update template details, and manage cate
 2. Under **API Tokens**, choose **Create New**, enter a name, then choose **Create**. Copy and save the full token. The console shows it only once.
 3. In your MCP client, add a server with the following settings.
 
-   | Setting        | Value                                        |
-   | -------------- | -------------------------------------------- |
-   | Server URL     | Copy the **MCP Server URL** from your store. |
-   | Transport      | Streamable HTTP                              |
-   | Authentication | Bearer token                                 |
-   | Token          | Your saved API token                         |
+   | Setting | Value |
+   | --- | --- |
+   | Server URL | Copy the **MCP Server URL** from your store. |
+   | Transport | Streamable HTTP |
+   | Authentication method | Bearer token |
 
-   If your client asks for a custom request header, use:
+   If your client has a **Bearer token** field, enter your saved API token without the `Bearer ` prefix.
 
-   ```http
-   Authorization: Bearer <token>
-   ```
+   If your client requires custom headers, use:
+
+   | Header name | Header value |
+   | --- | --- |
+   | `Authorization` | `Bearer <token>` |
+
+   Replace `<token>` with your saved API token.
 
 4. Connect and confirm that the store's tools appear in your MCP client.
 

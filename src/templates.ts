@@ -134,6 +134,7 @@ export function tagsError(tags: string[]): string | undefined {
 }
 
 export interface NewTemplate {
+  status?: TemplateStatus;
   uuid: string;
   title: string;
   description: string;
@@ -163,10 +164,11 @@ export function insertTemplate(db: Database.Database, template: NewTemplate): nu
            status, created_at, updated_at)
          VALUES (@uuid, @title, @description, @tags, @categoryId, @creationType, @duration, @clips,
            @pixelWidth, @pixelHeight, 1, @vntFileId, @aiZipFileId, @coverFileId, @previewFileId, @rawParam,
-           'listed', @now, @now)`,
+           @status, @now, @now)`,
       )
       .run({
         ...columns,
+        status: template.status ?? 'listed',
         tags: JSON.stringify(template.tags),
         rawParam: JSON.stringify(template.rawParam),
         now,

@@ -666,7 +666,9 @@
       "templatesBelongToThisCollectionWhenOneOfTheirTagsMatches": "Las plantillas pertenecen a esta colección cuando una de sus etiquetas coincide con esta palabra clave.",
       "files": "Archivos",
       "coverImage": "Imagen de portada",
-      "coverImageDescription": "Se muestra en las tarjetas de colección y en la parte superior de la página de la colección.",
+      "coverImageDescription": "Se muestra en las tarjetas de colección de la lista de plantillas y la página de colecciones. Las tarjetas usan un marco 2:1 y recortan la imagen.",
+      "bannerImage": "Imagen del banner",
+      "bannerImageDescription": "Se muestra en la cabecera de la colección. Proporción recomendada: 9:2. Puede recortarse más en pantallas pequeñas.",
       "longDescription": "Long Description"
     },
     "collectionTemplatesPage": {
@@ -792,8 +794,8 @@
     },
     "templateFilePicker": {
       "vNTFile": "Archivo VNT",
-      "flowFile": "Archivo FLOW",
-      "aFlowFile": "un archivo FLOW",
+      "flowFile": "Archivo Flow",
+      "aFlowFile": "un archivo Flow",
       "coverImage": "Imagen de portada",
       "previewVideo": "Vista previa del vídeo",
       "vNT": "VNT",
@@ -851,6 +853,7 @@
       "bulkUpdateFailure": "No se pudieron actualizar {count} {count, plural, one {plantilla} other {plantillas}}. Inténtalo de nuevo."
     },
     "uploadTemplateDialog": {
+      "publishHelp": "Publicar en la tienda al añadir.",
       "addTemplate": "Añadir plantilla",
       "properties": "Propiedades",
       "templateNameIsRequired": "El nombre de la plantilla es obligatorio.",
@@ -858,7 +861,7 @@
       "templateType": "Tipo de plantilla",
       "video": "Vídeo",
       "photo": "Foto",
-      "filesUploadWhenSelectedAddCreatesTheTemplateAfterUploadsFinish": "Los archivos se cargan cuando se seleccionan. Añadir crea la plantilla una vez finalizadas las cargas.",
+      "filesUploadHelp": "Selecciona archivos para cargarlos automáticamente. Cuando terminen las cargas, haz clic en <add>Añadir</add>.",
       "files": "Archivos",
       "couldNotLoadUploadSettings": "No se pudo cargar la configuración de carga."
     },
@@ -870,10 +873,16 @@
       "couldNotReadPreviewDurationEnterItManually": "No se pudo leer la duración de la vista previa. Ingreselo manualmente."
     },
     "logoPicker": {},
+    "imageUploadLimit": {
+      "fileTooLarge": "Los archivos no deben superar los {limit} MB.",
+      "tooLarge": "Las imágenes no deben superar los 10 MB.",
+      "help": "Sube imágenes de hasta 10 MB."
+    },
     "imageCrop": {
+      "detailBannerRatio": "Banner 9:2",
+      "cropHelp": "Recorta la imagen para ajustar el encuadre y la relación de aspecto.",
       "crop": "Recortar",
       "cropLabel": "Recortar {label}",
-      "title": "Recortar imagen",
       "help": "Arrastra la imagen para ajustar el recorte. Desplázate para cambiar el zoom y usa las guías para alinearla.",
       "aspectRatio": "Relación de aspecto",
       "original": "Original",

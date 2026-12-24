@@ -117,3 +117,41 @@
   position: absolute;
   inset: 0;
 }
+
+.uploaded-file-thumbnail .uploaded-file-crop {
+  position: absolute;
+  right: var(--space-4);
+  top: var(--space-4);
+  background: var(--color-neutral-01);
+  color: var(--color-text-primary);
+  border-color: var(--color-border-button-secondary-neutral-enabled);
+  box-shadow: var(--shadow-collection-hero-action);
+  width: var(--space-20);
+  height: var(--space-20);
+  min-width: var(--space-20);
+  min-height: var(--space-20);
+  padding: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.uploaded-file-thumbnail:hover .uploaded-file-crop,
+.uploaded-file-thumbnail:focus-within .uploaded-file-crop {
+  opacity: 1;
+  pointer-events: auto;
+}
+.uploaded-file-thumbnail .uploaded-file-crop[data-focus-visible] {
+  outline-offset: calc(-1 * var(--space-2));
+}
+@media (hover: none) {
+  .uploaded-file-thumbnail .uploaded-file-crop {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+.uploaded-file-thumbnail .uploaded-file-crop[data-hovered] {
+  background: var(--color-neutral-02);
+}
+.uploaded-file-thumbnail .uploaded-file-crop[data-pressed] {
+  background: var(--color-neutral-03);
+}

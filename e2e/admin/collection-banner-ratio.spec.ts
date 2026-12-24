@@ -1,11 +1,7 @@
 import { test, expect } from "../support/fixtures.js";
-import {
-  collectionRow,
-  editCollection,
-  setImageFiles,
-} from "../support/actions.js";
+import { collectionRow, editCollection } from "../support/actions.js";
 
-test("collection list scales portrait, square and wide banners without cropping or changing column widths", async ({
+test("collection list scales portrait, square and wide covers without cropping or changing column widths", async ({
   adminPage: page,
   data,
 }) => {
@@ -39,10 +35,10 @@ test("collection list scales portrait, square and wide banners without cropping 
     );
     const panel = await editCollection(page, data.travel.name);
     const field = panel.getByRole("group", {
-      name: "Banner Image",
+      name: "Cover Image",
       exact: true,
     });
-    await setImageFiles(field, {
+    await field.locator("input[type=file]").setInputFiles({
       name: "ratio.png",
       mimeType: "image/png",
       buffer: Buffer.from(bytes),
@@ -85,7 +81,7 @@ test("collection list scales portrait, square and wide banners without cropping 
   }
 });
 
-test("collection Banner defaults to the Banner 2:1 crop and exports the same shape as the public card", async ({
+test("collection Cover defaults to the Cover 2:1 crop and exports the same shape as the public card", async ({
   adminPage: page,
   data,
   adminApi,
@@ -93,10 +89,14 @@ test("collection Banner defaults to the Banner 2:1 crop and exports the same sha
   await page.goto("/admin/collections");
   const panel = await editCollection(page, data.travel.name);
   await panel
-    .getByRole("button", { name: "Crop Banner Image", exact: true })
+    .getByRole("group", { name: "Cover Image", exact: true })
+    .locator(".uploaded-file-thumbnail")
+    .hover();
+  await panel
+    .getByRole("button", { name: "Crop Cover Image", exact: true })
     .click();
-  const crop = page.getByRole("dialog", { name: "Crop Image", exact: true });
-  await expect(crop.getByText("Banner 2:1", { exact: true })).toBeVisible();
+  const crop = page.getByRole("dialog", { name: "Edit", exact: true });
+  await expect(crop.getByText("Cover 2:1", { exact: true })).toBeVisible();
   await expect(crop.getByRole("radiogroup")).toHaveCount(0);
   await crop.getByRole("button", { name: "Apply", exact: true }).click();
   await expect(crop).toHaveCount(0);
@@ -126,7 +126,7 @@ test("collection Banner defaults to the Banner 2:1 crop and exports the same sha
   });
   await expect(card).toBeVisible();
   const publicImage = card.locator(".collection-cover img");
-  await expect(publicImage).toHaveAttribute("src", record.banner_url);
+  await expect(publicImage).toHaveAttribute("src", record.cover_url);
   await expect
     .poll(() =>
       publicImage.evaluate(

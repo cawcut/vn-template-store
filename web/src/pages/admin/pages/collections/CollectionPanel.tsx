@@ -1,4 +1,3 @@
-import { collectionCoverUrl } from '../../../../api/showcase'
 import { useSynchronizedDraft } from '../../hooks/useSynchronizedDraft'
 import { translate as tr, useT } from '../../../../i18n/runtime'
 import { TableSwitch } from '../../components/TableSwitch'
@@ -52,16 +51,22 @@ export function CollectionPanel({
     setFeatured(collection.featured)
     setSavedFeatured(collection.featured)
   }, [collection?.featured])
-  const initialCoverId = collection?.cover_url
-    ? collection.cover_file_id
-    : (collection?.banner_file_id ?? null)
+  const initialCoverId = collection?.cover_file_id ?? null
+  const initialBannerId = collection?.banner_file_id ?? null
   const [cover, setCover] = useState(
-    imageDraft(initialCoverId, collectionCoverUrl(collection))
+    imageDraft(initialCoverId, collection?.cover_url ?? '')
+  )
+  const [banner, setBanner] = useState(
+    imageDraft(initialBannerId, collection?.banner_url ?? '')
   )
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [nameError, setNameError] = useState('')
-  const [reading, setReading] = useState(false)
+  const [readingFields, setReadingFields] = useState({
+    cover: false,
+    banner: false,
+  })
+  const reading = readingFields.cover || readingFields.banner
   const locked = useRef(false)
   const uploads = useImageUploads()
   const dirty = collection
@@ -72,7 +77,9 @@ export function CollectionPanel({
       visible !== collection.visible ||
       featured !== savedFeatured ||
       !!cover.file ||
-      cover.id !== initialCoverId
+      cover.id !== initialCoverId ||
+      !!banner.file ||
+      banner.id !== initialBannerId
     : Boolean(
         name.trim() ||
           keyword.trim() ||
@@ -80,7 +87,8 @@ export function CollectionPanel({
           longDescription.trim() ||
           !visible ||
           featured ||
-          cover.file
+          cover.file ||
+          banner.file
       )
   const submit = async (event: FormEvent) => {
     event.preventDefault()
@@ -99,6 +107,7 @@ export function CollectionPanel({
     setNameError('')
     try {
       const coverId = await uploads.resolve('cover', cover)
+      const bannerId = await uploads.resolve('banner', banner)
       await adminApi(
         collection ? `/collections/${collection.id}` : '/collections',
         json(collection ? 'PATCH' : 'POST', {
@@ -109,8 +118,7 @@ export function CollectionPanel({
           visible,
           ...(collection ? {} : { featured }),
           cover_file_id: coverId,
-          // Clear the legacy reference too so fallback cannot restore a removed image.
-          ...(!coverId ? { banner_file_id: null } : {}),
+          banner_file_id: bannerId,
         })
       )
     } catch (cause) {
@@ -156,7 +164,7 @@ export function CollectionPanel({
                 reading ||
                 !name.trim() ||
                 !keyword.trim() ||
-                (!!cover.file && !uploads.maxBytes)
+                ((!!cover.file || !!banner.file) && !uploads.maxBytes)
               }
               isPending={busy}
             >
@@ -275,9 +283,25 @@ export function CollectionPanel({
             value={cover}
             onChange={setCover}
             busy={busy || reading || hotBusy}
-            onReadingChange={setReading}
+            onReadingChange={(value) =>
+              setReadingFields((previous) => ({ ...previous, cover: value }))
+            }
             maxBytes={uploads.maxBytes}
             progress={busy ? uploads.progress.cover : undefined}
+          />
+          <ContentImageField
+            label={tr('admin.collectionPanel.bannerImage')}
+            description={tr('admin.collectionPanel.bannerImageDescription')}
+            preview="wide"
+            cropPreset="collection-detail-banner"
+            value={banner}
+            onChange={setBanner}
+            busy={busy || reading || hotBusy}
+            onReadingChange={(value) =>
+              setReadingFields((previous) => ({ ...previous, banner: value }))
+            }
+            maxBytes={uploads.maxBytes}
+            progress={busy ? uploads.progress.banner : undefined}
           />
         </div>
       </section>

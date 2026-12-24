@@ -453,8 +453,8 @@
       "storeInformation": "스토어 정보",
       "changeIcon": "아이콘 변경",
       "resetLogo": "재설정",
-      "jPGOrPNGUpTo10MB512X512Px": "JPG 또는 PNG, 최대 10MB. 512 x 512px 권장.",
-      "chooseANonEmptyJPGOrPNGWithinTheUploadLimit": "업로드 제한(최대 10MB) 내에서 비어 있지 않은 JPG 또는 PNG를 선택하세요.",
+      "jPGOrPNGUpTo10MB512X512Px": "JPG 또는 PNG, 최대 10 MB. 512 x 512px 권장.",
+      "chooseANonEmptyJPGOrPNGWithinTheUploadLimit": "업로드 제한(최대 10 MB) 내에서 비어 있지 않은 JPG 또는 PNG를 선택하세요.",
       "contactLink": "연락처 링크",
       "termsOfServiceURL": "서비스 약관 URL",
       "privacyPolicyURL": "개인정보 처리방침 URL",
@@ -666,7 +666,9 @@
       "templatesBelongToThisCollectionWhenOneOfTheirTagsMatches": "태그 중 하나가 이 키워드와 일치하는 템플릿이 이 컬렉션에 포함됩니다.",
       "files": "파일",
       "coverImage": "커버 이미지",
-      "coverImageDescription": "컬렉션 카드와 컬렉션 페이지 상단에 표시됩니다.",
+      "coverImageDescription": "템플릿 목록과 컬렉션 페이지의 컬렉션 카드에 표시됩니다. 카드는 2:1 비율이며 이미지가 프레임에 맞게 잘립니다.",
+      "bannerImage": "배너 이미지",
+      "bannerImageDescription": "컬렉션 상세 페이지 상단에 표시됩니다. 권장 가로 세로 비율은 9:2입니다. 작은 화면에서는 추가로 잘릴 수 있습니다.",
       "longDescription": "Long Description"
     },
     "collectionTemplatesPage": {
@@ -792,8 +794,8 @@
     },
     "templateFilePicker": {
       "vNTFile": "VNT 파일",
-      "flowFile": "FLOW 파일",
-      "aFlowFile": "FLOW 파일",
+      "flowFile": "Flow 파일",
+      "aFlowFile": "Flow 파일",
       "coverImage": "표지 이미지",
       "previewVideo": "미리보기 동영상",
       "vNT": "VNT",
@@ -851,6 +853,7 @@
       "bulkUpdateFailure": "템플릿 {count}개를 업데이트하지 못했습니다. 해당 템플릿을 다시 업데이트해 주세요."
     },
     "uploadTemplateDialog": {
+      "publishHelp": "추가 시 스토어에 게시합니다.",
       "addTemplate": "템플릿 추가",
       "properties": "속성",
       "templateNameIsRequired": "템플릿 이름을 입력하세요.",
@@ -858,7 +861,7 @@
       "templateType": "템플릿 유형",
       "video": "동영상",
       "photo": "사진",
-      "filesUploadWhenSelectedAddCreatesTheTemplateAfterUploadsFinish": "파일을 선택하면 업로드가 시작됩니다. 완료된 후 ‘추가’를 누르면 템플릿이 생성됩니다.",
+      "filesUploadHelp": "파일을 선택하면 자동으로 업로드됩니다. 업로드가 완료되면 <add>추가</add>를 클릭하세요.",
       "files": "파일",
       "couldNotLoadUploadSettings": "업로드 설정을 불러오지 못했습니다."
     },
@@ -870,10 +873,16 @@
       "couldNotReadPreviewDurationEnterItManually": "미리보기 동영상의 길이를 확인하지 못했습니다. 직접 입력하세요."
     },
     "logoPicker": {},
+    "imageUploadLimit": {
+      "fileTooLarge": "파일 크기는 {limit} MB 이하여야 합니다.",
+      "tooLarge": "이미지 크기는 10 MB 이하여야 합니다.",
+      "help": "최대 10 MB의 이미지를 업로드할 수 있습니다."
+    },
     "imageCrop": {
+      "detailBannerRatio": "배너 9:2",
+      "cropHelp": "이미지를 잘라 구도와 가로 세로 비율을 조정합니다.",
       "crop": "자르기",
       "cropLabel": "{label} 자르기",
-      "title": "이미지 자르기",
       "help": "이미지를 드래그해 자를 영역을 조정하세요. 스크롤로 확대하거나 축소하고 안내선을 사용해 정렬할 수 있습니다.",
       "aspectRatio": "가로세로 비율",
       "original": "원본 비율",

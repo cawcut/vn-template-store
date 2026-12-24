@@ -666,7 +666,9 @@
       "templatesBelongToThisCollectionWhenOneOfTheirTagsMatches": "Os modelos entram nesta coleção quando uma das tags corresponde à palavra-chave.",
       "files": "arquivos",
       "coverImage": "Imagem de capa",
-      "coverImageDescription": "Exibida nos cartões de coleção e no topo da página da coleção.",
+      "coverImageDescription": "Exibida nos cartões de coleção da lista de modelos e da página de coleções. Os cartões usam proporção 2:1 e recortam a imagem.",
+      "bannerImage": "Imagem do banner",
+      "bannerImageDescription": "Exibida no topo da coleção. Proporção recomendada: 9:2. Telas menores podem recortar mais.",
       "longDescription": "Long Description"
     },
     "collectionTemplatesPage": {
@@ -792,8 +794,8 @@
     },
     "templateFilePicker": {
       "vNTFile": "arquivo VNT",
-      "flowFile": "Arquivo FLOW",
-      "aFlowFile": "um arquivo FLOW",
+      "flowFile": "Arquivo Flow",
+      "aFlowFile": "um arquivo Flow",
       "coverImage": "Imagem de capa",
       "previewVideo": "Vídeo de prévia",
       "vNT": "VNT",
@@ -851,6 +853,7 @@
       "bulkUpdateFailure": "Não foi possível atualizar {count} {count, plural, one {modelo} other {modelos}}. Tente novamente."
     },
     "uploadTemplateDialog": {
+      "publishHelp": "Publicar na loja ao adicionar.",
       "addTemplate": "Adicionar modelo",
       "properties": "Propriedades",
       "templateNameIsRequired": "Informe o nome do modelo.",
@@ -858,7 +861,7 @@
       "templateType": "Tipo de modelo",
       "video": "Vídeo",
       "photo": "Foto",
-      "filesUploadWhenSelectedAddCreatesTheTemplateAfterUploadsFinish": "O envio começa ao selecionar os arquivos. Depois que terminar, clique em Adicionar para criar o modelo.",
+      "filesUploadHelp": "Selecione os arquivos para enviá-los automaticamente. Quando os envios terminarem, clique em <add>Adicionar</add>.",
       "files": "arquivos",
       "couldNotLoadUploadSettings": "Não foi possível carregar as configurações de envio."
     },
@@ -870,10 +873,16 @@
       "couldNotReadPreviewDurationEnterItManually": "Não foi possível identificar a duração da prévia. Informe-a manualmente."
     },
     "logoPicker": {},
+    "imageUploadLimit": {
+      "fileTooLarge": "Os arquivos devem ter no máximo {limit} MB.",
+      "tooLarge": "As imagens devem ter no máximo 10 MB.",
+      "help": "Envie imagens de até 10 MB."
+    },
     "imageCrop": {
+      "detailBannerRatio": "Banner 9:2",
+      "cropHelp": "Recorte a imagem para ajustar o enquadramento e a proporção.",
       "crop": "Recortar",
       "cropLabel": "Recortar {label}",
-      "title": "Recortar imagem",
       "help": "Arraste a imagem para ajustar o recorte. Role para ampliar ou reduzir e use as guias para alinhar.",
       "aspectRatio": "Proporção",
       "original": "Original",

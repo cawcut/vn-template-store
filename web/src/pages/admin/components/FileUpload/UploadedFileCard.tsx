@@ -1,9 +1,10 @@
 import { translate as tr, useT } from '../../../../i18n/runtime'
 import { previewSource } from '../../../../utils/mediaSource'
 import { useFileDetails } from '../UploadPrompt/useFileDetails'
-import { File as FileIcon, X } from 'lucide-react'
+import { Crop, File as FileIcon, X } from 'lucide-react'
 import { Button as IconButton } from '../../../../components/Button'
 import { Icon } from '../../../../components/Icon'
+import { Tooltip } from '../../../../components/Tooltip'
 import { ButtonInline } from '../../../../components/ButtonInline'
 import { Image } from '../../../../components/Image'
 import { Image as ImageIcon, Video } from 'lucide-react'
@@ -15,6 +16,7 @@ import {
   FileTrigger,
   Modal,
   ModalOverlay,
+  TooltipTrigger,
 } from 'react-aria-components'
 import { formatFileSize } from './fileUtils'
 import { LoaderBar } from '../../../../components/LoaderBar'
@@ -165,6 +167,24 @@ export function UploadedFileCard({
         ) : (
           <MediaPreview file={file} url={url} label={label} kind={kind} />
         )}
+        {kind === 'image' && onCrop && (file || url) && (
+          <TooltipTrigger delay={300}>
+            <IconButton
+              className="uploaded-file-crop"
+              variant="secondary"
+              tone="neutral"
+              size="small"
+              isDisabled={busy || uploading}
+              onPress={onCrop}
+              aria-label={tr('admin.imageCrop.cropLabel', {
+                label: actionLabel,
+              })}
+            >
+              <Icon icon={Crop} size={14} color="inherit" />
+            </IconButton>
+            <Tooltip>{tr('admin.imageCrop.cropHelp')}</Tooltip>
+          </TooltipTrigger>
+        )}
         {uploading && (
           <div
             className="uploaded-file-upload-mask"
@@ -194,17 +214,6 @@ export function UploadedFileCard({
               {tr('admin.uploadedFileCard.change')}
             </ButtonInline>
           </FileTrigger>
-          {kind === 'image' && onCrop && (
-            <ButtonInline
-              isDisabled={busy || uploading}
-              onPress={onCrop}
-              aria-label={tr('admin.imageCrop.cropLabel', {
-                label: actionLabel,
-              })}
-            >
-              {tr('admin.imageCrop.crop')}
-            </ButtonInline>
-          )}
           <ButtonInline
             tone="destructive"
             isDisabled={busy}

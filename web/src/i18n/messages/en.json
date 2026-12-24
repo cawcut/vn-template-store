@@ -678,7 +678,9 @@
       "templatesBelongToThisCollectionWhenOneOfTheirTagsMatches": "Templates belong to this collection when one of their tags matches this keyword.",
       "files": "Files",
       "coverImage": "Cover Image",
-      "coverImageDescription": "Shown on collection cards and at the top of the collection page.",
+      "coverImageDescription": "Shown on collection cards in the template list and the collections page. Cards use a 2:1 frame; images are cropped to fit.",
+      "bannerImage": "Banner Image",
+      "bannerImageDescription": "Shown at the top of the collection detail page. Recommended aspect ratio: 9:2. Images may be cropped further on smaller screens.",
       "longDescription": "Long Description"
     },
     "collectionTemplatesPage": {
@@ -804,8 +806,8 @@
     },
     "templateFilePicker": {
       "vNTFile": "VNT File",
-      "flowFile": "FLOW File",
-      "aFlowFile": "a FLOW file",
+      "flowFile": "Flow File",
+      "aFlowFile": "a Flow file",
       "coverImage": "Cover Image",
       "previewVideo": "Preview Video",
       "vNT": "VNT",
@@ -863,6 +865,7 @@
       "bulkUpdateFailure": "{count} {count, plural, one {template} other {templates}} could not be updated."
     },
     "uploadTemplateDialog": {
+      "publishHelp": "Publish to the store when added.",
       "addTemplate": "Add Template",
       "properties": "Properties",
       "templateNameIsRequired": "Template name is required.",
@@ -870,7 +873,7 @@
       "templateType": "Template Type",
       "video": "Video",
       "photo": "Photo",
-      "filesUploadWhenSelectedAddCreatesTheTemplateAfterUploadsFinish": "Files upload when selected. Add creates the template after uploads finish.",
+      "filesUploadHelp": "Select files to upload automatically. When uploads finish, click <add>Add</add>.",
       "files": "Files",
       "couldNotLoadUploadSettings": "Could not load upload settings."
     },
@@ -882,10 +885,16 @@
       "couldNotReadPreviewDurationEnterItManually": "Could not read preview duration. Enter it manually."
     },
     "logoPicker": {},
+    "imageUploadLimit": {
+      "fileTooLarge": "Files must be {limit} MB or smaller.",
+      "tooLarge": "Images must be 10 MB or smaller.",
+      "help": "Upload images up to 10 MB."
+    },
     "imageCrop": {
+      "detailBannerRatio": "Banner 9:2",
+      "cropHelp": "Crop the image to adjust its framing and aspect ratio.",
       "crop": "Crop",
       "cropLabel": "Crop {label}",
-      "title": "Crop Image",
       "help": "Drag the image to compose your crop. Scroll to zoom; guides help you align it.",
       "aspectRatio": "Aspect Ratio",
       "original": "Original",

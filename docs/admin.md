@@ -12,15 +12,15 @@ Change the initial password when prompted on your first sign-in. Use your new pa
 ## Connect the VN app
 
 1. Open **Settings → VN App Connection** and copy the **Host Address**.
-2. Choose **Generate and replace key**, then click **Replace** in the confirmation dialog. Copy the new **Store key** when it appears because the console shows it only once. Replacing a key disconnects VN apps that still use the old one.
-3. Follow the [VN app setup steps](../README.md#vn-app-setup) to enter the address and key on your phone.
+2. Generate a **Store Key** and copy it when it appears. The console shows it only once. If you replace an existing key, update any VN apps that still use the old one.
+3. Follow [In the VN app](../README.md#enter-store-details-in-vn) to enter the address and key on your phone.
 
 ## Upload and publish a template
 
 1. Open **Templates → Add Template**.
 2. Choose a **Template Type**, then upload the corresponding file under **Files**.
 
-   - **Video:** Export a `.vnt` template file from the VN app and upload it under **VNT File**. You can also upload a **Preview Video**. [VN template sharing guide](https://www.vlognow.me/help/templates/share-template/#share-vn-template-file)
+   - **Video:** Export a `.vnt` template file from the VN app and upload it under **VNT File**. You can also upload a **Preview Video** for visitors to watch on the storefront's template detail page. [How to save a template file from the VN app](https://www.vlognow.me/help/templates/share-template/#share-vn-template-file)
    - **Photo:** Download a `.flow` template file from the Flow app and upload it under **Flow File**.
 
 3. Add a **Cover Image**, which is required for both types, and confirm or edit the **Title**. Selecting a file fills an empty title with the file name. Description, tags, and category are optional.
@@ -32,7 +32,7 @@ Use the **Publish** switch in the **Templates** list to hide or republish a temp
 
 - **Categories** control the filters available to storefront visitors. Set a category’s order and visibility from the category list.
 - **Collections** group related templates. Turn on **Published** to make a collection visible. The homepage lists published collections with at least one published template and places **Hot** collections first.
-- **Settings → General** manages store details such as the name, logo, and description.
+- **Settings → General** lets you change the store name and logo.
 
 ## Connect a script or assistant
 
@@ -55,6 +55,6 @@ To disconnect integrations that use a token, choose **Revoke** next to it under 
 
 ## Check for updates
 
-Open **Settings → Software Updates** and choose **View release notes** when an update is available. If your AWS deployment supports in-app upgrades, choose **Upgrade on AWS**, then **Start Upgrade**. Follow the result in Software Updates after the store restarts. Older stacks may open the AWS Console instead. If an update appears without an upgrade button, check the [AWS upgrade guide](deploy-aws.md#upgrade-the-store).
+Open **Settings → Software Updates** and choose **Release Notes** when an update is available. On AWS, choose **Upgrade** and follow the status after the store restarts. Older stacks may open the AWS Console. If an update appears without an upgrade button, check the [AWS upgrade guide](deploy-aws.md#upgrade-the-store).
 
 For Docker, follow the [Docker upgrade and rollback guide](deploy-docker.md#upgrade-the-store).

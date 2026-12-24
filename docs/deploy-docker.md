@@ -6,7 +6,7 @@ The store is a single container, `ghcr.io/cawcut/vn-template-store`, for `amd64`
 
 - A machine that stays on, with [Docker](https://docs.docker.com/get-docker/) and the Compose plugin (`docker compose version` prints a version).
 - About 1 GB of RAM, and enough disk for your templates.
-- An address that phones can reach: the machine's LAN IP if you only use the store at home, or a domain name with HTTPS if it is reachable from the internet (see [HTTPS](#https)).
+- A store URL that opens in your phone's browser. Use the host's LAN IP for local access or a public HTTPS URL for internet access.
 
 ## Start the store
 
@@ -33,7 +33,7 @@ The store is a single container, `ghcr.io/cawcut/vn-template-store`, for `amd64`
    ```
 
 3. Create `.env` next to `compose.yml` and replace the example values before starting the store.
-   - Set `PUBLIC_URL` to the address visitors will use. For a local setup, replace `192.168.1.10` with the Docker host's LAN IP and use the host port from `compose.yml`. For an internet-facing store, use its public HTTPS URL. Leave off the trailing slash.
+   - Set `PUBLIC_URL` to the address visitors will use. For a local setup, replace `192.168.1.10` with the Docker host's LAN IP and use the host port from `compose.yml`. For an internet-facing store, use its public URL and follow [HTTPS](#https). Leave off the trailing slash.
    - Set `ADMIN_EMAIL` to your email address and `ADMIN_PASSWORD` to a unique initial password. Keep the single quotes around the password so Compose treats characters such as `$` literally. You'll change the password at first sign-in.
    - Run `openssl rand -base64 32` and paste the output into `AUTH_SECRET`.
 
@@ -52,7 +52,7 @@ The store is a single container, `ghcr.io/cawcut/vn-template-store`, for `amd64`
    docker compose up -d
    ```
 
-5. On the Docker host, check that it runs (use the host port from `compose.yml`):
+5. Check `/healthz` using the address and port that actually reach the store from where you run the command. Replace the example with your configured host address and port, or use your public HTTPS URL if the store is only available through a proxy.
 
    ```bash
    curl http://localhost:3000/healthz
@@ -60,13 +60,13 @@ The store is a single container, `ghcr.io/cawcut/vn-template-store`, for `amd64`
 
    The response includes `"ok": true`, the running version, and `"storage": "local"`.
 
-6. Open the address you set as `PUBLIC_URL` for the storefront. To sign in, append `/admin` to that same address and follow the [Admin sign-in guide](admin.md#sign-in).
+6. Open `PUBLIC_URL` for the storefront. If you plan to connect the VN app, check this address from your phone's browser too. To sign in, append `/admin` to the same address and follow the [Admin sign-in guide](admin.md#sign-in).
 
 ## Upgrade the store
 
 Run these steps from the directory containing `compose.yml`. The store is briefly unavailable while you back up the data and restart it.
 
-1. Review the release notes under **Admin → Settings → Software Updates**. Record the current version from `/healthz` and tag the running image locally so a later pull of `latest` cannot overwrite your rollback reference. Keep the `rollback_image` value with your backup.
+1. Open **Admin → Settings → Software Updates → Release Notes**. Record the current version from `/healthz` and tag the running image locally so a later pull of `latest` cannot overwrite your rollback reference. Keep the `rollback_image` value with your backup.
 
    ```bash
    store_container=$(docker compose ps -q store)
@@ -108,7 +108,7 @@ Run these steps from the directory containing `compose.yml`. The store is briefl
      cp -a ./data-backup-YYYYMMDD-HHMMSS ./data
    ```
 
-2. Restore the matching object-storage backup if external files changed during the failed upgrade. In `compose.yml`, set `store.image` to the exact local `vn-template-store-rollback:…` tag recorded above. Keep the existing data mount, then start the store without pulling another image.
+2. Restore the matching object-storage backup if external files changed during the failed upgrade. In `compose.yml`, set `store.image` to the exact local `vn-template-store-rollback:…` tag recorded above. Keep the existing data mount, then start the store without pulling another image. Run the health check using the reachable address and port for this deployment, or its public HTTPS URL.
 
    ```bash
    docker compose up -d --pull never store
@@ -183,7 +183,7 @@ Keep the store's host port bound to loopback with `"127.0.0.1:3000:3000"`. Set t
 
 Put the proxy and `store` on the same [Docker network](https://docs.docker.com/compose/how-tos/networking/). Compose already gives services in the same project a shared network. Set the proxy's upstream to `http://store:3000` and remove the `ports` mapping from `store` so requests go through the proxy. Inside a proxy container, `localhost` points to that container itself.
 
-For example, add the following Caddy service and named volumes to your existing `compose.yml`. Point your domain at the host, allow inbound TCP `80` and `443`, and save the Caddyfile alongside the Compose file.
+In your existing `compose.yml`, add `caddy` under the same top-level `services:` key as `store`. Add `caddy_data` and `caddy_config` under the existing top-level `volumes:` key, or create that key if needed. Point your domain at the host, allow inbound TCP `80` and `443`, and save the Caddyfile alongside the Compose file.
 
 ```yaml
 services:

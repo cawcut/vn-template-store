@@ -371,9 +371,6 @@
       "heading": "VN टेम्प्लेट और QR कोड कैसे इस्तेमाल करें",
       "seoDescription": "फ़ोन पर VN टेम्प्लेट खोलना, कंप्यूटर से QR स्कैन करना, फ़ोटो और वीडियो बदलना और एक्सपोर्ट करना सीखें। आम सवालों के जवाब पाएँ।",
       "intro": "पसंद की शैली मिल गई? उसे VN में खोलें, अपने पल जोड़ें और एडिट को अपनी कहानी बनाएँ। फ़ोन से शुरू करें या कंप्यूटर पर देखकर QR स्कैन करें।"
-    },
-    "navigation": {
-      "openMenu": "मेनू खोलें"
     }
   },
   "admin": {
@@ -418,7 +415,7 @@
       "mcpServerHelpTitle": "Connect an MCP client",
       "mcpServerHelp": "Add this URL to your MCP client. Select Streamable HTTP and enter your API token as the bearer token.",
       "viewMcpSetupGuide": "View MCP Setup Guide",
-      "restApiDescription": "For scripts and integrations.",
+      "restApiDescription": "Use curl, Postman, or your own scripts to manage this store.",
       "viewOpenApiDocument": "View OpenAPI Document",
       "useAnAPITokenToManageThisStoreFromAIAssistants": "AI असिस्टेंट (MCP) या अपने स्क्रिप्ट से इस स्टोर को प्रबंधित करने के लिए API टोकन का उपयोग करें (REST API).",
       "aPIBaseURL": "API बेस URL",

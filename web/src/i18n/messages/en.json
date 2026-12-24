@@ -372,9 +372,6 @@
       "heading": "How to Use VN Templates And QR Codes",
       "seoDescription": "Learn how to open VN templates on your phone, scan QR codes from a computer, replace photos and videos, and export your edit. Find answers to common questions.",
       "intro": "Found a look you love? Open it in VN, add your own moments, and turn the edit into your story. Use your phone to get started, or browse on a computer and scan the QR code."
-    },
-    "navigation": {
-      "openMenu": "Open Menu"
     }
   },
   "admin": {
@@ -418,9 +415,11 @@
       "copied": "Copied",
       "copyUrl": "Copy {label}",
       "mcpServerHelpTitle": "Connect an MCP client",
-      "mcpServerHelp": "Add this URL to your MCP client. Select Streamable HTTP and enter your API token as the bearer token.",
+      "mcpServerHelp": "Use this URL to connect your MCP client via Streamable HTTP.\nAuthenticate with your API token as a Bearer token.",
       "viewMcpSetupGuide": "View MCP Setup Guide",
-      "restApiDescription": "For scripts and integrations.",
+      "apiBaseUrlHelp": "Append an endpoint path, such as /templates, to this URL.\nInclude this header with each request:\nAuthorization: Bearer '<token>'",
+      "viewRestApiGuide": "View REST API Guide",
+      "restApiDescription": "Use curl, Postman, or your own scripts to manage this store.",
       "viewOpenApiDocument": "View OpenAPI Document",
       "useAnAPITokenToManageThisStoreFromAIAssistants": "Use an API token to manage this store from AI assistants (MCP) or your own scripts (REST API).",
       "aPIBaseURL": "API Base URL",
@@ -436,7 +435,7 @@
       "revoking": "Revoking…",
       "createToken": "Create Token",
       "tokenCreated": "Token Created",
-      "copyThisTokenNowYouWonTBeAbleToSee": "Copy this token now. You won't be able to see it again.",
+      "copyThisTokenNowYouWonTBeAbleToSee": "Copy and save this token securely. It’s shown only once.",
       "token": "Token",
       "copyToken": "Copy token",
       "rESTAPI": "REST API",

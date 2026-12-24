@@ -371,9 +371,6 @@
       "heading": "VN 템플릿 및 QR 코드 사용 방법",
       "seoDescription": "휴대폰에서 VN 템플릿 열기, 컴퓨터의 QR 코드 스캔, 사진과 영상 교체 및 내보내기 방법과 자주 묻는 질문을 확인하세요.",
       "intro": "마음에 드는 스타일을 찾으셨나요? VN에서 열고 나만의 순간을 더해 이야기를 만들어 보세요. 휴대폰에서 시작하거나 컴퓨터에서 둘러본 뒤 QR 코드를 스캔할 수 있습니다."
-    },
-    "navigation": {
-      "openMenu": "메뉴 열기"
     }
   },
   "admin": {
@@ -418,7 +415,7 @@
       "mcpServerHelpTitle": "Connect an MCP client",
       "mcpServerHelp": "Add this URL to your MCP client. Select Streamable HTTP and enter your API token as the bearer token.",
       "viewMcpSetupGuide": "View MCP Setup Guide",
-      "restApiDescription": "For scripts and integrations.",
+      "restApiDescription": "Use curl, Postman, or your own scripts to manage this store.",
       "viewOpenApiDocument": "View OpenAPI Document",
       "useAnAPITokenToManageThisStoreFromAIAssistants": "AI 어시스턴트(MCP)나 자체 스크립트(REST API)로 이 스토어를 관리하려면 API 토큰을 사용하세요.",
       "aPIBaseURL": "API 기본 URL",

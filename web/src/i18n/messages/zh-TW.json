@@ -371,9 +371,6 @@
       "heading": "VN 範本與 QR 碼使用指南",
       "seoDescription": "了解如何在手機上開啟 VN 範本、掃描電腦上的 QR 碼、替換照片和影片並匯出作品，查找常見問題的解答。",
       "intro": "找到喜歡的風格了嗎？在 VN 中開啟，加入自己的精彩片段，讓剪輯成為你的故事。手機上即可開始，也可以先用電腦瀏覽，再掃碼繼續。"
-    },
-    "navigation": {
-      "openMenu": "開啟選單"
     }
   },
   "admin": {
@@ -418,7 +415,7 @@
       "mcpServerHelpTitle": "Connect an MCP client",
       "mcpServerHelp": "Add this URL to your MCP client. Select Streamable HTTP and enter your API token as the bearer token.",
       "viewMcpSetupGuide": "View MCP Setup Guide",
-      "restApiDescription": "For scripts and integrations.",
+      "restApiDescription": "Use curl, Postman, or your own scripts to manage this store.",
       "viewOpenApiDocument": "View OpenAPI Document",
       "useAnAPITokenToManageThisStoreFromAIAssistants": "使用 API 權杖透過 AI 助手（MCP）或您自己的指令碼（REST API）管理此商店。",
       "aPIBaseURL": "API 基礎 URL",

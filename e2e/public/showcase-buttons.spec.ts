@@ -26,8 +26,9 @@ test("shared links retain primary hover colors and secondary styling", async ({
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/\/how-to-use$/);
   await page.goto("/collections");
-  await expect(page.locator(".showcase-header-guide")).toHaveAttribute(
-    "data-variant",
-    "secondary",
-  );
+  await expect(
+    page.locator(
+      '.showcase-footer a[href="https://vlognow.me/help/templates/template-store"]',
+    ),
+  ).toBeVisible();
 });

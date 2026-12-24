@@ -43,7 +43,7 @@ Open **Settings → API & MCP**. Under **API Tokens**, choose **Create New**, en
 Use an MCP client to publish templates, update template details, and manage categories and collections.
 
 1. In **Settings → API & MCP**, copy the **MCP Server URL**.
-2. In your MCP client, add the server using **Streamable HTTP** and enter your API token as the **Bearer token**. The token confirmation dialog shows setup examples for Claude Code and Cursor.
+2. In your MCP client, add the server using **Streamable HTTP** and enter your API token as the **Bearer token**.
 
 ### Connect a REST API client
 

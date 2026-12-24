@@ -133,7 +133,7 @@ export function SoftwareUpdatesSection() {
                 ? update.deployment_type === 'docker'
                   ? 'Docker'
                   : 'Docker Compose'
-                : '—'}
+                : '-'}
           </span>
           {docker && (
             <ButtonInline

@@ -808,8 +808,3 @@
   --radius-token-code-copy: 9px;
   --duration-token-code-feedback: 200ms;
 }
-
-:root {
-  --spacing-showcase-header-block: 14px;
-  --sizing-showcase-mobile-menu-row: 56px;
-}

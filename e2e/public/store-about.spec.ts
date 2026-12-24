@@ -52,7 +52,7 @@ for (const width of [1440, 768, 390, 320]) {
       "href",
       "https://github.com/cawcut/vn-template-store/blob/main/LICENSE",
     );
-    await page.locator(".showcase-header-guide").click();
+    await page.goto("/how-to-use");
     await expect(page).toHaveURL(/\/how-to-use$/);
     await expect(page.locator("main h1")).toHaveText(
       "How to Use VN Templates And QR Codes",

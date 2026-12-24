@@ -38,6 +38,13 @@ export function StoreFooter({ data }: { data?: StoreProfile }) {
           <LocaleSwitcher variant="footer" siteLanguage={data.site_language} />
         </div>
         <nav aria-label={tr('showcase.text.storeInformation')}>
+          <Link
+            href="https://vlognow.me/help/templates/template-store"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {tr('showcase.guide.title')}
+          </Link>
           {data.terms && (
             <Link href={data.terms} target="_blank" rel="noopener noreferrer">
               {tr('showcase.footer.terms')}

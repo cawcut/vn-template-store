@@ -24,7 +24,6 @@ import { Button as AdminButton } from '../../../../components/Button'
 import { ButtonInline } from '../../../../components/ButtonInline'
 import { Confirm } from '../../../../components/Confirm'
 import { CopyUrl } from './CopyUrl'
-import { TokenCodeBlock } from './TokenCodeBlock'
 import {
   adminApi,
   json,
@@ -122,15 +121,15 @@ export function ApiAccessSection() {
                 label={tr('admin.settings.mCPServerURL')}
                 interactiveDescription
                 description={
-                  <div className="api-access-mcp-help">
-                    <strong>{tr('admin.settings.mcpServerHelpTitle')}</strong>
+                  <div className="api-access-help">
                     <p>{tr('admin.settings.mcpServerHelp')}</p>
                     <Link
-                      href="https://code.claude.com/docs/en/mcp#option-1-add-a-remote-http-server"
+                      href="https://github.com/cawcut/vn-template-store/blob/main/docs/admin.md#connect-an-mcp-client"
                       target="_blank"
                       rel="noreferrer"
                     >
-                      {tr('admin.settings.viewMcpSetupGuide')}
+                      {tr('admin.settings.viewMcpSetupGuide')}{' '}
+                      <span aria-hidden="true">↗</span>
                     </Link>
                   </div>
                 }
@@ -151,9 +150,20 @@ export function ApiAccessSection() {
           </div>
           <SettingsRow
             label={tr('admin.settings.aPIBaseURL')}
-            description={tr(
-              'admin.settings.sendTheTokenAsAuthorizationBearerToken'
-            )}
+            interactiveDescription
+            description={
+              <div className="api-access-help">
+                <p>{tr('admin.settings.apiBaseUrlHelp')}</p>
+                <Link
+                  href="https://github.com/cawcut/vn-template-store/blob/main/docs/admin.md#connect-a-rest-api-client"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {tr('admin.settings.viewRestApiGuide')}{' '}
+                  <span aria-hidden="true">↗</span>
+                </Link>
+              </div>
+            }
           >
             <CopyUrl
               value={list.usage.api_base_url}
@@ -246,22 +256,13 @@ export function ApiAccessSection() {
         )}
       </SettingsRow>
       {creating && list && (
-        <CreateTokenDialog
-          usage={list.usage}
-          onClose={() => setCreating(false)}
-        />
+        <CreateTokenDialog onClose={() => setCreating(false)} />
       )}
     </SettingsSection>
   )
 }
 
-function CreateTokenDialog({
-  usage,
-  onClose,
-}: {
-  usage: ApiTokenList['usage']
-  onClose: () => void
-}) {
+function CreateTokenDialog({ onClose }: { onClose: () => void }) {
   const tr = useT()
 
   const [name, setName] = useState('')
@@ -309,28 +310,10 @@ function CreateTokenDialog({
   }
 
   if (created) {
-    const curl = `curl -H "Authorization: Bearer ${created.token}" ${usage.api_base_url}/templates`
-    const claudeCode = usage.mcp_url
-      ? `claude mcp add --transport http vn-store ${usage.mcp_url} --header "Authorization: Bearer ${created.token}"`
-      : ''
-    const cursor = usage.mcp_url
-      ? JSON.stringify(
-          {
-            mcpServers: {
-              'vn-store': {
-                url: usage.mcp_url,
-                headers: { Authorization: `Bearer ${created.token}` },
-              },
-            },
-          },
-          null,
-          2
-        )
-      : ''
     return (
       <AdminModal
         title={tr('admin.settings.tokenCreated')}
-        size="medium"
+        className="api-token-created-modal"
         onClose={onClose}
         onSubmit={submit}
         footer={
@@ -340,40 +323,13 @@ function CreateTokenDialog({
         }
       >
         <div className="api-access-created">
-          <p className="api-access-warning" role="status">
+          <p role="status">
             {tr('admin.settings.copyThisTokenNowYouWonTBeAbleToSee')}
           </p>
-          <TokenCodeBlock
+          <CopyUrl
             value={created.token}
             label={tr('admin.settings.copyToken')}
           />
-          <h3>{tr('admin.settings.rESTAPI')}</h3>
-          <p className="admin-settings-description">
-            {tr('admin.settings.sendTheTokenInTheAuthorizationHeader')}
-          </p>
-          <TokenCodeBlock
-            value={curl}
-            label={tr('admin.settings.copyCommand')}
-          />
-          {claudeCode && (
-            <>
-              <h3>{tr('admin.settings.mCP')}</h3>
-              <p className="admin-settings-description">
-                {tr('admin.settings.addTheStoreToClaudeCode')}
-              </p>
-              <TokenCodeBlock
-                value={claudeCode}
-                label={tr('admin.settings.copyCommand')}
-              />
-              <p className="admin-settings-description">
-                {tr('admin.settings.orAddItToCursorSCursorMcpJson')}
-              </p>
-              <TokenCodeBlock
-                value={cursor}
-                label={tr('admin.settings.copyConfiguration')}
-              />
-            </>
-          )}
         </div>
       </AdminModal>
     )

@@ -371,9 +371,6 @@
       "heading": "Como usar modelos e códigos QR no VN",
       "seoDescription": "Saiba como abrir modelos no VN pelo celular, escanear códigos QR no computador, substituir fotos e vídeos e exportar. Confira as dúvidas frequentes.",
       "intro": "Gostou de um estilo? Abra no VN, adicione seus momentos e transforme a edição na sua história. Comece pelo celular ou explore no computador e escaneie o QR."
-    },
-    "navigation": {
-      "openMenu": "Abrir menu"
     }
   },
   "admin": {
@@ -418,7 +415,7 @@
       "mcpServerHelpTitle": "Connect an MCP client",
       "mcpServerHelp": "Add this URL to your MCP client. Select Streamable HTTP and enter your API token as the bearer token.",
       "viewMcpSetupGuide": "View MCP Setup Guide",
-      "restApiDescription": "For scripts and integrations.",
+      "restApiDescription": "Use curl, Postman, or your own scripts to manage this store.",
       "viewOpenApiDocument": "View OpenAPI Document",
       "useAnAPITokenToManageThisStoreFromAIAssistants": "Use um token de API para gerenciar esta loja a partir de assistentes de IA (MCP) ou seus próprios scripts (REST API).",
       "aPIBaseURL": "URL base da API",

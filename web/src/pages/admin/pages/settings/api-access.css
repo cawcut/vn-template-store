@@ -53,29 +53,14 @@
 .api-access-created {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-8);
+  gap: var(--space-16);
   min-width: 0;
 }
-.api-access-created > h3 {
-  margin: var(--space-16) 0 0;
-  font-size: var(--font-size-medium);
-  font-weight: var(--font-weight-semibold);
-  line-height: var(--space-20);
-}
-.api-access-created .admin-settings-description {
+.api-access-created > p {
   margin: 0;
 }
-/* Multi-line JSON keeps its indentation and scrolls rather than wraps. */
-.api-access-config {
-  width: 100%;
-  white-space: pre;
-}
-.api-access-warning {
-  margin: 0;
-  color: var(--color-text-primary);
-  font-weight: var(--font-weight-semibold);
-  line-height: var(--space-20);
+.admin-modal.api-token-created-modal {
+  width: min(100%, 480px);
 }
 .api-access-section-heading {
   display: flex;
@@ -96,18 +81,16 @@
   text-decoration: underline;
 }
 
-.api-access-mcp-help {
+.api-access-help {
   display: flex;
   flex-direction: column;
   gap: var(--space-8);
 }
-.api-access-mcp-help > strong {
-  font-weight: var(--font-weight-semibold);
-}
-.api-access-mcp-help > p {
+.api-access-help > p {
+  white-space: pre-line;
   margin: 0;
 }
-.api-access-mcp-help > a {
+.api-access-help > a {
   color: var(--color-primary-blue);
   text-decoration: underline;
 }

@@ -36,22 +36,56 @@ Use the **Publish** switch in the **Templates** list to hide or republish a temp
 
 ## Connect a script or assistant
 
-Open **Settings → API & MCP**. Under **API Tokens**, choose **Create New**, enter a name, then click **Create**. Copy the full token when it appears. The console shows it only once.
-
 ### Connect an MCP client
 
 Use an MCP client to publish templates, update template details, and manage categories and collections.
 
-1. In **Settings → API & MCP**, copy the **MCP Server URL**.
-2. In your MCP client, add the server using **Streamable HTTP** and enter your API token as the **Bearer token**. The token confirmation dialog shows setup examples for Claude Code and Cursor.
+1. Open **Settings → API & MCP**.
+2. Under **API Tokens**, choose **Create New**, enter a name, then choose **Create**. Copy and save the full token. The console shows it only once and provides setup examples for Claude Code and Cursor.
+3. In your MCP client, add a server with the following settings.
+
+   | Setting | Value |
+   | --- | --- |
+   | Server URL | Copy the **MCP Server URL** from your store. |
+   | Transport | Streamable HTTP |
+   | Authentication | Bearer token |
+   | Token | Your saved API token |
+
+   If your client asks for a custom request header, use:
+
+   ```http
+   Authorization: Bearer <token>
+   ```
+
+4. Connect and confirm that the store's tools appear in your MCP client.
+
+Your MCP client must be able to reach the server URL. If you use a LAN address, the client needs access to that network.
 
 ### Connect a REST API client
 
 Use the REST API to manage templates, categories, and collections from your own scripts or integrations.
 
-Use the **API Base URL** and send `Authorization: Bearer <token>` with each request. Choose **View OpenAPI Document** for the available endpoints and request formats.
+1. Open **Settings → API & MCP** and copy the **API Base URL**.
+2. Use a saved API token, or choose **Create New** under **API Tokens** to generate one and copy it while it is visible.
+3. Append the endpoint path to the base URL. For example, to list templates:
 
-To disconnect integrations that use a token, choose **Revoke** next to it under **API Tokens**.
+   ```text
+   Base URL:    https://templates.example.com/api/admin
+   Endpoint:    /templates
+   Request URL: https://templates.example.com/api/admin/templates
+   ```
+
+4. Include your API token in every request:
+
+   ```http
+   Authorization: Bearer <token>
+   ```
+
+Choose **View OpenAPI Document** for the supported endpoints, HTTP methods, and request formats.
+
+### Revoke an API token
+
+In **Settings → API & MCP → API Tokens**, choose **Revoke** next to the token, then confirm with **Revoke** in the dialog. MCP clients, scripts, and integrations using that token immediately lose access. To reconnect them, configure them with a new token.
 
 ## Check for updates
 

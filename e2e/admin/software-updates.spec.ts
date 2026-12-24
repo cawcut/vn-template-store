@@ -113,3 +113,83 @@ for (const width of [1440, 390]) {
     });
   }
 }
+
+test("upgrade submission survives settings navigation before the request completes", async ({
+  adminPage: page,
+}) => {
+  await page.route("**/api/admin/software-update", (route) =>
+    route.fulfill({
+      json: {
+        current_version: "0.7.1",
+        status: "available",
+        deployment_type: "aws_cloudformation",
+        update_action: "in_app",
+        in_app_upgrade: true,
+        upgrade_url: null,
+        release: {
+          version: "0.7.2",
+          notes: "Fixture notes",
+          minimum_version: "0.7.0",
+        },
+      },
+    }),
+  );
+  const execution = {
+    execution_id: "22222222-2222-4222-8222-222222222222",
+    target_version: "0.7.2",
+    status: "running",
+  };
+  let finishSubmission!: () => void;
+  const submitted = new Promise<void>((resolve) => {
+    finishSubmission = resolve;
+  });
+  let posts = 0;
+  await page.route("**/api/admin/software-upgrade", async (route) => {
+    posts++;
+    await submitted;
+    await route.fulfill({ json: execution });
+  });
+  await page.route("**/api/admin/software-upgrade/*", (route) =>
+    route.fulfill({ json: execution }),
+  );
+  await page.goto("/admin/settings/software-updates");
+  await page.getByRole("button", { name: "Upgrade", exact: true }).click();
+  await expect(page.getByRole("progressbar")).toBeVisible();
+  await page.getByRole("link", { name: "General", exact: true }).click();
+  await page
+    .getByRole("link", { name: "Software Updates", exact: true })
+    .click();
+  try {
+    await expect(page.getByRole("progressbar")).toBeVisible();
+    await expect(
+      page.getByRole("button", { name: "Upgrade", exact: true }),
+    ).toHaveCount(0);
+  } finally {
+    finishSubmission();
+  }
+  await expect(
+    page.getByText("Upgrading to 0.7.2...", { exact: true }),
+  ).toBeVisible();
+  await page.getByRole("link", { name: "General", exact: true }).click();
+  await page
+    .getByRole("link", { name: "Software Updates", exact: true })
+    .click();
+  await expect(page.getByRole("progressbar")).toBeVisible();
+  expect(posts).toBe(1);
+  await page.reload();
+  await expect(page.getByRole("progressbar")).toBeVisible();
+  await page.getByRole("link", { name: "General", exact: true }).click();
+  execution.status = "succeeded";
+  await page
+    .getByRole("link", { name: "Software Updates", exact: true })
+    .click();
+  await expect(
+    page.getByText("Update complete", { exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Upgrade", exact: true }),
+  ).toHaveCount(0);
+  await expect(
+    page.getByText("Version 0.7.2 is available.", { exact: true }),
+  ).toHaveCount(0);
+});

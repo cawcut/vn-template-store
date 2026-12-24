@@ -46,6 +46,7 @@
   cursor: not-allowed;
 }
 .admin-action-popover.template-bulk-menu {
+  z-index: calc(var(--z-index-template-bulk) + 1);
   background: var(--color-template-bulk-bg);
   color: var(--color-template-bulk-text);
   border-color: var(--color-template-bulk-border);

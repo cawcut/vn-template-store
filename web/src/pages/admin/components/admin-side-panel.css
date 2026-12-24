@@ -2,7 +2,7 @@
 .admin-modal.admin-side-panel {
   position: fixed;
   inset: 0 0 0 auto;
-  z-index: var(--z-index-admin-modal);
+  z-index: var(--z-index-admin-side-panel);
   width: min(100%, var(--sizing-admin-side-panel));
   max-height: 100dvh;
   background: var(--color-admin-side-form-bg);

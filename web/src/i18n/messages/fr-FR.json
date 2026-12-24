@@ -690,7 +690,7 @@
       "templatesBelongToThisCollectionWhenOneOfTheirTagsMatches": "Les modèles appartiennent à cette collection lorsqu'une de leurs balises correspond à ce mot-clé.",
       "files": "Fichiers",
       "coverImage": "Image de couverture",
-      "coverImageDescription": "Affichée sur les cartes de collection de la liste des modèles et de la page des collections.",
+      "coverImageDescription": "Affichée sur les cartes de collection de l’accueil de la boutique et de la page Collections.",
       "bannerImage": "Image de bannière",
       "bannerImageDescription": "Affichée en haut de la page de la collection.",
       "longDescription": "Long Description"

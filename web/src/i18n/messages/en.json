@@ -720,7 +720,7 @@
       "templatesBelongToThisCollectionWhenOneOfTheirTagsMatches": "Templates belong to this collection when one of their tags matches this keyword.",
       "files": "Files",
       "coverImage": "Cover Image",
-      "coverImageDescription": "Shown on collection cards in the template list and the collections page.",
+      "coverImageDescription": "Shown on collection cards on the store homepage and collections page.",
       "bannerImage": "Banner Image",
       "bannerImageDescription": "Shown at the top of the collection detail page.",
       "longDescription": "Long Description"

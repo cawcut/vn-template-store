@@ -1,7 +1,6 @@
 import { useLocation } from 'react-router-dom'
 import { mediaFor } from '../../../../utils/templateMedia'
 import { useVideoFrameReady } from '../../../../hooks/useVideoFrameReady'
-import { useTemplateUses } from '../../../../api/templateUses'
 import { useT } from '../../../../i18n/runtime'
 
 import { Image } from '../../../../components/Image'
@@ -14,7 +13,7 @@ import {
   type SetStateAction,
 } from 'react'
 import { Link } from 'react-aria-components'
-import { uses, formatDuration, type Template } from '../../../../api/showcase'
+import { formatDuration, type Template } from '../../../../api/showcase'
 import { TemplateMetadataIcon } from '../../../../components/TemplateMetadataIcon'
 
 interface TemplateCardProps {
@@ -45,7 +44,6 @@ export const TemplateCard = memo(function TemplateCard({
 }: TemplateCardProps) {
   const tr = useT()
   const location = useLocation()
-  const applyNum = useTemplateUses(template.id, template.apply_num)
 
   const { cover, video } = mediaFor(template)
   const videoRef = useRef<HTMLVideoElement>(null)
@@ -131,15 +129,6 @@ export const TemplateCard = memo(function TemplateCard({
             />
           )}
           <div className="showcase-card-meta">
-            <span>
-              <TemplateMetadataIcon kind="uses" />
-              <span aria-hidden="true">{uses(applyNum)}</span>
-              <span className="showcase-sr-only">
-                {tr('showcase.templateCard.other', {
-                  applyNum,
-                })}
-              </span>
-            </span>
             {template.duration && template.duration > 0 ? (
               <span>
                 <TemplateMetadataIcon kind="playDuration" />

@@ -12,6 +12,7 @@ export const PUBLIC_URL = 'http://store.test:3000';
 export const AUTH = { authorization: `Bearer ${STORE_KEY}` };
 export const ADMIN_EMAIL = 'owner@example.com';
 export const ADMIN_PASSWORD = 'initial-password-123';
+export const CHANGED_ADMIN_PASSWORD = 'Changed-password-456!';
 export const MEDIA_TYPE_VNT = 11;
 export const MEDIA_TYPE_VIDEO = 3;
 export const MEDIA_TYPE_COVER_IMG = 1;
@@ -152,10 +153,10 @@ export async function signInReady(app: StoreApp): Promise<string> {
     method: 'POST',
     url: '/api/admin/password',
     headers: { cookie, origin: currentPublicUrl },
-    payload: { current_password: ADMIN_PASSWORD, new_password: 'changed-password-456' },
+    payload: { current_password: ADMIN_PASSWORD, new_password: CHANGED_ADMIN_PASSWORD },
   });
   if (changed.statusCode !== 200) throw new Error(`password change failed: ${changed.body}`);
-  return (await signIn(app, ADMIN_EMAIL, 'changed-password-456'))!;
+  return (await signIn(app, ADMIN_EMAIL, CHANGED_ADMIN_PASSWORD))!;
 }
 
 // An admin client: signed in, initial password changed, same-origin headers.

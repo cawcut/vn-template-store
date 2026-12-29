@@ -6,9 +6,11 @@ import { mkdir, mkdtemp, rm } from "node:fs/promises";
 import path from "node:path";
 
 process.chdir(fileURLToPath(new URL("../", import.meta.url)));
-const shareBase = new URL(
-  process.env.SHARE_PUBLIC_URL || "https://template.vlognow.me/jp/",
-);
+const publicUrl = process.env.SHARE_PUBLIC_URL?.trim();
+if (!publicUrl) {
+  throw new Error("Set SHARE_PUBLIC_URL in .env before running dev:share-link.");
+}
+const shareBase = new URL(publicUrl);
 if (
   shareBase.protocol !== "https:" ||
   shareBase.username ||

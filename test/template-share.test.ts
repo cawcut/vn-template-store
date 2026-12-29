@@ -68,15 +68,15 @@ test("development share base replaces origin and market without duplicating pref
         detail,
         { pathname, origin: "http://localhost:8889" },
         pathname.includes("/admin"),
-        "https://template.vlognow.me/jp/",
+        "https://store.example.com/jp/",
       ),
-      "https://template.vlognow.me" + expected,
+      "https://store.example.com" + expected,
     );
   }
 });
 
 test("fixed development share link overrides local IDs, locales and Admin URLs", () => {
-  const fixed = "https://template.vlognow.me/jp/template/9";
+  const fixed = "https://store.example.com/jp/template/9";
   for (const pathname of [
     "/template/126",
     "/zh-CN/template/126",
@@ -119,7 +119,7 @@ test("platform sharing is hidden for local destinations and shown for public ove
   ])
     assert.equal(canShareToPlatforms(url), false, url);
   for (const url of [
-    "https://template.vlognow.me/jp/template/9",
+    "https://store.example.com/jp/template/9",
     "https://store.example.test/template/126",
     "http://172.32.0.1",
     "https://[2001:4860:4860::8888]/",

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { PUBLIC_URL, adminClient, startServer, type StoreApp } from './helpers/server.js';
+import { CHANGED_ADMIN_PASSWORD, PUBLIC_URL, adminClient, startServer, type StoreApp } from './helpers/server.js';
 
 const bearer = (token: string) => ({ authorization: `Bearer ${token}` });
 
@@ -58,7 +58,7 @@ test('a token cannot touch the account, the Store key or other tokens', async (t
 
   for (const [method, url, payload] of [
     ['GET', '/api/admin/me'],
-    ['POST', '/api/admin/password', { current_password: 'changed-password-456', new_password: 'another-password-789' }],
+    ['POST', '/api/admin/password', { current_password: CHANGED_ADMIN_PASSWORD, new_password: 'Another-password-789!' }],
     ['POST', '/api/admin/store-key'],
     ['GET', '/api/admin/api-tokens'],
     ['POST', '/api/admin/api-tokens', { name: 'Second' }],

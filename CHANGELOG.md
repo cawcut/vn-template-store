@@ -9,6 +9,12 @@ minor version (0.2 → 0.3) may change the database: back up before moving to
 it, because going back needs that backup. A patch version (0.2.0 → 0.2.1)
 normally avoids database changes. Check the upgrade notes for exceptions.
 
+## [0.7.26]
+
+### Changed
+
+- Added the `replace_template_source` MCP tool to replace up to 50 video VNT or photo FLOW sources in one operation. Each template keeps its ID, URL, cover, preview, and other settings. If any input fails validation, the batch makes no changes.
+
 ## [0.7.25]
 
 ### Changed

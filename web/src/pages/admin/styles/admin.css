@@ -46,7 +46,7 @@
 }
 .admin-field {
   display: grid;
-  gap: 7px;
+  gap: 4px;
 }
 .admin-notice {
   padding: 12px 14px;
@@ -394,7 +394,7 @@
   gap: 15px;
 }
 .admin-login-screen .admin-field {
-  gap: 5px;
+  gap: 4px;
 }
 .admin-login-screen .admin-field label {
   font-size: 11px;

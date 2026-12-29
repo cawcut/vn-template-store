@@ -422,7 +422,6 @@
       "awsUpgradeRunning": "스토어 업데이트 중…",
       "awsUpgradeStack": "AWS 스택 확인 중…",
       "awsUpgradeReconnecting": "다시 연결 중…",
-      "awsUpgradeSucceeded": "업데이트 완료",
       "awsUpgradeFailed": "업데이트 실패",
       "releaseNotesTitle": "버전 {version} 릴리스 노트",
       "closeReleaseNotes": "닫기",

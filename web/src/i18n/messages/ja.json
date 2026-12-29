@@ -422,7 +422,6 @@
       "awsUpgradeRunning": "ストアを更新中…",
       "awsUpgradeStack": "AWS スタックを確認中…",
       "awsUpgradeReconnecting": "再接続中…",
-      "awsUpgradeSucceeded": "更新が完了しました",
       "awsUpgradeFailed": "更新に失敗しました",
       "releaseNotesTitle": "リリースノート（{version}）",
       "closeReleaseNotes": "閉じる",

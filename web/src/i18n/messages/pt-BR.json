@@ -422,7 +422,6 @@
       "awsUpgradeRunning": "Atualizando a loja…",
       "awsUpgradeStack": "Verificando a pilha da AWS…",
       "awsUpgradeReconnecting": "Reconectando…",
-      "awsUpgradeSucceeded": "Atualização concluída",
       "awsUpgradeFailed": "Falha na atualização",
       "releaseNotesTitle": "Notas da versão {version}",
       "closeReleaseNotes": "Fechar",

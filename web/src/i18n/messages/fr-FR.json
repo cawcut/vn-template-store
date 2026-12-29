@@ -422,7 +422,6 @@
       "awsUpgradeRunning": "Mise à jour de la boutique…",
       "awsUpgradeStack": "Vérification de la pile AWS…",
       "awsUpgradeReconnecting": "Reconnexion…",
-      "awsUpgradeSucceeded": "Mise à jour terminée",
       "awsUpgradeFailed": "Échec de la mise à jour",
       "releaseNotesTitle": "Notes de version pour {version}",
       "closeReleaseNotes": "Fermer",

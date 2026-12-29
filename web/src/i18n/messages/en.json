@@ -422,7 +422,6 @@
       "awsUpgradeRunning": "Updating store…",
       "awsUpgradeStack": "Checking AWS stack…",
       "awsUpgradeReconnecting": "Reconnecting…",
-      "awsUpgradeSucceeded": "Update complete",
       "awsUpgradeFailed": "Update failed",
       "releaseNotesTitle": "Release Notes for {version}",
       "closeReleaseNotes": "Close",

@@ -147,7 +147,7 @@ Use `linux/arm64` for an ARM Docker host. The command builds the current Git com
 
 1. In **Software Updates**, select the ZIP and click **Upload Update Package**.
 2. Review the displayed version, commit and platform, then click **Install Update**.
-3. Wait for **Update complete**, then open the storefront and an existing template detail. The store may be briefly unavailable during the container swap. Backups are retained under the store directory.
+3. Wait for **You're up to date.**, then open the storefront and an existing template detail. The store may be briefly unavailable during the container swap. Backups are retained under the store directory.
 
 ## Settings
 

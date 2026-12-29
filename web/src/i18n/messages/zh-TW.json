@@ -422,7 +422,6 @@
       "awsUpgradeRunning": "正在更新商店…",
       "awsUpgradeStack": "正在檢查 AWS 堆疊…",
       "awsUpgradeReconnecting": "正在重新連線…",
-      "awsUpgradeSucceeded": "更新完成",
       "awsUpgradeFailed": "更新失敗",
       "releaseNotesTitle": "{version} 版本說明",
       "closeReleaseNotes": "關閉",

@@ -422,7 +422,6 @@
       "awsUpgradeRunning": "स्टोर अपडेट हो रहा है…",
       "awsUpgradeStack": "AWS स्टैक की जाँच हो रही है…",
       "awsUpgradeReconnecting": "फिर से कनेक्ट हो रहा है…",
-      "awsUpgradeSucceeded": "अपडेट पूरा हुआ",
       "awsUpgradeFailed": "अपडेट विफल रहा",
       "releaseNotesTitle": "{version} के लिए रिलीज़ नोट",
       "closeReleaseNotes": "बंद करें",

@@ -95,6 +95,7 @@ export function SettingsField({
           />
         ) : (
           <Input
+            style={isReadOnly ? { caretColor: 'transparent' } : undefined}
             ref={inputRef}
             placeholder={placeholder}
             autoFocus={autoFocus}

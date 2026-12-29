@@ -6,35 +6,35 @@ import { Form } from 'react-aria-components'
 import { useNavigate } from 'react-router-dom'
 import { adminApi, json } from '../api/client'
 import { useAuth } from './AuthProvider'
-import { AuthScreen, Field } from './AuthComponents'
+import { PasswordFields, usePasswordForm } from './PasswordFields'
+import { AuthScreen } from './AuthComponents'
 
 export function InitialPasswordPage() {
   const tr = useT()
 
   const { reload } = useAuth()
   const navigate = useNavigate()
-  const [current, setCurrent] = useState('')
-  const [next, setNext] = useState('')
-  const [confirm, setConfirm] = useState('')
+  const form = usePasswordForm()
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   async function submit(event: FormEvent) {
     event.preventDefault()
     setError('')
-    if (next !== confirm) {
-      setError(tr('admin.initialPasswordPage.theNewPasswordsDoNotMatch'))
-      return
-    }
+    if (!form.valid || busy) return
     setBusy(true)
     try {
       await adminApi(
         '/password',
-        json('POST', { current_password: current, new_password: next })
+        json('POST', {
+          current_password: form.values.current,
+          new_password: form.values.next,
+        }),
+        { silent: true, networkToast: true }
       )
       await reload()
       navigate('/admin/templates', { replace: true })
     } catch (cause) {
-      setError(inlineErrorMessage(cause))
+      if (!form.serverError(cause)) setError(inlineErrorMessage(cause))
     } finally {
       setBusy(false)
     }
@@ -42,39 +42,17 @@ export function InitialPasswordPage() {
   return (
     <AuthScreen
       title={tr('admin.initialPasswordPage.changeYourInitialPassword')}
-      description={tr(
-        'admin.initialPasswordPage.chooseANewPasswordWithAtLeast8Characters'
-      )}
+      description=""
       error={error}
     >
       <Form onSubmit={submit}>
-        <Field
-          label={tr('admin.initialPasswordPage.currentPassword')}
-          type="password"
-          value={current}
-          onChange={setCurrent}
-          autoComplete="current-password"
-        />
-        <Field
-          label={tr('admin.initialPasswordPage.newPassword')}
-          type="password"
-          value={next}
-          onChange={setNext}
-          autoComplete="new-password"
-        />
-        <Field
-          label={tr('admin.initialPasswordPage.confirmNewPassword')}
-          type="password"
-          value={confirm}
-          onChange={setConfirm}
-          autoComplete="new-password"
-        />
+        <PasswordFields form={form} busy={busy} />
         <AdminButton
           type="submit"
           isPending={busy}
-          isDisabled={busy || next.length < 8}
+          isDisabled={busy || !form.valid}
         >
-          {tr('admin.initialPasswordPage.changePassword')}{' '}
+          {tr('admin.passwordForm.changePassword')}
         </AdminButton>
       </Form>
     </AuthScreen>

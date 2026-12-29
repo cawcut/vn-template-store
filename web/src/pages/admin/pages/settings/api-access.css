@@ -59,9 +59,6 @@
 .api-access-created > p {
   margin: 0;
 }
-.admin-modal.api-token-created-modal {
-  width: min(100%, 480px);
-}
 .api-access-section-heading {
   display: flex;
   flex-direction: column;

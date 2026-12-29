@@ -7,6 +7,9 @@ import {
   Fragment,
   isValidElement,
   useId,
+  useCallback,
+  useState,
+  type CSSProperties,
   useLayoutEffect,
   useMemo,
   type FormEvent,
@@ -52,7 +55,9 @@ export function AdminModal({
   size = 'small',
   contentKey,
   className = '',
+  stableTop = false,
 }: {
+  stableTop?: boolean
   className?: string
   contentKey?: string | number
   isOpen?: boolean
@@ -67,6 +72,14 @@ export function AdminModal({
 }) {
   const tr = useT()
 
+  const [initialHeight, setInitialHeight] = useState<number | null>(null)
+  const measureModal = useCallback(
+    (node: HTMLDivElement | null) => {
+      if (stableTop)
+        setInitialHeight(node ? node.getBoundingClientRect().height : null)
+    },
+    [stableTop]
+  )
   const orderedFooter = useMemo(() => orderFooterActions(footer), [footer])
   const titleId = useId()
   const sidePanel = useAdminSidePanel()
@@ -113,8 +126,19 @@ export function AdminModal({
         if (!open && !busy) onClose()
       }}
       className="admin-modal-overlay"
+      data-stable-top={(stableTop && initialHeight !== null) || undefined}
+      style={
+        stableTop && initialHeight !== null
+          ? ({
+              '--admin-modal-initial-height': `${initialHeight}px`,
+            } as CSSProperties)
+          : undefined
+      }
     >
-      <Modal className={`admin-modal admin-modal-${size} ${className}`}>
+      <Modal
+        ref={measureModal}
+        className={`admin-modal admin-modal-${size} ${className}`}
+      >
         <Dialog
           className="admin-modal-dialog"
           aria-busy={busy}

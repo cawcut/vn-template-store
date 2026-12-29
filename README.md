@@ -44,7 +44,7 @@ Choose where to host your store, then follow the deployment guide.
 - **AWS** — Open **AdminUrl** from the stack’s **Outputs**. Sign in with **AdminEmail** and **AdminPassword**. If you left **AdminPassword** blank, use **AdminSecretArn** from **Outputs** to retrieve the generated password in AWS Secrets Manager.
 - **Docker Compose** — Append `/admin` to your `PUBLIC_URL` and open that address in your browser. Sign in with the `ADMIN_EMAIL` and `ADMIN_PASSWORD` you set in `.env`.
 
-Change the initial password when prompted.
+Change the initial password when prompted. If you lose access, a container operator can [reset the administrator password](docs/admin.md#reset-a-forgotten-administrator-password).
 
 <a name="upload-templates"></a>
 
@@ -127,3 +127,7 @@ The source code and documentation are licensed under the [Apache License 2.0](LI
 [docker-guide]: docs/deploy-docker.md
 [image]: https://github.com/users/cawcut/packages/container/package/vn-template-store
 [template]: https://vn-template-store-deploy.s3.us-west-2.amazonaws.com/releases/managed/0690f68b6a76a45d6caf389eb1fb8c60e63f84737024a1329f082c23957469aa/template.yaml
+
+## Development sharing preview
+
+Set `SHARE_PUBLIC_URL` in your local `.env`, then run `npm run dev:share-link`. See [development sharing setup](docs/development-sharing.md) for phone access and URL behavior.

@@ -1,7 +1,7 @@
 import { test, expect } from "../support/fixtures.js";
 
 for (const width of [1440, 768, 680, 390, 320]) {
-  test(`footer guide and header actions remain reachable at ${width}`, async ({
+  test(`footer language and header actions remain reachable at ${width}`, async ({
     page,
     data,
   }) => {
@@ -19,7 +19,10 @@ for (const width of [1440, 768, 680, 390, 320]) {
     const guide = page.locator(
       '.showcase-footer a[href="https://vlognow.me/help/templates/template-store"]',
     );
-    await expect(guide).toHaveAttribute("target", "_blank");
-    await expect(guide).toBeVisible();
+    await expect(guide).toHaveCount(0);
+    const language = page.locator(".showcase-footer .showcase-locale button");
+    await expect(language).toBeVisible();
+    await language.scrollIntoViewIfNeeded();
+    await language.click({ trial: true });
   });
 }

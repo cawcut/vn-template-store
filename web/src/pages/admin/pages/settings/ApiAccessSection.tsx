@@ -313,7 +313,6 @@ function CreateTokenDialog({ onClose }: { onClose: () => void }) {
     return (
       <AdminModal
         title={tr('admin.settings.tokenCreated')}
-        className="api-token-created-modal"
         onClose={onClose}
         onSubmit={submit}
         footer={

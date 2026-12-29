@@ -301,10 +301,8 @@
       "shareTemplate": "Compartir plantilla",
       "closeSharing": "Cerrar opciones para compartir",
       "shareOn": "Compartir en {platform}",
-      "email": "Correo",
       "templateLink": "Enlace de la plantilla",
-      "copyLink": "Copiar",
-      "emailHint": "Si no se abre una aplicación de correo, copia el enlace de la plantilla para compartirlo manualmente."
+      "copyLink": "Copiar"
     },
     "templateDetailPage": {
       "vNTemplateStore": "Tienda de plantillas VN",
@@ -394,7 +392,9 @@
       "downloadRequested": "Descarga solicitada. Si se abre una vista previa, guarda la imagen desde allí.",
       "saveHint": "Guarda la imagen y compártela en tu aplicación favorita.",
       "saveStep": "Guarda la imagen en Fotos",
-      "scanStep": "Abre VN y escanea el código QR"
+      "scanStep": "Abre VN y escanea el código QR",
+      "holdToSave": "Mantén pulsada la imagen y elige la opción para guardarla en Fotos.",
+      "save": "Guardar Póster"
     }
   },
   "admin": {
@@ -422,7 +422,6 @@
       "awsUpgradeRunning": "Actualizando la tienda…",
       "awsUpgradeStack": "Comprobando la pila de AWS…",
       "awsUpgradeReconnecting": "Reconectando…",
-      "awsUpgradeSucceeded": "Actualización completada",
       "awsUpgradeFailed": "Error al actualizar",
       "releaseNotesTitle": "Notas de la versión {version}",
       "closeReleaseNotes": "Cerrar",
@@ -540,13 +539,7 @@
       "adminAuthIsUnavailable": "La autenticación de administrador no está disponible"
     },
     "initialPasswordPage": {
-      "theNewPasswordsDoNotMatch": "Las nuevas contraseñas no coinciden",
-      "changeYourInitialPassword": "Cambiar la contraseña inicial",
-      "chooseANewPasswordWithAtLeast8Characters": "Elija una nueva contraseña con al menos 8 caracteres.",
-      "currentPassword": "Contraseña actual",
-      "newPassword": "Nueva contraseña",
-      "confirmNewPassword": "Confirmar nueva contraseña",
-      "changePassword": "Cambiar la contraseña"
+      "changeYourInitialPassword": "Cambiar la contraseña inicial"
     },
     "loginPage": {
       "usernameOrEmail": "Nombre de usuario o correo electrónico",
@@ -589,16 +582,10 @@
       "closeNavigation": "Cerrar navegación"
     },
     "accountPage": {
-      "theNewPasswordsDoNotMatch": "Las nuevas contraseñas no coinciden",
       "account": "Cuenta",
       "profile": "Perfil",
       "emailAddress": "Dirección de correo electrónico",
-      "security": "Seguridad",
-      "currentPassword": "Contraseña actual",
-      "newPassword": "Nueva contraseña",
-      "useAtLeast8Characters": "Utilice al menos 8 caracteres.",
-      "confirmPassword": "Confirmar contraseña",
-      "updatePassword": "Actualizar contraseña"
+      "security": "Seguridad"
     },
     "bannerPanel": {
       "titleImageAndTargetAreRequired": "Se requieren título, imagen y destino.",

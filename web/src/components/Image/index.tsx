@@ -1,3 +1,4 @@
+import { useHydrated } from '../../hooks/useHydrated'
 import {
   useRef,
   useState,
@@ -30,7 +31,8 @@ export function Image({
   onError,
   ...props
 }: ImageProps) {
-  const resolved = src ? imageSource(src) : undefined
+  const hydrated = useHydrated()
+  const resolved = src ? imageSource(src, hydrated) : undefined
   return (
     <ImageContent
       key={resolved}

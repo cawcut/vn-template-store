@@ -9,6 +9,28 @@ Use the admin console to manage your storefront, publish templates from files, a
 
 Change the initial password when prompted on your first sign-in. Use your new password for future sign-ins. To change it again, open the account menu at the bottom of the sidebar and select **Account Settings**.
 
+## Reset a forgotten administrator password
+
+An operator with terminal access to the running container can reset the existing administrator account:
+
+```bash
+docker exec -it <container-name> npm run admin:reset-password
+```
+
+For Docker Compose, run this from the deployment directory:
+
+```bash
+docker compose exec store npm run admin:reset-password
+```
+
+The command displays the database path and existing administrator email. Check both, type `RESET`, and enter a temporary password twice. Password input is hidden. Use at least 8 characters, including uppercase and lowercase letters, numbers, and symbols (maximum 128 characters). Cancel before completion with Ctrl+C; no password changes are made.
+
+A successful reset signs out all browser sessions for that account and requires a password change at the next sign-in. Open the usual Admin URL, sign in with the existing email and temporary password, and choose a different password on **Change Your Initial Password**. The reset preserves templates, collections, files, settings, Store keys, and API tokens; it does not revoke existing integration access.
+
+The command uses the container's existing `DATA_DIR` (`/app/data` in the supplied image). It needs write access to the existing `store.db` and its directory. It does not create a store, run migrations, or read a replacement password from `ADMIN_PASSWORD`; changing deployment credentials alone never resets an existing account. No extra environment variables, ports, or HTTP endpoints are required, and the running store does not need a restart. All deployments sharing that database are affected.
+
+For a source checkout, run `npm run build` first, then `npm run admin:reset-password`. The command reads `.env` when present; existing environment variables take precedence. The command requires an interactive terminal (`-it` for `docker exec`); piped input, password arguments, and noninteractive execution are rejected. The installed image must include this command; older images must be upgraded first.
+
 ## Connect the VN app
 
 1. Open **Settings → VN App Connection** and copy the **Host Address**.

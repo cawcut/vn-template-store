@@ -113,24 +113,14 @@ test("production storefront queues conversion events without sending live analyt
   );
   expect(guide.source_page).toBe("/about");
   expect(guide.link_position).toBe("about");
-  await page
-    .locator(
+  await expect(
+    page.locator(
       '.showcase-footer a[href="https://vlognow.me/help/templates/template-store"]',
-    )
-    .click();
-  await expect
-    .poll(
-      async () =>
-        (await events()).filter(
-          (item: any) => item.event === "How_To_Use_Click",
-        ).length,
-    )
-    .toBe(2);
-  const footerGuide = (await events())
-    .filter((item: any) => item.event === "How_To_Use_Click")
-    .at(-1);
-  expect(footerGuide.link_position).toBe("footer");
-  expect(footerGuide.source_page).toBe("/how-to-use");
+    ),
+  ).toHaveCount(0);
+  expect(
+    (await events()).filter((item: any) => item.event === "How_To_Use_Click"),
+  ).toHaveLength(1);
   expect(
     (await events()).filter(
       (item: any) => item.event === "Outbound_Link_Click",

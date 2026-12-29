@@ -1,3 +1,4 @@
+import { passwordPolicyError, passwordPolicyMessages } from './password-policy.js';
 import { registerBulkRoutes } from './admin-bulk.js';
 import { getPresentation, parsePresentationUpdate } from './showcase-presentation.js';
 import { tagRoutes } from './tags.js';
@@ -32,8 +33,6 @@ interface AdminUser {
   email: string;
   mustChangePassword: boolean;
 }
-
-const MIN_PASSWORD_LENGTH = 8;
 
 // Routes an admin may use before replacing the initial password.
 const BEFORE_PASSWORD_CHANGE = new Set(['/api/admin/me', '/api/admin/password']);
@@ -208,11 +207,12 @@ const adminRoutes: FastifyPluginAsync<AdminContext> = async (app, { db, auth, co
     if (typeof currentPassword !== 'string' || typeof newPassword !== 'string') {
       return reply.code(400).send({ error: 'invalid_request', message: 'current_password and new_password are required' });
     }
-    if (newPassword.length < MIN_PASSWORD_LENGTH) {
-      return reply.code(400).send({ error: 'weak_password', message: `Use at least ${MIN_PASSWORD_LENGTH} characters` });
-    }
     if (newPassword === currentPassword) {
       return reply.code(400).send({ error: 'same_password', message: 'Choose a password different from the current one' });
+    }
+    const policyError = passwordPolicyError(newPassword);
+    if (policyError) {
+      return reply.code(400).send({ error: 'weak_password', message: passwordPolicyMessages[policyError] });
     }
     try {
       // Signs out every other session and issues a fresh cookie for this one.

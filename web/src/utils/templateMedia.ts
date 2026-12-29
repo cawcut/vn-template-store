@@ -1,9 +1,9 @@
 import type { Template } from '../api/showcase'
 import { previewSource } from './mediaSource'
 
-export function mediaFor(template: Template) {
+export function mediaFor(template: Template, resolveLocal = true) {
   const resolve = (src: string) =>
-    typeof window === 'undefined'
+    !resolveLocal || typeof window === 'undefined'
       ? src
       : previewSource(src, window.location.href, import.meta.env.DEV)
   template = {

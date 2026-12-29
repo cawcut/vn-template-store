@@ -147,7 +147,7 @@ Use `linux/arm64` for an ARM Docker host. The command builds the current Git com
 
 1. In **Software Updates**, select the ZIP and click **Upload Update Package**.
 2. Review the displayed version, commit and platform, then click **Install Update**.
-3. Wait for **Update complete**, then open the storefront and an existing template detail. The store may be briefly unavailable during the container swap. Backups are retained under the store directory.
+3. Wait for **You're up to date.**, then open the storefront and an existing template detail. The store may be briefly unavailable during the container swap. Backups are retained under the store directory.
 
 ## Settings
 
@@ -170,6 +170,16 @@ After editing `.env`, run `docker compose up -d` to apply the changes. `STORE_NA
 To use another host port, such as 8080, change the left side of the mapping to `"8080:3000"`. When phones reach the store directly, also change the port in `PUBLIC_URL` (`http://192.168.1.10:8080`), because file links and QR codes are built from it, and check it with `curl http://localhost:8080/healthz`. Behind a reverse proxy, `PUBLIC_URL` is the proxy's public address and stays the same.
 
 To keep the data elsewhere, change `./data` to an absolute path on a local disk; network shares (SMB, NFS) are not safe for the database.
+
+## Recover administrator access
+
+To reset the existing administrator password and repeat the initial-password flow, run:
+
+```bash
+docker compose exec store npm run admin:reset-password
+```
+
+For a standalone container, use `docker exec -it <container-name> npm run admin:reset-password`. Check the displayed account and database, type `RESET`, and enter a temporary password twice. All browser sessions are signed out; store content is preserved. See [administrator password recovery](admin.md#reset-a-forgotten-administrator-password) for the complete behavior and requirements. No additional configuration is needed with the supplied data volume.
 
 ## HTTPS
 

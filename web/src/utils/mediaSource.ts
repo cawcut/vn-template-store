@@ -15,20 +15,22 @@ function localStoreHost(host: string) {
   )
 }
 
-/** Dev-only: use the local proxy even when PUBLIC_URL contains an old LAN IP. */
+/** Resolve local store files through the reachable browser origin, preserving remote/CDN URLs. */
 export function previewSource(
   src: string,
   pageUrl: string,
   development: boolean
 ): string {
-  if (!development) return src
+  if (!/^https?:\/\//.test(src)) return src
   try {
     const page = new URL(pageUrl)
     const image = new URL(src, page)
     if (
-      loopback.has(page.hostname) &&
-      localStoreHost(image.hostname) &&
-      image.port === '3000' &&
+      localStoreHost(page.hostname) &&
+      ((development &&
+        localStoreHost(image.hostname) &&
+        image.port === '3000') ||
+        (loopback.has(image.hostname) && image.port === page.port)) &&
       image.pathname.startsWith('/files/') &&
       /^https?:$/.test(image.protocol)
     ) {

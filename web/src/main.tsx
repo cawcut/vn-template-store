@@ -2,6 +2,7 @@ import { translate as tr, useT } from './i18n/runtime'
 import './style/fonts.css'
 import './style/admin-token.css'
 import './tokens.css'
+import './style/modal-motion.css'
 import './style/normalize.css'
 import './style/reset.css'
 

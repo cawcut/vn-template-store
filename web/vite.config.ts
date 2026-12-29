@@ -12,6 +12,14 @@ const backend = 'http://127.0.0.1:3000'
 
 export default defineConfig(({ command }) => ({
   base: command === 'build' ? './' : '/',
+  define: {
+    __DEV_SHARE_LINK_OVERRIDE__: JSON.stringify(
+      process.env.DEV_SHARE_LINK_OVERRIDE || ''
+    ),
+    __DEV_SHARE_PUBLIC_URL__: JSON.stringify(
+      process.env.DEV_SHARE_PUBLIC_URL || ''
+    ),
+  },
   plugins: [
     i18nMessages(),
     emojiData(),

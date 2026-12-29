@@ -258,9 +258,9 @@ test("upgrade completion remains visible without leaving the page", async ({
   await refreshed;
   await expect(page.getByText("0.7.2", { exact: true })).toBeVisible();
   await expect(page.getByText("0.7.1", { exact: true })).toHaveCount(0);
-  await expect(page.getByText("Update complete", { exact: true })).toHaveCount(
-    0,
-  );
+  await expect(
+    page.getByRole("status").filter({ hasText: "You're up to date." }),
+  ).toHaveCount(1);
   await expect(
     page.getByRole("button", { name: "Upgrade", exact: true }),
   ).toHaveCount(0);

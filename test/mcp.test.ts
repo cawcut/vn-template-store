@@ -79,6 +79,7 @@ test('an assistant with an API token lists the store tools', async (t) => {
       'publish_template',
       'reorder_categories',
       'reorder_collections',
+      'replace_template_source',
       'set_collection_template_order',
       'update_category',
       'update_collection',
@@ -94,6 +95,67 @@ test('an assistant with an API token lists the store tools', async (t) => {
     assert.match(byName.get(name)!.description!, /cannot be undone/);
   }
   assert.deepEqual(byName.get('update_templates')!.inputSchema.required, ['ids']);
+});
+
+test('MCP atomically replaces video VNT and photo FLOW sources without changing template data', async (t) => {
+  const tools = await connect(t);
+  const { app, call } = tools;
+  const cover = await upload(tools, 'cover', Buffer.from('cover'));
+  const preview = await upload(tools, 'preview', Buffer.from('preview'));
+  const category = value<{ id: number }>(await call('create_category', { name: 'Travel' }));
+  const oldVideo = await upload(tools, 'vnt', Buffer.from('old video VNT'), 'old.vnt');
+  const oldPhoto = await upload(tools, 'graphic_vnt', Buffer.from('old photo FLOW'), 'old.flow');
+  const video = value<{ id: number }>(await call('publish_template', {
+    title: 'Video template', description: 'Keep this description', tags: ['travel'],
+    category_id: category.id, vnt_file_id: oldVideo, cover_file_id: cover, preview_file_id: preview,
+  }));
+  const photo = value<{ id: number }>(await call('publish_template', {
+    title: 'Photo template', description: 'Keep this description', tags: ['travel'],
+    category_id: category.id, vnt_file_id: oldPhoto, cover_file_id: cover, preview_file_id: preview,
+  }));
+  await app.inject({ method: 'POST', url: `/vnflow/api/v1/public/template/apply/${video.id}` });
+  const details = async (id: number) => {
+    const response = await app.inject(`/vnflow/api/v1/public/template/${id}`);
+    assert.equal(response.statusCode, 200);
+    const { data } = response.json();
+    assert.equal(data.id, id);
+    return data as Record<string, unknown> & { vnt_url: string };
+  };
+  const original = await Promise.all([details(video.id), details(photo.id)]);
+  const originalAdmin = await Promise.all([video, photo].map(({ id }) => call('get_template', { id }).then(value)));
+  const newVideo = await upload(tools, 'vnt', Buffer.from('new video VNT'), 'new.vnt');
+  const newPhoto = await upload(tools, 'graphic_vnt', Buffer.from('new photo FLOW'), 'new.flow');
+  const items = [{ id: video.id, source_file_id: newVideo }, { id: photo.id, source_file_id: newPhoto }];
+
+  for (const invalid of [
+    { id: photo.id, source_file_id: newVideo },
+    { id: photo.id, source_file_id: cover },
+    { id: photo.id, source_file_id: 'no-such-file' },
+  ]) {
+    assert.equal(problem(await call('replace_template_source', { items: [items[0], invalid] })).error, 'invalid_source_file');
+    assert.deepEqual(await Promise.all([details(video.id), details(photo.id)]), original);
+  }
+  assert.equal(problem(await call('replace_template_source', { items: [items[0], items[0]] })).error, 'invalid_request');
+
+  const result = value(await call('replace_template_source', { items }));
+  assert.deepEqual(result.items, [
+    { ...items[0], previous_source_file_id: oldVideo },
+    { ...items[1], previous_source_file_id: oldPhoto },
+  ]);
+  for (const [index, template] of [video, photo].entries()) {
+    const { vnt_url, ...data } = await details(template.id);
+    const { vnt_url: originalUrl, ...originalData } = original[index];
+    assert.notEqual(vnt_url, originalUrl);
+    assert.deepEqual(data, originalData);
+    assert.deepEqual(value(await call('get_template', { id: template.id })), originalAdmin[index]);
+    const download = await fetch(tools.local(vnt_url));
+    assert.equal(download.status, 200);
+    assert.equal(await download.text(), index === 0 ? 'new video VNT' : 'new photo FLOW');
+  }
+
+  // Repeating the same batch keeps both template records and references intact.
+  const retried = value(await call('replace_template_source', { items }));
+  assert.deepEqual(retried.items, items.map((item) => ({ ...item, previous_source_file_id: item.source_file_id })));
 });
 
 test('an assistant uploads and publishes a template, then edits and deletes it', async (t) => {

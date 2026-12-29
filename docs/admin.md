@@ -63,6 +63,8 @@ Use an MCP client to publish templates, update template details, and manage cate
 
 Your MCP client must be able to reach the server URL. If you use a LAN address, the client needs access to that network.
 
+To replace existing template source files, use `create_upload`, upload the file, and call `complete_upload` for each new file. Use `vnt` for video templates and `graphic_vnt` for photo templates. Pass the returned IDs to `replace_template_source`, for example `{"items":[{"id":142,"source_file_id":"<completed-file-id>"}]}`. The tool accepts up to 50 distinct template IDs in one batch and makes no changes if any entry fails validation. It returns each previous file ID. The store's normal unused-file retention applies after a source file is replaced.
+
 ### Connect a REST API client
 
 Use the REST API to manage templates, categories, and collections from your own scripts or integrations.

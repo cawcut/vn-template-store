@@ -849,6 +849,8 @@
     "templateFilePicker": {
       "vNTFile": "VNT File",
       "flowFile": "Flow File",
+      "aiZIPFile": "AI ZIP File",
+      "anAIZIPFile": "an AI ZIP file",
       "aFlowFile": "a Flow file",
       "coverImage": "Cover Image",
       "previewVideo": "Preview Video",
@@ -916,6 +918,7 @@
       "templateType": "Template Type",
       "video": "Video",
       "photo": "Photo",
+      "vnAI": "VN AI",
       "filesUploadHelp": "Select files to upload automatically. When uploads finish, click <add>Add</add>.",
       "files": "Files",
       "couldNotLoadUploadSettings": "Could not load upload settings."

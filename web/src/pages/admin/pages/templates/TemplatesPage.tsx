@@ -1181,6 +1181,7 @@ export function TemplatesPage({
               options={[
                 { id: '3', label: tr('admin.uploadTemplateDialog.video') },
                 { id: '4', label: tr('admin.uploadTemplateDialog.photo') },
+                { id: '5', label: tr('admin.uploadTemplateDialog.vnAI') },
               ]}
             />
           </div>

@@ -248,7 +248,7 @@ export function createMcpServer(service: AdminService, token: ApiTokenRow, log: 
     'create_upload',
     {
       description:
-        'Start uploading a file for publish_template: kind vnt (a .vnt project) or graphic_vnt (a .flow or .vnt project), cover (an image) or preview (a video). ' +
+        'Start uploading a file for publish_template: kind vnt (a .vnt project) or graphic_vnt (a .flow or .vnt project), ai_zip (an AI ZIP package), cover (an image) or preview (a video). ' +
         'Then run curl_command with the local file path, and call complete_upload. Needs a client that can run commands. The file goes in one request, so a proxy in front of the store (such as Cloudflare, 100 MB) may refuse large files.',
       input: newUpload,
       output: mcpUpload,
@@ -274,7 +274,7 @@ export function createMcpServer(service: AdminService, token: ApiTokenRow, log: 
     'publish_template',
     {
       description:
-        'Publish a template from finished uploads: a VNT, a cover image and a preview video. A graphic_vnt template may leave out the preview; its cover stands in. It is listed at once.',
+        'Publish a template from finished uploads: a VNT or AI ZIP package and a cover image. Preview video is optional; the cover stands in. It is listed at once.',
       input: newTemplate,
       output: adminTemplate,
       annotations: WRITE,

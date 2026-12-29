@@ -26,7 +26,7 @@ export function isPhotoVntFileName(name: string) {
   return /\.flow$/i.test(name)
 }
 export function vntBaseName(name: string) {
-  return name.replace(/\.(vnt|flow)$/i, '')
+  return name.replace(/\.(vnt|flow|zip)$/i, '')
 }
 export function identifyFile(
   file: Pick<File, 'name' | 'type'>

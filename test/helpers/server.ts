@@ -152,10 +152,10 @@ export async function signInReady(app: StoreApp): Promise<string> {
     method: 'POST',
     url: '/api/admin/password',
     headers: { cookie, origin: currentPublicUrl },
-    payload: { current_password: ADMIN_PASSWORD, new_password: 'changed-password-456' },
+    payload: { current_password: ADMIN_PASSWORD, new_password: 'Changed-password-456!' },
   });
   if (changed.statusCode !== 200) throw new Error(`password change failed: ${changed.body}`);
-  return (await signIn(app, ADMIN_EMAIL, 'changed-password-456'))!;
+  return (await signIn(app, ADMIN_EMAIL, 'Changed-password-456!'))!;
 }
 
 // An admin client: signed in, initial password changed, same-origin headers.

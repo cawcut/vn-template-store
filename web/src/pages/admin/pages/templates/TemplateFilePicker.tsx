@@ -31,7 +31,9 @@ export function TemplateFilePicker({
   kinds = fileKinds,
   urls = {},
   isPhoto = false,
+  isAI = false,
 }: {
+  isAI?: boolean
   isPhoto?: boolean
   files: TemplateFiles
   maxBytes: number | null
@@ -48,7 +50,11 @@ export function TemplateFilePicker({
 
   const labels = {
     ...fileLabels,
-    vnt: isPhoto ? tr('admin.templateFilePicker.flowFile') : fileLabels.vnt,
+    vnt: isAI
+      ? tr('admin.templateFilePicker.aiZIPFile')
+      : isPhoto
+        ? tr('admin.templateFilePicker.flowFile')
+        : fileLabels.vnt,
   }
 
   const [reading, setReading] = useState(false)
@@ -57,11 +63,16 @@ export function TemplateFilePicker({
     if (busy || !maxBytes) return
     const selected = new Set<TemplateFileKind>()
     for (const file of incoming) {
-      const kind = identifyFile(file)
+      const kind = /\.zip$/i.test(file.name)
+        ? isAI
+          ? 'vnt'
+          : null
+        : identifyFile(file)
       if (kind && !validateTemplateSize(file, kind)) continue
       if (
         !kind ||
         !kinds.includes(kind) ||
+        (kind === 'vnt' && isAI && !/\.zip$/i.test(file.name)) ||
         (kind === 'vnt' && isPhoto && !/\.flow$/i.test(file.name)) ||
         (target && kind !== target) ||
         !file.size ||
@@ -81,13 +92,7 @@ export function TemplateFilePicker({
           aria-label={labels[kind]}
         >
           <FieldLabel isStatic isRequired={required.includes(kind)}>
-            {kind === 'vnt'
-              ? isPhoto
-                ? tr('admin.templateFilePicker.flowFile')
-                : tr('admin.templateFilePicker.vNTFile')
-              : kind === 'cover'
-                ? tr('admin.templateFilePicker.coverImage')
-                : tr('admin.templateFilePicker.previewVideo')}
+            {labels[kind]}
           </FieldLabel>
           <FileUpload
             label={labels[kind]}
@@ -98,7 +103,11 @@ export function TemplateFilePicker({
             file={files[kind]}
             url={urls[kind]}
             acceptedFileTypes={
-              kind === 'vnt' && isPhoto ? ['.flow'] : acceptedTypes[kind]
+              kind === 'vnt' && isAI
+                ? ['.zip']
+                : kind === 'vnt' && isPhoto
+                  ? ['.flow']
+                  : acceptedTypes[kind]
             }
             busy={busy}
             reading={reading}
@@ -109,9 +118,11 @@ export function TemplateFilePicker({
             error={errors[kind]}
             subject={
               kind === 'vnt'
-                ? isPhoto
-                  ? tr('admin.templateFilePicker.aFlowFile')
-                  : tr('admin.templateFilePicker.aVNTFile')
+                ? isAI
+                  ? tr('admin.templateFilePicker.anAIZIPFile')
+                  : isPhoto
+                    ? tr('admin.templateFilePicker.aFlowFile')
+                    : tr('admin.templateFilePicker.aVNTFile')
                 : kind === 'cover'
                   ? tr('admin.templateFilePicker.anImage')
                   : tr('admin.templateFilePicker.aVideo')
@@ -125,9 +136,11 @@ export function TemplateFilePicker({
                   {
                     vNTKindCoverImagesVideos:
                       kind === 'vnt'
-                        ? isPhoto
-                          ? '.flow'
-                          : tr('admin.templateFilePicker.vNT')
+                        ? isAI
+                          ? '.zip'
+                          : isPhoto
+                            ? '.flow'
+                            : tr('admin.templateFilePicker.vNT')
                         : kind === 'cover'
                           ? 'images'
                           : 'videos',

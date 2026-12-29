@@ -75,7 +75,8 @@ export function UploadTemplateDialog({
     !pending &&
     !readingDuration &&
     !!maxBytes
-  const vntUploadKind = (type: string) => (type === '4' ? 'graphic_vnt' : 'vnt')
+  const vntUploadKind = (type: string) =>
+    type === '5' ? 'ai_zip' : type === '4' ? 'graphic_vnt' : 'vnt'
   function changeFile(kind: TemplateFileKind, file: File | null) {
     if (locked.current) return
     if (kind === 'preview' && metadataPriority.current.duration < 2) {
@@ -106,7 +107,12 @@ export function UploadTemplateDialog({
     setType(type)
     const vnt = files.vnt
     if (!vnt) return
-    if ((type === '4') !== isPhotoVntFileName(vnt.name))
+    if (
+      type === '5'
+        ? !/\.zip$/i.test(vnt.name)
+        : /\.zip$/i.test(vnt.name) ||
+          (type === '4') !== isPhotoVntFileName(vnt.name)
+    )
       uploads.setFile('vnt', null)
     else uploads.setFile('vnt', vnt, vntUploadKind(type))
   }
@@ -127,7 +133,9 @@ export function UploadTemplateDialog({
           tags,
           ...metadataPayload(metadata),
           category_id: categoryId === 'none' ? null : Number(categoryId),
-          vnt_file_id: ids.vnt,
+          ...(creationType === '5'
+            ? { ai_zip_file_id: ids.vnt }
+            : { vnt_file_id: ids.vnt }),
           ...(ids.cover && { cover_file_id: ids.cover }),
           ...(ids.preview && { preview_file_id: ids.preview }),
         })
@@ -233,6 +241,7 @@ export function UploadTemplateDialog({
             options={[
               { id: '3', label: tr('admin.uploadTemplateDialog.video') },
               { id: '4', label: tr('admin.uploadTemplateDialog.photo') },
+              { id: '5', label: tr('admin.uploadTemplateDialog.vnAI') },
             ]}
             onSelectionChange={changeType}
           />
@@ -302,6 +311,7 @@ export function UploadTemplateDialog({
 
         <TemplateFilePicker
           isPhoto={creationType === '4'}
+          isAI={creationType === '5'}
           maxBytes={maxBytes}
           files={files}
           onChange={changeFile}

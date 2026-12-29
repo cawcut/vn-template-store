@@ -332,3 +332,29 @@ test('admin template media edits reject unfinished uploads and allow removing pr
   assert.equal(item.cover_file_url, created.json().cover_file_url);
   assert.equal(item.preview_file_url, '');
 });
+
+test('admin AI ZIP uploads publish as AIKit and enforce package and category types', async (t) => {
+  const { app, cookie, admin } = await setup(t);
+  const ai = await adminUpload(admin, app, cookie, 'ai_zip', Buffer.from('AI package'), 'effect.zip');
+  const cover = await adminUpload(admin, app, cookie, 'cover', Buffer.from('cover'), 'cover.jpg');
+  const payload = { title: 'AI effect', ai_zip_file_id: ai, cover_file_id: cover };
+  const created = await admin('POST', '/api/admin/templates', payload);
+  assert.equal(created.statusCode, 201, created.body);
+  assert.equal(created.json().creation_type, 5);
+  const detail = (await app.inject({ method: 'GET', url: `/vnflow/api/v1/public/template/${created.json().id}` })).json().data;
+  assert.equal(detail.vnt_url, '');
+  assert.match(detail.ai_zip_url, /\.zip$/);
+  assert.equal((await app.inject({ method: 'GET', url: localPath(detail.ai_zip_url) })).headers['content-type'], 'application/zip');
+  for (const fields of [
+    { ...payload, ai_zip_file_id: cover },
+    { ...payload, vnt_file_id: ai },
+    { title: 'Wrong package', vnt_file_id: ai, cover_file_id: cover },
+  ]) assert.equal((await admin('POST', '/api/admin/templates', fields)).statusCode, 400);
+  const category = (await admin('POST', '/api/admin/categories', { name: 'Video only', creation_type: 3 })).json();
+  assert.equal((await admin('POST', '/api/admin/templates', { ...payload, category_id: category.id })).statusCode, 400);
+  const draft = await admin('POST', '/api/admin/templates', { ...payload, status: 'unlisted' });
+  assert.equal(draft.statusCode, 201, draft.body);
+  assert.equal(draft.json().status, 'unlisted');
+  const badName = await admin('POST', '/api/admin/uploads', { kind: 'ai_zip', file_size: 10, file_name: 'effect.vnt' });
+  assert.equal(badName.statusCode, 400);
+});

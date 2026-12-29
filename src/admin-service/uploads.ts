@@ -7,6 +7,7 @@ import type { Config } from '../config.js';
 import { newId, newToken } from '../ids.js';
 import { KeyedLock } from '../lock.js';
 import {
+  AI_ZIP_MEDIA_TYPES,
   MEDIA_TYPE,
   UPLOAD_STATUS,
   VNT_MEDIA_TYPES,
@@ -36,15 +37,16 @@ const MCP_UPLOAD = 'mcp';
 type UploadSource = typeof ADMIN_UPLOAD | typeof MCP_UPLOAD;
 
 const KINDS: Record<string, number> = {
+  ai_zip: MEDIA_TYPE.AI_ZIP_V2,
   vnt: MEDIA_TYPE.VNT,
   graphic_vnt: MEDIA_TYPE.GRAPHIC_VNT,
   cover: MEDIA_TYPE.COVER_IMG,
   preview: MEDIA_TYPE.VIDEO,
 };
 
-// The file names each VNT kind accepts: a graphic VNT is a .flow file on VN
-// and a .vnt file from older builds.
-const VNT_FILE_NAMES: Record<number, { pattern: RegExp; text: string }> = {
+// Package file names: AIKit uses .zip; photo VNT uses .flow or legacy .vnt.
+const PACKAGE_FILE_NAMES: Record<number, { pattern: RegExp; text: string }> = {
+  [MEDIA_TYPE.AI_ZIP_V2]: { pattern: /\.zip$/i, text: 'a .zip file' },
   [MEDIA_TYPE.VNT]: { pattern: /\.vnt$/i, text: 'a .vnt file' },
   [MEDIA_TYPE.GRAPHIC_VNT]: { pattern: /\.(vnt|flow)$/i, text: 'a .vnt or .flow file' },
 };
@@ -81,7 +83,7 @@ export function createUploadService(db: Database.Database, storage: FileStorage,
     const mediaType = typeof kind === 'string' ? KINDS[kind] : undefined;
     if (mediaType === undefined) return fail(400, 'invalid_upload', `kind must be one of ${Object.keys(KINDS).join(', ')}`);
     // Catches the wrong file picked for a VNT before it is uploaded.
-    const vntName = VNT_FILE_NAMES[mediaType];
+    const vntName = PACKAGE_FILE_NAMES[mediaType];
     if (vntName && !(typeof fileName === 'string' && vntName.pattern.test(fileName))) {
       return fail(400, 'invalid_upload', `A ${kind} upload must be ${vntName.text}`);
     }
@@ -190,8 +192,8 @@ export function createUploadService(db: Database.Database, storage: FileStorage,
     // Checks an MCP upload arrived in full and makes it a file.
     completeSingle: (uploadId: string) => finish(uploadId, MCP_UPLOAD),
 
-    // Publishes a template from finished VNT and cover uploads. Preview video
-    // is optional for both VNT types; the cover is the fallback. Listed at once.
+    // Publishes a template from a finished VNT or AI ZIP and cover uploads.
+    // Preview video is optional; the cover is the fallback. Listed at once.
     publishTemplate(body: unknown) {
       if (!isObject(body)) return fail(400, 'invalid_template', 'Send a JSON object');
       const fields = body;
@@ -222,11 +224,15 @@ export function createUploadService(db: Database.Database, storage: FileStorage,
         const file = getFileByUniqueId(db, value);
         return file && file.upload_status === UPLOAD_STATUS.SUCCESS && mediaTypes.includes(file.media_type) ? file : undefined;
       };
-      const vnt = uploaded(fields.vnt_file_id, VNT_MEDIA_TYPES);
-      if (!vnt) return invalid('vnt_file_id must be a finished VNT upload');
+      const isAI = fields.ai_zip_file_id !== undefined;
+      if (isAI && fields.vnt_file_id !== undefined) return invalid('Send only one template package');
+      const aiZip = isAI ? uploaded(fields.ai_zip_file_id, AI_ZIP_MEDIA_TYPES) : undefined;
+      const vnt = isAI ? undefined : uploaded(fields.vnt_file_id, VNT_MEDIA_TYPES);
+      if (isAI && !aiZip) return invalid('ai_zip_file_id must be a finished AI ZIP upload');
+      if (!isAI && !vnt) return invalid('vnt_file_id must be a finished VNT upload');
       const cover = uploaded(fields.cover_file_id, [MEDIA_TYPE.COVER_IMG]);
       if (!cover) return invalid('A cover image is required. cover_file_id must be a finished cover upload');
-      const creationType = VNT_CREATION_TYPE[vnt.media_type];
+      const creationType = aiZip ? CREATION_TYPE.AI_KIT : VNT_CREATION_TYPE[vnt!.media_type];
       const previewOmitted = (fields.preview_file_id ?? null) === null;
       const preview = previewOmitted ? undefined : uploaded(fields.preview_file_id, [MEDIA_TYPE.VIDEO]);
       if (!previewOmitted && !preview) return invalid('preview_file_id must be a finished preview upload');
@@ -247,8 +253,8 @@ export function createUploadService(db: Database.Database, storage: FileStorage,
         clips: count('clips'),
         pixelWidth: count('pixel_width'),
         pixelHeight: count('pixel_height'),
-        vntFileId: vnt.id,
-        aiZipFileId: null,
+        vntFileId: vnt?.id ?? null,
+        aiZipFileId: aiZip?.id ?? null,
         music: [],
         coverFileId: cover.id,
         previewFileId: preview?.id ?? null,

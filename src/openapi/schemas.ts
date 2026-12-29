@@ -191,7 +191,9 @@ export const newTemplate = z
     category_id: id.nullable().optional(),
     vnt_file_id: z
       .string()
-      .describe("file_id of a finished vnt or graphic_vnt upload"),
+      .describe("file_id of a finished vnt or graphic_vnt upload")
+      .optional(),
+    ai_zip_file_id: z.string().optional().describe("file_id of a finished AI ZIP upload; mutually exclusive with vnt_file_id"),
     cover_file_id: z.string().describe("file_id of a finished cover upload"),
     preview_file_id: z
       .string()
@@ -447,7 +449,7 @@ export const bannerChanges = z
 
 // Uploads
 
-export const uploadKind = z.enum(["vnt", "graphic_vnt", "cover", "preview"]);
+export const uploadKind = z.enum(["vnt", "graphic_vnt", "ai_zip", "cover", "preview"]);
 export const newUpload = z
   .strictObject({
     kind: uploadKind,
@@ -456,7 +458,7 @@ export const newUpload = z
       .string()
       .optional()
       .describe(
-        "Required for vnt and graphic_vnt: a vnt must end in .vnt, a graphic_vnt in .vnt or .flow",
+        "Required for packages: vnt ends in .vnt, graphic_vnt in .vnt or .flow, ai_zip in .zip",
       ),
   })
   .register(apiSchemas, { id: "NewUpload" });

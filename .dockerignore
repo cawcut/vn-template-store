@@ -13,3 +13,6 @@ test
 web/dist-ssr
 playwright-report
 test-results
+
+# Isolated development sharing builds
+web/.dev-share

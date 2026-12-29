@@ -81,7 +81,7 @@ test("Admin sharing uses the public Showcase address in both copy and platform a
   );
   const url = new URL(
     (await share
-      .getByRole("link", { name: "Share on WhatsApp" })
+      .getByRole("link", { name: "Share on Facebook" })
       .getAttribute("href"))!,
   );
   expect(url.searchParams.get("linkurl")).toBe(

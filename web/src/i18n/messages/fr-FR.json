@@ -301,10 +301,8 @@
       "shareTemplate": "Partager le modèle",
       "closeSharing": "Fermer le partage",
       "shareOn": "Partager sur {platform}",
-      "email": "E-mail",
       "templateLink": "Lien du modèle",
-      "copyLink": "Copier",
-      "emailHint": "Si aucune application de messagerie ne s’ouvre, copiez le lien du modèle pour le partager manuellement."
+      "copyLink": "Copier"
     },
     "templateDetailPage": {
       "vNTemplateStore": "Boutique de modèles VN",
@@ -394,7 +392,9 @@
       "downloadRequested": "Téléchargement demandé. Si un aperçu s’ouvre, enregistrez l’image depuis cet aperçu.",
       "saveHint": "Enregistrez l’image, puis partagez-la dans votre application préférée.",
       "saveStep": "Enregistrez l’image dans Photos",
-      "scanStep": "Ouvrez VN et scannez le code QR"
+      "scanStep": "Ouvrez VN et scannez le code QR",
+      "holdToSave": "Appuyez longuement sur l’image, puis choisissez l’option pour l’enregistrer dans Photos.",
+      "save": "Enregistrer l’affiche"
     }
   },
   "admin": {

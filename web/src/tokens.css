@@ -816,12 +816,10 @@
   --radius-template-share-panel: 16px;
   --radius-template-share-sheet: 24px;
   --shadow-template-share: 0 12px 48px rgba(25, 42, 36, 0.15);
-  --color-share-whatsapp: #1da969;
   --color-share-telegram: #229ed9;
   --color-share-facebook: #1877f2;
   --color-share-x: #212427;
   --color-share-pinterest: #bd081c;
-  --color-share-email: #7b8492;
 }
 
 :root {

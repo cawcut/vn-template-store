@@ -301,10 +301,8 @@
       "shareTemplate": "テンプレートを共有",
       "closeSharing": "共有を閉じる",
       "shareOn": "{platform}で共有",
-      "email": "メール",
       "templateLink": "テンプレートのリンク",
-      "copyLink": "コピー",
-      "emailHint": "メールアプリが開かない場合は、テンプレートのリンクをコピーして共有してください。"
+      "copyLink": "コピー"
     },
     "templateDetailPage": {
       "vNTemplateStore": "VNテンプレートストア",
@@ -394,7 +392,9 @@
       "downloadRequested": "ダウンロードをリクエストしました。画像のプレビューが開いた場合は、そこから保存してください。",
       "saveHint": "画像を保存して、お好きなアプリで共有できます。",
       "saveStep": "画像を写真に保存",
-      "scanStep": "VNを開いてQRコードをスキャン"
+      "scanStep": "VNを開いてQRコードをスキャン",
+      "holdToSave": "画像を長押しして、写真に保存する項目を選んでください。",
+      "save": "ポスターを保存"
     }
   },
   "admin": {

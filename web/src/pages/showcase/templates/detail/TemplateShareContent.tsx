@@ -9,6 +9,7 @@ import { useShowcase } from '../../layout/ShowcaseContext'
 import { copyText } from '../../../../utils/copyText'
 import { mediaFor } from '../../../../utils/templateMedia'
 import {
+  canShareToPlatforms,
   platformShareUrl,
   shareNetworks,
 } from '../../../../utils/templateShare'
@@ -25,9 +26,7 @@ export function TemplateShareContent({
   const tr = useT()
   const store = useShowcase()?.store
   const inputId = useId()
-  const [state, setState] = useState<'idle' | 'copied' | 'error' | 'email'>(
-    'idle'
-  )
+  const [state, setState] = useState<'idle' | 'copied' | 'error'>('idle')
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
   const attempt = useRef(0)
   useEffect(
@@ -81,53 +80,38 @@ export function TemplateShareContent({
               </p>
             </div>
           </div>
-          <div className="template-share-networks">
-            {shareNetworks.map((network) => (
-              <Link
-                key={network.service}
-                href={platformShareUrl(network.service, url, detail.title)}
-                target={network.service === 'email' ? undefined : '_blank'}
-                rel={
-                  network.service === 'email'
-                    ? undefined
-                    : 'noopener noreferrer'
-                }
-                onPress={
-                  network.service === 'email'
-                    ? () => {
-                        attempt.current++
-                        clearTimeout(timer.current)
-                        setState('email')
-                      }
-                    : undefined
-                }
-                className="template-share-network"
-                aria-label={tr('showcase.preview.shareOn', {
-                  platform: network.name,
-                })}
-              >
-                <span
-                  className="template-share-network-icon"
-                  data-service={network.service}
-                  aria-hidden="true"
+          {canShareToPlatforms(url) && (
+            <div className="template-share-networks">
+              {shareNetworks.map((network) => (
+                <Link
+                  key={network.service}
+                  href={platformShareUrl(network.service, url, detail.title)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="template-share-network"
+                  aria-label={tr('showcase.preview.shareOn', {
+                    platform: network.name,
+                  })}
                 >
-                  <span>{network.fallback}</span>
-                  <img
-                    src={`https://static.addtoany.com/buttons/32/${network.service}.png`}
-                    alt=""
-                    onError={(event) => {
-                      event.currentTarget.style.display = 'none'
-                    }}
-                  />
-                </span>
-                <span>
-                  {network.service === 'email'
-                    ? tr('showcase.preview.email')
-                    : network.name}
-                </span>
-              </Link>
-            ))}
-          </div>
+                  <span
+                    className="template-share-network-icon"
+                    data-service={network.service}
+                    aria-hidden="true"
+                  >
+                    <span>{network.fallback}</span>
+                    <img
+                      src={`https://static.addtoany.com/buttons/32/${network.service}.png`}
+                      alt=""
+                      onError={(event) => {
+                        event.currentTarget.style.display = 'none'
+                      }}
+                    />
+                  </span>
+                  <span>{network.name}</span>
+                </Link>
+              ))}
+            </div>
+          )}
           <label className="template-share-label" htmlFor={inputId}>
             {tr('showcase.preview.templateLink')}
           </label>
@@ -182,19 +166,15 @@ export function TemplateShareContent({
           </Button>
           <p
             className={
-              state === 'error' || state === 'email'
-                ? 'showcase-share-error'
-                : 'showcase-sr-only'
+              state === 'error' ? 'showcase-share-error' : 'showcase-sr-only'
             }
             role="status"
           >
             {state === 'copied'
               ? tr('showcase.preview.linkCopied')
-              : state === 'email'
-                ? tr('showcase.preview.emailHint')
-                : state === 'error'
-                  ? tr('showcase.preview.copyLinkFailed')
-                  : ''}
+              : state === 'error'
+                ? tr('showcase.preview.copyLinkFailed')
+                : ''}
           </p>
         </>
       )}

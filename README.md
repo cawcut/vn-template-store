@@ -127,3 +127,7 @@ The source code and documentation are licensed under the [Apache License 2.0](LI
 [docker-guide]: docs/deploy-docker.md
 [image]: https://github.com/users/cawcut/packages/container/package/vn-template-store
 [template]: https://vn-template-store-deploy.s3.us-west-2.amazonaws.com/releases/managed/bb2d0d4eef538aa5cf8d7015cb65e371746d6f12739e786f8e1d50adbdcded86/template.yaml
+
+## Development sharing preview
+
+Run `npm run dev:share-link` to preview locally while sharing template links under `https://template.vlognow.me/jp/`. See [development sharing setup](docs/development-sharing.md) for phone access and URL behavior.

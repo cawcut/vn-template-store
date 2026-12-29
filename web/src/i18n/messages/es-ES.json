@@ -301,10 +301,8 @@
       "shareTemplate": "Compartir plantilla",
       "closeSharing": "Cerrar opciones para compartir",
       "shareOn": "Compartir en {platform}",
-      "email": "Correo",
       "templateLink": "Enlace de la plantilla",
-      "copyLink": "Copiar",
-      "emailHint": "Si no se abre una aplicación de correo, copia el enlace de la plantilla para compartirlo manualmente."
+      "copyLink": "Copiar"
     },
     "templateDetailPage": {
       "vNTemplateStore": "Tienda de plantillas VN",
@@ -394,7 +392,9 @@
       "downloadRequested": "Descarga solicitada. Si se abre una vista previa, guarda la imagen desde allí.",
       "saveHint": "Guarda la imagen y compártela en tu aplicación favorita.",
       "saveStep": "Guarda la imagen en Fotos",
-      "scanStep": "Abre VN y escanea el código QR"
+      "scanStep": "Abre VN y escanea el código QR",
+      "holdToSave": "Mantén pulsada la imagen y elige la opción para guardarla en Fotos.",
+      "save": "Guardar Póster"
     }
   },
   "admin": {

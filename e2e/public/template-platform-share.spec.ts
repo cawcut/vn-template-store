@@ -1,4 +1,16 @@
 import { test, expect } from "../support/fixtures.js";
+import { webURL } from "../support/environment.js";
+
+test.use({ baseURL: "http://share.example.test" });
+test.beforeEach(async ({ page }) => {
+  await page.route("http://share.example.test/**", async (route) => {
+    const source = new URL(route.request().url());
+    const response = await route.fetch({
+      url: webURL + source.pathname + source.search,
+    });
+    await route.fulfill({ response });
+  });
+});
 
 for (const width of [1440, 390]) {
   for (const mode of ["page", "modal"]) {
@@ -43,27 +55,19 @@ for (const width of [1440, 390]) {
         exact: true,
       });
       await expect(dialog).toBeVisible();
-      await expect(dialog.getByRole("link")).toHaveCount(6);
+      await expect(dialog.getByRole("link")).toHaveCount(3);
       const link = dialog.getByLabel("Template Link", { exact: true });
       const url = await link.inputValue();
       expect(new URL(url).pathname).toMatch(/^\/template\/\d+$/);
       expect(new URL(url).search).toBe("");
-      const whatsapp = dialog.getByRole("link", { name: "Share on WhatsApp" });
-      const target = new URL((await whatsapp.getAttribute("href"))!);
+      const facebook = dialog.getByRole("link", { name: "Share on Facebook" });
+      const target = new URL((await facebook.getAttribute("href"))!);
       expect(target.origin).toBe("https://www.addtoany.com");
-      expect(target.pathname).toBe("/add_to/whatsapp");
+      expect(target.pathname).toBe("/add_to/facebook");
       expect(target.searchParams.get("linkurl")).toBe(url);
       expect(target.searchParams.get("linkname")).toBeTruthy();
-      await expect(whatsapp).toHaveAttribute("target", "_blank");
-      const email = dialog.getByRole("link", {
-        name: "Share on Email",
-        exact: true,
-      });
-      const emailUrl = new URL((await email.getAttribute("href"))!);
-      expect(emailUrl.protocol).toBe("mailto:");
-      expect(emailUrl.searchParams.get("body")).toContain(url);
-      await expect(email).not.toHaveAttribute("target");
-      await expect(whatsapp).toHaveAttribute("rel", "noopener noreferrer");
+      await expect(facebook).toHaveAttribute("target", "_blank");
+      await expect(facebook).toHaveAttribute("rel", "noopener noreferrer");
       await dialog.locator(".template-share-copy").click();
       await expect(
         dialog.getByRole("button", { name: "Copied", exact: true }),
@@ -134,32 +138,64 @@ test("copy failure leaves the template link available for manual copying", async
   ).toHaveCount(0);
 });
 
-test("email activation keeps a usable fallback when there is no native mail handler", async ({
+test("all three platform entries open their provider without losing the template preview", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 800 });
+  await page.context().route("https://www.addtoany.com/add_to/**", (route) =>
+    route.fulfill({
+      contentType: "text/html",
+      body: "<!doctype html><title>Share provider test</title><p>Share destination</p>",
+    }),
+  );
   await page.goto("/template/journey-33/33");
+  for (const [platform, service] of [
+    ["Facebook", "facebook"],
+    ["X", "x"],
+    ["Pinterest", "pinterest"],
+  ]) {
+    const dialog = page.getByRole("dialog", {
+      name: "Share Template",
+      exact: true,
+    });
+    if (!(await dialog.isVisible()))
+      await page.locator(".showcase-share").click();
+    await expect(dialog.getByRole("link")).toHaveCount(3);
+    await expect(
+      dialog.getByRole("link", { name: "Share on WhatsApp", exact: true }),
+    ).toHaveCount(0);
+    await expect(
+      dialog.getByRole("link", { name: "Share on Email", exact: true }),
+    ).toHaveCount(0);
+    const pending = page.waitForEvent("popup");
+    await dialog
+      .getByRole("link", { name: "Share on " + platform, exact: true })
+      .click();
+    const destination = await pending;
+    await destination.waitForLoadState("domcontentloaded");
+    const target = new URL(destination.url());
+    expect(target.pathname).toBe("/add_to/" + service);
+    expect(new URL(target.searchParams.get("linkurl")!).pathname).toBe(
+      "/template/33",
+    );
+    expect(target.searchParams.get("linkname")).toBe("Journey 33");
+    await destination.close();
+    await expect(page).toHaveURL(/\/template\/journey-33\/33$/);
+  }
+});
+
+test("local share destinations hide the platform row without hiding copy or poster actions", async ({
+  page,
+}) => {
+  await page.goto(webURL + "/template/journey-33/33");
   await page.locator(".showcase-share").click();
   const dialog = page.getByRole("dialog", {
     name: "Share Template",
     exact: true,
   });
-  const email = dialog.getByRole("link", {
-    name: "Share on Email",
-    exact: true,
-  });
-  // Intercept OS handoff without launching a real email client or sending mail.
-  await email.evaluate((node) =>
-    node.addEventListener("click", (event) => event.preventDefault(), {
-      once: true,
-    }),
-  );
-  await email.click();
-  await expect(dialog.getByRole("status")).toHaveText(
-    "If no email app opens, copy the template link to share it manually.",
-  );
+  await expect(dialog.locator(".template-share-networks")).toHaveCount(0);
+  await expect(dialog.locator(".template-share-copy")).toBeVisible();
   await expect(
-    dialog.getByLabel("Template Link", { exact: true }),
-  ).not.toHaveValue("");
-  await expect(dialog.locator(".template-share-copy")).toBeEnabled();
+    dialog.getByRole("button", { name: "Create a Poster", exact: false }),
+  ).toBeVisible();
 });

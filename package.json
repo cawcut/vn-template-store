@@ -17,7 +17,8 @@
     "test": "NODE_ENV=test node --import tsx --test test/*.test.ts",
     "test:e2e": "playwright test",
     "test:e2e:ui": "playwright test --ui",
-    "test:e2e:report": "playwright show-report"
+    "test:e2e:report": "playwright show-report",
+    "dev:share-link": "node --env-file-if-exists=.env --import tsx scripts/dev-share-link.mjs"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1188.0",

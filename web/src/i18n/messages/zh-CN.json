@@ -301,10 +301,8 @@
       "shareTemplate": "分享模板",
       "closeSharing": "关闭分享",
       "shareOn": "分享到{platform}",
-      "email": "邮件",
       "templateLink": "模板链接",
-      "copyLink": "复制",
-      "emailHint": "如果未打开邮件应用，请复制模板链接后手动分享。"
+      "copyLink": "复制"
     },
     "templateDetailPage": {
       "vNTemplateStore": "VN 模板商店",
@@ -394,7 +392,9 @@
       "downloadRequested": "已请求下载。如果打开了图片预览，请在预览中保存图片。",
       "saveHint": "保存图片后，可在喜欢的应用中分享。",
       "saveStep": "保存图片到相册",
-      "scanStep": "使用 VN 扫码"
+      "scanStep": "使用 VN 扫码",
+      "holdToSave": "长按图片，选择保存到相册。",
+      "save": "保存海报"
     }
   },
   "admin": {

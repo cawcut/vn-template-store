@@ -70,6 +70,7 @@ export function TemplateShareButton({
             {poster ? (
               <TemplatePosterContent
                 detail={detail}
+                mobile={mobile}
                 onBack={() => setPoster(false)}
               />
             ) : (

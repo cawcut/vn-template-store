@@ -301,10 +301,8 @@
       "shareTemplate": "Share Template",
       "closeSharing": "Close sharing",
       "shareOn": "Share on {platform}",
-      "email": "Email",
       "templateLink": "Template Link",
-      "copyLink": "Copy",
-      "emailHint": "If no email app opens, copy the template link to share it manually."
+      "copyLink": "Copy"
     },
     "templateDetailPage": {
       "vNTemplateStore": "VN Template Store",
@@ -394,7 +392,9 @@
       "downloadRequested": "Download requested. If an image preview opens, save the image from there.",
       "saveHint": "Save the image, then share it in your favorite app.",
       "saveStep": "Save the image to Photos",
-      "scanStep": "Open VN and scan the QR code"
+      "scanStep": "Open VN and scan the QR code",
+      "holdToSave": "Touch and hold the image, then choose the option to save it to Photos.",
+      "save": "Save Poster"
     }
   },
   "admin": {

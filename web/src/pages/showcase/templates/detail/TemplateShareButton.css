@@ -117,7 +117,7 @@
 }
 .template-share-networks {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-4);
   margin-block-end: var(--space-24);
 }
@@ -147,7 +147,7 @@
   border-radius: var(--radius-pill);
   overflow: hidden;
   color: var(--color-btn-primary-text);
-  background: var(--color-share-email);
+  background: var(--color-share-x);
   font-size: var(--desktop-font-size-xlarge-2);
   font-weight: 600;
 }
@@ -156,12 +156,6 @@
   inset: 0;
   width: 100%;
   height: 100%;
-}
-.template-share-network-icon[data-service='whatsapp'] {
-  background: var(--color-share-whatsapp);
-}
-.template-share-network-icon[data-service='telegram'] {
-  background: var(--color-share-telegram);
 }
 .template-share-network-icon[data-service='facebook'] {
   background: var(--color-share-facebook);

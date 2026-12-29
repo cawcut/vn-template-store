@@ -1,6 +1,6 @@
 import { parseTemplateSort } from './table-sort.js';
 import type Database from 'better-sqlite3';
-import { getFileByUniqueId, MEDIA_TYPE, UPLOAD_STATUS } from '../media.js';
+import { getFileByUniqueId, MEDIA_TYPE, servableFileExists, UPLOAD_STATUS } from '../media.js';
 
 import { getCategory, templatesOfOtherType, typeMismatchMessage } from '../categories.js';
 import type { Config } from '../config.js';
@@ -88,6 +88,9 @@ export function parseCategoryFilter(value: unknown): CategoryFilter | null {
 
 // Templates one batch edit may change.
 export const BATCH_LIMIT = 50;
+
+type SourceReplacement = { id: number; source_file_id: string };
+type ReplacedSource = SourceReplacement & { previous_source_file_id: string | null };
 
 // A list of tags from a batch edit, trimmed and without blanks; undefined
 // when not given, or an error message.
@@ -212,6 +215,43 @@ export function createTemplateService(db: Database.Database, config: Config) {
           `).run(String(templateId), nextSlug);
         }
         return ok(view(templateId));
+      }).immediate();
+    },
+
+    // Validate the entire set under the same write lock used to switch the references.
+    replaceSources(items: SourceReplacement[]): Result<{ items: ReplacedSource[] }> {
+      if (!items.length || items.length > BATCH_LIMIT || new Set(items.map(({ id }) => id)).size !== items.length) {
+        return fail(400, 'invalid_request', `Send 1 to ${BATCH_LIMIT} distinct template IDs`);
+      }
+      return db.transaction(() => {
+        const currentSource = db.prepare(`
+          SELECT t.creation_type, f.unique_id AS source_file_id
+          FROM template t LEFT JOIN file f ON f.id = t.vnt_file_id
+          WHERE t.id = ? AND t.deleted_at IS NULL
+        `);
+        const replace = db.prepare('UPDATE template SET vnt_file_id = ? WHERE id = ?');
+        const replacements: Array<ReplacedSource & { fileId: number }> = [];
+        for (const item of items) {
+          const current = currentSource.get(item.id) as { creation_type: number | null; source_file_id: string | null } | undefined;
+          if (!current) return fail(404, 'not_found', `Template ${item.id} was not found`);
+          const mediaType = current.creation_type === CREATION_TYPE.VIDEO_VNT
+            ? MEDIA_TYPE.VNT
+            : current.creation_type === CREATION_TYPE.PHOTO_VNT ? MEDIA_TYPE.GRAPHIC_VNT : undefined;
+          if (mediaType === undefined) {
+            return fail(400, 'invalid_template', `Template ${item.id} does not use a VNT or FLOW source`);
+          }
+          const file = getFileByUniqueId(db, item.source_file_id);
+          if (!file || file.upload_status !== UPLOAD_STATUS.SUCCESS || file.media_type !== mediaType || !servableFileExists(db, file.path)) {
+            return fail(400, 'invalid_source_file', `Template ${item.id} requires a finished ${mediaType === MEDIA_TYPE.VNT ? 'vnt' : 'graphic_vnt'} upload`);
+          }
+          replacements.push({ ...item, previous_source_file_id: current.source_file_id, fileId: file.id });
+        }
+        return ok({
+          items: replacements.map(({ fileId, ...item }) => {
+            if (item.source_file_id !== item.previous_source_file_id) replace.run(fileId, item.id);
+            return item;
+          }),
+        });
       }).immediate();
     },
 

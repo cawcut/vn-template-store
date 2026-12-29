@@ -2,7 +2,7 @@ import type { LucideIcon, LucideProps } from 'lucide-react'
 
 export function Icon({
   icon: Glyph,
-  size = 'var(--icon-size, 20px)',
+  size = 'var(--icon-size, 16px)',
   color,
   style,
   ...props

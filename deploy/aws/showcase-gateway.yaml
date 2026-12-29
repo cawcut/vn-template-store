@@ -4,7 +4,6 @@ Description: Shared public entrance for the four independent VN Template Store s
 Parameters:
   DomainName:
     Type: String
-    Default: template.vlognow.me
     AllowedPattern: '[a-z0-9.-]+'
   HostedZoneId:
     Type: AWS::Route53::HostedZone::Id
@@ -17,19 +16,15 @@ Parameters:
     AllowedPattern: 'arn:aws:acm:us-east-1:[0-9]{12}:certificate/[0-9a-f-]+'
   JapanOrigin:
     Type: String
-    Default: jp.template.vlognow.me
     AllowedPattern: '[A-Za-z0-9.-]+'
   KoreaOrigin:
     Type: String
-    Default: kr.template.vlognow.me
     AllowedPattern: '[A-Za-z0-9.-]+'
   IndiaOrigin:
     Type: String
-    Default: in.template.vlognow.me
     AllowedPattern: '[A-Za-z0-9.-]+'
   ChinaOrigin:
     Type: String
-    Default: cn.template.vlognow.me
     AllowedPattern: '[A-Za-z0-9.-]+'
 
 Conditions:

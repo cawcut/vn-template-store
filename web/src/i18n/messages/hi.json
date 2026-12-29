@@ -301,10 +301,8 @@
       "shareTemplate": "टेम्पलेट साझा करें",
       "closeSharing": "साझाकरण बंद करें",
       "shareOn": "{platform} पर साझा करें",
-      "email": "ईमेल",
       "templateLink": "टेम्पलेट लिंक",
-      "copyLink": "कॉपी करें",
-      "emailHint": "अगर ईमेल ऐप नहीं खुलता है, तो टेम्पलेट लिंक कॉपी करके साझा करें।"
+      "copyLink": "कॉपी करें"
     },
     "templateDetailPage": {
       "vNTemplateStore": "VN टेम्प्लेट स्टोर",
@@ -394,7 +392,9 @@
       "downloadRequested": "डाउनलोड का अनुरोध किया गया है। अगर तस्वीर का पूर्वावलोकन खुले, तो वहीं से सहेजें।",
       "saveHint": "तस्वीर सहेजें, फिर अपने पसंदीदा ऐप में साझा करें।",
       "saveStep": "तस्वीर को फ़ोटो में सहेजें",
-      "scanStep": "VN खोलें और QR कोड स्कैन करें"
+      "scanStep": "VN खोलें और QR कोड स्कैन करें",
+      "holdToSave": "तस्वीर को दबाकर रखें, फिर फ़ोटो में सहेजने का विकल्प चुनें।",
+      "save": "पोस्टर सहेजें"
     }
   },
   "admin": {
@@ -422,7 +422,6 @@
       "awsUpgradeRunning": "स्टोर अपडेट हो रहा है…",
       "awsUpgradeStack": "AWS स्टैक की जाँच हो रही है…",
       "awsUpgradeReconnecting": "फिर से कनेक्ट हो रहा है…",
-      "awsUpgradeSucceeded": "अपडेट पूरा हुआ",
       "awsUpgradeFailed": "अपडेट विफल रहा",
       "releaseNotesTitle": "{version} के लिए रिलीज़ नोट",
       "closeReleaseNotes": "बंद करें",
@@ -540,13 +539,7 @@
       "adminAuthIsUnavailable": "व्यवस्थापक का प्रमाणीकरण उपलब्ध नहीं है"
     },
     "initialPasswordPage": {
-      "theNewPasswordsDoNotMatch": "नए पासवर्ड मेल नहीं खाते।",
-      "changeYourInitialPassword": "शुरुआती पासवर्ड बदलें",
-      "chooseANewPasswordWithAtLeast8Characters": "कम से कम 8 वर्णों वाला नया पासवर्ड चुनें।",
-      "currentPassword": "मौजूदा पासवर्ड",
-      "newPassword": "नया पासवर्ड",
-      "confirmNewPassword": "नए पासवर्ड की पुष्टि करें",
-      "changePassword": "पासवर्ड बदलें"
+      "changeYourInitialPassword": "शुरुआती पासवर्ड बदलें"
     },
     "loginPage": {
       "usernameOrEmail": "उपयोगकर्ता नाम या ईमेल",
@@ -589,16 +582,10 @@
       "closeNavigation": "नेविगेशन बंद करें"
     },
     "accountPage": {
-      "theNewPasswordsDoNotMatch": "नए पासवर्ड मेल नहीं खाते।",
       "account": "खाता",
       "profile": "प्रोफ़ाइल",
       "emailAddress": "ईमेल पता",
-      "security": "सुरक्षा",
-      "currentPassword": "मौजूदा पासवर्ड",
-      "newPassword": "नया पासवर्ड",
-      "useAtLeast8Characters": "कम से कम 8 वर्णों का इस्तेमाल करें।",
-      "confirmPassword": "पासवर्ड की पुष्टि करें",
-      "updatePassword": "पासवर्ड अपडेट करें"
+      "security": "सुरक्षा"
     },
     "bannerPanel": {
       "titleImageAndTargetAreRequired": "शीर्षक, चित्र और लिंक का लक्ष्य देना ज़रूरी है।",

@@ -301,10 +301,8 @@
       "shareTemplate": "分享模板",
       "closeSharing": "关闭分享",
       "shareOn": "分享到{platform}",
-      "email": "邮件",
       "templateLink": "模板链接",
-      "copyLink": "复制",
-      "emailHint": "如果未打开邮件应用，请复制模板链接后手动分享。"
+      "copyLink": "复制"
     },
     "templateDetailPage": {
       "vNTemplateStore": "VN 模板商店",
@@ -394,7 +392,9 @@
       "downloadRequested": "已请求下载。如果打开了图片预览，请在预览中保存图片。",
       "saveHint": "保存图片后，可在喜欢的应用中分享。",
       "saveStep": "保存图片到相册",
-      "scanStep": "使用 VN 扫码"
+      "scanStep": "使用 VN 扫码",
+      "holdToSave": "长按图片，选择保存到相册。",
+      "save": "保存海报"
     }
   },
   "admin": {
@@ -422,7 +422,6 @@
       "awsUpgradeRunning": "正在更新店铺…",
       "awsUpgradeStack": "正在检查 AWS 堆栈…",
       "awsUpgradeReconnecting": "正在重新连接…",
-      "awsUpgradeSucceeded": "更新完成",
       "awsUpgradeFailed": "更新失败",
       "releaseNotesTitle": "版本 {version} 发布说明",
       "closeReleaseNotes": "关闭",
@@ -540,13 +539,7 @@
       "adminAuthIsUnavailable": "管理员身份验证不可用"
     },
     "initialPasswordPage": {
-      "theNewPasswordsDoNotMatch": "新密码不匹配",
-      "changeYourInitialPassword": "更改初始密码",
-      "chooseANewPasswordWithAtLeast8Characters": "选择至少 8 个字符的新密码。",
-      "currentPassword": "当前密码",
-      "newPassword": "新密码",
-      "confirmNewPassword": "确认新密码",
-      "changePassword": "更改密码"
+      "changeYourInitialPassword": "更改初始密码"
     },
     "loginPage": {
       "usernameOrEmail": "用户名或电子邮件",
@@ -589,16 +582,10 @@
       "closeNavigation": "关闭导航"
     },
     "accountPage": {
-      "theNewPasswordsDoNotMatch": "新密码不匹配",
       "account": "帐户",
       "profile": "个人资料",
       "emailAddress": "电子邮件",
-      "security": "安全",
-      "currentPassword": "当前密码",
-      "newPassword": "新密码",
-      "useAtLeast8Characters": "至少使用 8 个字符。",
-      "confirmPassword": "确认密码",
-      "updatePassword": "更新密码"
+      "security": "安全"
     },
     "bannerPanel": {
       "titleImageAndTargetAreRequired": "标题、图像和目标是必需的。",

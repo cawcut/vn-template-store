@@ -1,7 +1,6 @@
 import { translate as tr, useT } from '../../i18n/runtime'
 import { OverlayScrollArea } from '../OverlayScrollArea'
 import { TagSuggestions, normalizeTag } from '../TagSuggestions'
-import { pluralize } from '../../utils/pluralize'
 import { CircleX, X } from 'lucide-react'
 import { Icon } from '../Icon'
 import { useRef, useState } from 'react'
@@ -33,33 +32,47 @@ export function InputTag({
   const composing = useRef(false)
   const anchor = useRef<HTMLDivElement>(null)
   function add(raw = draft) {
-    if (isDisabled || composing.current) return
-    const tag = normalizeTag(raw)
-    const includes = value.some(
-      (item) =>
-        normalizeTag(item).toLocaleLowerCase() === tag.toLocaleLowerCase()
+    if (isDisabled || composing.current) return false
+    // Split explicit hashtag lists while preserving spaces in ordinary tag names.
+    const parts = raw
+      .trim()
+      .split(/[,，;；\s]+/)
+      .filter(Boolean)
+    const tags = (
+      parts.length > 1 && parts.every((part) => part.startsWith('#'))
+        ? parts
+        : [raw]
     )
-    if (tag === '#') {
-      setDraft('')
-      return
-    }
-    const message =
-      [...tag].length > maxLength
-        ? tr(
-            'common.validation.eachTagCanContainUpToMaxLengthMaxLengthPluralOneCharacter',
-            { maxLength: maxLength }
-          )
-        : !includes && value.length >= maxTags
-          ? tr(
-              'common.validation.youCanAddUpToMaxTagsMaxTagsPluralOneTagOther',
-              { maxTags: maxTags }
-            )
-          : ''
+      .map(normalizeTag)
+      .filter((tag) => tag !== '#')
+    const keys = new Set(
+      value.map((tag) => normalizeTag(tag).toLocaleLowerCase())
+    )
+    const additions = tags.filter((tag) => {
+      const key = tag.toLocaleLowerCase()
+      if (keys.has(key)) return false
+      keys.add(key)
+      return true
+    })
+    const message = tags.some((tag) => [...tag].length > maxLength)
+      ? tr(
+          'common.validation.eachTagCanContainUpToMaxLengthMaxLengthPluralOneCharacter',
+          { maxLength: maxLength }
+        )
+      : additions.length > 0 && value.length + additions.length > maxTags
+        ? tr('common.validation.youCanAddUpToMaxTagsMaxTagsPluralOneTagOther', {
+            maxTags: maxTags,
+          })
+        : ''
     input.current?.setCustomValidity(message)
     setError(message)
-    if (message) return
-    if (!includes) onChange([...value, tag])
+    if (message) {
+      setDraft(raw)
+      return false
+    }
+    if (additions.length) onChange([...value, ...additions])
     setDraft('')
+    return true
   }
   const control = (
     <div className="admin-input-tag-control">
@@ -83,9 +96,42 @@ export function InputTag({
         value={draft}
         placeholder={tr('common.feedback.typeToSearchEnterToCreate')}
         onChange={(event) => {
-          setDraft(event.target.value)
+          const next = event.target.value
+          const native = event.nativeEvent as InputEvent
+          const previous = next.slice(0, -1)
+          if (
+            !composing.current &&
+            !native.isComposing &&
+            native.inputType === 'insertText' &&
+            native.data === '#' &&
+            event.target.selectionStart === next.length &&
+            next.endsWith('#') &&
+            previous.trimStart().startsWith('#') &&
+            normalizeTag(previous) !== '#'
+          ) {
+            setDraft(add(previous) ? '#' : next)
+            return
+          }
+          setDraft(next)
           setError('')
           event.target.setCustomValidity('')
+        }}
+        onPaste={(event) => {
+          if (isDisabled || composing.current) return
+          const pasted = event.clipboardData.getData('text')
+          const parts = pasted
+            .trim()
+            .split(/[,，;；\s]+/)
+            .filter(Boolean)
+          if (parts.length < 2 || !parts.every((part) => part.startsWith('#')))
+            return
+          const target = event.currentTarget
+          const next =
+            draft.slice(0, target.selectionStart ?? draft.length) +
+            pasted +
+            draft.slice(target.selectionEnd ?? draft.length)
+          event.preventDefault()
+          add(next)
         }}
         onCompositionStart={() => {
           composing.current = true

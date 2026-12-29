@@ -148,3 +148,10 @@
     padding: var(--space-12);
   }
 }
+
+.template-poster-image {
+  -webkit-touch-callout: default;
+  -webkit-user-select: auto;
+  user-select: auto;
+  touch-action: auto;
+}

@@ -109,6 +109,7 @@ export function AccountPage() {
           </SettingsSection>
           {open && (
             <AdminModal
+              stableTop
               title={tr('admin.passwordForm.changePassword')}
               busy={busy}
               onClose={close}

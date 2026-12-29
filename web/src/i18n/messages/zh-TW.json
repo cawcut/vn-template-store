@@ -301,10 +301,8 @@
       "shareTemplate": "分享範本",
       "closeSharing": "關閉分享",
       "shareOn": "分享到{platform}",
-      "email": "郵件",
       "templateLink": "範本連結",
-      "copyLink": "複製",
-      "emailHint": "如果未開啟郵件應用程式，請複製範本連結後手動分享。"
+      "copyLink": "複製"
     },
     "templateDetailPage": {
       "vNTemplateStore": "VN 模板商店",
@@ -394,7 +392,9 @@
       "downloadRequested": "已要求下載。如果開啟了圖片預覽，請在預覽中儲存圖片。",
       "saveHint": "儲存圖片後，可在喜歡的應用程式中分享。",
       "saveStep": "儲存圖片到相簿",
-      "scanStep": "使用 VN 掃碼"
+      "scanStep": "使用 VN 掃碼",
+      "holdToSave": "長按圖片，選擇儲存到相簿。",
+      "save": "儲存海報"
     }
   },
   "admin": {
@@ -422,7 +422,6 @@
       "awsUpgradeRunning": "正在更新商店…",
       "awsUpgradeStack": "正在檢查 AWS 堆疊…",
       "awsUpgradeReconnecting": "正在重新連線…",
-      "awsUpgradeSucceeded": "更新完成",
       "awsUpgradeFailed": "更新失敗",
       "releaseNotesTitle": "{version} 版本說明",
       "closeReleaseNotes": "關閉",
@@ -540,13 +539,7 @@
       "adminAuthIsUnavailable": "目前無法驗證管理員身分。"
     },
     "initialPasswordPage": {
-      "theNewPasswordsDoNotMatch": "兩次輸入的新密碼不同。",
-      "changeYourInitialPassword": "變更初始密碼",
-      "chooseANewPasswordWithAtLeast8Characters": "選擇至少 8 個字元的新密碼。",
-      "currentPassword": "目前的密碼",
-      "newPassword": "新密碼",
-      "confirmNewPassword": "確認新密碼",
-      "changePassword": "更改密碼"
+      "changeYourInitialPassword": "變更初始密碼"
     },
     "loginPage": {
       "usernameOrEmail": "使用者名稱或電子郵件",
@@ -589,16 +582,10 @@
       "closeNavigation": "關閉導覽列"
     },
     "accountPage": {
-      "theNewPasswordsDoNotMatch": "兩次輸入的新密碼不同。",
       "account": "帳號",
       "profile": "個人資料",
       "emailAddress": "電子郵件",
-      "security": "安全",
-      "currentPassword": "目前的密碼",
-      "newPassword": "新密碼",
-      "useAtLeast8Characters": "至少使用 8 個字元。",
-      "confirmPassword": "確認密碼",
-      "updatePassword": "更新密碼"
+      "security": "安全"
     },
     "bannerPanel": {
       "titleImageAndTargetAreRequired": "標題、圖片和連結目標都是必填欄位。",

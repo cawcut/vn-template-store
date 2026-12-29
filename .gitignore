@@ -16,3 +16,6 @@ web/dist-ssr/
 
 # Local-only development documents
 /docs/internal/
+
+# Isolated development sharing builds
+web/.dev-share/

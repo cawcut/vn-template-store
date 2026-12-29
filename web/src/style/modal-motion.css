@@ -1,0 +1,71 @@
+@keyframes modal-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modal-spring-up {
+  0% {
+    transform: scale(0.5);
+  }
+  70% {
+    transform: scale(1.005);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+:is(
+  .admin-modal-overlay,
+  .uploaded-video-overlay,
+  .showcase-overlay,
+  .template-share-overlay
+)[data-entering] {
+  animation: modal-fade-in var(--timing-quickly, 100ms) ease-in;
+}
+:is(
+  .admin-modal-overlay,
+  .uploaded-video-overlay,
+  .showcase-overlay,
+  .template-share-overlay
+)[data-exiting] {
+  animation: modal-fade-in var(--timing-quickly, 100ms) reverse ease-out;
+}
+:is(
+  .admin-modal,
+  .uploaded-video-modal,
+  .showcase-modal,
+  .showcase-app-browser-hint,
+  .template-share-sheet
+)[data-entering] {
+  animation: modal-spring-up 320ms cubic-bezier(0.2, 1.2, 0.6, 1);
+}
+:is(
+  .admin-modal,
+  .uploaded-video-modal,
+  .showcase-modal,
+  .showcase-app-browser-hint,
+  .template-share-sheet
+)[data-exiting] {
+  animation: modal-spring-up 100ms reverse ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(
+    .admin-modal-overlay,
+    .uploaded-video-overlay,
+    .showcase-overlay,
+    .template-share-overlay,
+    .admin-modal,
+    .uploaded-video-modal,
+    .showcase-modal,
+    .showcase-app-browser-hint,
+    .template-share-sheet
+  ):is([data-entering], [data-exiting]) {
+    animation: none;
+  }
+}

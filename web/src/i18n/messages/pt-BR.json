@@ -301,10 +301,8 @@
       "shareTemplate": "Compartilhar modelo",
       "closeSharing": "Fechar compartilhamento",
       "shareOn": "Compartilhar no {platform}",
-      "email": "E-mail",
       "templateLink": "Link do modelo",
-      "copyLink": "Copiar",
-      "emailHint": "Se nenhum aplicativo de e-mail abrir, copie o link do modelo para compartilhar manualmente."
+      "copyLink": "Copiar"
     },
     "templateDetailPage": {
       "vNTemplateStore": "Loja de modelos VN",
@@ -394,7 +392,9 @@
       "downloadRequested": "Download solicitado. Se uma prévia abrir, salve a imagem a partir dela.",
       "saveHint": "Salve a imagem e compartilhe no seu aplicativo favorito.",
       "saveStep": "Salve a imagem em Fotos",
-      "scanStep": "Abra o VN e escaneie o código QR"
+      "scanStep": "Abra o VN e escaneie o código QR",
+      "holdToSave": "Toque e segure a imagem e escolha a opção para salvar em Fotos.",
+      "save": "Salvar Pôster"
     }
   },
   "admin": {
@@ -422,7 +422,6 @@
       "awsUpgradeRunning": "Atualizando a loja…",
       "awsUpgradeStack": "Verificando a pilha da AWS…",
       "awsUpgradeReconnecting": "Reconectando…",
-      "awsUpgradeSucceeded": "Atualização concluída",
       "awsUpgradeFailed": "Falha na atualização",
       "releaseNotesTitle": "Notas da versão {version}",
       "closeReleaseNotes": "Fechar",
@@ -540,13 +539,7 @@
       "adminAuthIsUnavailable": "A autenticação de administradores está indisponível"
     },
     "initialPasswordPage": {
-      "theNewPasswordsDoNotMatch": "As novas senhas não coincidem.",
-      "changeYourInitialPassword": "Alterar senha inicial",
-      "chooseANewPasswordWithAtLeast8Characters": "Escolha uma nova senha com pelo menos 8 caracteres.",
-      "currentPassword": "Senha atual",
-      "newPassword": "Nova senha",
-      "confirmNewPassword": "Confirmar nova senha",
-      "changePassword": "Alterar senha"
+      "changeYourInitialPassword": "Alterar senha inicial"
     },
     "loginPage": {
       "usernameOrEmail": "Nome de usuário ou e-mail",
@@ -589,16 +582,10 @@
       "closeNavigation": "Fechar navegação"
     },
     "accountPage": {
-      "theNewPasswordsDoNotMatch": "As novas senhas não coincidem.",
       "account": "conta",
       "profile": "Perfil",
       "emailAddress": "Dirección de e-mail",
-      "security": "segurança",
-      "currentPassword": "Senha atual",
-      "newPassword": "Nova senha",
-      "useAtLeast8Characters": "Use pelo menos 8 caracteres.",
-      "confirmPassword": "Confirmar senha",
-      "updatePassword": "Atualizar senha"
+      "security": "segurança"
     },
     "bannerPanel": {
       "titleImageAndTargetAreRequired": "Informe o título, a imagem e o destino.",

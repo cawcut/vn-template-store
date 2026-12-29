@@ -5,6 +5,7 @@ import { z } from 'zod';
 
 import type { ApiTokenRow } from '../api-tokens.js';
 import type { AdminService, Result } from '../admin-service/index.js';
+import { BATCH_LIMIT } from '../admin-service/templates.js';
 import {
   adminCollectionList,
   adminTemplateList,
@@ -56,6 +57,10 @@ const mcpUpload = z.strictObject({
   curl_command: z.string().describe('Run with the file path filled in'),
 });
 const deleted = z.strictObject({ deleted: z.literal(true), id });
+const sourceReplacement = z.strictObject({
+  id: id.describe('ID of an existing video or photo template'),
+  source_file_id: z.string().min(1).describe('file_id returned by complete_upload'),
+});
 
 const READ: ToolAnnotations = { readOnlyHint: true };
 const WRITE: ToolAnnotations = { readOnlyHint: false, destructiveHint: false };
@@ -233,6 +238,20 @@ export function createMcpServer(service: AdminService, token: ApiTokenRow, log: 
   );
 
   tool(
+    'replace_template_source',
+    {
+      description: `Replace the source files of 1 to ${BATCH_LIMIT} existing templates, each with its own finished upload. Use vnt for video templates and graphic_vnt for photo templates (.flow or .vnt). The whole batch succeeds or none changes. Returns the previous file IDs. Other template data and media are kept.`,
+      input: z.strictObject({ items: z.array(sourceReplacement).min(1).max(BATCH_LIMIT) }),
+      output: z.strictObject({
+        items: z.array(sourceReplacement.extend({ previous_source_file_id: z.string().nullable() })),
+      }),
+      annotations: { ...WRITE, destructiveHint: true },
+    },
+    ({ items }) => service.templates.replaceSources(items),
+    (value) => `Processed source files for ${templates(value.items.length)}`,
+  );
+
+  tool(
     'delete_template',
     { description: `Delete a template from the store. ${UNDOABLE}`, input: z.strictObject({ id }), output: deleted, annotations: DELETE },
     (args) => {
@@ -261,7 +280,7 @@ export function createMcpServer(service: AdminService, token: ApiTokenRow, log: 
   tool(
     'complete_upload',
     {
-      description: 'Finish an upload once its file was sent; returns the file_id for publish_template or a collection image.',
+      description: 'Finish an upload once its file was sent; returns the file_id for publishing, replacing a template source, or setting an image.',
       input: z.strictObject({ upload_id: z.string() }),
       output: uploadedFile,
       annotations: WRITE,

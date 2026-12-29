@@ -301,10 +301,8 @@
       "shareTemplate": "テンプレートを共有",
       "closeSharing": "共有を閉じる",
       "shareOn": "{platform}で共有",
-      "email": "メール",
       "templateLink": "テンプレートのリンク",
-      "copyLink": "コピー",
-      "emailHint": "メールアプリが開かない場合は、テンプレートのリンクをコピーして共有してください。"
+      "copyLink": "コピー"
     },
     "templateDetailPage": {
       "vNTemplateStore": "VNテンプレートストア",
@@ -394,7 +392,9 @@
       "downloadRequested": "ダウンロードをリクエストしました。画像のプレビューが開いた場合は、そこから保存してください。",
       "saveHint": "画像を保存して、お好きなアプリで共有できます。",
       "saveStep": "画像を写真に保存",
-      "scanStep": "VNを開いてQRコードをスキャン"
+      "scanStep": "VNを開いてQRコードをスキャン",
+      "holdToSave": "画像を長押しして、写真に保存する項目を選んでください。",
+      "save": "ポスターを保存"
     }
   },
   "admin": {
@@ -422,7 +422,6 @@
       "awsUpgradeRunning": "ストアを更新中…",
       "awsUpgradeStack": "AWS スタックを確認中…",
       "awsUpgradeReconnecting": "再接続中…",
-      "awsUpgradeSucceeded": "更新が完了しました",
       "awsUpgradeFailed": "更新に失敗しました",
       "releaseNotesTitle": "リリースノート（{version}）",
       "closeReleaseNotes": "閉じる",
@@ -540,13 +539,7 @@
       "adminAuthIsUnavailable": "管理者認証を利用できません"
     },
     "initialPasswordPage": {
-      "theNewPasswordsDoNotMatch": "新しいパスワードが一致しません。",
-      "changeYourInitialPassword": "初期パスワードを変更",
-      "chooseANewPasswordWithAtLeast8Characters": "8 文字以上の新しいパスワードを入力してください。",
-      "currentPassword": "現在のパスワード",
-      "newPassword": "新しいパスワード",
-      "confirmNewPassword": "新しいパスワードを確認",
-      "changePassword": "パスワードを変更"
+      "changeYourInitialPassword": "初期パスワードを変更"
     },
     "loginPage": {
       "usernameOrEmail": "ユーザー名またはメールアドレス",
@@ -589,16 +582,10 @@
       "closeNavigation": "ナビゲーションを閉じる"
     },
     "accountPage": {
-      "theNewPasswordsDoNotMatch": "新しいパスワードが一致しません。",
       "account": "アカウント",
       "profile": "プロフィール",
       "emailAddress": "メールアドレス",
-      "security": "セキュリティ",
-      "currentPassword": "現在のパスワード",
-      "newPassword": "新しいパスワード",
-      "useAtLeast8Characters": "8 文字以上で入力してください。",
-      "confirmPassword": "パスワードを確認",
-      "updatePassword": "パスワードを更新"
+      "security": "セキュリティ"
     },
     "bannerPanel": {
       "titleImageAndTargetAreRequired": "タイトル、画像、リンク先を指定してください。",

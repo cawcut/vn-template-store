@@ -1,6 +1,20 @@
 export const POSTER_WIDTH = 1080
 export const POSTER_MIN_HEIGHT = 1280
-export const POSTER_MAX_HEIGHT = 1920
+export const POSTER_MAX_EDGE = 8192
+export const POSTER_MAX_PIXELS = 8 * 1024 * 1024
+
+export function posterCanvasSize(height: number) {
+  const scale = Math.min(
+    1,
+    POSTER_MAX_EDGE / height,
+    Math.sqrt(POSTER_MAX_PIXELS / (POSTER_WIDTH * height))
+  )
+  return {
+    width: Math.max(1, Math.floor(POSTER_WIDTH * scale)),
+    height: Math.max(1, Math.floor(height * scale)),
+    scale,
+  }
+}
 
 async function decodeImage(
   blob: Blob,
@@ -77,6 +91,22 @@ async function loadPosterImage(source: string, signal: AbortSignal) {
   return decodeImage(await response.blob(), signal)
 }
 
+async function loadSvgImage(
+  svg: SVGSVGElement,
+  size: number,
+  signal: AbortSignal
+) {
+  const copy = svg.cloneNode(true) as SVGSVGElement
+  copy.setAttribute('width', String(size))
+  copy.setAttribute('height', String(size))
+  return decodeImage(
+    new Blob([new XMLSerializer().serializeToString(copy)], {
+      type: 'image/svg+xml;charset=utf-8',
+    }),
+    signal
+  )
+}
+
 function containImage(
   context: CanvasRenderingContext2D,
   image: HTMLImageElement,
@@ -107,6 +137,7 @@ export async function createTemplatePoster({
   store,
   logo,
   metadata,
+  mediaBackground,
   instructions,
   qr,
   signal,
@@ -115,38 +146,43 @@ export async function createTemplatePoster({
   title: string
   store: string
   logo: string
-  metadata: string[]
+  metadata: { value: string; icon: SVGSVGElement }[]
+  mediaBackground: string
   instructions: string[]
   qr: SVGSVGElement
   signal: AbortSignal
 }): Promise<Blob> {
-  const qrBlob = new Blob([new XMLSerializer().serializeToString(qr)], {
-    type: 'image/svg+xml;charset=utf-8',
-  })
-  const [qrImage, logoImage, image] = await Promise.all([
-    decodeImage(qrBlob, signal),
+  const [qrImage, logoImage, image, metadataImages] = await Promise.all([
+    loadSvgImage(qr, 196, signal),
     loadPosterImage(logo, signal),
     cover ? loadPosterImage(cover, signal) : Promise.resolve(undefined),
+    Promise.all(
+      metadata.map(async (item) => ({
+        value: item.value,
+        image: await loadSvgImage(item.icon, 32, signal),
+      }))
+    ),
   ])
   signal.throwIfAborted()
+  // Portraits keep their exact source ratio at full card width. Landscape
+  // covers retain the list-card contain treatment with its shared background.
+  const sourceHeight = image
+    ? (984 * image.naturalHeight) / image.naturalWidth
+    : 800
   const mediaHeight = Math.round(
-    Math.min(
-      1180,
-      Math.max(
-        600,
-        image ? (984 * image.naturalHeight) / image.naturalWidth : 800
-      )
-    )
+    image && image.naturalHeight >= image.naturalWidth
+      ? sourceHeight
+      : Math.max(600, sourceHeight)
   )
-  const height = Math.max(
-    POSTER_MIN_HEIGHT,
-    Math.min(POSTER_MAX_HEIGHT, mediaHeight + 680)
-  )
+  const height = Math.max(POSTER_MIN_HEIGHT, mediaHeight + 680)
   const canvas = document.createElement('canvas')
-  canvas.width = POSTER_WIDTH
-  canvas.height = height
+  const size = posterCanvasSize(height)
+  canvas.width = size.width
+  canvas.height = size.height
   const context = canvas.getContext('2d')
   if (!context) throw new Error('Canvas unavailable')
+  // Scale the entire composition so the cover keeps its original proportions.
+  context.scale(size.scale, size.scale)
   context.fillStyle = '#ffffff'
   context.fillRect(0, 0, POSTER_WIDTH, height)
 
@@ -162,11 +198,11 @@ export async function createTemplatePoster({
   context.beginPath()
   context.roundRect(48, mediaTop, 984, mediaHeight, 28)
   context.clip()
-  context.fillStyle = '#111515'
+  context.fillStyle = mediaBackground
   context.fillRect(48, mediaTop, 984, mediaHeight)
   if (image) containImage(context, image, 48, mediaTop, 984, mediaHeight)
   else {
-    context.fillStyle = '#f3f4f2'
+    context.fillStyle = mediaBackground
     context.fillRect(48, mediaTop, 984, mediaHeight)
   }
   if (metadata.length) {
@@ -182,15 +218,14 @@ export async function createTemplatePoster({
     context.fillRect(48, mediaTop + mediaHeight - 140, 984, 140)
     context.fillStyle = '#ffffff'
     context.font = '500 28px Inter, sans-serif'
-    drawTextLines(
-      context,
-      metadata.join('   ·   '),
-      80,
-      mediaTop + mediaHeight - 40,
-      920,
-      36,
-      1
-    )
+    let metadataX = 80
+    const baseline = mediaTop + mediaHeight - 40
+    for (const item of metadataImages) {
+      context.drawImage(item.image, metadataX, baseline - 28, 32, 32)
+      metadataX += 44
+      context.fillText(item.value, metadataX, baseline)
+      metadataX += context.measureText(item.value).width + 32
+    }
   }
   context.restore()
 

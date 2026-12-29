@@ -160,7 +160,7 @@ function PasswordField({
           <Icon icon={visible ? Eye : EyeOff} />
         </Button>
       </span>
-      {description && (
+      {description && !error && (
         <Text slot="description" className="admin-settings-description">
           {description}
         </Text>

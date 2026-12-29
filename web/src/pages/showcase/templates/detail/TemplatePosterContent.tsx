@@ -1,3 +1,7 @@
+import {
+  ClockIcon,
+  FootageIcon,
+} from '../../../../components/PortalTemplateIcons'
 import { useEffect, useRef, useState } from 'react'
 import { Button, Dialog, Heading } from 'react-aria-components'
 import { ArrowLeft, Download, X } from 'lucide-react'
@@ -21,9 +25,11 @@ import './TemplatePosterContent.css'
 
 export function TemplatePosterContent({
   detail,
+  mobile,
   onBack,
 }: {
   detail: TemplateDetail
+  mobile: boolean
   onBack: () => void
 }) {
   const tr = useT()
@@ -47,10 +53,7 @@ export function TemplatePosterContent({
   const [downloaded, setDownloaded] = useState(false)
   const saveStep = tr('showcase.poster.saveStep')
   const scanStep = tr('showcase.poster.scanStep')
-  const footage =
-    detail.clips > 0
-      ? tr('showcase.templateDetailPage.other', { clips: detail.clips })
-      : ''
+  const footage = detail.clips > 0 ? String(detail.clips) : ''
   const duration =
     detail.duration && detail.duration > 0
       ? formatDuration(detail.duration)
@@ -73,15 +76,44 @@ export function TemplatePosterContent({
       title: detail.title,
       store,
       logo,
-      metadata: [duration, footage].filter(Boolean),
+      metadata: [
+        {
+          value: duration,
+          icon: qr.current?.querySelector<SVGSVGElement>(
+            '[data-poster-meta="duration"] svg'
+          ),
+        },
+        {
+          value: footage,
+          icon: qr.current?.querySelector<SVGSVGElement>(
+            '[data-poster-meta="footage"] svg'
+          ),
+        },
+      ].filter((item): item is { value: string; icon: SVGSVGElement } =>
+        Boolean(item.value && item.icon)
+      ),
+      mediaBackground:
+        getComputedStyle(svg)
+          .getPropertyValue('--desktop-color-neutral-03')
+          .trim() || '#eeeff1',
       instructions: [saveStep, scanStep],
       qr: svg,
       signal: controller.signal,
     })
-      .then((blob) => {
+      .then(async (blob) => {
         if (!active) return
-        source = URL.createObjectURL(blob)
-        setResult({ src: source, blob })
+        if (mobile) {
+          const src = await new Promise<string>((resolve, reject) => {
+            const reader = new FileReader()
+            reader.onload = () => resolve(String(reader.result))
+            reader.onerror = () => reject(reader.error)
+            reader.readAsDataURL(blob)
+          })
+          if (active) setResult({ src, blob })
+        } else {
+          source = URL.createObjectURL(blob)
+          setResult({ src: source, blob })
+        }
       })
       .catch(() => {
         if (active) setResult({ error: true })
@@ -105,13 +137,19 @@ export function TemplatePosterContent({
     saveStep,
     scanStep,
     attempt,
+    mobile,
   ])
   function download() {
     if (!result.blob) return
     const source = URL.createObjectURL(result.blob)
     const link = document.createElement('a')
     link.href = source
-    link.download = `vn-template-${detail.id}-poster.png`
+    const name = detail.title
+      .replace(/[<>:"/\\|?*\u0000-\u001f]/g, '-')
+      .replace(/[. ]+$/g, '')
+      .trim()
+      .slice(0, 100)
+    link.download = `${name || 'VN'}-poster.png`
     document.body.appendChild(link)
     link.click()
     link.remove()
@@ -186,15 +224,29 @@ export function TemplatePosterContent({
             onPress={download}
           >
             <Icon icon={Download} size="var(--space-16)" color="currentColor" />
-            {tr('showcase.poster.download')}
+            {tr(mobile ? 'showcase.poster.save' : 'showcase.poster.download')}
           </ActionButton>
           <p className="template-poster-help" role="status">
-            {downloaded
-              ? tr('showcase.poster.downloadRequested')
-              : tr('showcase.poster.saveHint')}
+            {tr(
+              mobile
+                ? 'showcase.poster.holdToSave'
+                : downloaded
+                  ? 'showcase.poster.downloadRequested'
+                  : 'showcase.poster.saveHint'
+            )}
           </p>
           <div className="template-poster-qr" ref={qr} aria-hidden="true">
             <QRCodeSVG value={detail.app_link} size={196} marginSize={2} />
+            {duration && (
+              <span data-poster-meta="duration">
+                <ClockIcon stroke="#ffffff" />
+              </span>
+            )}
+            {footage && (
+              <span data-poster-meta="footage">
+                <FootageIcon fill="#ffffff" />
+              </span>
+            )}
           </div>
         </>
       )}

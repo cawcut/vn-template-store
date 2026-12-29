@@ -30,5 +30,8 @@ test("shared links retain primary hover colors and secondary styling", async ({
     page.locator(
       '.showcase-footer a[href="https://vlognow.me/help/templates/template-store"]',
     ),
+  ).toHaveCount(0);
+  await expect(
+    page.locator(".showcase-footer .showcase-locale button"),
   ).toBeVisible();
 });

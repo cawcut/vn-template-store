@@ -301,10 +301,8 @@
       "shareTemplate": "Share Template",
       "closeSharing": "Close sharing",
       "shareOn": "Share on {platform}",
-      "email": "Email",
       "templateLink": "Template Link",
-      "copyLink": "Copy",
-      "emailHint": "If no email app opens, copy the template link to share it manually."
+      "copyLink": "Copy"
     },
     "templateDetailPage": {
       "vNTemplateStore": "VN Template Store",
@@ -394,7 +392,9 @@
       "downloadRequested": "Download requested. If an image preview opens, save the image from there.",
       "saveHint": "Save the image, then share it in your favorite app.",
       "saveStep": "Save the image to Photos",
-      "scanStep": "Open VN and scan the QR code"
+      "scanStep": "Open VN and scan the QR code",
+      "holdToSave": "Touch and hold the image, then choose the option to save it to Photos.",
+      "save": "Save Poster"
     }
   },
   "admin": {
@@ -422,7 +422,6 @@
       "awsUpgradeRunning": "Updating store…",
       "awsUpgradeStack": "Checking AWS stack…",
       "awsUpgradeReconnecting": "Reconnecting…",
-      "awsUpgradeSucceeded": "Update complete",
       "awsUpgradeFailed": "Update failed",
       "releaseNotesTitle": "Release Notes for {version}",
       "closeReleaseNotes": "Close",
@@ -553,13 +552,7 @@
       "adminAuthIsUnavailable": "Admin auth is unavailable"
     },
     "initialPasswordPage": {
-      "theNewPasswordsDoNotMatch": "The new passwords do not match",
-      "changeYourInitialPassword": "Change Your Initial Password",
-      "chooseANewPasswordWithAtLeast8Characters": "Choose a new password with at least 8 characters.",
-      "currentPassword": "Current password",
-      "newPassword": "New password",
-      "confirmNewPassword": "Confirm new password",
-      "changePassword": "Change password"
+      "changeYourInitialPassword": "Change Your Initial Password"
     },
     "loginPage": {
       "usernameOrEmail": "Username or email",
@@ -616,19 +609,13 @@
       "samePassword": "Choose a password different from your current password.",
       "mismatch": "Passwords do not match.",
       "incorrect": "Current password is incorrect.",
-      "success": "Password changed successfully."
+      "success": "Password changed successfully. Other sessions have been signed out."
     },
     "accountPage": {
-      "theNewPasswordsDoNotMatch": "The new passwords do not match",
       "account": "Account",
       "profile": "Profile",
       "emailAddress": "Email Address",
-      "security": "Security",
-      "currentPassword": "Current Password",
-      "newPassword": "New Password",
-      "useAtLeast8Characters": "Use at least 8 characters.",
-      "confirmPassword": "Confirm Password",
-      "updatePassword": "Update password"
+      "security": "Security"
     },
     "bannerPanel": {
       "titleImageAndTargetAreRequired": "Title, image, and target are required.",

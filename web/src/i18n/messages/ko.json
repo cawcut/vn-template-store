@@ -301,10 +301,8 @@
       "shareTemplate": "템플릿 공유",
       "closeSharing": "공유 닫기",
       "shareOn": "{platform}에 공유",
-      "email": "이메일",
       "templateLink": "템플릿 링크",
-      "copyLink": "복사",
-      "emailHint": "이메일 앱이 열리지 않으면 템플릿 링크를 복사하여 직접 공유해 주세요."
+      "copyLink": "복사"
     },
     "templateDetailPage": {
       "vNTemplateStore": "VN 템플릿 스토어",
@@ -394,7 +392,9 @@
       "downloadRequested": "다운로드를 요청했습니다. 이미지 미리보기가 열리면 해당 화면에서 저장해 주세요.",
       "saveHint": "이미지를 저장한 후 원하는 앱에서 공유하세요.",
       "saveStep": "사진 앱에 이미지 저장",
-      "scanStep": "VN에서 QR 코드 스캔"
+      "scanStep": "VN에서 QR 코드 스캔",
+      "holdToSave": "이미지를 길게 누른 후 사진에 저장하는 옵션을 선택하세요.",
+      "save": "포스터 저장"
     }
   },
   "admin": {
@@ -422,7 +422,6 @@
       "awsUpgradeRunning": "스토어 업데이트 중…",
       "awsUpgradeStack": "AWS 스택 확인 중…",
       "awsUpgradeReconnecting": "다시 연결 중…",
-      "awsUpgradeSucceeded": "업데이트 완료",
       "awsUpgradeFailed": "업데이트 실패",
       "releaseNotesTitle": "버전 {version} 릴리스 노트",
       "closeReleaseNotes": "닫기",
@@ -540,13 +539,7 @@
       "adminAuthIsUnavailable": "관리자 인증을 사용할 수 없습니다"
     },
     "initialPasswordPage": {
-      "theNewPasswordsDoNotMatch": "새 비밀번호가 일치하지 않습니다.",
-      "changeYourInitialPassword": "초기 비밀번호 변경",
-      "chooseANewPasswordWithAtLeast8Characters": "8자 이상의 새 비밀번호를 입력하세요.",
-      "currentPassword": "현재 비밀번호",
-      "newPassword": "새 비밀번호",
-      "confirmNewPassword": "새 비밀번호 확인",
-      "changePassword": "비밀번호 변경"
+      "changeYourInitialPassword": "초기 비밀번호 변경"
     },
     "loginPage": {
       "usernameOrEmail": "사용자 이름 또는 이메일",
@@ -589,16 +582,10 @@
       "closeNavigation": "탐색 메뉴 닫기"
     },
     "accountPage": {
-      "theNewPasswordsDoNotMatch": "새 비밀번호가 일치하지 않습니다.",
       "account": "계정",
       "profile": "프로필",
       "emailAddress": "이메일 주소",
-      "security": "보안",
-      "currentPassword": "현재 비밀번호",
-      "newPassword": "새 비밀번호",
-      "useAtLeast8Characters": "8자 이상 입력하세요.",
-      "confirmPassword": "비밀번호 확인",
-      "updatePassword": "비밀번호 업데이트"
+      "security": "보안"
     },
     "bannerPanel": {
       "titleImageAndTargetAreRequired": "제목, 이미지, 연결 대상은 필수입니다.",

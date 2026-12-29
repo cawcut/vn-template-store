@@ -43,18 +43,21 @@ Use an MCP client to publish templates, update template details, and manage cate
 2. Under **API Tokens**, choose **Create New**, enter a name, then choose **Create**. Copy and save the full token. The console shows it only once.
 3. In your MCP client, add a server with the following settings.
 
-   | Setting        | Value                                        |
-   | -------------- | -------------------------------------------- |
-   | Server URL     | Copy the **MCP Server URL** from your store. |
-   | Transport      | Streamable HTTP                              |
-   | Authentication | Bearer token                                 |
-   | Token          | Your saved API token                         |
+   | Setting | Value |
+   | --- | --- |
+   | Server URL | Copy the **MCP Server URL** from your store. |
+   | Transport | Streamable HTTP |
+   | Authentication method | Bearer token |
 
-   If your client asks for a custom request header, use:
+   If your client has a **Bearer token** field, enter your saved API token without the `Bearer ` prefix.
 
-   ```http
-   Authorization: Bearer <token>
-   ```
+   If your client requires custom headers, use:
+
+   | Header name | Header value |
+   | --- | --- |
+   | `Authorization` | `Bearer <token>` |
+
+   Replace `<token>` with your saved API token.
 
 4. Connect and confirm that the store's tools appear in your MCP client.
 
@@ -88,12 +91,18 @@ In **Settings → API & MCP → API Tokens**, choose **Revoke** next to the toke
 
 ## Check for updates
 
-Open **Settings → Software Updates** and choose **Release Notes** when an update is available. On AWS, choose **Upgrade** and follow the status after the store restarts. Older stacks may open the AWS Console. If an update appears without an upgrade button, check the [AWS upgrade guide](deploy-aws.md#upgrade-the-store).
+Open **Settings → Software Updates** and choose **Release Notes** when an update is available.
+
+### AWS
+
+Choose **Upgrade** and check the result after the store restarts. Older stacks may open the AWS Console. If your AWS stack shows an update without an **Upgrade** button, see the [AWS upgrade guide](deploy-aws.md#upgrade-the-store).
+
+### Docker
+
+Follow the [Docker upgrade and rollback guide](deploy-docker.md#upgrade-the-store) to update your installation.
 
 ## Optimize storefront media
 
 The store optimizes list covers up to 720 px and preview videos up to 960 px by default. It keeps the source proportions and avoids enlarging smaller media. AWS deployments can set different values in [CloudFormation](deploy-aws.md#media-optimization).
 
 Settings affect new and replaced template media. The storefront uses the original while optimization runs and keeps it when no smaller result is available. The store retains original uploads and the template packages used by the VN app.
-
-For Docker, follow the [Docker upgrade and rollback guide](deploy-docker.md#upgrade-the-store).

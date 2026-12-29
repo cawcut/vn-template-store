@@ -690,7 +690,7 @@
       "templatesBelongToThisCollectionWhenOneOfTheirTagsMatches": "タグのいずれかがこのキーワードに一致するテンプレートが、このコレクションに含まれます。",
       "files": "ファイル",
       "coverImage": "カバー画像",
-      "coverImageDescription": "テンプレート一覧内とコレクション一覧のカードに表示されます。",
+      "coverImageDescription": "ストアのホームページとコレクションページのコレクションカードに表示されます。",
       "bannerImage": "バナー画像",
       "bannerImageDescription": "コレクション詳細ページの上部に表示されます。",
       "longDescription": "Long Description"

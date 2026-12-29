@@ -1,7 +1,7 @@
 import { useSoftwareUpdateQuery } from '../../query/settingsQueries'
 import { QueryFailure } from '../../query/QueryFailure'
 import { LoadingSkeleton } from '../../../../components/LoadingSkeleton'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Markdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { Link } from 'react-aria-components'
@@ -14,6 +14,16 @@ import { LocalPackageUpdate } from './LocalPackageUpdate'
 import { useAwsUpgrade } from './useAwsUpgrade'
 import './software-updates.css'
 
+function compareVersions(left: string, right: string) {
+  const a = left.split('.').map(Number)
+  const b = right.split('.').map(Number)
+  for (let index = 0; index < 3; index++) {
+    const difference = (a[index] ?? 0) - (b[index] ?? 0)
+    if (difference) return difference
+  }
+  return 0
+}
+
 export function SoftwareUpdatesSection() {
   const tr = useT()
   const query = useSoftwareUpdateQuery()
@@ -21,6 +31,17 @@ export function SoftwareUpdatesSection() {
   const checkFailed = query.isError
   const [notesOpen, setNotesOpen] = useState(false)
   const { execution, busy, start } = useAwsUpgrade()
+  const refreshedExecution = useRef<string | null>(null)
+  const { refetch } = query
+  useEffect(() => {
+    if (
+      execution?.status !== 'succeeded' ||
+      refreshedExecution.current === execution.execution_id
+    )
+      return
+    refreshedExecution.current = execution.execution_id
+    void refetch()
+  }, [execution?.status, execution?.execution_id, refetch])
   if (!update && query.error)
     return (
       <QueryFailure error={query.error} onRetry={() => void query.refetch()} />
@@ -32,10 +53,16 @@ export function SoftwareUpdatesSection() {
     update.deployment_type === 'docker_compose' ||
     update.deployment_type === 'docker'
   const active = aws && busy
+  const succeeded = aws && execution?.status === 'succeeded'
   const completed =
-    aws &&
-    execution?.status === 'succeeded' &&
-    execution.target_version === release?.version
+    succeeded &&
+    (!release ||
+      compareVersions(release.version, execution.target_version) <= 0)
+  const currentVersion =
+    succeeded &&
+    compareVersions(update.current_version, execution.target_version) < 0
+      ? execution.target_version
+      : update.current_version
   const failed =
     aws &&
     execution?.status === 'failed' &&
@@ -47,9 +74,7 @@ export function SoftwareUpdatesSection() {
   return (
     <SettingsSection title={tr('admin.settings.softwareUpdates')} hideHeading>
       <SettingsRow label={tr('admin.settings.currentVersion')}>
-        <span className="admin-settings-value">
-          {update?.current_version ?? '—'}
-        </span>
+        <span className="admin-settings-value">{currentVersion ?? '—'}</span>
       </SettingsRow>
       <SettingsRow label={tr('admin.settings.updateStatus')}>
         <div role="status" className="admin-software-update-status">
@@ -75,7 +100,7 @@ export function SoftwareUpdatesSection() {
                 </span>
               </div>
             ) : completed ? (
-              <span>{tr('admin.settings.awsUpgradeSucceeded')}</span>
+              <span>{tr('admin.settings.upToDate')}</span>
             ) : failed ? (
               <>
                 {tr('admin.settings.upgradeFailedVersion', {

@@ -19,7 +19,7 @@ test("collection cover and banner save independently and appear in their own pub
     .getByRole("button", { name: "About Cover Image", exact: true })
     .hover();
   await expect(page.getByRole("tooltip")).toHaveText(
-    "Shown on collection cards in the template list and the collections page.",
+    "Shown on collection cards on the store homepage and collections page.",
   );
   await banner
     .getByRole("button", { name: "About Banner Image", exact: true })

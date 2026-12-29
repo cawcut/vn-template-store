@@ -690,7 +690,7 @@
       "templatesBelongToThisCollectionWhenOneOfTheirTagsMatches": "जिन टेम्प्लेट का कोई टैग इस कीवर्ड से मेल खाता है, वे इस संग्रह में शामिल होते हैं।",
       "files": "फ़ाइलें",
       "coverImage": "कवर इमेज",
-      "coverImageDescription": "टेम्प्लेट सूची और कलेक्शन पेज के कलेक्शन कार्ड पर दिखाई देती है।",
+      "coverImageDescription": "स्टोर के होमपेज और कलेक्शन पेज के कलेक्शन कार्ड पर दिखाई देती है।",
       "bannerImage": "बैनर चित्र",
       "bannerImageDescription": "कलेक्शन विवरण पेज के शीर्ष पर दिखाई देती है।",
       "longDescription": "Long Description"

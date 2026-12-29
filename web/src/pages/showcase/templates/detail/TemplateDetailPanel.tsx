@@ -2,7 +2,6 @@ import { TemplateShareButton } from './TemplateShareButton'
 import type { ReactNode } from 'react'
 import { Button, Heading } from 'react-aria-components'
 import { useT } from '../../../../i18n/runtime'
-import { useTemplateUses } from '../../../../api/templateUses'
 import {
   formatDuration,
   type Template,
@@ -33,10 +32,6 @@ export function TemplateDetailPanel({
   actions: ReactNode
 }) {
   const tr = useT()
-  const applyNum = useTemplateUses(
-    admin ? undefined : summary?.id,
-    summary?.apply_num ?? 0
-  )
   return (
     <OverlayScrollArea
       label={tr('showcase.scrollbars.previewScroll')}
@@ -90,10 +85,6 @@ export function TemplateDetailPanel({
             <p className="showcase-description">{detail.description}</p>
           )}
           <div className="showcase-meta">
-            <span>
-              <TemplateMetadataIcon kind="uses" />
-              {tr('showcase.templateCard.other', { applyNum })}
-            </span>
             {detail.duration && detail.duration > 0 ? (
               <span
                 aria-label={tr('showcase.preview.duration', {

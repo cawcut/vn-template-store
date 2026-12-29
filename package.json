@@ -13,6 +13,7 @@
     "i18n:audit": "tsx scripts/audit-i18n.ts",
     "i18n:export": "tsx scripts/export-i18n-csv.ts",
     "start": "node dist/server.js",
+    "admin:reset-password": "node --env-file-if-exists=.env dist/cli/reset-admin-password.js",
     "typecheck": "tsc --noEmit && tsc -p tsconfig.test.json",
     "test": "NODE_ENV=test node --import tsx --test test/*.test.ts",
     "test:e2e": "playwright test",

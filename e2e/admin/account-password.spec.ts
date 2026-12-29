@@ -7,6 +7,7 @@ async function expectInlineError(page: Page, input: Locator, message: string) {
   await expect(error).toHaveText(message);
   await expect(error).toBeVisible();
   await expect(input).toHaveAttribute("aria-invalid", "true");
+  await expect(field.locator('[slot="description"]')).toHaveCount(0);
   const inputBox = (await input.boundingBox())!;
   const errorBox = (await error.boundingBox())!;
   expect(errorBox.y).toBeGreaterThanOrEqual(inputBox.y + inputBox.height);
@@ -31,6 +32,12 @@ for (const width of [1440, 390]) {
     await expect(page.locator("input[type=password]")).toHaveCount(0);
     await open.click();
     const dialog = page.getByRole("dialog");
+    const openingTop = (await dialog.boundingBox())!.y;
+    const expectStableTop = async () => {
+      expect(
+        Math.abs((await dialog.boundingBox())!.y - openingTop),
+      ).toBeLessThan(1);
+    };
     const current = dialog.getByLabel(/^Current Password/);
     const next = dialog.getByLabel(/^New Password/);
     const confirm = dialog.getByLabel(/^Confirm New Password/);
@@ -38,6 +45,20 @@ for (const width of [1440, 390]) {
       name: "Change Password",
       exact: true,
     });
+    for (const button of await dialog
+      .locator(".admin-password-wrap button")
+      .all()) {
+      const box = (await button.boundingBox())!;
+      const icon = (await button.locator("svg").boundingBox())!;
+      expect(box.width).toBe(20);
+      expect(box.height).toBe(20);
+      expect(
+        Math.abs(box.y + box.height / 2 - icon.y - icon.height / 2),
+      ).toBeLessThan(1);
+      expect(
+        Math.abs(box.x + box.width / 2 - icon.x - icon.width / 2),
+      ).toBeLessThan(1);
+    }
     await expect(submit).toBeDisabled();
     await current.focus();
     await current.blur();
@@ -49,6 +70,7 @@ for (const width of [1440, 390]) {
     await expect(dialog.getByText("Use at least 8 characters.")).toBeHidden();
     await next.blur();
     await expectInlineError(page, next, "Use at least 8 characters.");
+    await expectStableTop();
     for (const [value, message] of [
       ["lowercase1!", "Include at least one uppercase letter."],
       ["UPPERCASE1!", "Include at least one lowercase letter."],
@@ -58,12 +80,17 @@ for (const width of [1440, 390]) {
       await next.fill(value);
       await next.blur();
       await expectInlineError(page, next, message);
+      await expectStableTop();
       await expect(submit).toBeDisabled();
     }
     await next.fill("Abcdef1!");
+    await next.blur();
+    await expect(dialog.locator('[slot="description"]')).toBeVisible();
+    await expectStableTop();
     await confirm.fill("different");
     await confirm.blur();
     await expectInlineError(page, confirm, "Passwords do not match.");
+    await expectStableTop();
     await confirm.fill("Abcdef1!");
     await confirm.blur();
     await expect(dialog.getByText("Passwords do not match.")).toBeHidden();
@@ -81,6 +108,7 @@ for (const width of [1440, 390]) {
     );
     await submit.click();
     await expectInlineError(page, current, "Current password is incorrect.");
+    await expectStableTop();
     await expect(next).toHaveValue("Abcdef1!");
     await expect(page.locator(".admin-toast-error")).toHaveCount(0);
     await dialog.getByRole("button", { name: "Cancel", exact: true }).click();
@@ -148,7 +176,7 @@ for (const width of [1440, 390]) {
         response.request().method() === "POST",
     );
     await page
-      .getByRole("button", { name: "Change password", exact: true })
+      .getByRole("button", { name: "Change Password", exact: true })
       .click();
     const response = await responsePromise;
     expect(response.status()).toBe(400);
@@ -181,5 +209,9 @@ test("successful account password submission closes the modal and reports succes
     .getByRole("button", { name: "Change Password", exact: true })
     .click();
   await expect(dialog).toHaveCount(0);
-  await expect(page.getByText("Password changed successfully.")).toBeVisible();
+  await expect(
+    page.getByText(
+      "Password changed successfully. Other sessions have been signed out.",
+    ),
+  ).toBeVisible();
 });

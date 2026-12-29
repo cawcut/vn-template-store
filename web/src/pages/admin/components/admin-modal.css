@@ -162,3 +162,19 @@
   background: var(--color-bg-surface);
   border-top: 1px solid var(--color-divider);
 }
+
+/* Keep the opening position while validation content expands downward. */
+.admin-modal-overlay[data-stable-top] {
+  --admin-modal-top: max(
+    var(--space-16),
+    calc((100dvh - var(--admin-modal-initial-height)) / 2)
+  );
+  align-items: flex-start;
+  padding-top: var(--admin-modal-top);
+}
+.admin-modal-overlay[data-stable-top] > .admin-modal {
+  max-height: min(
+    80dvh,
+    calc(100dvh - var(--admin-modal-top) - var(--space-16))
+  );
+}

@@ -52,7 +52,7 @@ export function InitialPasswordPage() {
           isPending={busy}
           isDisabled={busy || !form.valid}
         >
-          {tr('admin.initialPasswordPage.changePassword')}{' '}
+          {tr('admin.passwordForm.changePassword')}
         </AdminButton>
       </Form>
     </AuthScreen>

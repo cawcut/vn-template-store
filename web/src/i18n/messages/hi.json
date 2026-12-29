@@ -540,13 +540,7 @@
       "adminAuthIsUnavailable": "व्यवस्थापक का प्रमाणीकरण उपलब्ध नहीं है"
     },
     "initialPasswordPage": {
-      "theNewPasswordsDoNotMatch": "नए पासवर्ड मेल नहीं खाते।",
-      "changeYourInitialPassword": "शुरुआती पासवर्ड बदलें",
-      "chooseANewPasswordWithAtLeast8Characters": "कम से कम 8 वर्णों वाला नया पासवर्ड चुनें।",
-      "currentPassword": "मौजूदा पासवर्ड",
-      "newPassword": "नया पासवर्ड",
-      "confirmNewPassword": "नए पासवर्ड की पुष्टि करें",
-      "changePassword": "पासवर्ड बदलें"
+      "changeYourInitialPassword": "शुरुआती पासवर्ड बदलें"
     },
     "loginPage": {
       "usernameOrEmail": "उपयोगकर्ता नाम या ईमेल",
@@ -589,16 +583,10 @@
       "closeNavigation": "नेविगेशन बंद करें"
     },
     "accountPage": {
-      "theNewPasswordsDoNotMatch": "नए पासवर्ड मेल नहीं खाते।",
       "account": "खाता",
       "profile": "प्रोफ़ाइल",
       "emailAddress": "ईमेल पता",
-      "security": "सुरक्षा",
-      "currentPassword": "मौजूदा पासवर्ड",
-      "newPassword": "नया पासवर्ड",
-      "useAtLeast8Characters": "कम से कम 8 वर्णों का इस्तेमाल करें।",
-      "confirmPassword": "पासवर्ड की पुष्टि करें",
-      "updatePassword": "पासवर्ड अपडेट करें"
+      "security": "सुरक्षा"
     },
     "bannerPanel": {
       "titleImageAndTargetAreRequired": "शीर्षक, चित्र और लिंक का लक्ष्य देना ज़रूरी है।",

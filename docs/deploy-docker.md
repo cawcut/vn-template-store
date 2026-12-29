@@ -171,6 +171,16 @@ To use another host port, such as 8080, change the left side of the mapping to `
 
 To keep the data elsewhere, change `./data` to an absolute path on a local disk; network shares (SMB, NFS) are not safe for the database.
 
+## Recover administrator access
+
+To reset the existing administrator password and repeat the initial-password flow, run:
+
+```bash
+docker compose exec store npm run admin:reset-password
+```
+
+For a standalone container, use `docker exec -it <container-name> npm run admin:reset-password`. Check the displayed account and database, type `RESET`, and enter a temporary password twice. All browser sessions are signed out; store content is preserved. See [administrator password recovery](admin.md#reset-a-forgotten-administrator-password) for the complete behavior and requirements. No additional configuration is needed with the supplied data volume.
+
 ## HTTPS
 
 Use HTTPS whenever the store is reachable from the internet. Set `PUBLIC_URL` to the public `https://` address and `TRUST_PROXY=true`. Configure your proxy or [Cloudflare Tunnel](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/) according to where it runs.

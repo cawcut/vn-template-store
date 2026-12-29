@@ -540,13 +540,7 @@
       "adminAuthIsUnavailable": "La autenticación de administrador no está disponible"
     },
     "initialPasswordPage": {
-      "theNewPasswordsDoNotMatch": "Las nuevas contraseñas no coinciden",
-      "changeYourInitialPassword": "Cambiar la contraseña inicial",
-      "chooseANewPasswordWithAtLeast8Characters": "Elija una nueva contraseña con al menos 8 caracteres.",
-      "currentPassword": "Contraseña actual",
-      "newPassword": "Nueva contraseña",
-      "confirmNewPassword": "Confirmar nueva contraseña",
-      "changePassword": "Cambiar la contraseña"
+      "changeYourInitialPassword": "Cambiar la contraseña inicial"
     },
     "loginPage": {
       "usernameOrEmail": "Nombre de usuario o correo electrónico",
@@ -589,16 +583,10 @@
       "closeNavigation": "Cerrar navegación"
     },
     "accountPage": {
-      "theNewPasswordsDoNotMatch": "Las nuevas contraseñas no coinciden",
       "account": "Cuenta",
       "profile": "Perfil",
       "emailAddress": "Dirección de correo electrónico",
-      "security": "Seguridad",
-      "currentPassword": "Contraseña actual",
-      "newPassword": "Nueva contraseña",
-      "useAtLeast8Characters": "Utilice al menos 8 caracteres.",
-      "confirmPassword": "Confirmar contraseña",
-      "updatePassword": "Actualizar contraseña"
+      "security": "Seguridad"
     },
     "bannerPanel": {
       "titleImageAndTargetAreRequired": "Se requieren título, imagen y destino.",

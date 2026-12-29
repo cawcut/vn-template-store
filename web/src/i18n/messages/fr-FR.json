@@ -540,13 +540,7 @@
       "adminAuthIsUnavailable": "L'authentification administrateur n'est pas disponible"
     },
     "initialPasswordPage": {
-      "theNewPasswordsDoNotMatch": "Les nouveaux mots de passe ne correspondent pas",
-      "changeYourInitialPassword": "Modifier le mot de passe initial",
-      "chooseANewPasswordWithAtLeast8Characters": "Choisissez un nouveau mot de passe d'au moins 8 caractères.",
-      "currentPassword": "Mot de passe actuel",
-      "newPassword": "Nouveau mot de passe",
-      "confirmNewPassword": "Confirmer le nouveau mot de passe",
-      "changePassword": "Changer le mot de passe"
+      "changeYourInitialPassword": "Modifier le mot de passe initial"
     },
     "loginPage": {
       "usernameOrEmail": "Nom d’utilisateur ou adresse e-mail",
@@ -589,16 +583,10 @@
       "closeNavigation": "Fermer la navigation"
     },
     "accountPage": {
-      "theNewPasswordsDoNotMatch": "Les nouveaux mots de passe ne correspondent pas",
       "account": "Compte",
       "profile": "Profil",
       "emailAddress": "Adresse email",
-      "security": "Sécurité",
-      "currentPassword": "Mot de passe actuel",
-      "newPassword": "Nouveau mot de passe",
-      "useAtLeast8Characters": "Utilisez au moins 8 caractères.",
-      "confirmPassword": "Confirmer le mot de passe",
-      "updatePassword": "Mettre à jour le mot de passe"
+      "security": "Sécurité"
     },
     "bannerPanel": {
       "titleImageAndTargetAreRequired": "Le titre, l’image et la cible sont requis.",

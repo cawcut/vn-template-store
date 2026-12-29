@@ -540,13 +540,7 @@
       "adminAuthIsUnavailable": "管理者認証を利用できません"
     },
     "initialPasswordPage": {
-      "theNewPasswordsDoNotMatch": "新しいパスワードが一致しません。",
-      "changeYourInitialPassword": "初期パスワードを変更",
-      "chooseANewPasswordWithAtLeast8Characters": "8 文字以上の新しいパスワードを入力してください。",
-      "currentPassword": "現在のパスワード",
-      "newPassword": "新しいパスワード",
-      "confirmNewPassword": "新しいパスワードを確認",
-      "changePassword": "パスワードを変更"
+      "changeYourInitialPassword": "初期パスワードを変更"
     },
     "loginPage": {
       "usernameOrEmail": "ユーザー名またはメールアドレス",
@@ -589,16 +583,10 @@
       "closeNavigation": "ナビゲーションを閉じる"
     },
     "accountPage": {
-      "theNewPasswordsDoNotMatch": "新しいパスワードが一致しません。",
       "account": "アカウント",
       "profile": "プロフィール",
       "emailAddress": "メールアドレス",
-      "security": "セキュリティ",
-      "currentPassword": "現在のパスワード",
-      "newPassword": "新しいパスワード",
-      "useAtLeast8Characters": "8 文字以上で入力してください。",
-      "confirmPassword": "パスワードを確認",
-      "updatePassword": "パスワードを更新"
+      "security": "セキュリティ"
     },
     "bannerPanel": {
       "titleImageAndTargetAreRequired": "タイトル、画像、リンク先を指定してください。",

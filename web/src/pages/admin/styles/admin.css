@@ -422,8 +422,10 @@
   transform: translateY(-50%);
   display: grid;
   place-items: center;
-  width: 32px;
-  height: 32px;
+  width: var(--space-20);
+  height: var(--space-20);
+  padding: 0;
+  line-height: 0;
   border: 0;
   border-radius: 5px;
   background: transparent;
@@ -438,6 +440,7 @@
   outline: 2px solid var(--color-border-focus);
 }
 .admin-password-wrap svg {
+  display: block;
   width: 18px;
   height: 18px;
   fill: none;

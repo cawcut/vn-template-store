@@ -540,13 +540,7 @@
       "adminAuthIsUnavailable": "管理员身份验证不可用"
     },
     "initialPasswordPage": {
-      "theNewPasswordsDoNotMatch": "新密码不匹配",
-      "changeYourInitialPassword": "更改初始密码",
-      "chooseANewPasswordWithAtLeast8Characters": "选择至少 8 个字符的新密码。",
-      "currentPassword": "当前密码",
-      "newPassword": "新密码",
-      "confirmNewPassword": "确认新密码",
-      "changePassword": "更改密码"
+      "changeYourInitialPassword": "更改初始密码"
     },
     "loginPage": {
       "usernameOrEmail": "用户名或电子邮件",
@@ -589,16 +583,10 @@
       "closeNavigation": "关闭导航"
     },
     "accountPage": {
-      "theNewPasswordsDoNotMatch": "新密码不匹配",
       "account": "帐户",
       "profile": "个人资料",
       "emailAddress": "电子邮件",
-      "security": "安全",
-      "currentPassword": "当前密码",
-      "newPassword": "新密码",
-      "useAtLeast8Characters": "至少使用 8 个字符。",
-      "confirmPassword": "确认密码",
-      "updatePassword": "更新密码"
+      "security": "安全"
     },
     "bannerPanel": {
       "titleImageAndTargetAreRequired": "标题、图像和目标是必需的。",

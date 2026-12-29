@@ -553,13 +553,7 @@
       "adminAuthIsUnavailable": "Admin auth is unavailable"
     },
     "initialPasswordPage": {
-      "theNewPasswordsDoNotMatch": "The new passwords do not match",
-      "changeYourInitialPassword": "Change Your Initial Password",
-      "chooseANewPasswordWithAtLeast8Characters": "Choose a new password with at least 8 characters.",
-      "currentPassword": "Current password",
-      "newPassword": "New password",
-      "confirmNewPassword": "Confirm new password",
-      "changePassword": "Change password"
+      "changeYourInitialPassword": "Change Your Initial Password"
     },
     "loginPage": {
       "usernameOrEmail": "Username or email",
@@ -616,19 +610,13 @@
       "samePassword": "Choose a password different from your current password.",
       "mismatch": "Passwords do not match.",
       "incorrect": "Current password is incorrect.",
-      "success": "Password changed successfully."
+      "success": "Password changed successfully. Other sessions have been signed out."
     },
     "accountPage": {
-      "theNewPasswordsDoNotMatch": "The new passwords do not match",
       "account": "Account",
       "profile": "Profile",
       "emailAddress": "Email Address",
-      "security": "Security",
-      "currentPassword": "Current Password",
-      "newPassword": "New Password",
-      "useAtLeast8Characters": "Use at least 8 characters.",
-      "confirmPassword": "Confirm Password",
-      "updatePassword": "Update password"
+      "security": "Security"
     },
     "bannerPanel": {
       "titleImageAndTargetAreRequired": "Title, image, and target are required.",
